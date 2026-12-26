@@ -292,14 +292,11 @@ export function useAiSettings(): UseAiSettingsResult {
     subscribers.add(onChange);
     window.addEventListener('focus', onFocus);
     if (!loaded) {
-      setLoading(true);
       void refreshFromBridge().then((next) => {
         if (cancelled) return;
         setSnapshot(next);
         setLoading(false);
       });
-    } else {
-      setLoading(false);
     }
     return () => {
       cancelled = true;

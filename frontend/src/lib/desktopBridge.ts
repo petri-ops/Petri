@@ -135,3 +135,47 @@ export function requireBridge<K extends DesktopBridgeName>(
   }
   return handle;
 }
+
+/** Returns the raw desktop bridge root (preferring `window.petri` with
+ *  `window.petriDesktop` fallback), or null outside Electron. */
+export function getDesktopRoot(): DesktopBridge | null {
+  if (typeof window === 'undefined') return null;
+  return window.petri ?? window.petriDesktop ?? null;
+}
+
+/** Returns the isolated agent workbench feature-flag bridge exposed on
+ *  `window.petriAgentFlags`, or null when unavailable. */
+export function getAgentWorkbenchFlagsBridge():
+  | NonNullable<Window['petriAgentFlags']>['agentWorkbenchFlags']
+  | null {
+  if (typeof window === 'undefined') return null;
+  return window.petriAgentFlags?.agentWorkbenchFlags ?? null;
+}
+
+/** Reads test-instance metadata injected by preload (strict `=== true`). */
+export function getTestInstanceMeta(): { isTestInstance: boolean; manageShortcut?: string } {
+  const root: (DesktopBridge & { __testInstance?: unknown; __testManageShortcut?: string }) | null =
+    getDesktopRoot();
+  return {
+    isTestInstance: root?.__testInstance === true,
+    manageShortcut: typeof root?.__testManageShortcut === 'string' ? root.__testManageShortcut : undefined,
+  };
+}
+
+/** Reads the startup-timeline reporting bridge plus optional preload timing. */
+export function getStartupTimelineBridge(): {
+  report: (payload: Record<string, unknown>) => void;
+  preloadMs?: number;
+} | null {
+  const root:
+    | (DesktopBridge & {
+        startup?: { report?: (payload: Record<string, unknown>) => void };
+        __startupPreloadMs?: number;
+      })
+    | null = getDesktopRoot();
+  if (!root?.startup?.report) return null;
+  return {
+    report: root.startup.report,
+    preloadMs: root.__startupPreloadMs,
+  };
+}

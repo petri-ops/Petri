@@ -164,16 +164,19 @@ export function WebAccessPanel(): React.ReactElement {
       </div>
 
       <div className={styles.field}>
-        <label htmlFor="web-access-enabled">
+        <div className="petri-toggle-row">
           <input
             id="web-access-enabled"
             data-testid="web-access-enabled"
             type="checkbox"
+            className="petri-toggle"
             checked={form.enabled}
             onChange={(event) => void toggleEnabled(event.target.checked)}
           />
-          {' '}允许联网检索与抓取
-        </label>
+          <label htmlFor="web-access-enabled" className="petri-toggle-label">
+            允许联网检索与抓取
+          </label>
+        </div>
         <span className={styles.hint}>
           当前：{snapshot?.capabilities.fetch ? '抓取可用' : '抓取不可用'} ·
           {' '}{snapshot?.capabilities.search ? '检索可用' : '检索不可用（未配置检索后端）'}
@@ -181,7 +184,7 @@ export function WebAccessPanel(): React.ReactElement {
       </div>
 
       <p className={styles.hint} data-testid="web-access-provider-pointer">
-        检索后端统一在「模型与接口 → 能力渠道」选择（SearXNG 自建 / DeepSeek 云）；这里只管出网授权与实例地址。
+        当前仅管理出网授权与 SearXNG 实例地址（检索后端由服务端默认策略控制）。
       </p>
 
       <div className={styles.field}>

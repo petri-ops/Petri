@@ -364,9 +364,14 @@
   opacity: 0.85;
 }
 
-.convItemActive .convItemTime { background: var(--petri-hover);
-    color: var(--petri-text);
-  opacity: 1;
+.convItemActive .convItemTime {
+  background: transparent;
+  color: var(--petri-text-secondary);
+  opacity: 0.9;
+}
+
+.convItem:hover .convItemTime {
+  display: none;
 }
 
 /* UI-330 加映五 — 注意节未读通知徽标（button 复位 + accent） */
@@ -387,8 +392,8 @@
    纯图标钮（smartphone/settings）右对齐紧凑排布 */
 .leftFooterRow {
   display: flex;
-  gap: var(--petri-space-2);
-  padding: 0 var(--petri-space-3) var(--petri-space-3);
+  gap: var(--petri-space-1);
+  padding: 0 2px var(--petri-space-2);
   justify-content: flex-end;
 }
 
@@ -418,9 +423,91 @@
   overflow: auto;
   padding: var(--petri-space-4) 14px;
   border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-lg);
+  border-radius: var(--petri-radius-card);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 95%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.federationTabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: var(--petri-space-3);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+}
+
+.federationTab {
+  flex: 1;
+  height: 28px;
+  border: none;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.federationTab:hover {
+  color: var(--petri-text);
+}
+
+.federationTabActive {
   background: var(--petri-bg-elevated);
-  box-shadow: 0 14px 32px color-mix(in srgb, var(--petri-text) 18%, transparent);
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.convContextOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-overlay);
+}
+
+.convContextMenu {
+  position: fixed;
+  z-index: var(--petri-z-toast);
+  min-width: 232px;
+  max-width: 320px;
+  padding: 5px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 95%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--petri-shadow-float);
+}
+
+.convContextMenuId {
+  padding: 5px 8px;
+  font-size: 0.85em;
+  color: var(--petri-text-muted);
+  font-family: var(--petri-font-mono);
+  word-break: break-all;
+  user-select: text;
+  border-bottom: 1px solid var(--petri-divider);
+  margin-bottom: 3px;
+}
+
+.convContextMenuItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.convContextMenuItem:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
 }
 
 .sidebarMobileCardHeader {

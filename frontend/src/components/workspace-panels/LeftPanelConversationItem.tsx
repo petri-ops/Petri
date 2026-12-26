@@ -174,7 +174,7 @@ export function ConversationItem({
       {infoMenu && createPortal(
         <>
           <div
-            style={{ position: 'fixed', inset: 0, zIndex: 'var(--petri-z-overlay)' }}
+            className={styles.convContextOverlay}
             onClick={() => setInfoMenu(null)}
             aria-label="关闭会话菜单"
           />
@@ -182,35 +182,16 @@ export function ConversationItem({
             ref={infoMenuRef}
             role="menu"
             aria-label={`会话菜单 ${conversation.title}`}
-            style={{
-              position: 'fixed',
-              left: infoMenu.x,
-              top: infoMenu.y,
-              zIndex: 'var(--petri-z-toast)',
-              minWidth: 232,
-              maxWidth: 320,
-              background: 'var(--petri-surface)',
-              border: '1px solid var(--petri-border)',
-              borderRadius: 10,
-              padding: 6,
-              boxShadow: 'var(--petri-shadow-menu)',
-            }}
+            className={styles.convContextMenu}
+            style={{ left: infoMenu.x, top: infoMenu.y }}
           >
-            <div
-              style={{
-                padding: '5px 8px',
-                fontSize: 'var(--petri-font-size-sm, 11px)',
-                color: 'var(--petri-text-muted)',
-                fontFamily: 'var(--petri-font-mono, monospace)',
-                wordBreak: 'break-all',
-                userSelect: 'text',
-              }}
-            >
+            <div className={styles.convContextMenuId}>
               {conversation.id}
             </div>
             <button
               type="button"
               role="menuitem"
+              className={styles.convContextMenuItem}
               onClick={() => {
                 void copyText(conversation.id).then((ok) => {
                   if (!ok) return; // 失败保持菜单可见（静默失败即本 bug 根因，不再吞错）
@@ -218,43 +199,21 @@ export function ConversationItem({
                   window.setTimeout(() => { setCopyFeedback(false); setInfoMenu(null); }, 520);
                 });
               }}
-              style={{
-                display: 'block',
-                width: '100%',
-                textAlign: 'left',
-                padding: '6px 8px',
-                border: 'none',
-                borderRadius: 6,
-                background: 'transparent',
-                color: 'var(--petri-text)',
-                cursor: 'pointer',
-                fontSize: 'var(--petri-font-size-sm, 12px)',
-              }}
             >
               {copyFeedback ? '✓ 已复制会话 ID' : '复制会话 ID'}
             </button>
             <button
               type="button"
               role="menuitem"
+              className={styles.convContextMenuItem}
               onClick={() => void copyConversationInfo()}
-              style={{
-                display: 'block',
-                width: '100%',
-                textAlign: 'left',
-                padding: '6px 8px',
-                border: 'none',
-                borderRadius: 6,
-                background: 'transparent',
-                color: 'var(--petri-text)',
-                cursor: 'pointer',
-                fontSize: 'var(--petri-font-size-sm, 12px)',
-              }}
             >
               复制会话信息（JSON）
             </button>
             <button
               type="button"
               role="menuitem"
+              className={styles.convContextMenuItem}
               onClick={() => {
                 setExportFeedback('导出中…');
                 void exportConversation(conversation.id, (message) => {
@@ -262,12 +221,6 @@ export function ConversationItem({
                   setExportFeedback(message.startsWith('已导出') ? '✓ 已导出会话' : '导出失败');
                   window.setTimeout(() => { setExportFeedback(null); setInfoMenu(null); }, 1800);
                 });
-              }}
-              style={{
-                display: 'block', width: '100%', textAlign: 'left', padding: '6px 8px',
-                border: 'none', borderRadius: 6, background: 'transparent',
-                color: 'var(--petri-text)', cursor: 'pointer',
-                fontSize: 'var(--petri-font-size-sm, 12px)',
               }}
             >
               {exportFeedback || '导出会话'}

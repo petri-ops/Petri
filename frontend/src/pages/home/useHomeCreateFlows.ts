@@ -8,6 +8,7 @@ import {
   type SshTargetCandidate,
 } from '@/lib/project-store';
 import { petriEvents, dispatchPetriEvent } from '@/lib/events';
+import { getBridge } from '@/lib/desktopBridge';
 
 // BLOCK-92 Wave B-6 — 首页创建流状态簇外迁（原 home.tsx 内联，纯搬运零行为变化）：
 // BLOCK-67/UI-321 SSH 远程项目创建流、UI-257 手动路径兜底 + UI-259 应用内选目录、
@@ -103,8 +104,7 @@ export function useHomeSshProject(options: {
           return;
         }
         setSshRegistering(true);
-        const desktop = (window as unknown as { petriDesktop?: { ssh?: { registerHost: (p: { ip: string; port: number; username: string; password: string }) => Promise<{ ok: boolean; alias?: string; error?: string }> } } });
-        const bridge = desktop.petriDesktop?.ssh ?? (window as unknown as { petri?: { ssh?: { registerHost: (p: { ip: string; port: number; username: string; password: string }) => Promise<{ ok: boolean; alias?: string; error?: string }> } } }).petri?.ssh;
+        const bridge = getBridge('ssh');
         if (!bridge?.registerHost) {
           setCreateError('当前运行环境不支持密码引导连接（请升级 Petri 桌面端）');
           return;
@@ -213,7 +213,7 @@ export function useManualPathFlow(options: {
 
   const confirmManualPath = useCallback(async () => {
     if (manualValidating) return;
-    const validate = window.petriDesktop?.files?.validateDirectory;
+    const validate = getBridge('files')?.validateDirectory;
     if (typeof validate !== 'function') {
       setCreateError('当前运行环境不支持路径校验（请在 Petri 桌面应用中使用）。');
       return;
@@ -268,7 +268,7 @@ export function useHomeDropToCreate(options: {
       setCreateError('无法读取拖入项的路径（请拖入文件夹）。');
       return;
     }
-    const validate = window.petriDesktop?.files?.validateDirectory;
+    const validate = getBridge('files')?.validateDirectory;
     if (typeof validate !== 'function') {
       setCreateError('当前运行环境不支持路径校验（请在 Petri 桌面应用中使用）。');
       return;
@@ -301,7 +301,7 @@ export function useHomeDropToCreate(options: {
         void acceptDroppedPath(null);
         return;
       }
-      const pathFor = window.petriDesktop?.files?.pathForFile;
+      const pathFor = getBridge('files')?.pathForFile;
       const raw = typeof pathFor === 'function'
         ? pathFor(file)
         : (file as File & { path?: string }).path || null;

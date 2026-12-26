@@ -7,6 +7,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import type { BackendStatus } from '@/lib/electron';
 import { getPlatformApiPrefix } from '@/lib/env';
 import { getToken } from '@/lib/authClient';
+import { getBridge } from '@/lib/desktopBridge';
 
 // 增强的后端状态类型（BLOCK-30 P2：gateway 字段随 gateway 摘除，回归 BackendStatus 本体）
 export type EnhancedBackendStatus = BackendStatus;
@@ -90,7 +91,7 @@ async function fetchRuntimeStatus(base: string): Promise<RuntimeStatusPayload | 
 }
 
 async function readBackendStatus(): Promise<EnhancedBackendStatus | null> {
-  const desktopStatus = await window.petriDesktop?.backend?.status();
+  const desktopStatus = await getBridge('backend')?.status();
   if (desktopStatus) {
     return { ...desktopStatus };
   }

@@ -9,17 +9,19 @@
 // ============================================================
 
 import React, { useCallback, useState } from 'react';
+import { getBridge } from '@/lib/desktopBridge';
 
 export function ExportDiagnostic(): React.ReactElement | null {
   const [exporting, setExporting] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
   const handleExport = useCallback(async () => {
-    if (!window.petriDesktop?.diagnostic) return;
+    const diagnostic = getBridge('diagnostic');
+    if (!diagnostic) return;
     setExporting(true);
     setMsg(null);
     try {
-      const result = await window.petriDesktop.diagnostic.export();
+      const result = await diagnostic.export();
       if (result.ok) {
         setMsg('已导出到下载文件夹');
       } else if (result.error !== 'cancelled') {
@@ -31,7 +33,7 @@ export function ExportDiagnostic(): React.ReactElement | null {
     setExporting(false);
   }, []);
 
-  if (!window.petriDesktop?.diagnostic) return null;
+  if (!getBridge('diagnostic')) return null;
 
   return (
     <div className="petri-update-section">

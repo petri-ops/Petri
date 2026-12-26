@@ -54,41 +54,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/DataManagement.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/MobileSync.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/RemoteTargets.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 2
-    }
-  },
-  "frontend/src/components/desktop/DesktopSettingsPanel/sections/TrashManagement.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/FolderPicker.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/desktop/PluginStorePanel/useDomainPacks.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/desktop/WorkingTreeReview/CommitDiffFileView.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 2
@@ -107,16 +72,6 @@
   "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 2
-    }
-  },
-  "frontend/src/components/editor/integration/WorkspaceFilePreviewBridge.tsx": {
-    "react-hooks/refs": {
-      "count": 1
-    }
-  },
-  "frontend/src/components/settings/ExperimentalFeaturesSection.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
     }
   },
   "frontend/src/components/svg-editor/SvgEditorCanvas.tsx": {
@@ -144,11 +99,6 @@
       "count": 2
     }
   },
-  "frontend/src/hooks/useAiSettings.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/hooks/useBranchStore.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
@@ -169,52 +119,12 @@
       "count": 1
     }
   },
-  "frontend/src/hooks/useHarnessWorkflowStatus.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/hooks/usePluginStore.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/hooks/useRuntimeResourceSnapshot.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/hooks/useSkillStore.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
   },
-  "frontend/src/lib/tool-catalog.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/home.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/project-workspace/FileTreeItem.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/project-workspace/FileTreeOpsOverlay.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/pages/project-workspace/RightFileTree.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/project-workspace/TerminalPanel.tsx": {
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
@@ -237,31 +147,6 @@
   "frontend/src/pages/project-workspace/useWorkspaceProjectData.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1
-    }
-  },
-  "frontend/src/pages/welcome.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/window/CommandCenterJobsWall.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "frontend/src/pages/window/TerminalWindowPage.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "server/agent-runner.js": {
-    "no-unused-vars": {
-      "count": 2
-    }
-  },
-  "server/loop-orchestrator.js": {
-    "no-unused-vars": {
-      "count": 2
     }
   }
 }

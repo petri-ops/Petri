@@ -59,7 +59,26 @@ export function useRuntimeResourceSnapshot(
   }, [projectId]);
 
   useEffect(() => {
-    void refresh();
+    const seq = ++refreshSequenceRef.current;
+    const token = getToken();
+    const query = projectId ? `?projectId=${encodeURIComponent(projectId)}` : '';
+    void fetch(`${getPlatformApiPrefix()}/harness/resource-snapshot${query}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    })
+      .then((response) => response.json().then((data) => ({ response, data: data as { ok?: unknown; snapshot?: RuntimeResourceSnapshot; stale?: unknown; message?: unknown } })))
+      .then(({ response, data }) => {
+        if (seq !== refreshSequenceRef.current) return;
+        if (!response.ok || !data?.ok || !data?.snapshot) throw new Error(typeof data?.message === 'string' && data.message ? data.message : '资源快照不可用');
+        setSnapshot(data.stale === true ? { ...data.snapshot, stale: true } : data.snapshot);
+        setError('');
+      })
+      .catch((reason: unknown) => {
+        if (seq !== refreshSequenceRef.current) return;
+        setError(reason instanceof Error ? reason.message : String(reason));
+      })
+      .finally(() => {
+        if (seq === refreshSequenceRef.current) setLoading(false);
+      });
     const timer = window.setInterval(() => void refresh(), Math.max(5_000, refreshMs));
     return () => window.clearInterval(timer);
   }, [refresh, refreshMs, projectId]);

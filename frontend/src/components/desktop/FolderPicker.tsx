@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { getBridge } from '@/lib/desktopBridge';
 import styles from './FolderPicker.module.css';
 
 interface DirEntry {
@@ -42,7 +43,7 @@ export function FolderPicker({
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async (target: string) => {
-    const list = window.petriDesktop?.files?.listDirectory;
+    const list = getBridge('files')?.listDirectory;
     if (typeof list !== 'function') {
       setError('当前运行环境不支持文件夹浏览（请在 Petri 桌面应用中使用）。');
       return;
@@ -67,8 +68,26 @@ export function FolderPicker({
   }, []);
 
   useEffect(() => {
-    void load(initialPath || '');
-  }, [initialPath, load]);
+    const list = getBridge('files')?.listDirectory;
+    if (typeof list !== 'function') return undefined;
+    let cancelled = false;
+    void list(initialPath || '')
+      .then((res: ListResult) => {
+        if (cancelled) return;
+        if (!res.ok || !res.data) {
+          setError(res.error || '无法读取该文件夹');
+          return;
+        }
+        setCur(res.data.path);
+        setHome(res.data.home);
+        setParent(res.data.parent);
+        setDirs(res.data.dirs);
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) setError(e instanceof Error ? e.message : String(e));
+      });
+    return () => { cancelled = true; };
+  }, [initialPath]);
 
   // 面包屑：按 / 切分累计拼接，点击跳到对应层级；home 段显示为 ~
   const segments = cur ? cur.split('/').filter(Boolean) : [];

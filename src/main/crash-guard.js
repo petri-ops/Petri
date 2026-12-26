@@ -23,7 +23,17 @@ function evaluateSessionHealth(previous, dumps) {
   };
 }
 
-function createCrashGuard({ app, crashReporter, isTestInstance = false }) {
+function defaultIsPidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return Boolean(err && err.code === 'EPERM');
+  }
+}
+
+function createCrashGuard({ app, crashReporter, isTestInstance = false, isPidAlive = defaultIsPidAlive }) {
   let sessionStartedAt = null;
   let status = {
     uncleanExit: false,
@@ -69,10 +79,34 @@ function createCrashGuard({ app, crashReporter, isTestInstance = false }) {
         try { fs.unlinkSync(path.join(dir, row.file)); } catch { /* 修剪失败不阻断 */ }
       }
     }
-    const unclean = others.filter((r) => r.cleanExit !== true);
-    if (unclean.length === 0) return null;
-    // 汇总最近一条未收尾记录（多实例并发崩溃场景取最新 startedAt）
-    const latest = unclean.sort((a, b) => String(b.startedAt || '').localeCompare(String(a.startedAt || '')))[0];
+    // 过滤仍在运行的兄弟实例（不同 PID 且存活）：绝不误报、绝不改写其文件。
+    // 若 r.pid === process.pid 且 instanceId 不同，视为同进程内模拟的上一次实例。
+    const deadOthers = others.filter((r) => {
+      const alive = r.cleanExit !== true && r.pid !== process.pid && isPidAlive(r.pid);
+      return !alive;
+    });
+    if (deadOthers.length === 0) return null;
+
+    deadOthers.sort((a, b) => String(b.startedAt || '').localeCompare(String(a.startedAt || '')));
+    const newestDead = deadOthers[0];
+    const unackedUnclean = deadOthers.filter((r) => r.cleanExit !== true && r.acknowledged !== true);
+    if (unackedUnclean.length === 0) return null;
+
+    // 立即标记为已消费，保留文件供 30 天内事后排障，但永不重复报警。
+    const acknowledgedAt = new Date().toISOString();
+    for (const row of unackedUnclean) {
+      const { file, ...rest } = row;
+      try {
+        fs.writeFileSync(path.join(dir, file), JSON.stringify({ ...rest, acknowledged: true, acknowledgedAt }));
+      } catch (err) {
+        if (process.env.PETRI_DEBUG) console.warn('[crash-guard] acknowledge failed:', err?.message || err);
+      }
+    }
+
+    // 最新一次已干净退出时不再翻更早的旧账。
+    if (newestDead.cleanExit === true) return null;
+
+    const latest = unackedUnclean[0];
     return { cleanExit: false, startedAt: latest.startedAt, pid: latest.pid };
   }
 

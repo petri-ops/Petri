@@ -71,10 +71,23 @@ export function FileTreeItem({
   }, [onFetchDir, onFetchDirPage, fullPath]);
 
   useEffect(() => {
-    if (isExpanded && entry.type === 'dir') {
-      void loadDir(0, false);
+    if (!isExpanded || entry.type !== 'dir') return undefined;
+    let cancelled = false;
+    if (onFetchDirPage) {
+      void onFetchDirPage(fullPath, 0).then((page) => {
+        if (cancelled) return;
+        setChildren(page.entries);
+        setMore(page.truncated ? { total: page.total, done: page.entries.length } : null);
+      });
+    } else {
+      void onFetchDir(fullPath).then((entries) => {
+        if (cancelled) return;
+        setChildren(entries);
+        setMore(null);
+      });
     }
-  }, [isExpanded, entry.type, fullPath, loadDir, refreshVersion]);
+    return () => { cancelled = true; };
+  }, [isExpanded, entry.type, fullPath, onFetchDir, onFetchDirPage, refreshVersion]);
 
   const handleLoadMore = useCallback(() => {
     if (!more || loadingMore) return;

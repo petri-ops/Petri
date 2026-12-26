@@ -129,8 +129,26 @@ function ServerFlagRows(): React.ReactElement {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    let cancelled = false;
+    void fetch(`${getApiPrefix()}/feature-flags`)
+      .then((resp) => resp.json().then((body) => ({ resp, body: body as { status?: unknown; error?: unknown; flags?: Record<string, Record<string, unknown>> } })))
+      .then(({ resp, body }) => {
+        if (cancelled) return;
+        setLoaded(true);
+        if (body.status === 'ok') {
+          setFlags(Object.entries(body.flags ?? {}).map(([key, view]) => ({ key, ...view } as ServerFlagView)));
+          setLoadError(null);
+        } else {
+          setLoadError(`HTTP ${resp.status}`);
+        }
+      })
+      .catch((e) => {
+        if (cancelled) return;
+        setLoaded(true);
+        setLoadError(e instanceof Error ? e.message : String(e));
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   const handleToggle = async (key: string, next: boolean) => {
     if (busyKey) return;

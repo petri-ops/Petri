@@ -1,0 +1,64 @@
+{
+  "name": "ui-815-settings-ia-v3",
+  "platform": "darwin",
+  "startedAt": "2026-12-26T13:53:26.913Z",
+  "finishedAt": "2026-12-26T13:53:37.590Z",
+  "assertions": [
+    {
+      "name": "core_6_nav_items",
+      "pass": true,
+      "detail": "[\"外观与桌面\",\"模型\",\"语音\",\"Agent 与记忆\",\"数据与用量\",\"关于\"]"
+    },
+    {
+      "name": "single_line_nav_no_small_or_footnote",
+      "pass": true,
+      "detail": "smalls=0 footnote=false"
+    },
+    {
+      "name": "advanced_collapsed_by_default",
+      "pass": true,
+      "detail": "expanded=false"
+    },
+    {
+      "name": "appearance_default_and_no_overflow",
+      "pass": true,
+      "detail": "{\"items\":[\"外观与桌面\",\"模型\",\"语音\",\"Agent 与记忆\",\"数据与用量\",\"关于\"],\"smalls\":0,\"hasFootnote\":false,\"advExpanded\":\"false\",\"active\":\"外观与桌面\",\"h3s\":[\"外观\",\"通知与桌面\",\"快捷键\"],\"sidebarW\":264,\"overflow\":0}"
+    },
+    {
+      "name": "models_section_ok",
+      "pass": true,
+      "detail": "{\"active\":\"模型\",\"overflow\":0,\"hasHeading\":true}"
+    },
+    {
+      "name": "decisions_gov_section_ok",
+      "pass": true,
+      "detail": "{\"active\":\"Agent 与记忆\",\"hasGov\":true,\"hasAuditTabs\":false,\"overflow\":0}"
+    },
+    {
+      "name": "maintenance_section_ok",
+      "pass": true,
+      "detail": "{\"active\":\"数据与用量\",\"hasSovereignty\":true,\"hasBackup\":true,\"overflow\":0}"
+    },
+    {
+      "name": "legacy_diagnostics_deeplink_ok",
+      "pass": true,
+      "detail": "{\"active\":\"开发者与诊断\",\"advExpanded\":\"true\",\"diagOpen\":true,\"hasNoLegacyText\":true,\"overflow\":0}"
+    },
+    {
+      "name": "legacy_keymap_deeplink_ok",
+      "pass": true,
+      "detail": "active=外观与桌面"
+    },
+    {
+      "name": "legacy_usage_deeplink_ok",
+      "pass": true,
+      "detail": "active=数据与用量"
+    },
+    {
+      "name": "zero_page_errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "allPass": true
+}

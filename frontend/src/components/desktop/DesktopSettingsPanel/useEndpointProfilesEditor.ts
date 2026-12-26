@@ -57,8 +57,6 @@ export function useEndpointProfilesEditor(): {
   endpointTransferMessage: string | null;
   endpointImportRef: MutableRefObject<HTMLInputElement | null>;
   userModelProfiles: ChatModelPreset[];
-  telemetryEnabled: boolean;
-  setTelemetryEnabled: Dispatch<SetStateAction<boolean>>;
   loadSettings: () => Promise<void>;
   handleSave: () => Promise<void>;
   discoverModels: (profile: ChatModelPreset, apiKey?: string, silent?: boolean) => Promise<void>;
@@ -101,8 +99,6 @@ export function useEndpointProfilesEditor(): {
   const modelDiscoveryGeneration = useRef<Record<string, number>>({});
   const modelProfilesRef = useRef<ChatModelPreset[]>([]);
   const { refresh: refreshAiSettings } = useAiSettings();
-  // M2-3：错误遥测开关（默认关闭）
-  const [telemetryEnabled, setTelemetryEnabled] = useState(false);
 
   useEffect(() => {
     void loadSettings();
@@ -133,7 +129,6 @@ export function useEndpointProfilesEditor(): {
     setCredentialStatus(statuses);
     setCredentialBackend(unknownText(s.credential_backend || 'local'));
     await refreshAiSettings();
-    setTelemetryEnabled(s.telemetry_enabled === true);
     profiles
       .filter((profile) =>
         isUserConfigurableModelProvider(profile.provider) &&
@@ -183,7 +178,7 @@ export function useEndpointProfilesEditor(): {
       active_chat_model_id: roleBindings.chat,
       llm_provider: chatProfile?.provider,
       embed_provider: embedProfile?.provider,
-      telemetry_enabled: telemetryEnabled,
+      telemetry_enabled: settings.telemetry_enabled === true,
     });
     setSaving(false);
     setSaved(true);
@@ -544,8 +539,6 @@ export function useEndpointProfilesEditor(): {
     endpointTransferMessage,
     endpointImportRef,
     userModelProfiles,
-    telemetryEnabled,
-    setTelemetryEnabled,
     loadSettings,
     handleSave,
     discoverModels,

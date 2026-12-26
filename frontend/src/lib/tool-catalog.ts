@@ -132,20 +132,18 @@ export function useToolCatalog(): { tools: CatalogTool[]; loading: boolean; erro
   React.useEffect(() => {
     let alive = true;
     if (_cache === null) {
-      setLoading(true);
       void fetchToolCatalog().finally(() => { if (alive) setLoading(false); });
-    } else {
-      setLoading(false);
     }
     return () => { alive = false; };
   }, [tick]);
 
   const reload = React.useCallback(() => {
     invalidateToolCatalog();
+    setLoading(true);
     setTick((value) => value + 1);
   }, []);
 
-  return { tools: snapshot, loading, error: _error, reload };
+  return { tools: snapshot, loading: _cache === null && loading, error: _error, reload };
 }
 
 /** 按 id 查目录条目（未命中返回 null，调用方须容忍缺失）。 */

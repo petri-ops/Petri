@@ -1,0 +1,341 @@
+/*
+ * UI-818 Phase 3.5 — 对话正文质感与文件引用标签（零跨仓触碰 @petri/copilot-ui 冻结面）。
+ * - 全部色值、边框、圆角、过渡与阴影均取 --petri-* 语义 token（零裸色值、零 accent、零 xs/sm）。
+ * - 文件类型图标采用纯 SVG alpha mask + background-color 跟随当前主题/四套纸色表面。
+ */
+
+/* ============================================================
+ * 1. 文件引用芯片（.cp-file-ref / .cp-file-ref-code）
+ * ============================================================ */
+
+.craftLoaded {
+  display: contents;
+}
+
+:global(.cp-md a.cp-file-ref) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: -0.08em;
+  max-width: 100%;
+  padding: 1px 6px 1px 5px;
+  margin: 0 1px;
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-md);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 68%, transparent);
+  color: var(--petri-text);
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(.cp-md a.cp-file-ref.cp-file-ref-code) {
+  font-family: var(--petri-font-mono);
+  font-size: 0.88em;
+  font-weight: 500;
+  border: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 68%, transparent);
+}
+
+:global(.cp-md a.cp-file-ref):hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-card);
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-sm);
+}
+
+:global(.cp-md a.cp-file-ref):focus-visible {
+  outline: 2px solid var(--petri-border-input);
+  outline-offset: 1px;
+}
+
+:global(html[data-theme='dark'] .cp-md a.cp-file-ref),
+:global([data-theme='dark'] .cp-md a.cp-file-ref) {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 60%, transparent);
+  border-color: var(--petri-divider);
+}
+
+:global(html[data-theme='dark'] .cp-md a.cp-file-ref):hover,
+:global([data-theme='dark'] .cp-md a.cp-file-ref):hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-card);
+}
+
+/* 默认文件图标（折角文档） */
+:global(.cp-md a.cp-file-ref)::before {
+  content: '';
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background-color: var(--petri-text-secondary);
+  opacity: 0.9;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: opacity var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(.cp-md a.cp-file-ref):hover::before {
+  opacity: 1;
+}
+
+/* Artifact 默认（青黛色，置于具体后缀规则前，确保 report.html 等仍显示对应扩展名图标与颜色） */
+:global(.cp-md a.cp-file-ref[data-reference-kind='artifact'])::before {
+  background-color: var(--petri-teal);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Cpath d='M7.5 7.75l1.6 1.85-1.6 1.85-1.6-1.85z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Cpath d='M7.5 7.75l1.6 1.85-1.6 1.85-1.6-1.85z'/%3E%3C/svg%3E");
+}
+
+/* Markdown / 文档（克制靛蓝） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.md' i], [href*='.md#' i],
+  [href$='.mdx' i], [href*='.mdx#' i],
+  [href$='.txt' i], [href*='.txt#' i],
+  [href$='.rst' i], [href*='.rst#' i],
+  [href$='.doc' i], [href*='.doc#' i],
+  [href$='.docx' i], [href*='.docx#' i]
+))::before {
+  background-color: var(--petri-info);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Cpath d='M5.5 8h4.5M5.5 10.25h4.5M5.5 12.25h2.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Cpath d='M5.5 8h4.5M5.5 10.25h4.5M5.5 12.25h2.75'/%3E%3C/svg%3E");
+}
+
+/* 代码（清爽天蓝） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.ts' i], [href*='.ts#' i],
+  [href$='.tsx' i], [href*='.tsx#' i],
+  [href$='.js' i], [href*='.js#' i],
+  [href$='.jsx' i], [href*='.jsx#' i],
+  [href$='.mjs' i], [href*='.mjs#' i],
+  [href$='.cjs' i], [href*='.cjs#' i],
+  [href$='.py' i], [href*='.py#' i],
+  [href$='.r' i], [href*='.r#' i],
+  [href$='.rmd' i], [href*='.rmd#' i],
+  [href$='.qmd' i], [href*='.qmd#' i],
+  [href$='.go' i], [href*='.go#' i],
+  [href$='.rs' i], [href*='.rs#' i],
+  [href$='.java' i], [href*='.java#' i],
+  [href$='.c' i], [href*='.c#' i],
+  [href$='.cpp' i], [href*='.cpp#' i],
+  [href$='.h' i], [href*='.h#' i],
+  [href$='.css' i], [href*='.css#' i],
+  [href$='.scss' i], [href*='.scss#' i],
+  [href$='.html' i], [href*='.html#' i],
+  [href$='.htm' i], [href*='.htm#' i],
+  [href$='.vue' i], [href*='.vue#' i],
+  [href$='.svelte' i], [href*='.svelte#' i],
+  [href$='.sql' i], [href*='.sql#' i]
+))::before {
+  background-color: var(--petri-status-info);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.25 4.75L2 8l3.25 3.25'/%3E%3Cpath d='M10.75 4.75L14 8l-3.25 3.25'/%3E%3Cpath d='M9.2 3.25l-2.4 9.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.25 4.75L2 8l3.25 3.25'/%3E%3Cpath d='M10.75 4.75L14 8l-3.25 3.25'/%3E%3Cpath d='M9.2 3.25l-2.4 9.5'/%3E%3C/svg%3E");
+}
+
+/* JS / HTML 等脚本与标记（温润琥珀） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.js' i], [href*='.js#' i],
+  [href$='.jsx' i], [href*='.jsx#' i],
+  [href$='.mjs' i], [href*='.mjs#' i],
+  [href$='.cjs' i], [href*='.cjs#' i],
+  [href$='.html' i], [href*='.html#' i],
+  [href$='.htm' i], [href*='.htm#' i]
+))::before {
+  background-color: var(--petri-status-warning-fg);
+}
+
+/* 配置与结构化文本（柔金） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.json' i], [href*='.json#' i],
+  [href$='.jsonl' i], [href*='.jsonl#' i],
+  [href$='.yml' i], [href*='.yml#' i],
+  [href$='.yaml' i], [href*='.yaml#' i],
+  [href$='.toml' i], [href*='.toml#' i],
+  [href$='.ini' i], [href*='.ini#' i],
+  [href$='.lock' i], [href*='.lock#' i],
+  [href$='.env' i], [href*='.env#' i]
+))::before {
+  background-color: color-mix(in srgb, var(--petri-status-loading) 82%, var(--petri-text) 18%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
+}
+
+/* 数据与表格（翠绿） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.csv' i], [href*='.csv#' i],
+  [href$='.tsv' i], [href*='.tsv#' i],
+  [href$='.xls' i], [href*='.xls#' i],
+  [href$='.xlsx' i], [href*='.xlsx#' i],
+  [href$='.parquet' i], [href*='.parquet#' i],
+  [href$='.rds' i], [href*='.rds#' i],
+  [href$='.rdata' i], [href*='.rdata#' i],
+  [href$='.h5' i], [href*='.h5#' i]
+))::before {
+  background-color: var(--petri-status-success-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Cpath d='M2 6.5h12M6.25 6.5v6.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Cpath d='M2 6.5h12M6.25 6.5v6.75'/%3E%3C/svg%3E");
+}
+
+/* 图片与白板画布（柔紫鸢尾，由既有语义 token 混色派生，零裸色） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.png' i], [href*='.png#' i],
+  [href$='.jpg' i], [href*='.jpg#' i],
+  [href$='.jpeg' i], [href*='.jpeg#' i],
+  [href$='.webp' i], [href*='.webp#' i],
+  [href$='.svg' i], [href*='.svg#' i],
+  [href$='.gif' i], [href*='.gif#' i],
+  [href$='.excalidraw' i], [href*='.excalidraw#' i]
+))::before {
+  background-color: color-mix(in srgb, var(--petri-status-info) 52%, var(--petri-status-error) 48%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Ccircle cx='5.5' cy='6' r='1' fill='black' stroke='none'/%3E%3Cpath d='M2.5 11.25l3-3 2.5 2.5 2.25-2.25 3.25 3.25'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Ccircle cx='5.5' cy='6' r='1' fill='black' stroke='none'/%3E%3Cpath d='M2.5 11.25l3-3 2.5 2.5 2.25-2.25 3.25 3.25'/%3E%3C/svg%3E");
+}
+
+/* PDF（克制绯红） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.pdf' i], [href*='.pdf#' i]
+))::before {
+  background-color: var(--petri-status-error-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Crect x='4.75' y='8.25' width='6.5' height='3.25' rx='0.6' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Crect x='4.75' y='8.25' width='6.5' height='3.25' rx='0.6' fill='black' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* Shell / 终端脚本（松青绿） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.sh' i], [href*='.sh#' i],
+  [href$='.bash' i], [href*='.bash#' i],
+  [href$='.zsh' i], [href*='.zsh#' i],
+  [href$='.ps1' i], [href*='.ps1#' i],
+  [href$='.bat' i], [href*='.bat#' i]
+))::before {
+  background-color: var(--petri-teal-dark);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Cpath d='M4.75 6.25L7 8.25 4.75 10.25'/%3E%3Cpath d='M8.5 10.25h2.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Cpath d='M4.75 6.25L7 8.25 4.75 10.25'/%3E%3Cpath d='M8.5 10.25h2.75'/%3E%3C/svg%3E");
+}
+
+:global(html[data-theme='dark'] .cp-md a.cp-file-ref:is(
+  [href$='.sh' i], [href*='.sh#' i],
+  [href$='.bash' i], [href*='.bash#' i],
+  [href$='.zsh' i], [href*='.zsh#' i],
+  [href$='.ps1' i], [href*='.ps1#' i],
+  [href$='.bat' i], [href*='.bat#' i]
+))::before,
+:global([data-theme='dark'] .cp-md a.cp-file-ref:is(
+  [href$='.sh' i], [href*='.sh#' i],
+  [href$='.bash' i], [href*='.bash#' i],
+  [href$='.zsh' i], [href*='.zsh#' i],
+  [href$='.ps1' i], [href*='.ps1#' i],
+  [href$='.bat' i], [href*='.bat#' i]
+))::before {
+  background-color: var(--petri-teal-bright);
+}
+
+/* 目录（温润琥珀） */
+:global(.cp-md a.cp-file-ref[href$='/'])::before {
+  background-color: var(--petri-status-warning-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5a1.25 1.25 0 0 1 1.25-1.25h3l1.5 1.75h5A1.25 1.25 0 0 1 14 6.25v5.5A1.25 1.25 0 0 1 12.75 13h-9.5A1.25 1.25 0 0 1 2 11.75z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.5a1.25 1.25 0 0 1 1.25-1.25h3l1.5 1.75h5A1.25 1.25 0 0 1 14 6.25v5.5A1.25 1.25 0 0 1 12.75 13h-9.5A1.25 1.25 0 0 1 2 11.75z'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+ * 2. 中栏对话正文与表面精修（克制排版、柔和代码卡、呼吸感表格）
+ * ============================================================ */
+
+:global(.sc-msg-assistant .sc-msg-body) {
+  line-height: 1.68;
+  letter-spacing: 0.005em;
+}
+
+:global(.cp-md > p + p) {
+  margin-top: var(--petri-space-2);
+}
+
+:global(.cp-md .cp-h) {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: var(--petri-space-3);
+}
+
+:global(.cp-md .cp-h:first-child) {
+  margin-top: 0;
+}
+
+:global(.cp-md .cp-inline-code) {
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-sm);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 78%, transparent);
+  padding: 1px 5px;
+  font-size: 0.88em;
+}
+
+:global(html[data-theme='dark'] .cp-md .cp-inline-code),
+:global([data-theme='dark'] .cp-md .cp-inline-code) {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 56%, transparent);
+  border-color: var(--petri-divider);
+}
+
+:global(.cp-md .cp-code-block) {
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 58%, var(--petri-bg-canvas));
+  box-shadow: var(--petri-shadow-sm);
+}
+
+:global(html[data-theme='dark'] .cp-md .cp-code-block),
+:global([data-theme='dark'] .cp-md .cp-code-block) {
+  background: color-mix(in srgb, var(--petri-bg-canvas) 82%, var(--petri-bg-subtle));
+  border-color: var(--petri-border-card);
+}
+
+:global(.cp-md .cp-code-block.cp-code-block-plain) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:global(.cp-md .cp-code-head) {
+  min-height: 32px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 72%, transparent);
+}
+
+:global(html[data-theme='dark'] .cp-md .cp-code-head),
+:global([data-theme='dark'] .cp-md .cp-code-head) {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 65%, transparent);
+  border-bottom-color: var(--petri-divider);
+}
+
+:global(.cp-md .cp-table-scroll) {
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-md);
+}
+
+:global(.cp-md .cp-table th),
+:global(.cp-md .cp-table td) {
+  padding: 7px 12px;
+}
+
+:global(.sc-msg-user .sc-msg-body) {
+  border: 1px solid var(--petri-divider);
+  border-radius: 16px 16px 6px 16px;
+  box-shadow: var(--petri-shadow-sm);
+}
+
+:global(.sc-composer:focus-within) {
+  border-color: var(--petri-border-input);
+  box-shadow: var(--petri-shadow-float);
+}

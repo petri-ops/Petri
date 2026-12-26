@@ -36,8 +36,7 @@ jobs:
       # closeout 门禁此前全不在 CI）。每项失败即红，逐个定位修复，不带红门。
       # W1-CI-GUARD（2026-12-07）：closeout 与 CI 的门禁清单收敛——hygiene 与 6 项专项门
       # （user-assets / version-parity / silent-catch / frontend-deps / ts-syntax / lint:ledger）
-      # 自 closeout 链接入；test:changed 仍待 W3 清存量红后接入，
-      # 去向以 docs/repair-roadmap-2026-12-07.md §W1-03 为准。
+      # 自 closeout 链接入；Phase 4 已补齐 impact-map 覆盖并接入 test:changed 增量回归。
       # FORMAT-RHYTHM-REMEDIATION-2026-12-19 S-02：其余 10 项静态/契约门与 skills:check 接入，
       # 缺席项收敛为 6 项 pin 门（需兄弟仓 git 元数据，CI 仅镜像供给 packages）；
       # 差集由 test/repo-format-rhythm.test.mjs 守护（缺席须白名单 + 理由）。
@@ -97,6 +96,22 @@ jobs:
       - name: Run impact-map contract tests
         run: |-
           node --test test/test-affected.test.mjs test/nso-w5-impact-coverage.test.mjs
+
+      - name: Run affected tests (test:changed)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE_REF="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE_REF="${{ github.event.before }}"
+          fi
+          if [ -z "$BASE_REF" ] || [ "$BASE_REF" = "0000000000000000000000000000000000000000" ] || ! git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null 2>&1; then
+            BASE_REF="HEAD~1"
+          fi
+          if git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null 2>&1; then
+            node scripts/test-affected.mjs --base "$BASE_REF" --run
+          else
+            echo "[test:changed] skip: no reachable base commit"
+          fi
 
       # BLOCK-165：Phase 7 拆双轨——确定性面（harness 清单+phase6+工具单测）在 CI 常跑；
       # 活体 acceptance（harness:phase7:acceptance）需已供给的 DB（含项目/迁移）与

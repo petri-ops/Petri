@@ -24,7 +24,6 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 /** 族 → 设置侧承载文件与其必须出现的关键字（路径写法照各面板实际 fetch 的端点）。 */
 const UI_CARRIERS = {
   'feature-flags': { file: 'frontend/src/components/settings/ExperimentalFeaturesSection.tsx', must: ['/feature-flags'] },
-  'decision-points': { file: 'frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx', must: ['/ai/decisions/config'] },
   generation: { file: 'frontend/src/components/desktop/DesktopSettingsPanel/sections/GenerationDefaultsPanel.tsx', must: ['/ai/generation-defaults'] },
   'cost-cap': { file: 'frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx', must: ['costCapCny'] },
   // BLOCK-200 两族：键位面真消费注册表 hook（不是自己抄一份显示文本），档位面真打 REST 端点
@@ -66,6 +65,14 @@ const NO_UI_FAMILIES = {
   'data-retention': 'W7e v1 只做留存配置与迁移计划预览（API 写面）；留存 UI 与迁移执行属后续批次/reopen',
   'ocr': 'BLOCK-454 P3 v1 只做窄口+knowledge 接线（API 写面 /api/ocr-access）；OCR 授权 UI 属后续设置面批次（W7 评估）',
   'speech': 'BLOCK-454 P6 v1 只做窄口+agent 工具消费面（API 写面 /api/speech-access）；语音授权经能力渠道折叠块槽位在场（无独立面板，键 ui=none）',
+};
+
+/**
+ * UI-817（2026-12-26 owner 裁决「清掉」）：前端设置面已物理退役、但后端写面与
+ * vendor/shared-config schema 保留（不跨仓改冻结契约）的族。
+ */
+const RETIRED_UI_FAMILIES = {
+  'decision-points': '2026-12-26 owner 裁决清掉设置页 DecisionConfigPanel/DecisionUsagePanel；后端 /api/ai/decisions/config 与 400 校验及 vendor/shared-config 保持不变',
 };
 
 /** 族 → 后端写路由（必须能把拒绝翻译成 4xx，而不是冒 500 或静默）。 */
@@ -148,11 +155,15 @@ test('声明 ui=settings 的族必须有真实设置面承载（防"注册表说
     const src = read(carrier.file);
     for (const needle of carrier.must) assert.ok(src.includes(needle), `${carrier.file} 未引用 ${needle}（${family} 面无数据来源）`);
   }
+  for (const [family, reason] of Object.entries(RETIRED_UI_FAMILIES)) {
+    assert.ok(reason && reason.length > 10, `${family} 进 RETIRED_UI_FAMILIES 必须写清理由`);
+    assert.ok(Object.prototype.hasOwnProperty.call(WRITE_ROUTES, family), `${family} 退役前端面后须保留后端写路由校验`);
+  }
   const declared = new Set(schema.CONFIG_KEYS.map((e) => e.family));
   assert.deepEqual(
     [...declared].sort(),
-    [...Object.keys(UI_CARRIERS), ...Object.keys(NO_UI_FAMILIES)].sort(),
-    'UI_CARRIERS ∪ NO_UI_FAMILIES 必须覆盖注册表族集合（既不能漏登记，也不能两边都登记）',
+    [...Object.keys(UI_CARRIERS), ...Object.keys(NO_UI_FAMILIES), ...Object.keys(RETIRED_UI_FAMILIES)].sort(),
+    'UI_CARRIERS ∪ NO_UI_FAMILIES ∪ RETIRED_UI_FAMILIES 必须覆盖注册表族集合（既不能漏登记，也不能多处重复登记）',
   );
 });
 

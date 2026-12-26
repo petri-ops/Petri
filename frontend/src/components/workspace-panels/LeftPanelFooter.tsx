@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import { MobileSyncPanel } from '@/components/desktop/DesktopSettingsPanel/sections/MobileSync';
 import { FederationPanel } from '@/components/desktop/DesktopSettingsPanel/sections/Federation';
+import { formatCombo } from '@/lib/appKeymap';
 import styles from '@/pages/project-workspace.module.css';
 import type { LeftPanelContext } from './leftPanelTypes';
 
@@ -40,7 +41,7 @@ export function LeftSidebarFooter({ ctx }: { ctx: LeftPanelContext }): React.Rea
           type="button"
           className={styles.leftQuickAction}
           onClick={ctx.handleShowSettings}
-          title="设置"
+          title={`设置（${formatCombo('Mod+,')}）`}
           aria-label="设置"
           data-testid="sidebar-settings"
         >
@@ -67,7 +68,7 @@ export function LeftSidebarFooter({ ctx }: { ctx: LeftPanelContext }): React.Rea
                 <Icon name="x" size={14} />
               </button>
             </div>
-            <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
+            <div className={styles.federationTabs}>
               {([
                 ['devices', '我的设备'],
                 ['peers', '协作成员'],
@@ -75,8 +76,7 @@ export function LeftSidebarFooter({ ctx }: { ctx: LeftPanelContext }): React.Rea
                 <button
                   key={key}
                   type="button"
-                  className={`${styles.leftQuickAction} ${federationTab === key ? styles.leftQuickActionActive : ''}`}
-                  style={{ flex: 1, justifyContent: 'center' }}
+                  className={`${styles.federationTab} ${federationTab === key ? styles.federationTabActive : ''}`}
                   onClick={() => setFederationTab(key)}
                   aria-pressed={federationTab === key}
                   data-testid={`federation-tab-${key}`}

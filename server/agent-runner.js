@@ -111,7 +111,7 @@ const {
   MAX_AGENT_TOOL_CALLS,
   // BLOCK-88 P7 源码契约：durable task 路径须保留 completion guard 引入
   // （test/g0-rs-p7-acceptance.test.mjs 断言；expectation 传递现状漂移归 RS 域）。
-  createResultEditCompletionGuard,
+  createResultEditCompletionGuard: _createResultEditCompletionGuard,
   // W10-01 — 领域符号一律经 barrel 单入口消费（内核机器层禁直引 packs/，R6 门禁）
   projectResultStudioToolContext,
 } = require('./agent-tools');
@@ -560,7 +560,7 @@ async function runAgentLoop({
   })); } finally { try { agentResilience.drainUserInput(taskId); } catch { /* 清理失败不影响终态 */ } }
   const {
     assistantText, reportGuardMeta, assistantToolActivities, reasoningByIteration, loopRunId, loopState,
-    cancellationObserved, assistantProgress, usageTotals, providerFailureReason, finalizationAttempts, fatalAgentError,
+    cancellationObserved, assistantProgress, usageTotals, providerFailureReason: _providerFailureReason, finalizationAttempts, fatalAgentError,
     pendingApprovalEmitted, modelFallbackOccurred,
   } = _loopOut;
 

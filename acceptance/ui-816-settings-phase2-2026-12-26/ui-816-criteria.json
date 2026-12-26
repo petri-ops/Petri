@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-26T14:05:52.363Z",
+  "platform": "darwin",
+  "item": "UI-816",
+  "status": "pass",
+  "criteria": [
+    {
+      "name": "light_watermark_blend_and_controls",
+      "status": "pass",
+      "detail": "{\"wmMode\":\"builtin:pine\",\"wmBlend\":\"multiply\",\"toggles\":2,\"rangeApp\":\"none\",\"overflow\":0}"
+    },
+    {
+      "name": "dark_watermark_screen_blend",
+      "status": "pass",
+      "detail": "{\"wmMode\":\"builtin:pine\",\"wmBlend\":\"screen\",\"overflow\":0}"
+    },
+    {
+      "name": "models_card_layout_light",
+      "status": "pass",
+      "detail": "{\"cards\":3,\"oldHeader\":false,\"hasSaveBtn\":true,\"overflow\":0}"
+    },
+    {
+      "name": "models_card_expand_drawer",
+      "status": "pass",
+      "detail": "expanded=true"
+    },
+    {
+      "name": "zero_page_errors",
+      "status": "pass",
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "ui-816-appearance-light.png",
+      "path": "acceptance/ui-816-settings-phase2-2026-12-26/ui-816-appearance-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-816-appearance-dark.png",
+      "path": "acceptance/ui-816-settings-phase2-2026-12-26/ui-816-appearance-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-816-models-light.png",
+      "path": "acceptance/ui-816-settings-phase2-2026-12-26/ui-816-models-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-816-models-dark.png",
+      "path": "acceptance/ui-816-settings-phase2-2026-12-26/ui-816-models-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-816-models-expanded-dark.png",
+      "path": "acceptance/ui-816-settings-phase2-2026-12-26/ui-816-models-expanded-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-816-developer-dark.png",
+      "path": "acceptance/ui-816-settings-phase2-2026-12-26/ui-816-developer-dark.webp",
+      "status": "pass"
+    }
+  ]
+}

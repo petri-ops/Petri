@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { getBridge } from '@/lib/desktopBridge';
+import { getBridge, getTestInstanceMeta } from '@/lib/desktopBridge';
 import styles from './TestInstanceBadge.module.css';
 
 /**
@@ -20,11 +20,7 @@ import styles from './TestInstanceBadge.module.css';
 // UI-421 加映 — 身份判定移入组件体逐渲染读取（值在单次应用运行内恒定；
 // 移出模块常量仅为可测性：测试可在 import 后装 window mock）。
 function readTestInstance(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    (window as { petriDesktop?: { __testInstance?: unknown } }).petriDesktop
-      ?.__testInstance === true
-  );
+  return getTestInstanceMeta().isTestInstance;
 }
 
 export function TestInstanceBadge(): React.ReactElement | null {
@@ -57,9 +53,7 @@ export function TestInstanceBadge(): React.ReactElement | null {
   if (!isTestInstance) return null;
   // UI-421 — 快捷键由主进程经启动参数透传（默认 Ctrl+Alt+Shift+M：
   // Ctrl+Alt+M 在部分机器被第三方程序 RegisterHotKey 占用导致静默失败）。
-  const manageShortcut =
-    (window as { petriDesktop?: { __testManageShortcut?: string } }).petriDesktop
-      ?.__testManageShortcut || 'Ctrl+Alt+M';
+  const manageShortcut = getTestInstanceMeta().manageShortcut || 'Ctrl+Alt+M';
 
   const toggleOnTop = () => {
     const next = !alwaysOnTop;

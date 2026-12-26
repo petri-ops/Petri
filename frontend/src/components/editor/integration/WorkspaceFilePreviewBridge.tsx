@@ -187,11 +187,9 @@ function BridgeInner({
 }: WorkspaceFilePreviewBridgeProps & { editorRef?: React.MutableRefObject<EditorApi | null> }): React.ReactElement {
   const { pendingRequest, setPendingRequest } = usePendingScroll();
   const editorApiRef = useRef<EditorApi | null>(null);
-  // P4.2：稳定对象引用，context value 永不重新创建
-  const ctxValueRef = useRef<{ api: EditorApi | null }>({ api: null });
-  // P4.2：re-render trigger — 仅在 api 填充后触发一次（非 render-phase call，无限循环风险）
-  const [reloadKey, setReloadKey] = useState(0);
-  // P4.2：guard 确保只触发一次
+  // P4.2：使用 state 持有 context value，避免 render 期读 ref（react-hooks/refs）。
+  const [ctxValue, setCtxValue] = useState<{ api: EditorApi | null }>({ api: null });
+  // P4.2：guard 确保仅在 api 首次填充时更新一次
   const didReloadRef = useRef(false);
   // 保存业务侧传入的"基础" mode / diffRevision，用于 pending 处理完后恢复
   const baseModeRef = useRef<EditorMode>(mode);
@@ -205,13 +203,9 @@ function BridgeInner({
   const handleEditorRef = useCallback(
     (api: EditorApi | null) => {
       editorApiRef.current = api;
-      if (api !== null) {
-        ctxValueRef.current.api = api;
-        // P4.2：在 commit phase 触发一次 re-render，让 context consumer 读到新 api
-        if (!didReloadRef.current) {
-          didReloadRef.current = true;
-          setReloadKey(k => k + 1);
-        }
+      if (api !== null && !didReloadRef.current) {
+        didReloadRef.current = true;
+        setCtxValue({ api });
       }
       if (editorRef) {
         editorRef.current = api;
@@ -225,7 +219,7 @@ function BridgeInner({
   // status loading 卸载编辑器 → ready 重建）时，旧 view 会在卸载前同步消费
   // pendingRequest 并滚动，随后 view 销毁导致滚动丢失。改为 rAF 延迟一帧消费：
   // unmount 时 cleanup 取消 rAF（不清空 pendingRequest），新实例 mount 后
-  // api 就绪（reloadKey 触发 effect re-run）再消费。
+  // api 就绪（ctxValue.api 触发 effect re-run）再消费。
   useEffect(() => {
     if (!pendingRequest) return;
     if (pendingRequest.filePath !== filePath) return;
@@ -259,11 +253,7 @@ function BridgeInner({
     });
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingRequest, filePath, reloadKey]);
-
-  // P4.2：EditorApiContext 消费者需要 EditorApi 实例（通过稳定引用 + reloadKey 触发重渲染）
-   
-  const ctxValue = React.useMemo(() => ctxValueRef.current, [reloadKey]);
+  }, [pendingRequest, filePath, ctxValue.api]);
 
   return (
     <EditorApiContext.Provider value={ctxValue}>

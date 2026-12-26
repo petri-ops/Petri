@@ -9,6 +9,7 @@
 // ============================================================
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { getBridge } from '@/lib/desktopBridge';
 
 export function DataManagement(): React.ReactElement | null {
   const [info, setInfo] = useState<{
@@ -20,29 +21,30 @@ export function DataManagement(): React.ReactElement | null {
   } | null>(null);
   const [opening, setOpening] = useState(false);
 
-  const loadInfo = useCallback(async () => {
-    if (!window.petriDesktop?.data) return;
-    try {
-      const result = await window.petriDesktop.data.info();
-      if (result.ok) setInfo(result);
-    } catch (e) { console.warn('[DataManagement] data.info failed', e); }
+  useEffect(() => {
+    const dataBridge = getBridge('data');
+    if (!dataBridge) return undefined;
+    let cancelled = false;
+    dataBridge.info()
+      .then((result) => {
+        if (!cancelled && result.ok) setInfo(result);
+      })
+      .catch((e) => { console.warn('[DataManagement] data.info failed', e); });
+    return () => { cancelled = true; };
   }, []);
 
-  useEffect(() => {
-    void loadInfo();
-  }, [loadInfo]);
-
   const handleOpenDir = useCallback(async () => {
-    if (!window.petriDesktop?.data) return;
+    const dataBridge = getBridge('data');
+    if (!dataBridge) return;
     setOpening(true);
     try {
-      await window.petriDesktop.data.openDir();
+      await dataBridge.openDir();
     } finally {
       setOpening(false);
     }
   }, []);
 
-  if (!window.petriDesktop?.data) return null;
+  if (!getBridge('data')) return null;
 
   const formatSize = (bytes?: number): string => {
     if (!bytes) return '0B';

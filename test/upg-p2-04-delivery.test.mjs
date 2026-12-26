@@ -257,6 +257,6 @@ test('IPC/preload/UI 接线：updater.rollback 通道、类型与回滚/说明�
   assert.match(read('src/preload.js'), /'updater:rollback'/);
   assert.match(read('src/ipc/auto-update.js'), /CHANNELS\.updater\.rollback/);
   assert.match(read('frontend/src/lib/electron.d.ts'), /rollback: \(\)/);
-  assert.match(read('frontend/src/components/desktop/DesktopSettingsPanel/sections/UpdateChecker.tsx'), /回滚到 v/);
+  assert.match(read('frontend/src/hooks/useAutoUpdate.ts'), /rollback/);
   assert.match(read('frontend/src/components/desktop/titlebar/UpdatePill.tsx'), /releaseNotes/);
 });

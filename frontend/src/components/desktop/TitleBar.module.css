@@ -4,8 +4,8 @@
   --titlebar-height: var(--petri-titlebar-height);
   --titlebar-bg: color-mix(in srgb, var(--petri-bg-surface) 98%, var(--petri-bg-canvas) 2%);
   --titlebar-left-bg: var(--titlebar-bg);
-  --titlebar-border: color-mix(in srgb, var(--petri-border) 72%, transparent 28%);
-  --titlebar-divider: color-mix(in srgb, var(--petri-border) 64%, transparent 36%);
+  --titlebar-border: var(--petri-divider);
+  --titlebar-divider: var(--petri-divider);
   --titlebar-ink: var(--petri-text);
   --titlebar-ink-muted: var(--petri-text-secondary);
   --titlebar-pill-bg: color-mix(in srgb, var(--petri-bg-surface) 72%, transparent 28%);
@@ -67,7 +67,6 @@
   border-right: 0;
 }
 
-/* UI-348 — 全局独立页顶栏：品牌 chip 与分区线退场（双类名压过基础规则） */
 .leftZone.leftZoneBare {
   border-right: 0;
 }
@@ -99,9 +98,7 @@
   flex-shrink: 0;
 }
 
-/* macOS self-drawn traffic lights (Cursor-style grey circular capsule).
-   Separate from .winBtn on purpose: .winBtn is overridden below by the
-   non-macOS square WindowControls, so the Mac dots need their own class. */
+/* macOS self-drawn traffic lights (independent from square non-mac .winBtn). */
 .macTrafficBtn {
   -webkit-app-region: no-drag;
   display: inline-flex;
@@ -238,12 +235,17 @@
   overflow: hidden;
 }
 
+.centerTitleMain > svg {
+  color: var(--petri-text-tertiary);
+}
+
 .centerTitleText {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 16px;
 }
 
@@ -481,8 +483,10 @@
   overflow-y: auto;
   padding: 5px;
   border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-lg);  background: var(--petri-bg-elevated);
-  box-shadow: 0 14px 32px color-mix(in srgb, var(--petri-text) 18%, transparent);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 94%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--petri-shadow-float);
   -webkit-app-region: no-drag;
 }
 
@@ -501,8 +505,9 @@
   max-height: min(480px, calc(100vh - 80px));
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
-  background: var(--petri-bg-elevated);
-  box-shadow: 0 14px 32px color-mix(in srgb, var(--petri-text) 18%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 94%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--petri-shadow-float);
   overflow: hidden;
   /* UI-625 — 面板是内容面（标题/正文/元信息三级），基准字号取全局正文 token；
      不显式声明会继承标题栏图标按钮的小字，整块看着像挤成一团的乱码。 */
@@ -749,16 +754,19 @@
   width: 28px;
   height: 28px;
   border: none;
-  /* form grammar: 图标座 squircle（器物之润），与卡片柔边同族但更收敛。 */
-  border-radius: var(--petri-radius-icon);
+  border-radius: var(--petri-radius-md);
   background: transparent;
   color: var(--titlebar-ink-muted);
   cursor: pointer;
-  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease, opacity var(--petri-duration-fast) ease;
+  transition: background var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard), transform var(--petri-duration-fast) var(--petri-ease-standard), opacity var(--petri-duration-fast) var(--petri-ease-standard);
   padding: 0;
   flex-shrink: 0;
   /* UI-215 补充：纯图标按钮收敛 UA 默认字号（13.3333px）到 token */
   font-size: var(--petri-font-size-sm);
+}
+
+.iconBtn:active {
+  transform: scale(0.95);
 }
 
 .iconBtn:focus-visible,
@@ -793,19 +801,21 @@
   flex: 0 0 auto;
   min-width: 0;
   max-width: 188px;
-  height: 22px;
-  padding: 0 7px;
-  border: 1px solid var(--titlebar-pill-border);
-  border-radius: var(--petri-radius-lg);
-  background: var(--titlebar-pill-bg);
-  color: var(--titlebar-ink);
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--titlebar-ink-muted);
   cursor: pointer;
-  transition: background var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+  transition: background var(--petri-duration-fast) var(--petri-ease-standard), border-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .tabPillActive {
-  background: color-mix(in srgb, var(--petri-accent-bg) 72%, var(--petri-bg-surface) 28%);
-  border-color: color-mix(in srgb, var(--petri-accent) 28%, var(--petri-border) 72%);
+  background: var(--petri-bg-elevated);
+  border-color: var(--petri-border-card);
+  color: var(--titlebar-ink);
+  box-shadow: var(--petri-shadow-sm);
 }
 
 .tabPillMain {
@@ -953,24 +963,11 @@
   color: #fff;
 }
 
+html[data-theme='dark'] .titleBar,
 [data-theme='dark'] .titleBar {
   --titlebar-bg: color-mix(in srgb, var(--petri-bg-surface) 96%, var(--petri-bg-canvas) 4%);
   --titlebar-left-bg: var(--titlebar-bg);
   --titlebar-pill-bg: color-mix(in srgb, var(--petri-bg-elevated) 70%, transparent 30%);
-}
-
-@media (max-width: 1200px) {
-  .titleBar {
-    grid-template-columns: var(--titlebar-left-span) minmax(0, 1fr) var(--titlebar-right-span);
-  }
-
-  .pathPill {
-    max-width: 124px;
-  }
-
-  .tabPill {
-    max-width: 164px;
-  }
 }
 
 @media (max-width: 1200px) {

@@ -44,8 +44,26 @@ export function TrashManagement(): React.ReactElement {
   }, []);
 
   useEffect(() => {
-    void loadTrash();
-  }, [loadTrash]);
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [activeProjects, archivedProjects] = await Promise.all([
+          listProjects(),
+          listProjects(undefined, 'archived'),
+        ]);
+        const allProjects = [...activeProjects, ...archivedProjects];
+        const archivedConversations = await Promise.all(
+          allProjects.map((project) => listConversations('archived', project.id))
+        );
+        if (cancelled) return;
+        setProjects(archivedProjects);
+        setConversations(archivedConversations.flat());
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const restoreProject = async (projectId: string) => {
     setBusyId(projectId);

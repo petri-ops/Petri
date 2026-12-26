@@ -1,0 +1,29 @@
+{
+  "name": "ui-818-chat-craft-live",
+  "platform": "darwin",
+  "startedAt": "2026-12-26T15:19:48.349Z",
+  "finishedAt": "2026-12-26T15:19:53.047Z",
+  "assertions": [
+    {
+      "name": "file_ref_links_present",
+      "pass": true,
+      "detail": "{\"total\":10,\"exts\":[\"md\",\"js\",\"excalidraw\",\"html\",\"mjs\"]}"
+    },
+    {
+      "name": "file_ref_chips_and_masks_live",
+      "pass": true,
+      "detail": "{\"allMasked\":true,\"allChips\":true,\"distinctMasks\":3,\"distinctBgColors\":3,\"bgColorsByExt\":{\"md\":\"rgb(21, 101, 192)\",\"js\":\"rgb(180, 83, 9)\",\"excalidraw\":\"color(srgb 0.570196 0.393098 0.629647)\",\"html\":\"rgb(180, 83, 9)\",\"mjs\":\"rgb(180, 83, 9)\"},\"mdVsCodeDistinct\":true,\"mdVsCanvasDistinct\":true,\"samples\":[{\"text\":\"AUDIT-LOG.md\",\"ext\":\"md\",\"borderRadius\":\"6px\",\"hasMask\":true},{\"text\":\"server/helpers/sy"
+    },
+    {
+      "name": "file_ref_zero_overflow",
+      "pass": true,
+      "detail": "{\"maxOverflowRight\":0,\"docOverflow\":0}"
+    },
+    {
+      "name": "zero_page_errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "allPass": true
+}

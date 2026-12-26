@@ -15,29 +15,30 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = resolve(__dirname, '../../../../../');
 const panelSrc = readFileSync(resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel.tsx'), 'utf8');
+const cardSrc = readFileSync(resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/EndpointCard.tsx'), 'utf8');
+const cardCssSrc = readFileSync(resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/EndpointCards.module.css'), 'utf8');
 const cssSrc = readFileSync(resolve(ROOT, 'frontend/src/components/desktop/desktop.css'), 'utf8');
 
-describe('UI-706/UI-707 API Endpoint 主表 7 列 + 行详情', () => {
-  it('主表头不再出现 思考/视觉/向量/上下文 列（能力入行详情；上下文跟模型走）', () => {
-    expect(panelSrc).not.toContain('<span>思考</span>');
-    expect(panelSrc).not.toContain('<span>视觉</span>');
-    expect(panelSrc).not.toContain('<span>向量</span>');
-    expect(panelSrc).not.toContain('<span>上下文</span>');
-    expect(panelSrc).not.toContain('ContextWindowScale');
-    expect(panelSrc).toContain('<span>连通性</span>');
+describe('UI-706/UI-707/UI-816 API Endpoint 卡片化 + 详情抽屉', () => {
+  it('主视图不再出现 思考/视觉/向量/上下文 列（能力入详情抽屉；上下文跟模型走）', () => {
+    for (const src of [panelSrc, cardSrc]) {
+      expect(src).not.toContain('<span>思考</span>');
+      expect(src).not.toContain('<span>视觉</span>');
+      expect(src).not.toContain('<span>向量</span>');
+      expect(src).not.toContain('<span>上下文</span>');
+      expect(src).not.toContain('ContextWindowScale');
+    }
+    expect(cardSrc).toContain('测试连接');
   });
 
-  it('主行不再直挂能力开关/选择器控件，改由行详情承载', () => {
+  it('主视图不再直挂能力开关/选择器控件，改由 EndpointCard 展开抽屉承载 EndpointRowDetail', () => {
     expect(panelSrc).not.toContain('ModelSelectorControls');
     expect(panelSrc).not.toContain('<EndpointCapabilityToggle');
-    expect(panelSrc).toContain('<EndpointRowDetail');
-    expect(panelSrc).toContain('aria-expanded');
+    expect(panelSrc).toContain('<EndpointCard');
+    expect(cardSrc).toContain('<EndpointRowDetail');
+    expect(cardSrc).toContain('aria-expanded');
   });
 
-  // UI-730：角色绑定撤出模型面板——识图角色退役（BLOCK-518 vision 双位门退役后候选恒空），
-  // 向量绑定迁至知识空间页顶部。原用例断言「availableModels 传入两个绑定组件」随挂载点退役。
-  // 已知缺口（待裁决，未在本契约固化）：新挂载点 EmbeddingRoleBindingPanel 未传
-  // availableModels，向量绑定候选只剩各渠道默认模型——连通性测试发现的模型不再可选。
   it('角色绑定不再挂在模型面板，向量绑定迁至知识空间', () => {
     expect(panelSrc).not.toContain('VisionRoleBinding');
     expect(panelSrc).not.toContain('<EmbeddingRoleBinding');
@@ -48,19 +49,10 @@ describe('UI-706/UI-707 API Endpoint 主表 7 列 + 行详情', () => {
     expect(knowledgePanelSrc).toContain('<EmbeddingRoleBinding');
   });
 
-  it('CSS 主定义 = 8 轨道（32px 展开钮 + 5 弹性列 + 连通性 120px + 40px 删除）', () => {
-    const block = cssSrc.match(/\.petri-endpoint-list-header,\s*\.petri-endpoint-card__grid\s*\{[^}]*\}/s)?.[0];
-    expect(block).toBeTruthy();
-    const columns = block!.match(/grid-template-columns:[^;]+;/s)?.[0] || '';
-    expect(columns).toContain('32px');
-    expect(columns).not.toContain('96px');
-    expect(columns).toContain('120px');
-    expect(columns.trim().endsWith('40px;')).toBe(true);
-    expect(columns.match(/minmax\(/g)?.length).toBe(5);
-    // 宽表头分支可达：主表最小宽 ≤ 容器查询阈值 1146px（UI-703 豁免战役成果不回归）
-    const minWidth = Number(block!.match(/min-width:\s*(\d+)px/)?.[1]);
-    expect(minWidth).toBeGreaterThanOrEqual(952);
-    expect(minWidth).toBeLessThanOrEqual(1146);
+  it('UI-816 卡片布局：2 列自适应表单网格取代拥挤 8 列横表，无横向最小宽强制', () => {
+    expect(panelSrc).not.toContain('petri-endpoint-list-header');
+    expect(cardCssSrc).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
+    expect(cardCssSrc).toContain('.detailDrawer');
   });
 
   it('行详情样式在场（控件行 + 逐模型能力表）', () => {

@@ -179,7 +179,7 @@ function AppShell(): React.ReactElement {
               type="button"
               aria-label="关闭导航"
               onClick={() => setLeftOpen(false)}
-              style={{ position: 'fixed', inset: 0, zIndex: 'var(--petri-z-overlay)', background: 'rgba(24,24,27,0.4)', border: 'none', cursor: 'default' }}
+              style={{ position: 'fixed', inset: 0, zIndex: 'var(--petri-z-overlay)', background: 'var(--petri-overlay)', border: 'none', cursor: 'default' }}
             />
             <div
               style={{
@@ -204,7 +204,7 @@ function AppShell(): React.ReactElement {
             minWidth: 0,
             marginTop: 0,
             paddingTop: isColumnizedWorkspace ? 0 : 'var(--petri-titlebar-height)',
-            transition: 'margin-left 0.25s ease',
+            transition: 'margin-left var(--petri-duration-base) var(--petri-ease-standard)',
           }}
         >
           {/* dev mode passes through here just like production: deep-linkable
@@ -284,7 +284,6 @@ export default function App(): React.ReactElement {
   if (isWindowSurface) {
     return (
       <RouteErrorBoundary surface="app">
-      <RouteErrorBoundary>
       <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/window/terminal/:sessionId" element={<TerminalWindowPage />} />
@@ -294,7 +293,6 @@ export default function App(): React.ReactElement {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
-      </RouteErrorBoundary>
       </RouteErrorBoundary>
     );
   }

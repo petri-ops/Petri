@@ -23,10 +23,10 @@ test('HK-01-2：credentialRef provider:ark → credentialId ark（凭据状态�
   assert.match(fn, /ref\.includes\(':'\)\s*\?\s*ref\.slice\(ref\.indexOf\(':'\)\s*\+\s*1\)/);
 });
 
-test('HK-01-3：面板 Key 输入不回显（password + 留空保持不变）', () => {
-  assert.match(panel, /visibleCredentialIds\[id\] \? 'text' : 'password'/);
-  const detail = fs.readFileSync(path.join(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx'), 'utf8');
-  assert.match(detail, /留空保持不变/);
+test('HK-01-3：面板 Key 输入不回显（password + 已配置留空覆盖提示）', () => {
+  const card = fs.readFileSync(path.join(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/EndpointCard.tsx'), 'utf8');
+  assert.match(card, /credentialVisible \? 'text' : 'password'/);
+  assert.match(card, /已配置，输入新 Key 可覆盖/);
 });
 
 test('HK-01-4：面板遍历 userModelProfiles 渲染（Ark 条目自动可见）', () => {

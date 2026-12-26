@@ -1,0 +1,34 @@
+{
+  "name": "ui-816-phase2-live",
+  "platform": "darwin",
+  "startedAt": "2026-12-26T14:05:44.546Z",
+  "finishedAt": "2026-12-26T14:05:52.363Z",
+  "assertions": [
+    {
+      "name": "light_watermark_blend_and_controls",
+      "pass": true,
+      "detail": "{\"wmMode\":\"builtin:pine\",\"wmBlend\":\"multiply\",\"toggles\":2,\"rangeApp\":\"none\",\"overflow\":0}"
+    },
+    {
+      "name": "dark_watermark_screen_blend",
+      "pass": true,
+      "detail": "{\"wmMode\":\"builtin:pine\",\"wmBlend\":\"screen\",\"overflow\":0}"
+    },
+    {
+      "name": "models_card_layout_light",
+      "pass": true,
+      "detail": "{\"cards\":3,\"oldHeader\":false,\"hasSaveBtn\":true,\"overflow\":0}"
+    },
+    {
+      "name": "models_card_expand_drawer",
+      "pass": true,
+      "detail": "expanded=true"
+    },
+    {
+      "name": "zero_page_errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "allPass": true
+}

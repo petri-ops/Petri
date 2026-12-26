@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { isDesktop } from '@/lib/desktopBridge';
 import { useThemeOptional } from '@/themes/ThemeProvider';
 import type { PackUiActionDescriptor, WorkSurfaceDescriptor } from '@/lib/workSurface/types';
 import type { PackResultData } from '@/lib/workSurface/packResultData';
@@ -64,7 +65,7 @@ export function PackSurfaceFrame({
   const readyRef = React.useRef(false);
   const queuedActionsRef = React.useRef<WorkSurfaceUiActionDetail[]>([]);
   const [state, setState] = React.useState<'loading' | 'ready' | 'error' | 'unsupported'>(
-    typeof window !== 'undefined' && window.petriDesktop ? 'loading' : 'unsupported'
+    isDesktop() ? 'loading' : 'unsupported'
   );
   const [error, setError] = React.useState('');
   const [retryKey, setRetryKey] = React.useState(0);

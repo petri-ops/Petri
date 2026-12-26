@@ -19,11 +19,11 @@ import styles from '../TitleBar.module.css';
 // vi.stubGlobal 注入 window.petriDesktop 发生在 import 之后，会导致这两个判定
 // 永远为 false、窗口控件根本不渲染，整个测试文件集体失败。
 export function getIsMac(): boolean {
-  return typeof window !== 'undefined' && window.petriDesktop?.platform === 'darwin';
+  return getBridge('platform') === 'darwin';
 }
 
 export function getIsDesktop(): boolean {
-  return typeof window !== 'undefined' && window.petriDesktop?.isDesktop === true;
+  return getBridge('isDesktop') === true;
 }
 
 /**
@@ -118,14 +118,12 @@ export function handleTitleBarDoubleClick(event: React.MouseEvent<HTMLElement>):
   if (target?.closest?.('button, a, input, select, textarea, [role="button"]')) {
     return;
   }
-  const bridge = typeof window !== 'undefined' ? window.petriDesktop : undefined;
-  const desktopWindow = bridge?.isDesktop === true ? bridge.window : undefined;
+  const desktopWindow = getBridge('isDesktop') === true ? getBridge('window') : null;
   desktopWindow?.toggleFullScreen?.();
 }
 
 export function useDesktopWindowControls(): DesktopWindowControls {
-  const bridge = typeof window !== 'undefined' ? window.petriDesktop : undefined;
-  const desktopWindow = bridge?.isDesktop === true ? bridge.window : undefined;
+  const desktopWindow = getBridge('isDesktop') === true ? getBridge('window') : null;
   const [isMaximized, setIsMaximized] = useState<boolean>(false);
 
   useEffect(() => {

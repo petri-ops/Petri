@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { treeRovingIntent, rovingTabIndex } from './treeRoving';
 import { Icon } from '@/components/icons/Icon';
+import { getBridge } from '@/lib/desktopBridge';
 import { SshStatusDot } from './SshStatusDot';
 import type { Project } from '@/lib/project-types';
 import { listConversations, type ConversationSummary } from '@/components/copilot/copilotConversationsClient';
 import type { WorkspaceMode } from '@/hooks/useWorkspaceRouting';
+import { formatCombo } from '@/lib/appKeymap';
 import styles from '@/pages/project-workspace.module.css';
 import button from '@/components/ui/controls/button.module.css';
 import type { LeftPanelContext, LeftPanelProps } from './leftPanelTypes';
@@ -52,7 +54,7 @@ export function LeftPanel({ ctx, open = true }: LeftPanelProps): React.ReactElem
       setDropHint('拖入的不是有效的文件/文件夹');
       return;
     }
-    const pathFor = window.petriDesktop?.files?.pathForFile;
+    const pathFor = getBridge('files')?.pathForFile;
     const raw = typeof pathFor === 'function'
       ? pathFor(file)
       : (file as File & { path?: string }).path || null;
@@ -60,7 +62,7 @@ export function LeftPanel({ ctx, open = true }: LeftPanelProps): React.ReactElem
       setDropHint('无法读取拖入项的路径');
       return;
     }
-    const validate = window.petriDesktop?.files?.validateDirectory;
+    const validate = getBridge('files')?.validateDirectory;
     if (typeof validate !== 'function') {
       setDropHint('当前运行环境不支持路径校验（请在 Petri 桌面应用中使用）。');
       return;
@@ -179,21 +181,23 @@ function QuickActions({ ctx }: { ctx: LeftPanelContext }): React.ReactElement {
   ];
 
   return (
-    <div className={styles.leftQuickActions}>
-      <div className={styles.leftQuickSectionLabel}>工作台</div>
+    <div className={styles.leftQuickActions} aria-label="工作台">
       {items.map((item) => {
         const isActive = (Boolean(item.mode) && ctx.workspaceMode === item.mode) || item.key === routeActiveKey;
         return (
           <button
             key={item.key}
             type="button"
-            className={`${styles.leftQuickAction} ${isActive ? styles.leftQuickActionActive : ''}`}
+            className={`${styles.leftQuickAction} ${item.key === 'newtask' ? styles.leftNewTask : ''} ${isActive ? styles.leftQuickActionActive : ''}`}
             onClick={item.onClick}
             title={item.title}
             aria-current={isActive ? 'page' : undefined}
           >
             <Icon name={item.icon} size={15} />
             <span>{item.label}</span>
+            {item.key === 'newtask' && (
+              <kbd className={styles.leftActionShortcut} aria-hidden="true">{formatCombo('Mod+N')}</kbd>
+            )}
           </button>
         );
       })}
@@ -357,29 +361,12 @@ function ProjectNode({
 }): React.ReactElement {
   const [editingProject, setEditingProject] = React.useState(false);
   const [projectName, setProjectName] = React.useState(p.name);
-  // BLOCK-88 P2（D3）— 联邦委托会话独立可见：默认视图已由服务端隔离，
-  // 此开关显式拉取 origin='federation-delegation' 会话并列出（可清理=既有归档/删除）。
-  const [showFedConvs, setShowFedConvs] = React.useState(false);
-  const [fedConvs, setFedConvs] = React.useState<ConversationSummary[]>([]);
 
   const [prevProjectName, setPrevProjectName] = React.useState(p.name);
   if (prevProjectName !== p.name) {
     setPrevProjectName(p.name);
     setProjectName(p.name);
   }
-
-  React.useEffect(() => {
-    if (!showFedConvs || !isExpanded) return;
-    let alive = true;
-    // 联邦委托会话无项目绑定（delegation 项目绑定=BLOCK-88 P3 待修缺口），
-    // 全局拉取后按 origin 过滤，不按 project_id 过滤。
-    listConversations('all', undefined, { includeFederated: true })
-      .then((all) => {
-        if (alive) setFedConvs(all.filter((c) => c.origin === 'federation-delegation'));
-      })
-      .catch(() => { if (alive) setFedConvs([]); });
-    return () => { alive = false; };
-  }, [showFedConvs, isExpanded, p.id]);
 
   const finishProjectRename = async () => {
     const name = projectName.trim();
@@ -471,18 +458,6 @@ function ProjectNode({
           className={styles.projectTreeAddBtn}
           onClick={(event) => {
             event.stopPropagation();
-            setShowFedConvs((v) => !v);
-          }}
-          title="联邦委托会话（访客工程师）"
-          aria-pressed={showFedConvs}
-          data-testid="fed-conv-toggle"
-        >
-          <Icon name="globe" size={12} />
-        </button>
-        <button
-          className={styles.projectTreeAddBtn}
-          onClick={(event) => {
-            event.stopPropagation();
             void ctx.archiveProject(p.id);
           }}
           title="移入回收站"
@@ -495,25 +470,6 @@ function ProjectNode({
           {convs.length === 0 && <li className={styles.convEmpty}>暂无对话</li>}
           {convs.map((c) => (
             <ConversationItem key={c.id} conversation={c} projectId={p.id} ctx={ctx} isCurrent={isCurrent} />
-          ))}
-        </ul>
-      )}
-      {isExpanded && showFedConvs && (
-        <ul className={styles.convList} data-testid="fed-conv-list">
-          <li className={styles.convEmpty}>联邦委托会话（{fedConvs.length}）</li>
-          {fedConvs.map((c) => (
-            <li
-              key={c.id}
-              className={`${styles.convItem} ${isCurrent && c.id === ctx.activeConvId ? styles.convItemActive : ''}`}
-              onClick={() => {
-                if (!isCurrent) ctx.switchConversationInProject(c.id, p.id);
-                else ctx.handleSwitchConversation(c.id);
-              }}
-              title={c.title}
-            >
-              <span className={styles.fedConvBadge} aria-hidden="true">委</span>
-              <span className={styles.convItemTitle}>{c.title}</span>
-            </li>
           ))}
         </ul>
       )}

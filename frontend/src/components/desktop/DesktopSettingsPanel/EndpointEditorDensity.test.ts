@@ -13,7 +13,7 @@
  * 采用源码契约（同 block324 词表机械锁先例）：这些文案在完整设置面板里渲染依赖大量
  * IPC/store，文本断言更稳、且精确到「这段长文案不再出现在正文」。
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -22,16 +22,9 @@ const panelSrc = readFileSync(
   resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel.tsx'),
   'utf8',
 );
-const visionSrc = readFileSync(
-  resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/VisionRoleBinding.tsx'),
-  'utf8',
-);
+const visionPath = resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/VisionRoleBinding.tsx');
 const embeddingSrc = readFileSync(
   resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/EmbeddingRoleBinding.tsx'),
-  'utf8',
-);
-const cssSrc = readFileSync(
-  resolve(ROOT, 'frontend/src/components/desktop/desktop.css'),
   'utf8',
 );
 
@@ -47,17 +40,19 @@ describe('UI-703 API Endpoint 编辑器信息密度', () => {
     expect(panelSrc).not.toContain('<p className="petri-field__hint">Key 默认隐藏');
   });
 
-  it('识图角色行正常态不再铺长说明（仅保留 title 悬停 + 异常态提示）', () => {
-    expect(visionSrc).not.toContain('换绑后贴图即走所选渠道');
+  it('识图角色组件已按 UI-817 owner 裁决物理删除', () => {
+    expect(existsSync(visionPath)).toBe(false);
   });
 
   it('向量角色行正常态不再铺长说明（仅保留 title 悬停 + 异常态提示）', () => {
     expect(embeddingSrc).not.toContain('用于知识空间语义检索与对话记忆召回；模型输出必须为 1024 维');
   });
 
-  it('表头 span 统一 nowrap，列名不再换行', () => {
-    const blocks = [...cssSrc.matchAll(/\.petri-endpoint-list-header\s*\{[^}]*\}/gs)].map((m) => m[0]);
-    const main = blocks.find((b) => b.includes('padding')) ?? blocks[0];
-    expect(main).toContain('white-space: nowrap');
+  it('UI-816 卡片化：旧表格头退场，状态/标签保持单行不换行', () => {
+    const cardCss = readFileSync(
+      resolve(ROOT, 'frontend/src/components/desktop/DesktopSettingsPanel/EndpointCards.module.css'),
+      'utf8',
+    );
+    expect(cardCss).toContain('white-space: nowrap');
   });
 });

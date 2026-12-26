@@ -18,17 +18,16 @@ import { WatermarkControl } from './WatermarkControl';
 import styles from './Controls.module.css';
 
 export function AppearanceSection(): React.ReactElement {
-  const { preference: themePreference, fontScale, setFontScale } = useTheme();
-  const themeLabel = themePreference === 'system' ? '跟随系统' : themePreference === 'light' ? '日间' : '夜间';
+  const { fontScale, setFontScale } = useTheme();
 
   return (
     <section className="petri-settings-section petri-settings-section--soft">
       <div className="petri-settings-section__heading">
         <h3>外观</h3>
-        <p>主题、字号与动效——只影响呈现方式，不改动任何数据。</p>
+        <p>主题、字号、主题色、水印与动效。</p>
       </div>
 
-      <SettingsField icon="sun" label="外观主题" hint="跟随系统，或固定日间 / 夜间" meta={`当前：${themeLabel}`}>
+      <SettingsField icon="sun" label="外观主题" trailing hint="跟随系统，或固定日间 / 夜间">
         <ThemeControl menuPlacement="bottom" />
       </SettingsField>
 
@@ -36,7 +35,8 @@ export function AppearanceSection(): React.ReactElement {
         icon="list-details"
         label="界面字号"
         htmlFor="font-scale-input"
-        hint="只改文字大小（80–140%），不改动布局与图标"
+        trailing
+        hint="缩放文字大小（80–140%）"
       >
         <input
           id="font-scale-input"
@@ -50,12 +50,12 @@ export function AppearanceSection(): React.ReactElement {
             if (Number.isFinite(pct)) setFontScale(pct / 100);
           }}
           className={styles.textControl}
-          style={{ width: 90, textAlign: 'right' }}
+          style={{ width: 78, textAlign: 'right' }}
         />
         <span style={{ color: 'var(--petri-text-secondary)', fontSize: 'var(--petri-font-size-sm, 12px)' }}>%</span>
       </SettingsField>
 
-      <SettingsField icon="sparkles" label="主题色" hint="按钮与高亮的强调色">
+      <SettingsField icon="sparkles" label="主题色" trailing hint="交互态与高亮强调色">
         <AccentControl />
       </SettingsField>
 

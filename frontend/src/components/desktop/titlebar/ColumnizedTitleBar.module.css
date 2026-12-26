@@ -5,8 +5,8 @@
   --titlebar-height: var(--petri-titlebar-height);
   --titlebar-bg: color-mix(in srgb, var(--petri-bg-surface) 98%, var(--petri-bg-canvas) 2%);
   --titlebar-left-bg: var(--titlebar-bg);
-  --titlebar-border: color-mix(in srgb, var(--petri-border) 72%, transparent 28%);
-  --titlebar-divider: color-mix(in srgb, var(--petri-border) 64%, transparent 36%);
+  --titlebar-border: var(--petri-divider);
+  --titlebar-divider: var(--petri-divider);
   --titlebar-ink: var(--petri-text);
   --titlebar-ink-muted: var(--petri-text-secondary);
   --titlebar-pill-bg: color-mix(in srgb, var(--petri-bg-surface) 72%, transparent 28%);
@@ -69,6 +69,7 @@
   border-right: 0;
 }
 
+html[data-theme='dark'] .columnHeader,
 [data-theme='dark'] .columnHeader {
   --titlebar-bg: color-mix(in srgb, var(--petri-bg-surface) 96%, var(--petri-bg-canvas) 4%);
   --titlebar-left-bg: var(--titlebar-bg);

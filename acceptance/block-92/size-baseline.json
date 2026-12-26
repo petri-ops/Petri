@@ -69,9 +69,9 @@
       "path": "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
       "wave": "B",
       "module": "W-01",
-      "lines": 625,
-      "bytes": 32319,
-      "sha256": "7ba95cc07b25ecca775f1e3c76216c325f7b69f90c5792320a2bb26e1d1d3dcc"
+      "lines": 336,
+      "bytes": 16555,
+      "sha256": "273f7ba3f4a1d1a5e7fbe4fbac6aadc7f5800fe5e18cd45608ae525d262a48af"
     },
     {
       "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
@@ -85,9 +85,9 @@
       "path": "frontend/src/pages/home.tsx",
       "wave": "B",
       "module": "W-02",
-      "lines": 642,
-      "bytes": 27996,
-      "sha256": "2e75e21fd2e5bd11c8497f28db820b12dd6bb82cc69a072d64f7326b0039e364"
+      "lines": 640,
+      "bytes": 27994,
+      "sha256": "1b09dee8e94ab4c73064332407788d52963623c1a665a0d5175bff3c5635acd5"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/useWorkingTreeReview.ts",
@@ -198,8 +198,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 2215,
-      "bytes": 54236,
-      "sha256": "752f0f356fd0f4ab31b7d20f6200ba0323c8182b0750c45fca3a5811303486a2"
+      "bytes": 54201,
+      "sha256": "61a1e0c5adb2d3bb092d31a96bc5319b19d80e8060fda81e9e6784ba0c6127d5"
     },
     {
       "path": "frontend/src/components/svg-editor/SvgEditorViewer.module.css",
@@ -213,9 +213,9 @@
       "path": "frontend/src/styles/custom.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1395,
-      "bytes": 47146,
-      "sha256": "ffc6d86f9ea694a2a4a3c6834713f4fde59620691bd32a20b70103478c8608d1"
+      "lines": 1407,
+      "bytes": 47596,
+      "sha256": "0c4ced23efb7feb192e24d0e75fb38942a9cbb822381390d55d9bb12615d5846"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
@@ -245,9 +245,9 @@
       "path": "frontend/src/components/desktop/TitleBar.module.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 994,
-      "bytes": 22759,
-      "sha256": "5665594006abb1f5de6c2ad27d0832c29707efdee730b00c5fa2bf5793c24b3c"
+      "lines": 991,
+      "bytes": 22549,
+      "sha256": "f71edca866518fcbf9e609d2eb104de5114f08284a641b75027c2808b69d513f"
     },
     {
       "path": "frontend/src/pages/extensions/styles.module.css",
@@ -258,15 +258,23 @@
       "sha256": "6d123d210bf738fef0bd2645bda0a36b01f36c85eeed68efe62a71adc7a266fa"
     },
     {
+      "path": "frontend/src/components/desktop/settings-redesign.css",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 779,
+      "bytes": 24374,
+      "sha256": "3ee298d607a347073b2f5147c0fba75dd32f6ad72496a278dfe93f4d4096304e"
+    },
+    {
       "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 726,
-      "bytes": 37451,
-      "sha256": "35f657f300dcaf9878537109a7e13ad212da4d4c9d14a7655e8756d4f0051806"
+      "lines": 725,
+      "bytes": 37449,
+      "sha256": "1dadf103aa505d8ed595169d3f2771e6c2f655bb0835c648a7ce27202920d5e4"
     }
   ],
-  "total": 23615,
+  "total": 24111,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1574,6 +1582,19 @@
       "to": {
         "lines": 917,
         "bytes": 19976
+      }
+    },
+    {
+      "path": "frontend/src/styles/custom.css",
+      "reason": "UI-821 亮暗语法高亮语义 token（--petri-code-*，提交 f2f0a4d84）",
+      "date": "2026-12-26",
+      "from": {
+        "lines": 1395,
+        "bytes": 47146
+      },
+      "to": {
+        "lines": 1407,
+        "bytes": 47596
       }
     }
   ]

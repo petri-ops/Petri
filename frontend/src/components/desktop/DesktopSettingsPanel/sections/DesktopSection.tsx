@@ -16,10 +16,10 @@ export function DesktopSection(): React.ReactElement {
     try { return readStorage(NOTIFY_ON_DONE_STORAGE_KEY) !== '0'; } catch { return true; }
   });
   return (
-    <section className="petri-settings-section">
+    <section className="petri-settings-section petri-settings-section--soft">
       <div className="petri-settings-section__heading">
         <h3>通知与桌面</h3>
-        <p>任务完成提醒、关闭窗口行为与免打扰时段。</p>
+        <p>提醒、窗口关闭与免打扰时段。</p>
       </div>
       <DesktopBehaviorPanel />
       <SettingsField

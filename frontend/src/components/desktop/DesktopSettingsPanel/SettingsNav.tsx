@@ -20,21 +20,17 @@ interface Props {
   onSelect: (section: SettingsSection) => void;
 }
 
-/** 常驻分区（core 5 组）的展示分组：只影响阅读顺序，不改 id 与深链语义。 */
+/** UI-815 — 单行清爽导航分组（core 6 组）：工作台 4 + 系统 2。 */
 const NAV_GROUPS: Array<{ label: string; ids: SettingsSection[] }> = [
-  { label: '能力', ids: ['models', 'speech'] },
-  { label: '应用', ids: ['appearance', 'desktop'] },
-  { label: '系统', ids: ['usage', 'maintenance', 'about'] },
+  { label: '工作台', ids: ['appearance', 'models', 'speech', 'decisions'] },
+  { label: '系统', ids: ['maintenance', 'about'] },
 ];
 
 export function SettingsNav({ visibleSectionIds, activeSection, onSelect }: Props): React.ReactElement {
   const visibleSections = SETTINGS_SECTIONS.filter((item) => visibleSectionIds.has(item.id));
   const coreSections = visibleSections.filter((item) => item.tier === 'core');
   const advancedSections = visibleSections.filter((item) => item.tier === 'advanced');
-  const activeMeta = visibleSections.find((item) => item.id === activeSection);
-  // UI-704 — 高级折叠组默认收起；派生默认值跟随「当前分区是否属高级」：
-  // 深链进入高级分区（?section=diagnostics 等）时自动展开，核心分区时收起。
-  // 用户手动开合进入 override 态，再次点选分区即回到派生默认。
+  // UI-704 — 高级折叠组默认收起；深链进入高级分区（如 ?section=diagnostics）时自动展开。
   const [advancedOpenOverride, setAdvancedOpenOverride] = useState<boolean | null>(null);
   const activeIsAdvanced = (SETTINGS_SECTIONS.find((item) => item.id === activeSection)?.tier ?? 'core') === 'advanced';
   const advancedOpen = advancedOpenOverride ?? activeIsAdvanced;
@@ -56,7 +52,6 @@ export function SettingsNav({ visibleSectionIds, activeSection, onSelect }: Prop
       <Icon name={item.icon} size={15} />
       <span>
         <strong>{item.label}</strong>
-        <small>{item.description}</small>
       </span>
     </button>
   );
@@ -87,7 +82,6 @@ export function SettingsNav({ visibleSectionIds, activeSection, onSelect }: Prop
             title={advancedOpen ? '收起高级设置' : '展开高级设置'}
           >
             <span>{advancedOpen ? '▾' : '▸'} 高级</span>
-            <small>{advancedSections.length}</small>
           </button>
           {advancedOpen && advancedSections.map(renderItem)}
         </div>
@@ -95,11 +89,6 @@ export function SettingsNav({ visibleSectionIds, activeSection, onSelect }: Prop
       {visibleSections.length === 0 && (
         <p className="petri-field__hint" data-testid="settings-search-empty">
           没有匹配的分区。试试「快捷键」「成本」「模型」或清空搜索。
-        </p>
-      )}
-      {activeMeta && (
-        <p className="petri-settings-nav__footnote">
-          当前：{activeMeta.label} · {activeMeta.description}
         </p>
       )}
     </nav>

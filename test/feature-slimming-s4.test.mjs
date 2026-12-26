@@ -62,31 +62,31 @@ test('W1 工具按需加载扩展：manifest 触发驱动 + TOOL_FAMILIES 覆盖
   assert.doesNotMatch(routerSrc, /默认关 \+ 显式开（D-4/, '过期「默认关」注释已修正');
 });
 
-test('W2 设置分区合并：13→9（core 7 + advanced 2）+ 旧深链归一 + 渲染归位', () => {
+test('W2 设置分区合并：UI-815 IA v3 继任 9→7（core 6 + advanced 1）+ 旧深链归一 + 渲染归位', () => {
   const types = read('frontend/src/components/desktop/DesktopSettingsPanel/types.ts');
   const start = types.indexOf('export const SETTINGS_SECTIONS');
   const block = types.slice(start, types.indexOf('];', start));
   const ids = [...block.matchAll(/id: '([a-z]+)'/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance', 'about', 'decisions', 'compute']);
-  assert.match(types, /'reasoning'\)\s*return 'models'/);
-  assert.match(types, /'network'\)\s*return 'compute'/);
-  assert.match(types, /'keymap'\)\s*return 'desktop'/);
-  assert.match(types, /'experimental'\)\s*return 'maintenance'/);
+  assert.deepEqual(ids, ['appearance', 'models', 'speech', 'decisions', 'maintenance', 'about', 'compute']);
+  assert.match(types, /'reasoning'[\s\S]{0,40}return 'models'/);
+  assert.match(types, /'network'[\s\S]{0,100}'experimental'[\s\S]{0,40}return 'compute'/);
+  assert.match(types, /'keymap'[\s\S]{0,40}return 'appearance'/);
   const search = read('frontend/src/lib/settingsSearch.ts');
   const searchStart = search.indexOf('SETTINGS_SEARCH_INDEX');
   const searchBlock = search.slice(searchStart);
-  assert.match(searchBlock, /id: 'compute',[\s\S]{0,160}label: '网络与计算'/);
-  for (const legacy of ['reasoning', 'network', 'keymap', 'experimental']) {
+  assert.match(searchBlock, /id: 'compute',[\s\S]{0,160}label: '开发者与诊断'/);
+  for (const legacy of ['reasoning', 'network', 'keymap', 'experimental', 'desktop', 'usage']) {
     assert.ok(!new RegExp(`id: '${legacy}',`).test(searchBlock), `搜索索引无独立 ${legacy} 分区`);
   }
   const panel = read('frontend/src/components/desktop/DesktopSettingsPanel.tsx');
-  for (const legacy of ['reasoning', 'network', 'keymap', 'experimental']) {
+  for (const legacy of ['reasoning', 'network', 'keymap', 'experimental', 'desktop', 'usage']) {
     assert.ok(!panel.includes(`activeSection === '${legacy}'`), `旧分区渲染分支移除: ${legacy}`);
   }
   assert.match(panel, /activeSection === 'models'[\s\S]{0,600}ReasoningDefaultsPanel/);
-  assert.match(panel, /activeSection === 'desktop'[\s\S]{0,600}KeymapPanel/);
-  assert.match(panel, /activeSection === 'maintenance'[\s\S]{0,900}ExperimentalFeaturesSection/);
-  assert.match(panel, /activeSection === 'compute'[\s\S]{0,900}NetworkSection/);
+  assert.match(panel, /activeSection === 'appearance'[\s\S]{0,600}KeymapPanel/);
+  const dev = read('frontend/src/components/desktop/DesktopSettingsPanel/sections/DeveloperSection.tsx');
+  assert.match(dev, /ExperimentalFeaturesSection/);
+  assert.match(dev, /NetworkSection/);
 });
 
 test('W3 入口收敛：左栏快捷组只留新建任务，4 个主面外入口走命令面板/深链', () => {

@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-26T13:53:37.590Z",
+  "platform": "darwin",
+  "item": "UI-815",
+  "status": "pass",
+  "criteria": [
+    {
+      "name": "core_6_nav_items",
+      "status": "pass",
+      "detail": "[\"外观与桌面\",\"模型\",\"语音\",\"Agent 与记忆\",\"数据与用量\",\"关于\"]"
+    },
+    {
+      "name": "single_line_nav_no_small_or_footnote",
+      "status": "pass",
+      "detail": "smalls=0 footnote=false"
+    },
+    {
+      "name": "advanced_collapsed_by_default",
+      "status": "pass",
+      "detail": "expanded=false"
+    },
+    {
+      "name": "appearance_default_and_no_overflow",
+      "status": "pass",
+      "detail": "{\"items\":[\"外观与桌面\",\"模型\",\"语音\",\"Agent 与记忆\",\"数据与用量\",\"关于\"],\"smalls\":0,\"hasFootnote\":false,\"advExpanded\":\"false\",\"active\":\"外观与桌面\",\"h3s\":[\"外观\",\"通知与桌面\",\"快捷键\"],\"sidebarW\":264,\"overflow\":0}"
+    },
+    {
+      "name": "models_section_ok",
+      "status": "pass",
+      "detail": "{\"active\":\"模型\",\"overflow\":0,\"hasHeading\":true}"
+    },
+    {
+      "name": "decisions_gov_section_ok",
+      "status": "pass",
+      "detail": "{\"active\":\"Agent 与记忆\",\"hasGov\":true,\"hasAuditTabs\":false,\"overflow\":0}"
+    },
+    {
+      "name": "maintenance_section_ok",
+      "status": "pass",
+      "detail": "{\"active\":\"数据与用量\",\"hasSovereignty\":true,\"hasBackup\":true,\"overflow\":0}"
+    },
+    {
+      "name": "legacy_diagnostics_deeplink_ok",
+      "status": "pass",
+      "detail": "{\"active\":\"开发者与诊断\",\"advExpanded\":\"true\",\"diagOpen\":true,\"hasNoLegacyText\":true,\"overflow\":0}"
+    },
+    {
+      "name": "legacy_keymap_deeplink_ok",
+      "status": "pass",
+      "detail": "active=外观与桌面"
+    },
+    {
+      "name": "legacy_usage_deeplink_ok",
+      "status": "pass",
+      "detail": "active=数据与用量"
+    },
+    {
+      "name": "zero_page_errors",
+      "status": "pass",
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "ui-815-appearance-light.png",
+      "path": "acceptance/ui-815-settings-ia-v3-2026-12-26/ui-815-appearance-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-815-appearance-dark.png",
+      "path": "acceptance/ui-815-settings-ia-v3-2026-12-26/ui-815-appearance-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-815-models-dark.png",
+      "path": "acceptance/ui-815-settings-ia-v3-2026-12-26/ui-815-models-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-815-agent-memory-light.png",
+      "path": "acceptance/ui-815-settings-ia-v3-2026-12-26/ui-815-agent-memory-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-815-maintenance-light.png",
+      "path": "acceptance/ui-815-settings-ia-v3-2026-12-26/ui-815-maintenance-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-815-developer-dark.png",
+      "path": "acceptance/ui-815-settings-ia-v3-2026-12-26/ui-815-developer-dark.webp",
+      "status": "pass"
+    }
+  ]
+}

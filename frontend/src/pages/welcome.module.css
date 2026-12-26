@@ -20,43 +20,41 @@
 .greeting {
   margin: 0;
   font-size: var(--petri-font-size-2xl);
-  font-weight: 700;
-  /* A3 东方排版：标题宽字距承载竖排标题的重量（横排转译，不引新字族/依赖）。 */
-  letter-spacing: 0.04em;
-  /* S5/P1-3 身份 token 组件面消费：问候字 = 宣纸上的墨字（骨架 token 随档联切，
-     celadon 档为青瓷墨）。2026-12-25 用户裁决移除 ::after 装饰性落印圆点。 */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--petri-ink-base);
   text-align: center;
 }
 
 .welcomeSub {
-  margin: -10px 0 6px;
+  margin: -8px 0 4px;
   color: var(--petri-text-secondary);
   font-size: var(--petri-font-size-body);
-  /* A3：英文/技术标签作横排小字注脚，微量字距与标题同族。 */
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  opacity: 0.85;
   text-align: center;
 }
 
-/* W10-04 — /projects 一级入口：轻量文字按钮，默认收敛不占空间。
-   字号继承容器（theme-token 小字号棘轮：welcome 文件 sm 限额 4）。 */
+/* W10-04 / UI-817 — /projects 入口收编进 composerTopRow 右端，保持单行基线对齐 */
 .projectsEntry {
   display: inline-flex;
   align-items: center;
-  gap: var(--petri-space-2);
-  margin: 0 auto var(--petri-space-4);
-  padding: var(--petri-space-2) var(--petri-space-3);
+  gap: var(--petri-space-1);
+  margin: 0 0 0 auto;
+  padding: 4px 8px;
   border: none;
-  border-radius: var(--petri-radius-sm);
+  border-radius: var(--petri-radius-md);
   background: transparent;
-  color: var(--petri-text-secondary);
+  color: var(--petri-text-tertiary);
   font-size: inherit;
   cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .projectsEntry:hover {
   background: var(--petri-hover);
-  color: var(--petri-text-primary);
+  color: var(--petri-text);
 }
 
 /* W10-04 — 未配模型拦截提示行：与 hint 同级的最小条幅（字号继承）。 */
@@ -165,17 +163,19 @@
 
 .chip {
   padding: var(--petri-space-2) 14px;
-  border: 1px solid var(--petri-border-card);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-pill);
-  background: var(--petri-bg-surface);
+  background: transparent;
   color: var(--petri-text-secondary);
   font-size: var(--petri-font-size-sm);
   cursor: pointer;
-  transition: color var(--petri-duration-fast), border-color var(--petri-duration-fast);
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard), border-color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
-.chip:hover { color: var(--petri-text);
-  border-color: var(--petri-accent);
+.chip:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+  border-color: var(--petri-border-strong);
 }
 
 /* UI-337 — ZCode 式项目下拉面板（搜索 + 清单✓ + 打开文件夹 + 远程连接） */
@@ -190,17 +190,19 @@
   align-items: center;
   gap: var(--petri-space-2);
   padding: 5px 10px;
-  border: 1px solid transparent;
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-lg);
-  background: var(--petri-hover);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 65%, transparent);
   color: var(--petri-text);
   font-size: var(--petri-font-size-body);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), border-color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .pickerTrigger:hover {
-  border-color: var(--petri-border-color, var(--petri-text-secondary));
+  background: var(--petri-hover);
+  border-color: var(--petri-border-card);
 }
 
 .pickerOverlay {
@@ -218,8 +220,8 @@
   left: 0;
   width: 340px;
   max-width: 80vw;
-  border-radius: var(--petri-radius-lg);
-  background: var(--petri-bg-surface);
+  border-radius: var(--petri-radius-card);
+  background: var(--petri-bg-elevated);
   border: 1px solid var(--petri-border-card);
   box-shadow: var(--petri-shadow-float);
   z-index: var(--petri-z-dropdown);

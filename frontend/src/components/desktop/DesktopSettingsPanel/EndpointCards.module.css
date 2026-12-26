@@ -1,0 +1,279 @@
+/* UI-816 — 模型渠道卡片化（CSS Modules · 零裸色值 · 零 accent · 零非语义细线） */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-4);
+  width: 100%;
+  max-width: 820px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-4);
+  padding: 18px 20px;
+  background: var(--petri-bg-subtle);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-card);
+  box-shadow: var(--petri-shadow-sm);
+  transition: border-color var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--petri-border-strong);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-3);
+  min-width: 0;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-3);
+  min-width: 0;
+}
+
+.monogram {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--petri-radius-icon);
+  background: var(--petri-bg-elevated);
+  border: 1px solid var(--petri-border-card);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.supplierTitle {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.protocolTag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-surface);
+  border: 1px solid var(--petri-divider);
+  color: var(--petri-text-tertiary);
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-surface);
+  border: 1px solid var(--petri-divider);
+  color: var(--petri-text-tertiary);
+  font-size: 0.85em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.statusOk {
+  background: var(--petri-status-success-bg);
+  color: var(--petri-status-success-fg);
+  border-color: transparent;
+}
+
+.statusErr {
+  background: var(--petri-status-error-bg);
+  color: var(--petri-status-error-fg);
+  border-color: transparent;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-secondary);
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), border-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.cardAction:hover:not(:disabled) {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+  color: var(--petri-text);
+}
+
+.cardAction:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.iconAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.iconAction:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.dangerAction:hover {
+  background: var(--petri-status-error-bg);
+  color: var(--petri-status-error-fg);
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.fieldCell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--petri-text-tertiary);
+}
+
+.fieldCell input,
+.fieldCell select {
+  width: 100%;
+  min-width: 0;
+}
+
+.monoInput {
+  font-family: var(--petri-font-mono);
+}
+
+.keyWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.keyWrap input {
+  width: 100%;
+  padding-right: 64px;
+}
+
+.keyTools {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.keyTool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.keyTool:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.detailDrawer {
+  padding-top: var(--petri-space-3);
+  border-top: 1px solid var(--petri-divider);
+}
+
+.emptyCard {
+  padding: 28px 24px;
+  text-align: center;
+  background: var(--petri-bg-subtle);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-card);
+  color: var(--petri-text-tertiary);
+}
+
+.errorHint {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--petri-status-error-fg);
+}
+
+@media (max-width: 820px) {
+  .fieldsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
+}

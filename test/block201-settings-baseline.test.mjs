@@ -26,34 +26,21 @@ const schema = require(path.join(ROOT, 'vendor/shared-config/config-schema.js'))
 
 const SETTINGS_TYPES = 'frontend/src/components/desktop/DesktopSettingsPanel/types.ts';
 
-test('设置分区清单冻结：9 个分区 id（S4 合并后；搜索索引必须逐项覆盖）', () => {
-  // BLOCK-424 信息架构拆分（2026-11-11 显式重打 10 → 13）：
-  //  · 原「常规」把 外观 4 项 + 桌面行为 3 项 + 外部导入 挤在一个分区 → 拆出
-  //    `appearance`（外观）与 `desktop`（通知与桌面），general 收窄为「配置迁移」；
-  //  · 原「计算与数据」把 SSH / 数据目录 / 环境包 / 代理 / 联网检索 / 回收站 六件事
-  //    压在一起 → 拆出 `network`（联网与代理）。
-  // UI-704 设置页 IA v2（2026-11-17 用户裁决三条：联网代理/快捷键不占显眼位置、
-  //  更新页面内主动呈现）：13 → 12 分区——`general`（配置迁移）并入 `maintenance`
-  //  （数据与维护）；network/compute/keymap/decisions/reasoning/diagnostics/experimental
-  //  降为 tier=advanced（高级折叠组，功能零删除、搜索可达）。深链经
-  //  normalizeInitialSection 归一（general→maintenance），不产生死链。
-  // UI-704 加映五（2026-11-17）：12 → 11 分区——`diagnostics` 不再占高级导航，
-  //  TerminalPanel 归位到 maintenance 的 DiagnosticsFold（默认折叠、功能零删）；
-  //  旧深链 diagnostics→maintenance 并自动展开折叠块，搜索关键词并入 maintenance。
-  // item 40（2026-11-25 主人「过，开工」）：11 → 12 分区——新增 core `speech`（语音），
-  //  ChannelPreferencePanel 精简四块迁入独立页；检索/OCR 两块 UI 删除（REST 面原样）。
-  // UI-753（2026-12-05 用户裁决「放到关于」）：12 → 13 分区——新增 core `about`（版本、
-  //  更新与升级），UpdateChecker 从 maintenance 底部折叠条迁入。入库时未同步本冻结清单，
-  //  MAIN-GREEN-FIRST-AID 补登记（与 types.ts 实况逐项相等，非本包增量）。
+test('设置分区清单冻结：7 个分区 id（UI-815 IA v3 合并后；搜索索引必须逐项覆盖）', () => {
+  // BLOCK-424 信息架构拆分（2026-11-11 显式重打 10 → 13）
+  // UI-704 设置页 IA v2（2026-11-17）：13 → 12 → 11
+  // item 40（2026-11-25）：11 → 12（新增 speech）
+  // UI-753（2026-12-05）：12 → 13（新增 about）
+  // FEATURE-SLIMMING-S4 W2（2026-12-18）：13 → 9（core 7 + advanced 2）
+  // UI-815 设置页 IA v3（2026-12-26）：9 → 7（core 6 + advanced 1）——
+  // desktop 并入 appearance；usage 并入 maintenance；开发者诊断与内部面板沉入 compute。
   const src = read(SETTINGS_TYPES);
   const ids = [...src.matchAll(/\{ id: '([a-z-]+)', label:/g)].map((m) => m[1]);
-  // FEATURE-SLIMMING-S4 W2（2026-12-18 用户发令「行的 S1-S4逐个整完」改判）：13 → 9（core 7 + advanced 2）
-  // 合并：reasoning→models、keymap→desktop、experimental→maintenance、network→compute（旧深链归一）。
   assert.deepEqual(ids, [
-    'models', 'speech', 'appearance', 'desktop', 'usage', 'maintenance', 'about',
-    'decisions', 'compute',
+    'appearance', 'models', 'speech', 'decisions', 'maintenance', 'about',
+    'compute',
   ]);
-  assert.equal(ids.length, 9, `分区数应为 9（实得 ${ids.length}）：${ids.join(', ')}`);
+  assert.equal(ids.length, 7, `分区数应为 7（实得 ${ids.length}）：${ids.join(', ')}`);
 });
 
 test('配置注册表冻结：21 族 / 124 键（BLOCK-210 data-retention；BLOCK-223 user-prefs 2 键；BLOCK-225 autoModel；BLOCK-226 quietHours；BLOCK-227 roleRevealSeen；BLOCK-228 crashNotice；BLOCK-247 web-search 8 键；BLOCK-249 subagent-profile tools 2 键；BLOCK-258 mcp-servers headers；BLOCK-264 C-37 model-access 2 键；item90 阶段二物理删除 point.result-studio.enabled 回落 124）', () => {

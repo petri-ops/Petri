@@ -137,8 +137,7 @@ export function UsageCostPanel(): React.ReactElement {
         <div>
           <strong>模型用量与成本（近 30 天）</strong>
           <p>
-            调用次数、tokens 与估算成本（¥，按模型定价表；未知定价渠道如实标注）。
-            数据源 = ai_usage 台账（BLOCK-37 模型 I/O 台账同源）。
+            调用次数、tokens 与估算成本（¥，按模型定价表估算；未知定价渠道如实标注）。
           </p>
         </div>
       </div>

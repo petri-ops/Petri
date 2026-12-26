@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useRef } from 'react';
+import { getStartupTimelineBridge } from '@/lib/desktopBridge';
 
 interface StartupReport {
   preloadMs?: number;
@@ -39,13 +40,12 @@ export function markDataReady(context?: { projectCount?: number }): void {
 function sendReport(isMountFallback: boolean): void {
   if (typeof window === 'undefined') return;
   if (isMountFallback && mountReported) return;
-  const desktop = (window as { petri?: unknown }).petri ?? (window as { petriDesktop?: unknown }).petriDesktop;
-  const bridge = (desktop as { startup?: { report?: (p: StartupReport) => void } } | null)?.startup;
-  if (!bridge?.report) return;
+  const bridge = getStartupTimelineBridge();
+  if (!bridge) return;
   if (isMountFallback) mountReported = true;
 
   const report: StartupReport = { reportedAt: Date.now() };
-  const preloadMs = (desktop as { __startupPreloadMs?: number }).__startupPreloadMs;
+  const preloadMs = bridge.preloadMs;
   if (typeof preloadMs === 'number' && preloadMs >= 0 && preloadMs < 60000) report.preloadMs = Math.round(preloadMs);
   if (dataReadyMark != null) {
     report.dataReadyMs = dataReadyMark;
@@ -54,7 +54,7 @@ function sendReport(isMountFallback: boolean): void {
   const entries = performance.getEntriesByType('paint');
   const fp = entries.find((e) => e.name === 'first-paint' || e.name === 'first-contentful-paint');
   if (fp) report.firstPaintMs = Math.round(fp.startTime);
-  bridge.report(report);
+  bridge.report(report as unknown as Record<string, unknown>);
 }
 
 export function useStartupTimeline(): void {

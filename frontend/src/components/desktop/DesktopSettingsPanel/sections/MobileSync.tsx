@@ -159,8 +159,31 @@ export function MobileSyncPanel(): React.ReactElement {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    let cancelled = false;
+    void fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/status`, { timeoutMs: 15_000, headers: authHeaders() })
+      .then((response) => response.json() as Promise<MobileStatus>)
+      .then((data) => {
+        if (!cancelled && data.ok) {
+          setStatus(data);
+          setError(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setError('无法读取手机远程状态');
+      });
+    void fetchWithTimeout(`${getPlatformApiPrefix()}/mobile/tunnel`, { timeoutMs: 15_000, headers: authHeaders() })
+      .then((response) => response.json() as Promise<{ ok?: unknown; tunnel: TunnelStatus | null; profiles?: TunnelProfile[] }>)
+      .then((data) => {
+        if (!cancelled && data.ok) {
+          setTunnel(data.tunnel);
+          setProfiles(Array.isArray(data.profiles) ? data.profiles : []);
+          setTunnelHost((prev) => prev || (data.tunnel as TunnelStatus).host || '');
+          setTunnelPublicUrl((prev) => prev || (data.tunnel as TunnelStatus).publicUrl || '');
+        }
+      })
+      .catch(() => { /* 隧道状态读取失败不阻塞主面板 */ });
+    return () => { cancelled = true; };
+  }, []);
 
   // 加映 4：面板打开且已启用 → 自动生成并常驻续码（不再要求手动点击）；
   // 卸载/停用即停。手动「重新生成」按钮保留为即时换码入口。

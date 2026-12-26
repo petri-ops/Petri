@@ -50,41 +50,33 @@ export const SETTINGS_SECTIONS: Array<{
   id: SettingsSection;
   label: string;
   description: string;
-  /**
-   * 图标改用 `IconName` 全域：原先只允许 5 个字面量，13 个分区被迫循环复用，
-   * 左栏出现「外观/通知与桌面/快捷键都是齿轮」「计算/联网/用量都是方块」的重复。
-   * BLOCK-424：每个分区配一个语义贴切的图标，13 项互不重复。
-   */
   icon: IconName;
   tier: SettingsTier;
 }> = [
-  { id: 'models', label: '模型接口', description: '模型、API Key 与能力声明', icon: 'bot', tier: 'core' },
+  // UI-815 设置页 IA v3：9 → 7（core 6 + advanced 1），收敛高频底座与低频诊断面；旧深链全兼容归一。
+  { id: 'appearance', label: '外观与桌面', description: '主题、通知与快捷键', icon: 'sun', tier: 'core' },
+  { id: 'models', label: '模型', description: '渠道、API Key 与推理默认', icon: 'bot', tier: 'core' },
   { id: 'speech', label: '语音', description: '本地模型 / 转写与朗读', icon: 'mic', tier: 'core' },
-  { id: 'appearance', label: '外观', description: '主题、字号与强调色', icon: 'sun', tier: 'core' },
-  { id: 'desktop', label: '通知与桌面', description: '提醒、托盘与免打扰', icon: 'bell', tier: 'core' },
-  { id: 'usage', label: '用量与资源', description: '成本、缓存与本机状态', icon: 'bar-chart', tier: 'core' },
-  { id: 'maintenance', label: '数据与维护', description: '数据、备份与反馈', icon: 'shield', tier: 'core' },
-  // UI-753（用户裁决「放到关于」）：版本检查与升级入口从维护区折叠条迁出，升为 core 独立分区
-  { id: 'about', label: '关于', description: '版本、更新与升级', icon: 'info', tier: 'core' },
-  { id: 'decisions', label: '治理与决策', description: 'Agent 规则、审批与审计', icon: 'zap', tier: 'advanced' },
-  // FEATURE-SLIMMING-S4 W2 — 设置分区合并：network 并入 compute；reasoning→models、keymap→desktop、experimental→maintenance（旧深链归一）
-  { id: 'compute', label: '网络与计算', description: '代理、证书、远程目标与计算环境', icon: 'database', tier: 'advanced' },
+  { id: 'decisions', label: 'Agent 与记忆', description: '规则、记忆与工具审批', icon: 'zap', tier: 'core' },
+  { id: 'maintenance', label: '数据与用量', description: '成本、存储与配置备份', icon: 'shield', tier: 'core' },
+  { id: 'about', label: '关于', description: '版本与本地主权信息', icon: 'info', tier: 'core' },
+  { id: 'compute', label: '开发者与诊断', description: '网络、本机环境、自进化与诊断', icon: 'database', tier: 'advanced' },
 ];
 
 /**
- * UI-704 — 深链归一（?section= 旧值映射，不失效）：
- *  · `general`（原「配置迁移」独立分区）→ `maintenance`（两功能已并入同一分区）；
- *  · `diagnostics`（原「运行时与诊断」独立分区）→ `maintenance`（诊断面板并入维护页折叠块）；
- *  · S4 合并：`experimental` → `maintenance`；`reasoning` → `models`；`keymap` → `desktop`；`network` → `compute`；
+ * UI-815 — 深链归一（?section= 全部历史值映射，不失效）：
+ *  · `desktop` / `keymap` → `appearance`；
+ *  · `reasoning` → `models`；
+ *  · `usage` / `general` → `maintenance`；
+ *  · `network` / `diagnostics` / `experimental` → `compute`；
  *  · 其余合法 id 原样返回；非法/未知 id → undefined（调用方落默认分区）。
- * 参数收 string（URL 原始值），校验在本函数内完成——调用方无需先行断言。
  */
 export function normalizeInitialSection(section?: string): SettingsSection | undefined {
   if (!section) return undefined;
-  if (section === 'general' || section === 'diagnostics' || section === 'experimental') return 'maintenance';
+  if (section === 'desktop' || section === 'keymap') return 'appearance';
   if (section === 'reasoning') return 'models';
-  if (section === 'keymap') return 'desktop';
-  if (section === 'network') return 'compute';
+  if (section === 'usage' || section === 'general') return 'maintenance';
+  if (section === 'network' || section === 'diagnostics' || section === 'experimental') return 'compute';
   return SETTINGS_SECTIONS.some((item) => item.id === section) ? (section as SettingsSection) : undefined;
 }
 

@@ -9,9 +9,10 @@
 // ============================================================
 
 import React, { useEffect, useState } from 'react';
+import { getBridge } from '@/lib/desktopBridge';
 
 export function HarnessEnvironment(): React.ReactElement | null {
-  const bridge = window.petriDesktop?.harnessCapabilities;
+  const bridge = getBridge('harnessCapabilities');
   const [capabilities, setCapabilities] = useState<Array<{
     capabilityId: string;
     kind: string;

@@ -191,13 +191,27 @@ export function CommandCenterJobsWall({
   // tool_jobs 无百分比概念，不虚构进度条）
   useEffect(() => {
     if (!active) return undefined;
-    void refresh();
+    let cancelled = false;
+    listAllJobs()
+      .then((data) => {
+        if (cancelled) return;
+        setQueuePositions(computeQueuePositions(data));
+        const scoped = projectId ? data.filter((job) => job.project_id === projectId) : data;
+        setJobs(orderJobsForWall(scoped).ordered.slice(0, MAX_TILES));
+        setLoadingError('');
+      })
+      .catch((e: unknown) => {
+        if (!cancelled) setLoadingError(e instanceof Error ? e.message : '作业状态获取失败');
+      });
     const timer = window.setInterval(() => {
       setNow(Date.now());
       void refresh();
     }, POLL_MS);
-    return () => window.clearInterval(timer);
-  }, [active, refresh]);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, [active, projectId, refresh]);
 
   // BLOCK-150 ② — 终态失效流消费（BLOCK-126 P1 事件源的前端接线）：SSE
   // invalidate(jobs) 即时 refresh，轮询降为兜底（与 useConversationJobs 同款姿势）。

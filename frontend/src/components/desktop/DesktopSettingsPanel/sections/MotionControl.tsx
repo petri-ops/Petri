@@ -11,6 +11,7 @@
 import { useTheme } from '@/themes/ThemeProvider';
 import type { MotionMode } from '@/themes/prefCache';
 import { SettingsField } from '../SettingsField';
+import styles from './Controls.module.css';
 
 const OPTIONS: ReadonlyArray<{ value: MotionMode; label: string }> = [
   { value: 'system', label: '跟随系统' },
@@ -25,21 +26,14 @@ export function MotionControl(): React.ReactElement {
       icon="zap"
       label="动效"
       htmlFor="motion-mode-select"
+      trailing
       hint="跟随系统「减弱动态」，或固定完整 / 精简"
     >
       <select
         id="motion-mode-select"
         value={motion}
         onChange={(event) => setMotion(event.target.value as MotionMode)}
-        style={{
-          height: 32,
-          minWidth: 180,
-          padding: '0 8px',
-          border: '1px solid var(--petri-border)',
-          borderRadius: 6,
-          background: 'var(--petri-bg-surface)',
-          color: 'var(--petri-text)',
-        }}
+        className={styles.textControl}
       >
         {OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>{option.label}</option>

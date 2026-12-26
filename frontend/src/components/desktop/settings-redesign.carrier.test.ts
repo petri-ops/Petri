@@ -27,13 +27,13 @@ const moduleCssPath = resolve(root, 'frontend/src/components/desktop/settings-re
 const appTsx = readFileSync(resolve(root, 'frontend/src/App.tsx'), 'utf8');
 
 describe('UI-752 settings-redesign 纯 CSS 承载契约', () => {
-  it('纯 CSS 文件在场且保留 W2 关键规则（nav 264 / 脚注 / 折叠组 / 拖宽把手）', () => {
+  it('纯 CSS 文件在场且保留关键规则（nav 264 / 折叠组 / 拖宽把手；UI-815 去重复脚注）', () => {
     expect(existsSync(plainCssPath), 'settings-redesign.css 应存在（纯 CSS）').toBe(true);
     const css = readFileSync(plainCssPath, 'utf8');
     expect(css).toMatch(/\[role='dialog'\]\[aria-label='设置'\] \.petri-settings-nav \{/);
     expect(css).toContain('width: 264px');
     expect(css).toContain('__group-toggle');
-    expect(css).toContain('__footnote');
+    expect(css).not.toContain('__footnote');
     expect(css).toContain('settings-resize-handle');
   });
 
@@ -48,10 +48,10 @@ describe('UI-752 settings-redesign 纯 CSS 承载契约', () => {
     expect(existsSync(moduleCssPath), 'module 文件应删除（防再走可摇树通道）').toBe(false);
   });
 
-  it('关键规则计数守恒：纯 CSS 顶层规则数 = 原 module 82 条（一条不丢）', () => {
+  it('关键规则计数守恒：UI-816 视觉精修后纯 CSS 顶层规则数 = 100 条（一条不丢）', () => {
     const css = readFileSync(plainCssPath, 'utf8');
     const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
     const count = (stripped.match(/[^{}]+\{[^{}]*\}/g) || []).length;
-    expect(count, '原 module 82 条规则须全部迁入纯 CSS').toBe(82);
+    expect(count, 'UI-816 纯 CSS 规则计数').toBe(100);
   });
 });

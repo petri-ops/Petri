@@ -33,24 +33,18 @@ export function useHarnessWorkflowStatus(
   });
 
   useEffect(() => {
-    if (!jobId || !enabled) {
-      setState({ workflow: null, loading: false, error: '' });
-      return;
-    }
+    if (!jobId || !enabled) return undefined;
 
     let cancelled = false;
     let timer: number | null = null;
-    const load = async (initial: boolean) => {
-      if (initial) {
-        setState((current) => ({ ...current, loading: true, error: '' }));
-      }
+    const load = async () => {
       try {
         const response = await fetchHarnessWorkflowStatus(jobId);
         if (cancelled) return;
         const workflow = response.workflow || null;
         setState({ workflow, loading: false, error: '' });
         const delay = workflowPollDelay(workflow);
-        if (delay != null) timer = window.setTimeout(() => void load(false), delay);
+        if (delay != null) timer = window.setTimeout(() => void load(), delay);
       } catch (error) {
         if (cancelled) return;
         setState({
@@ -58,16 +52,19 @@ export function useHarnessWorkflowStatus(
           loading: false,
           error: error instanceof Error ? error.message : 'Workflow 状态读取失败',
         });
-        timer = window.setTimeout(() => void load(false), 4000);
+        timer = window.setTimeout(() => void load(), 4000);
       }
     };
 
-    void load(true);
+    void load();
     return () => {
       cancelled = true;
       if (timer != null) window.clearTimeout(timer);
     };
   }, [enabled, jobId, refreshKey]);
 
+  if (!jobId || !enabled) {
+    return { workflow: null, loading: false, error: '' };
+  }
   return state;
 }

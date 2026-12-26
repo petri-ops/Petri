@@ -1,0 +1,34 @@
+{
+  "name": "ui-817-shell-phase3-live",
+  "platform": "darwin",
+  "startedAt": "2026-12-26T14:24:20.143Z",
+  "finishedAt": "2026-12-26T14:24:28.868Z",
+  "assertions": [
+    {
+      "name": "welcome_shell_purification_and_alignment",
+      "pass": true,
+      "detail": "{\"rowDeltaY\":2,\"noOverlap\":true,\"fedCount\":0,\"hasQuickGroup\":true,\"hasRetiredHeading\":false,\"hasShortcut\":true,\"treeItems\":4,\"overflow\":0}"
+    },
+    {
+      "name": "workspace_shell_clean",
+      "pass": true,
+      "detail": "{\"path\":\"/project/p_my2q0cdd_ne9g\",\"fedCount\":0,\"overflow\":0}"
+    },
+    {
+      "name": "developer_section_redundant_removed",
+      "pass": true,
+      "detail": "{\"hasRemote\":false,\"hasTelemetry\":false,\"hasDecision\":false,\"overflow\":0}"
+    },
+    {
+      "name": "about_section_update_checker_removed",
+      "pass": true,
+      "detail": "{\"hasVersion\":true,\"hasUpdateBtn\":false,\"overflow\":0}"
+    },
+    {
+      "name": "zero_page_errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "allPass": true
+}

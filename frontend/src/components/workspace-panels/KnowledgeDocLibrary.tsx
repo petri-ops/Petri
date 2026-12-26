@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/icons/Icon';
+import { getBridge } from '@/lib/desktopBridge';
 import {
   batchDeleteKnowledgeDocuments,
   clearKnowledgeSpaceById,
@@ -237,7 +238,7 @@ export function KnowledgeDocLibrary({
 
   const handleOpenDir = useCallback(() => {
     if (knowledgeDir) {
-      void window.petriDesktop?.files?.openPath(knowledgeDir);
+      void getBridge('files')?.openPath(knowledgeDir);
     }
   }, [knowledgeDir]);
 
@@ -416,7 +417,7 @@ export function KnowledgeDocLibrary({
                             <button
                               type="button"
                               className={styles.previewOpenRaw}
-                              onClick={() => void window.petriDesktop?.files?.openPath(preview.rawPath)}
+                              onClick={() => void getBridge('files')?.openPath(preview.rawPath)}
                               data-testid="knowledge-doc-open-raw"
                             >
                               打开原文件

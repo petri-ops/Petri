@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { getApiPrefix } from '@/lib/authClient';
+import { getBridge } from '@/lib/desktopBridge';
 import { dispatchPetriEvent, petriEvents } from '@/lib/events';
 import type { Project } from '@/lib/project-types';
 import type { ActiveWorkspaceFile, FileEntry } from './types';
@@ -181,7 +182,7 @@ export function useRightFileTreeOps({
   // ssh 项目：源在桌面机、工作区在远端 → renderer 64KB 分片读 + fs/upload 串行追加；
   // 目录经 webkitGetAsEntry 递归走树逐个 mkdir+upload。
   const pathForOf = useCallback((file: File): string | null => {
-    const pathFor = window.petriDesktop?.files?.pathForFile;
+    const pathFor = getBridge('files')?.pathForFile;
     if (typeof pathFor === 'function') {
       try { const p = pathFor(file); if (p) return p; } catch { /* fall through */ }
     }

@@ -20,10 +20,12 @@ function mockPrefs(prefs: Record<string, unknown>) {
 
 beforeEach(() => {
   globalThis.fetch = originalFetch;
+  sessionStorage.clear();
   delete (window as unknown as { petriDesktop?: unknown }).petriDesktop;
 });
 afterEach(() => {
   globalThis.fetch = originalFetch;
+  sessionStorage.clear();
   delete (window as unknown as { petriDesktop?: unknown }).petriDesktop;
   cleanup();
 });
@@ -83,5 +85,47 @@ describe('CrashNoticeBanner', () => {
     }, { ok: false, error: 'bad_signature' });
     render(<CrashNoticeBanner />);
     await waitFor(() => expect(screen.getByTestId('crash-notice').textContent).toContain('摘要不可用（bad_signature）'));
+  });
+
+  it('UI-817 — 点「知道了」后同会话重挂不重弹；文案不含「未上传」', async () => {
+    installBridge({
+      uncleanExit: true,
+      previousStartedAt: '2026-12-26T04:00:00.000Z',
+      dumps: [],
+    });
+    mockPrefs({ crashNotice: true });
+    const first = render(<CrashNoticeBanner />);
+    await waitFor(() => expect(screen.getByTestId('crash-notice')).not.toBeNull());
+    expect(screen.getByTestId('crash-notice').textContent).not.toContain('未上传');
+    expect(screen.getByTestId('crash-notice').textContent).toContain('诊断日志仅存本机');
+    fireEvent.click(screen.getByTestId('crash-notice-dismiss'));
+    expect(screen.queryByTestId('crash-notice')).toBeNull();
+    first.unmount();
+
+    render(<CrashNoticeBanner />);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.queryByTestId('crash-notice')).toBeNull();
+  });
+
+  it('UI-817 — 点「不再提示」写入 crashNotice:false 并立即关闭', async () => {
+    const fetchMock = vi.fn((_url: string, init?: RequestInit) => {
+      if (init?.method === 'PUT') return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+      return Promise.resolve(new Response(JSON.stringify({ prefs: { crashNotice: true } }), { status: 200 }));
+    });
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+    installBridge({
+      uncleanExit: true,
+      previousStartedAt: '2026-12-26T05:00:00.000Z',
+      dumps: [],
+    });
+    render(<CrashNoticeBanner />);
+    await waitFor(() => expect(screen.getByTestId('crash-notice-never')).not.toBeNull());
+    fireEvent.click(screen.getByTestId('crash-notice-never'));
+    expect(screen.queryByTestId('crash-notice')).toBeNull();
+    await waitFor(() => {
+      const putCall = fetchMock.mock.calls.find((call) => call[1]?.method === 'PUT');
+      expect(putCall).toBeTruthy();
+      expect(putCall?.[1]?.body).toBe(JSON.stringify({ crashNotice: false }));
+    });
   });
 });

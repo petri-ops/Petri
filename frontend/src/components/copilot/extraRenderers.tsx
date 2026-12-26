@@ -30,6 +30,7 @@ import { useEffect, useState } from 'react';
 import type { ResultNode, ResultNodeType, ResultCardVariant } from './types';
 import { ResultCardRenderer } from './ResultCardRenderer';
 import { registerDefaultRenderers } from './renderers';
+import { getAgentWorkbenchFlagsBridge } from '@/lib/desktopBridge';
 
 // BLOCK-346 T6 — 手工调试开关：代码内**无写入点**，只在控制台手动置 'true' 生效；
 // 审计矩阵的「读无写」判定对它是预期结果（非缺陷），故不做自动写入。
@@ -58,7 +59,7 @@ const ALLOWED_VARIANTS: ReadonlyArray<ResultCardVariant> = [
 export function resolveInitialFlag(): boolean {
   if (typeof window === 'undefined') return false;
 
-  const bridgeFlags = window.petriAgentFlags?.agentWorkbenchFlags;
+  const bridgeFlags = getAgentWorkbenchFlagsBridge();
   if (bridgeFlags && typeof bridgeFlags.getExtraRenderers === 'function') {
     return bridgeFlags.getExtraRenderers() === true;
   }
@@ -86,7 +87,7 @@ export function useExtraRenderersFlag(): boolean {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const refresh = () => setFlag(readExtraRenderersFlag());
-    const unsubscribe = window.petriAgentFlags?.agentWorkbenchFlags?.onChange?.(refresh);
+    const unsubscribe = getAgentWorkbenchFlagsBridge()?.onChange?.(refresh);
     window.addEventListener('focus', refresh);
     window.addEventListener('storage', refresh);
     return () => {

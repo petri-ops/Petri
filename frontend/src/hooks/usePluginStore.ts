@@ -115,7 +115,6 @@ export function usePluginStore(
     };
     subscribers.add(onChange);
     if (autoLoad && !loaded) {
-      setLoading(true);
       refreshAllCore().then((next) => {
         if (cancelled) return;
         setSnapshot(next);
@@ -124,8 +123,6 @@ export function usePluginStore(
         if (cancelled) return;
         setLoading(false);
       });
-    } else if (!autoLoad) {
-      setLoading(false);
     }
     return () => {
       cancelled = true;

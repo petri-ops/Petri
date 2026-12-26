@@ -36,54 +36,49 @@ export interface SettingsSearchEntry {
 
 export const SETTINGS_SEARCH_INDEX: readonly SettingsSearchEntry[] = Object.freeze([
   {
+    // UI-815 IA v3：外观与桌面合并 appearance + desktop + keymap 关键词。
+    id: 'appearance',
+    label: '外观与桌面',
+    description: '主题、通知与快捷键',
+    keywords: ['主题', '外观', '字号', '界面', '主题色', '动效', '水印', '缩放', 'theme', 'appearance', 'font', 'accent', 'motion', '通知', '托盘', '免打扰', '桌面', '关闭窗口', 'notification', 'tray', 'dock', 'dnd', '快捷键', '键位', '键盘', '冲突', 'keymap', 'shortcut', 'hotkey', '命令'],
+  },
+  {
     id: 'models',
-    label: '模型接口',
-    description: '模型、API Key 与能力声明',
+    label: '模型',
+    description: '渠道、API Key 与推理默认',
     keywords: ['模型', '接口', 'api', 'key', 'endpoint', 'provider', 'vision', '视觉', '向量', 'embedding', '默认模型', '推理', '档位', '思考', 'reasoning', 'effort', 'thinking', '预算', 'budget'],
-  },  {
+  },
+  {
     id: 'speech',
     label: '语音',
     description: '本地模型 / 转写与朗读',
     keywords: ['语音', '本地模型', 'ASR', 'TTS', 'SenseVoice', 'Whisper', '转写', '朗读', '麦克风', 'speech', 'voice'],
-  },  {
-    id: 'appearance',
-    label: '外观',
-    description: '主题、字号与强调色',
-    keywords: ['主题', '外观', '字号', '界面', '主题色', '动效', '缩放', 'theme', 'appearance', 'font', 'accent', 'motion'],
-  },  {
-    id: 'desktop',
-    label: '通知与桌面',
-    description: '提醒、托盘与免打扰',
-    keywords: ['通知', '托盘', '免打扰', '桌面', '关闭窗口', 'notification', 'tray', 'dock', 'dnd', '快捷键', '键位', '键盘', '冲突', 'keymap', 'shortcut', 'hotkey', '命令'],
-  },  {
-    id: 'usage',
-    label: '用量与资源',
-    description: '成本、缓存与本机状态',
-    keywords: ['用量', '成本', '费用', '缓存', '资源', 'token', 'cost', 'usage', '上限'],
-  },  {
-    // UI-704 — general（配置迁移）并入 maintenance：其搜索关键词随迁（搜索可达不回退）。
+  },
+  {
+    id: 'decisions',
+    label: 'Agent 与记忆',
+    description: '规则、记忆与工具审批',
+    keywords: ['规则', '记忆', 'memory', '审批', '权限', '治理', '审计', 'agent', 'policy', '编排', '路由'],
+  },
+  {
     id: 'maintenance',
-    label: '数据与维护',
-    description: '数据、备份与反馈',
-    keywords: ['隐私', '维护', '反馈', '更新', '备份', '导出', '导入', '迁移', '配置', '外部', 'codex', 'zcode', 'toml', 'json', 'config', 'feedback', 'update', '诊断', '日志', '运行时', '服务', '后端', '进程', 'backend', 'runtime', '数据', '实验', '开关', '特性', 'flag', 'feature', '工作台', 'agent'],
-  },   {
+    label: '数据与用量',
+    description: '成本、存储与配置备份',
+    keywords: ['用量', '成本', '费用', 'token', 'cost', 'usage', '上限', '缓存', '数据', '备份', '导出', '导入', '迁移', '配置', '外部', 'codex', 'zcode', 'toml', 'json', 'config', '回收站', '隐私'],
+  },
+  {
     id: 'about',
     label: '关于',
-    description: '版本、更新与升级',
-    keywords: ['关于', '版本', '更新', '升级', 'about', 'version', 'update', 'upgrade', '新版本', '发布'],
-  }, {
-    id: 'decisions',
-    label: '治理与决策',
-    description: 'Agent 规则、审批与审计',
-    keywords: ['决策', '阈值', '接点', '审批', '编排', '治理', '规则', '审计', '记忆', 'judge', 'decision', 'threshold', '路由', '校准'],
-  },  {
-    // FEATURE-SLIMMING-S4 W2 — 设置分区合并：network 并入 compute（关键词随迁）；
-    // reasoning/keymap/experimental 分别并入 models/desktop/maintenance。
+    description: '版本与本地主权信息',
+    keywords: ['关于', '版本', 'about', 'version', '主权', '发布'],
+  },
+  {
     id: 'compute',
-    label: '网络与计算',
-    description: '代理、证书、远程目标与计算环境',
-    keywords: ['计算', '远程', 'ssh', '联邦', '回收站', 'runtime', 'python', 'r', '工具包', 'harness', '数据管理', '联网', '网络', '代理', '证书', '检索', '抓取', '白名单', 'proxy', 'ca', 'web', 'search', 'http'],
-  },]);
+    label: '开发者与诊断',
+    description: '网络、本机环境、自进化与诊断',
+    keywords: ['开发者', '诊断', '日志', '运行时', '服务', '后端', '进程', 'backend', 'runtime', '实验', '开关', '特性', 'flag', 'feature', '工作台', '计算', 'ssh', '联邦', '代理', '证书', '联网', '网络', '检索', '抓取', '白名单', 'proxy', 'ca', 'web', 'search', 'http', '自进化', '资源', '环境包', 'harness', 'python', 'r', '工具包'],
+  },
+]);
 
 function normalize(value: string): string {
   return value.trim().toLowerCase();

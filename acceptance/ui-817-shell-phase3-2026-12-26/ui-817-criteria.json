@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-26T14:24:28.867Z",
+  "platform": "darwin",
+  "item": "UI-817",
+  "status": "pass",
+  "criteria": [
+    {
+      "name": "welcome_shell_purification_and_alignment",
+      "status": "pass",
+      "detail": "{\"rowDeltaY\":2,\"noOverlap\":true,\"fedCount\":0,\"hasQuickGroup\":true,\"hasRetiredHeading\":false,\"hasShortcut\":true,\"treeItems\":4,\"overflow\":0}"
+    },
+    {
+      "name": "workspace_shell_clean",
+      "status": "pass",
+      "detail": "{\"path\":\"/project/p_my2q0cdd_ne9g\",\"fedCount\":0,\"overflow\":0}"
+    },
+    {
+      "name": "developer_section_redundant_removed",
+      "status": "pass",
+      "detail": "{\"hasRemote\":false,\"hasTelemetry\":false,\"hasDecision\":false,\"overflow\":0}"
+    },
+    {
+      "name": "about_section_update_checker_removed",
+      "status": "pass",
+      "detail": "{\"hasVersion\":true,\"hasUpdateBtn\":false,\"overflow\":0}"
+    },
+    {
+      "name": "zero_page_errors",
+      "status": "pass",
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "ui-817-welcome-dark.png",
+      "path": "acceptance/ui-817-shell-phase3-2026-12-26/ui-817-welcome-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-817-welcome-light.png",
+      "path": "acceptance/ui-817-shell-phase3-2026-12-26/ui-817-welcome-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-817-workspace-dark.png",
+      "path": "acceptance/ui-817-shell-phase3-2026-12-26/ui-817-workspace-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-817-workspace-light.png",
+      "path": "acceptance/ui-817-shell-phase3-2026-12-26/ui-817-workspace-light.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-817-settings-dev-dark.png",
+      "path": "acceptance/ui-817-shell-phase3-2026-12-26/ui-817-settings-dev-dark.webp",
+      "status": "pass"
+    },
+    {
+      "name": "ui-817-settings-about-dark.png",
+      "path": "acceptance/ui-817-shell-phase3-2026-12-26/ui-817-settings-about-dark.webp",
+      "status": "pass"
+    }
+  ]
+}

@@ -23,8 +23,14 @@ export function TerminalWindowPage(): React.ReactElement {
   const params = useParams<{ sessionId?: string }>();
   const sessionId = params.sessionId || 'default';
   const { resolvedTheme } = useTheme();
-  const [sessionRunning, setSessionRunning] = useState<boolean | null>(null);
-  const [attachNote, setAttachNote] = useState('会话检查中…');
+  const [sessionRunning, setSessionRunning] = useState<boolean | null>(() => (
+    getBridge('terminal')?.listSessions ? null : false
+  ));
+  const [attachNote, setAttachNote] = useState(() => (
+    getBridge('terminal')?.listSessions
+      ? '会话检查中…'
+      : '桌面终端桥不可用（仅桌面版支持终端独立窗）。'
+  ));
   const [actionError, setActionError] = useState('');
   const hostRef = useRef<HTMLDivElement | null>(null);
   const termRef = useRef<XTerm | null>(null);
@@ -32,11 +38,7 @@ export function TerminalWindowPage(): React.ReactElement {
   // 会话状态探测：运行中 → 直接挂载；未运行 → 提供启动（升格即用）。
   useEffect(() => {
     const bridge = getBridge('terminal');
-    if (!bridge?.listSessions) {
-      setAttachNote('桌面终端桥不可用（仅桌面版支持终端独立窗）。');
-      setSessionRunning(false);
-      return;
-    }
+    if (!bridge?.listSessions) return undefined;
     let cancelled = false;
     bridge
       .listSessions()

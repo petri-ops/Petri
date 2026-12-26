@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-26T15:19:53.046Z",
+  "platform": "darwin",
+  "item": "UI-818",
+  "route": "/project/p_mwo92wsv_x90e",
+  "focusClip": {
+    "found": true,
+    "dpr": 1.600000023841858,
+    "exts": [
+      "md",
+      "js"
+    ],
+    "count": 2,
+    "x": 323.994140625,
+    "y": 111.09375,
+    "width": 864.00390625,
+    "height": 540
+  },
+  "audit": {
+    "total": 10,
+    "allMasked": true,
+    "allChips": true,
+    "maxOverflowRight": 0,
+    "distinctMasks": 3,
+    "distinctBgColors": 3,
+    "bgColorsByExt": {
+      "md": "rgb(21, 101, 192)",
+      "js": "rgb(180, 83, 9)",
+      "excalidraw": "color(srgb 0.570196 0.393098 0.629647)",
+      "html": "rgb(180, 83, 9)",
+      "mjs": "rgb(180, 83, 9)"
+    },
+    "extsPresent": [
+      "md",
+      "js",
+      "excalidraw",
+      "html",
+      "mjs"
+    ],
+    "mdVsCodeDistinct": true,
+    "mdVsCanvasDistinct": true,
+    "docOverflow": 0,
+    "samplePreview": [
+      {
+        "text": "AUDIT-LOG.md",
+        "ext": "md",
+        "borderRadius": "6px",
+        "hasMask": true
+      },
+      {
+        "text": "server/helpers/system-prompt.js",
+        "ext": "js",
+        "borderRadius": "6px",
+        "hasMask": true
+      },
+      {
+        "text": "docs/architecture/petri-architecture-overview-20",
+        "ext": "md",
+        "borderRadius": "6px",
+        "hasMask": true
+      },
+      {
+        "text": "server/ARCHITECTURE.md",
+        "ext": "md",
+        "borderRadius": "6px",
+        "hasMask": true
+      },
+      {
+        "text": "petri-architecture.excalidraw",
+        "ext": "excalidraw",
+        "borderRadius": "6px",
+        "hasMask": true
+      },
+      {
+        "text": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/.",
+        "ext": "excalidraw",
+        "borderRadius": "6px",
+        "hasMask": true
+      }
+    ]
+  },
+  "status": "pass",
+  "criteria": [
+    {
+      "name": "file_ref_links_present",
+      "status": "pass",
+      "detail": "{\"total\":10,\"exts\":[\"md\",\"js\",\"excalidraw\",\"html\",\"mjs\"]}"
+    },
+    {
+      "name": "file_ref_chips_and_masks_live",
+      "status": "pass",
+      "detail": "{\"allMasked\":true,\"allChips\":true,\"distinctMasks\":3,\"distinctBgColors\":3,\"bgColorsByExt\":{\"md\":\"rgb(21, 101, 192)\",\"js\":\"rgb(180, 83, 9)\",\"excalidraw\":\"color(srgb 0.570196 0.393098 0.629647)\",\"html\":\"rgb(180, 83, 9)\",\"mjs\":\"rgb(180, 83, 9)\"},\"mdVsCodeDistinct\":true,\"mdVsCanvasDistinct\":true,\"samples\":[{\"text\":\"AUDIT-LOG.md\",\"ext\":\"md\",\"borderRadius\":\"6px\",\"hasMask\":true},{\"text\":\"server/helpers/sy"
+    },
+    {
+      "name": "file_ref_zero_overflow",
+      "status": "pass",
+      "detail": "{\"maxOverflowRight\":0,\"docOverflow\":0}"
+    },
+    {
+      "name": "zero_page_errors",
+      "status": "pass",
+      "detail": "[]"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "chat-file-chips-light.png",
+      "path": "acceptance/ui-818-chat-craft-2026-12-26/chat-file-chips-light.png",
+      "status": "pass"
+    },
+    {
+      "name": "chat-file-chips-closeup-light.png",
+      "path": "acceptance/ui-818-chat-craft-2026-12-26/chat-file-chips-closeup-light.png",
+      "status": "pass"
+    },
+    {
+      "name": "chat-file-chips-dark.png",
+      "path": "acceptance/ui-818-chat-craft-2026-12-26/chat-file-chips-dark.png",
+      "status": "pass"
+    },
+    {
+      "name": "chat-file-chips-closeup-dark.png",
+      "path": "acceptance/ui-818-chat-craft-2026-12-26/chat-file-chips-closeup-dark.png",
+      "status": "pass"
+    }
+  ]
+}

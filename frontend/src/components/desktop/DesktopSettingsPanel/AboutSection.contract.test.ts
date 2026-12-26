@@ -22,18 +22,18 @@ describe('UI-753 设置页「关于」分区', () => {
   it('types：about 为 core 分区（版本、更新与升级）', () => {
     const types = read('types.ts');
     expect(types).toContain("| 'about'");
-    expect(types).toMatch(/id: 'about', label: '关于', description: '版本、更新与升级', icon: 'info', tier: 'core'/);
+    expect(types).toMatch(/id: 'about', label: '关于', description: '版本与本地主权信息', icon: 'info', tier: 'core'/);
   });
 
-  it('SettingsNav：系统组收录 about', () => {
+  it('SettingsNav：系统组收录 about（UI-815 IA v3：usage 并入 maintenance）', () => {
     const nav = read('SettingsNav.tsx');
-    expect(nav).toMatch(/\{ label: '系统', ids: \['usage', 'maintenance', 'about'\] \}/);
+    expect(nav).toMatch(/\{ label: '系统', ids: \['maintenance', 'about'\] \}/);
   });
 
-  it('AboutSection 在场：品牌字标 + 当前版本 + UpdateChecker（迁移入口）', () => {
+  it('AboutSection 在场：品牌字标 + 当前版本；UpdateChecker 已按 UI-817 裁决退役', () => {
     expect(existsSync(resolve(panelDir, 'sections/AboutSection.tsx')), 'AboutSection.tsx 应存在').toBe(true);
     const src = read('sections/AboutSection.tsx');
-    expect(src).toContain('UpdateChecker');
+    expect(src).not.toContain('UpdateChecker');
     expect(src).toContain('__PETRI_VERSION__');
     expect(src).toContain('APP_NAME');
   });

@@ -63,14 +63,4 @@ export function writeBrandStorage(key: string, value: string): void {
   }
 }
 
-/** 品牌命名空间删除（与 writeBrandStorage 成对）。 */
-export function removeBrandStorage(key: string): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.removeItem(`petri-${key}`);
-  } catch {
-    /* 同上 */
-  }
-}
-
 

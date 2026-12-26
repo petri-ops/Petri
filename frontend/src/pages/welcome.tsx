@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
+import { getBridge } from '@/lib/desktopBridge';
 import { useBackendStatus } from '@/components/backend/BackendStatusProvider';
 import { connectSshHost, createProject, listProjects, listSshRemoteDirs, listSshTargetCandidates, validateSshProject, type SshTargetCandidate } from '@/lib/project-store';
 import type { Project } from '@/lib/project-types';
@@ -48,13 +49,13 @@ const QUICK_CHIPS: Array<{ label: string; prompt: string }> = [
 ];
 
 function greeting(): string {
-  // W10-05 — 首屏问候语通用化（通用 agent 口径；分析/科研话术随领域包自带）
+  // W10-05 — 首屏问候语通用化（通用 agent 口径；UI-817 克制无感叹）
   const h = new Date().getHours();
-  if (h < 6) return '夜深了，有什么可以帮你';
-  if (h < 12) return '早上好呀，新的一天开始啦';
-  if (h < 14) return '中午好，需要做点什么？';
-  if (h < 18) return '下午好，继续推进项目';
-  return '晚上好，有什么想做的';
+  if (h < 6) return '夜深了，需要处理什么';
+  if (h < 12) return '早上好，今天推进什么';
+  if (h < 14) return '中午好，接下来做什么';
+  if (h < 18) return '下午好，继续推进手头的事';
+  return '晚上好，有什么想处理的';
 }
 
 function baseName(p: string): string {
@@ -159,7 +160,7 @@ export default function Welcome(): React.ReactElement {
 
   // 当前分支徽标（只读展示；切换属变更操作，留在审阅面）
   useEffect(() => {
-    if (!selectedId) { setBranchName(''); return; }
+    if (!selectedId) return undefined;
     let alive = true;
     branchApi.list(selectedId)
       .then((branches) => {
@@ -170,6 +171,7 @@ export default function Welcome(): React.ReactElement {
       .catch(() => { if (alive) setBranchName(''); });
     return () => { alive = false; };
   }, [selectedId]);
+  const visibleBranchName = selectedId ? branchName : '';
 
   const selectedProject = useMemo(
     () => projects.find((p) => p.id === selectedId) || null,
@@ -242,7 +244,7 @@ export default function Welcome(): React.ReactElement {
   // （files.openDirectoryDialog，可新建目录）；无桥环境（纯浏览器态）回落
   // 应用内 FolderPicker。取消选择则停留当前面板。
   async function openFolderDialogOrFallback() {
-    const dialog = window.petriDesktop?.files?.openDirectoryDialog;
+    const dialog = getBridge('files')?.openDirectoryDialog;
     if (typeof dialog === 'function') {
       setPanelSection('folder');
       try {
@@ -434,20 +436,8 @@ export default function Welcome(): React.ReactElement {
         <h1 className={styles.greeting}>{greeting()}</h1>
         {/* BLOCK-213 P3 — 首用引导：一句话说清"这里能做什么"+两个入口（选择项目 / ⌘K 命令面板） */}
         <p className={styles.welcomeSub} data-testid="empty-guide">
-          选择项目后直接提问即可开始分析；也可以按 {formatCombo('Mod+K')} 打开命令面板，搜索项目、技能与设置。
+          选择项目开始任务 · 按 {formatCombo('Mod+K')} 呼出命令面板
         </p>
-
-        {/* W10-04 — /projects 一级入口：三步引导清单只挂在 /projects（BLOCK-264），
-            而欢迎页此前没有任何通往它的入口，首跑用户走不到清单。 */}
-        <button
-          type="button"
-          className={styles.projectsEntry}
-          onClick={() => void navigate('/projects')}
-          data-testid="projects-entry"
-        >
-          打开项目管理
-          <Icon name="chevron-right" size={13} />
-        </button>
 
         <div className={styles.composerCard}>
           <div className={styles.composerTopRow}>
@@ -615,11 +605,20 @@ export default function Welcome(): React.ReactElement {
                 </>
               )}
             </div>
-            {branchName && (
+            {visibleBranchName && (
               <span className={styles.branchChip} title="当前分支（切换分支请到审阅面）">
-                <Icon name="git-branch" size={13} /> {branchName}
+                <Icon name="git-branch" size={13} /> {visibleBranchName}
               </span>
             )}
+            <button
+              type="button"
+              className={styles.projectsEntry}
+              onClick={() => void navigate('/projects')}
+              data-testid="projects-entry"
+            >
+              打开项目管理
+              <Icon name="chevron-right" size={13} />
+            </button>
           </div>
 
           {/* UI-341 加映 — 内嵌真正的聊天模块（composer-only 变体：欢迎页

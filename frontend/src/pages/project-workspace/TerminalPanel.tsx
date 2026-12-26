@@ -3,6 +3,7 @@
 // 零行为变化；主文件按既有惯例再导出保持 '@/pages/project-workspace' 导入路径兼容。
 // ============================================================
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import { getBridge } from '@/lib/desktopBridge';
 import type { Project } from '@/lib/project-types';
 import type { BackendStatus } from '@/lib/electron';
 import styles from '../project-workspace.module.css';
@@ -37,7 +38,7 @@ export function TerminalPanel({
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await window.petriDesktop?.terminal?.snapshot?.();
+      const result = await getBridge('terminal')?.snapshot?.();
       setSnapshot(result || null);
     } catch {
       setSnapshot(null);
@@ -47,9 +48,13 @@ export function TerminalPanel({
   }, []);
 
   useEffect(() => {
-    if (!active) return;
-    void refresh();
-  }, [active, refresh]);
+    if (!active) return undefined;
+    let cancelled = false;
+    Promise.resolve(getBridge('terminal')?.snapshot?.())
+      .then((result) => { if (!cancelled) setSnapshot(result || null); })
+      .catch(() => { if (!cancelled) setSnapshot(null); });
+    return () => { cancelled = true; };
+  }, [active]);
 
   const visibleProcesses = useMemo(() => snapshot?.processes || [], [snapshot]);
 
@@ -72,7 +77,7 @@ export function TerminalPanel({
           <button
             type="button"
             className={styles.terminalPanelActionBtn}
-            onClick={() => void window.petriDesktop?.terminal?.openLogDir?.()}
+            onClick={() => void getBridge('terminal')?.openLogDir?.()}
           >
             打开日志
           </button>
@@ -80,7 +85,7 @@ export function TerminalPanel({
             <button
               type="button"
               className={styles.terminalPanelActionBtn}
-              onClick={() => void window.petriDesktop?.terminal?.openShell?.(project.workspacePath)}
+              onClick={() => void getBridge('terminal')?.openShell?.(project.workspacePath)}
             >
               系统终端
             </button>

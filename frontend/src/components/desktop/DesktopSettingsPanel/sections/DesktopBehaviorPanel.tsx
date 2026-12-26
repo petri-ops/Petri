@@ -43,6 +43,7 @@ export function DesktopBehaviorPanelView({ prefs, syncError, onChange }: Desktop
       >
         <input
           type="checkbox"
+          className="petri-toggle"
           checked={prefs.notifyOnTurnEnd}
           aria-label="回合结束时发送系统通知"
           onChange={(event) => onChange({ notifyOnTurnEnd: event.target.checked })}
@@ -56,6 +57,7 @@ export function DesktopBehaviorPanelView({ prefs, syncError, onChange }: Desktop
       >
         <input
           type="checkbox"
+          className="petri-toggle"
           checked={prefs.closeToTray}
           aria-label="关闭窗口时最小化到托盘"
           onChange={(event) => onChange({ closeToTray: event.target.checked })}
@@ -65,6 +67,7 @@ export function DesktopBehaviorPanelView({ prefs, syncError, onChange }: Desktop
         icon="moon"
         label="免打扰时段"
         htmlFor="quiet-hours-input"
+        trailing
         hint="此时段不弹通知；跨午夜写成 22:00-08:00，留空关闭"
       >
         <input

@@ -15,6 +15,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
+import { getBridge } from '@/lib/desktopBridge';
 import { RecoveryNotice } from '@/components/ui/controls/Status';
 import { useBackendStatus } from '@/components/backend/BackendStatusProvider';
 import { FolderPicker } from '@/components/desktop/FolderPicker';
@@ -139,10 +140,7 @@ export default function Home(): React.ReactElement {
   // 阈值取 30s：dev 冷启动（Vite 全量编译 + Electron 框架准备 + native 模块加载）
   // 实测可达 10s+，12s 会把"后端正在启动"误判成"运行时缺失"而错弹首次配置页。
   useEffect(() => {
-    if (backendStatus.isReady) {
-      setWaitedTooLong(false);
-      return;
-    }
+    if (backendStatus.isReady) return undefined;
     const timer = setTimeout(() => setWaitedTooLong(true), 30000);
     return () => clearTimeout(timer);
   }, [backendStatus.isReady]);
@@ -153,7 +151,7 @@ export default function Home(): React.ReactElement {
     setCreateError('');
     try {
       // UI-251 — 创建失败不再静默：桥缺失/对话框失败/接口报错都要有可见反馈
-      const dialog = window.petriDesktop?.files?.openDirectoryDialog;
+      const dialog = getBridge('files')?.openDirectoryDialog;
       if (typeof dialog !== 'function') {
         setCreateError('当前运行环境不支持选择工作目录（请在 Petri 桌面应用中使用）。');
         return;
@@ -254,7 +252,7 @@ export default function Home(): React.ReactElement {
     if (relaunching) return;
     setRelaunching(true);
     try {
-      await window.petriDesktop?.app?.relaunch?.();
+      await getBridge('app')?.relaunch?.();
     } finally {
       // relaunch 成功时进程已退出，这里只兜底 relaunch 不可用的情况
       setRelaunching(false);

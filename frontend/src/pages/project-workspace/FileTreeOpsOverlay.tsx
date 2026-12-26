@@ -122,15 +122,15 @@ function DirPicker({
 }): React.ReactElement {
   const [pickedDir, setPickedDir] = useState(initialDir);
   const [dirs, setDirs] = useState<FsEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedDir, setLoadedDir] = useState<string | null>(null);
+  const loading = loadedDir !== pickedDir;
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     void fetchDir(pickedDir).then((entries) => {
       if (cancelled) return;
       setDirs(entries.filter((entry) => entry.type === 'dir'));
-      setLoading(false);
+      setLoadedDir(pickedDir);
     });
     return () => { cancelled = true; };
   }, [pickedDir, fetchDir]);

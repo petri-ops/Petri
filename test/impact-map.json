@@ -747,6 +747,7 @@
       ],
       "tests": [
         "test/block201-settings-baseline.test.mjs",
+        "test/crash-guard-no-repeat.test.mjs",
         "frontend/src/components/desktop/CrashNoticeBanner.test.tsx"
       ],
       "classifiesScripts": false
@@ -2373,7 +2374,8 @@
       ],
       "tests": [
         "test/agent-tool-registry.test.mjs",
-        "test/agent-tool-policy.test.mjs"
+        "test/agent-tool-policy.test.mjs",
+        "test/mcp-client-capabilities.test.mjs"
       ],
       "frontendRelated": true,
       "classifiesScripts": true,
@@ -3560,7 +3562,8 @@
         "frontend/src/pages/extensions/index.test.tsx",
         "frontend/src/pages/extensions/McpShelfPane.test.tsx",
         "test/agent-tool-registry.test.mjs",
-        "test/agent-tool-policy.test.mjs"
+        "test/agent-tool-policy.test.mjs",
+        "test/mcp-client-capabilities.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -3948,9 +3951,13 @@
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ConfigTransferPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ConfigTransferPanel.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/types.ts",
+        "acceptance/ui-815-settings-ia-v3-2026-12-26/**",
+        "acceptance/ui-816-settings-phase2-2026-12-26/**",
         "test/block201-*.test.mjs"
       ],
       "tests": [
+        "test/settings-phase2-ui816.test.mjs",
+        "test/settings-ia-v3.test.mjs",
         "test/block201-config-transfer.test.mjs",
         "test/block201-settings-baseline.test.mjs",
         "test/block199-config-compat.test.mjs",
@@ -6520,7 +6527,6 @@
       "tests": [
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsWave2.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.test.tsx",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx"
       ],
       "commands": [
@@ -7648,7 +7654,9 @@
         "acceptance/voice-local-stage1/**"
       ],
       "tests": [
-        "test/block519-local-asr.test.mjs"
+        "test/block519-local-asr.test.mjs",
+        "test/early-local-asr.test.mjs",
+        "test/local-asr-resident-worker.test.mjs"
       ]
     },
     {
@@ -10971,6 +10979,135 @@
       ],
       "tests": [
         "test/fault-distill-e2e.test.mjs"
+      ],
+      "commands": [
+        "docs-check"
+      ]
+    },
+    {
+      "id": "ui-817-shell-phase3",
+      "classifiesScripts": false,
+      "note": "UI-817 Phase 3：异常退出横幅防重弹与文案收敛、清理 5 项冗余设置模块、主壳层/顶栏/左栏/欢迎页纯粹化。",
+      "patterns": [
+        "src/main/crash-guard.js",
+        "frontend/src/App.tsx",
+        "frontend/src/components/desktop/CrashNoticeBanner.tsx",
+        "frontend/src/components/desktop/TitleBar.module.css",
+        "frontend/src/components/desktop/titlebar/ColumnizedTitleBar.module.css",
+        "frontend/src/components/workspace-panels/LeftPanel.tsx",
+        "frontend/src/components/workspace-panels/LeftPanelFooter.tsx",
+        "frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx",
+        "frontend/src/pages/welcome.tsx",
+        "frontend/src/pages/welcome.module.css",
+        "acceptance/ui-817-shell-phase3-2026-12-26/**",
+        "test/shell-phase3-ui817.test.mjs"
+      ],
+      "tests": [
+        "test/crash-guard-no-repeat.test.mjs",
+        "test/shell-phase3-ui817.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ]
+    },
+    {
+      "id": "ui-818-chat-craft",
+      "classifiesScripts": false,
+      "note": "UI-818 Phase 3.5：宿主侧 ChatCraft.module.css 实现文件引用芯片与按类型 SVG mask 图标，并精修中栏对话排版/代码块/表格/输入框聚焦态。",
+      "patterns": [
+        "frontend/src/components/copilot/ChatCraft.module.css",
+        "frontend/src/components/copilot/copilotMarkdown.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/WebAccessPanel.tsx",
+        "acceptance/ui-818-chat-craft-2026-12-26/**",
+        "test/chat-craft-phase35-ui818.test.mjs"
+      ],
+      "tests": [
+        "test/chat-craft-phase35-ui818.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ]
+    },
+    {
+      "id": "phase4-voice-and-domain-tools-coverage",
+      "classifiesScripts": false,
+      "note": "Phase 4：补齐既有语音实时链路与领域工具按需展开测试在 impact-map 中的覆盖登记。",
+      "patterns": [
+        "server/helpers/media/local-tts.js",
+        "server/helpers/media/local-tts-config.js",
+        "server/helpers/media/local-tts-model.js",
+        "server/helpers/media/local-tts-worker.js",
+        "server/helpers/media/tts-provider.js",
+        "server/helpers/agent/voice-reply-directive.js",
+        "server/agent-tools/domain-tool-loader.js",
+        "test/deepseek-tts-stream.test.mjs",
+        "test/deferred-domain-tools.test.mjs",
+        "test/local-tts-kokoro.test.mjs",
+        "test/local-tts.test.mjs",
+        "test/voice-conversation-isolation.test.mjs",
+        "test/voice-reply-directive.test.mjs"
+      ],
+      "tests": [
+        "test/deepseek-tts-stream.test.mjs",
+        "test/deferred-domain-tools.test.mjs",
+        "test/local-tts-kokoro.test.mjs",
+        "test/local-tts.test.mjs",
+        "test/voice-conversation-isolation.test.mjs",
+        "test/voice-reply-directive.test.mjs"
+      ]
+    },
+    {
+      "id": "phase4-chassis-hardening",
+      "classifiesScripts": false,
+      "note": "Phase 4 工程底盘加固：desktopBridge 收编（45→2）、ESLint 抑制清偿（64→41）、CI test:changed 接入与契约守卫。",
+      "patterns": [
+        "frontend/src/lib/desktopBridge.ts",
+        "test/desktop-bridge-baseline.json",
+        "eslint-suppressions.json",
+        "test/lint-warnings-baseline.json",
+        ".github/workflows/ci.yml",
+        "test/chassis-phase4-hardening.test.mjs",
+        "frontend/src/components/backend/BackendStatusProvider.tsx",
+        "frontend/src/components/copilot/extraRenderers.tsx",
+        "frontend/src/components/copilot/gen-ui/compose/ComposeCard.tsx",
+        "frontend/src/components/desktop/AppRailContext.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DataManagement.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/ExportDiagnostic.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/HarnessEnvironment.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/LessonEvidencePanel.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/MobileSync.tsx",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/TrashManagement.tsx",
+        "frontend/src/components/desktop/FolderPicker.tsx",
+        "frontend/src/components/desktop/TestInstanceBadge.tsx",
+        "frontend/src/components/desktop/titlebar/shared.tsx",
+        "frontend/src/components/desktop/PluginStorePanel/useDomainPacks.ts",
+        "frontend/src/components/editor/integration/WorkspaceFilePreviewBridge.tsx",
+        "frontend/src/components/settings/ExperimentalFeaturesSection.tsx",
+        "frontend/src/components/work-surface/PackSurfaceFrame.tsx",
+        "frontend/src/components/workspace-panels/KnowledgeDocLibrary.tsx",
+        "frontend/src/hooks/useAiSettings.ts",
+        "frontend/src/hooks/useAutoUpdate.ts",
+        "frontend/src/hooks/useHarnessWorkflowStatus.ts",
+        "frontend/src/hooks/usePluginStore.ts",
+        "frontend/src/hooks/useRuntimeResourceSnapshot.ts",
+        "frontend/src/hooks/useStartupTimeline.ts",
+        "frontend/src/lib/tool-catalog.ts",
+        "frontend/src/pages/home.tsx",
+        "frontend/src/pages/home/useHomeCreateFlows.ts",
+        "frontend/src/pages/project-workspace/FileTreeItem.tsx",
+        "frontend/src/pages/project-workspace/FileTreeOpsOverlay.tsx",
+        "frontend/src/pages/project-workspace/TerminalPanel.tsx",
+        "frontend/src/pages/project-workspace/useRightFileTreeOps.ts",
+        "frontend/src/pages/window/CommandCenterJobsWall.tsx",
+        "frontend/src/pages/window/TerminalWindowPage.tsx",
+        "server/agent-runner.js",
+        "server/loop-orchestrator.js"
+      ],
+      "tests": [
+        "test/chassis-phase4-hardening.test.mjs"
       ],
       "commands": [
         "docs-check"

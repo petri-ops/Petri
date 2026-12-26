@@ -12,15 +12,12 @@ import type { ComposeSpec } from './spec';
 import { ComposeTree } from './catalog';
 import type { StateData } from './catalog';
 import { registerDefaultRenderers } from '../../renderers';
+import { getDesktopRoot } from '@/lib/desktopBridge';
 
 export interface ComposeCardProps {
   spec: ComposeSpec | null;
   conversationId: string | null;
   projectId?: string | null;
-}
-
-function readBridge(): Window['petri'] | null {
-  return (typeof window !== 'undefined' && window.petri) || null;
 }
 
 export function ComposeCard({ spec, conversationId, projectId = null }: ComposeCardProps): React.ReactElement {
@@ -39,7 +36,7 @@ export function ComposeCard({ spec, conversationId, projectId = null }: ComposeC
   React.useEffect(() => {
     if (!targetJobId || !conversationId) return; // 类型收窄 + 数据源守卫
     let cancelled = false;
-    const bridge = readBridge();
+    const bridge = getDesktopRoot();
     const load = async () => {
       try {
         const result = await bridge?.genUi.getData({ sessionId: conversationId, jobId: targetJobId });

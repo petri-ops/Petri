@@ -8,6 +8,7 @@
  * which is correct for update UX).
  */
 import { useCallback, useEffect, useState } from 'react';
+import { getBridge } from '@/lib/desktopBridge';
 
 export interface AutoUpdateState {
   /** True after mount check finds a newer version. */
@@ -46,7 +47,7 @@ export interface AutoUpdateActions {
 type UpdaterBridge = NonNullable<Window['petriDesktop']>['updater'];
 
 function getUpdater(): UpdaterBridge | undefined {
-  return window.petriDesktop?.updater;
+  return getBridge('updater') ?? undefined;
 }
 
 export function useAutoUpdate(): AutoUpdateState & AutoUpdateActions {

@@ -332,7 +332,7 @@ describe('UI-335 新建任务在工作台分组内', () => {
     expect(ctx.handleNavigateToHome).toHaveBeenCalledTimes(1);
     // 归组断言：工作台标签下仅保留「新建任务」（S4 入口收敛：扩展/知识空间/项目总览走命令面板）
     const group = btn.closest('[class*="leftQuickActions"]');
-    expect(group?.textContent).toContain('工作台');
+    expect(group?.getAttribute('aria-label')).toBe('工作台');
     expect(group?.textContent).toContain('新建任务');
     expect(group?.textContent).not.toContain('扩展');
     expect(group?.textContent).not.toContain('知识空间');

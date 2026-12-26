@@ -103,7 +103,19 @@ export function useDomainPacks(options: UseDomainPacksOptions): {
     }
   }, []);
 
-  useEffect(() => { void refreshPacks(); }, [refreshPacks]);
+  useEffect(() => {
+    const bridge = getBridge('packs');
+    if (!bridge) return undefined;
+    let cancelled = false;
+    Promise.all([bridge.listInstalled(), bridge.listAvailable()])
+      .then(([inst, avail]) => {
+        if (cancelled) return;
+        setInstalledPacks(unpackPacks<InstalledPack>(inst));
+        setAvailablePacks(unpackPacks<AvailablePack>(avail));
+      })
+      .catch(() => { /* 桥缺失（web shim）时整区不渲染，由 availablePacks 空态兜底 */ });
+    return () => { cancelled = true; };
+  }, []);
 
   // BLOCK-163 W3 P7（DIST-5）— 领域包更新体验：已装版本 < 包根当前版本 → 更新徽标；
   // 更新 = 重走 installPath 覆盖装（同一安装链，运行时缺项照常补装提示）。

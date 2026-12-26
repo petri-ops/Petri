@@ -21,6 +21,7 @@
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { getBridge } from '@/lib/desktopBridge';
 import { useStartupTimeline, markDataReady } from '@/hooks/useStartupTimeline';
 import type { ConversationSummary } from '@/components/copilot/copilotConversationsClient';
 import {
@@ -373,7 +374,7 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
 
   const createProjectFromPath = useCallback(async (selected: string) => {
     setCreateError('');
-    const validate = window.petriDesktop?.files?.validateDirectory;
+    const validate = getBridge('files')?.validateDirectory;
     if (typeof validate !== 'function') {
       setCreateError('当前环境不支持路径校验');
       return;
@@ -406,7 +407,7 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
 
   const openCreatePanel = useCallback(async () => {
     setCreateError('');
-    const dialog = window.petriDesktop?.files?.openDirectoryDialog;
+    const dialog = getBridge('files')?.openDirectoryDialog;
     if (typeof dialog !== 'function') {
       setCreateError('当前环境不支持原生文件夹选择（请在 Petri 桌面应用中使用）');
       return;
@@ -467,8 +468,7 @@ export function AppRailProvider({ children }: { children: React.ReactNode }): Re
   const sshListDirs = useCallback(async (alias: string, path: string) => listSshRemoteDirs(alias, path), []);
 
   const sshRegisterHost = useCallback(async (p: { ip: string; port: string; username: string; password: string }) => {
-    const desktop = (window as unknown as { petriDesktop?: { ssh?: { registerHost: (p: { ip: string; port: number; username: string; password: string }) => Promise<{ ok: boolean; alias?: string; error?: string }> } } });
-    const bridge = desktop.petriDesktop?.ssh ?? (window as unknown as { petri?: { ssh?: { registerHost: (p: { ip: string; port: number; username: string; password: string }) => Promise<{ ok: boolean; alias?: string; error?: string }> } } }).petri?.ssh;
+    const bridge = getBridge('ssh');
     if (!bridge?.registerHost) {
       return { ok: false, error: '当前运行环境不支持密码引导连接（请升级 Petri 桌面端）' };
     }

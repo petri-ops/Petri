@@ -206,16 +206,8 @@
 .leftQuickActions {
   display: grid;
   gap: 2px;
-  padding: 0 0 10px;
+  padding: var(--petri-space-1) 0 10px;
   flex-shrink: 0;
-}
-
-.leftQuickSectionLabel {
-  padding: 2px var(--petri-space-3) var(--petri-space-2);
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  color: var(--petri-text-muted);
-  text-transform: uppercase;
 }
 
 .leftQuickAction {
@@ -225,8 +217,7 @@
   width: 100%;
   height: 30px;
   border: none;
-  /* form grammar: 整行工具座用图标档 squircle（比小方块更柔，仍克制）。 */
-  border-radius: var(--petri-radius-icon);
+  border-radius: var(--petri-radius-md);
   padding: 0 10px;
   background: transparent;
   color: var(--petri-text-secondary);
@@ -234,7 +225,7 @@
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--petri-duration-fast) ease-in-out, color var(--petri-duration-fast) ease-in-out, box-shadow var(--petri-duration-fast) ease-in-out;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), border-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .leftQuickAction:hover {
@@ -243,14 +234,14 @@
 }
 
 .leftQuickAction:focus-visible {
-  outline: 2px solid var(--petri-border-color, var(--petri-text-secondary));
-  outline-offset: 2px;
-  box-shadow: 0 0 0 3px var(--petri-accent-bg, transparent);
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 1px;
 }
 
 .leftQuickActionActive {
-  background: var(--petri-accent-bg);
+  background: var(--petri-bg-surface);
   color: var(--petri-text);
+  box-shadow: var(--petri-shadow-sm);
 }
 
 .leftQuickAction span {
@@ -260,6 +251,32 @@
   white-space: nowrap;
 }
 
+.leftNewTask {
+  height: 34px;
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-surface) 82%, transparent);
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.leftNewTask:hover {
+  border-color: var(--petri-border-card);
+  background: var(--petri-bg-surface);
+}
+
+.leftActionShortcut {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-family: var(--petri-font-mono);
+  font-size: 0.8em;
+  color: var(--petri-text-muted);
+  opacity: 0.65;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
 /* UI-335 — 左栏顶部「新建任务」悬浮行已移除：入口归组至工作台快捷区首位
    （leftQuickAction 同款样式），孤儿 CSS 随组件移除。 */
 
@@ -267,16 +284,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px var(--petri-space-3) var(--petri-space-3);
+  padding: 6px var(--petri-space-2) var(--petri-space-2);
   flex-shrink: 0;
 }
 
 .leftPanelTitle {
   font-size: var(--petri-font-size-body);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--petri-text-muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--petri-text-tertiary);
 }
 
 /* UI-308 — header 右侧按钮组（新建项目；返回工作台入口已移除） */
@@ -370,7 +386,8 @@
 
 .leftPanelFooter {
   flex-shrink: 0;
-  padding: var(--petri-space-3) 0 0;
+  padding: var(--petri-space-2) 0 0;
+  border-top: 1px solid var(--petri-divider);
 }
 
 .projectTreeNode {
@@ -381,22 +398,25 @@
 .projectTreeRow {
   display: flex;
   align-items: center;
-  gap: var(--petri-space-1);
-  padding: var(--petri-space-2) var(--petri-space-3);
+  gap: 6px;
+  margin: 1px 0;
+  padding: 6px 8px;
+  border-radius: var(--petri-radius-md);
   cursor: pointer;
-  transition: background var(--petri-duration-fast) ease;
+  transition: background var(--petri-duration-fast) var(--petri-ease-standard);
   color: var(--petri-text-secondary);
   user-select: none;
 }
 
 .projectTreeRow:hover {
   background: var(--petri-hover);
+  color: var(--petri-text);
 }
 
 .projectTreeRowActive {
-  background: var(--petri-accent-bg);
+  background: color-mix(in srgb, var(--petri-hover) 88%, transparent);
   color: var(--petri-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .projectTreeName {
@@ -466,21 +486,25 @@
   display: flex;
   align-items: center;
   gap: var(--petri-space-2);
-  padding: 5px var(--petri-space-3) 5px 26px;
+  margin: 1px 0;
+  padding: 6px 8px 6px 24px;
+  border-radius: var(--petri-radius-md);
   cursor: pointer;
   color: var(--petri-text-secondary);
-  transition: background var(--petri-duration-fast) ease;
+  transition: background var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
   user-select: none;
 }
 
 .convItem:hover {
   background: var(--petri-hover);
+  color: var(--petri-text);
 }
 
 .convItemActive {
-  background: var(--petri-accent-bg);
+  background: var(--petri-bg-surface);
   color: var(--petri-text);
   font-weight: 500;
+  box-shadow: var(--petri-shadow-sm);
 }
 
 .convRunningDot {

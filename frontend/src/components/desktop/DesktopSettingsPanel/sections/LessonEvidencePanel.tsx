@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { getBridge } from '@/lib/desktopBridge';
 import styles from './LessonEvidencePanel.module.css';
 
 type Lesson = {
@@ -48,7 +49,7 @@ export function LessonEvidencePanel(): React.ReactElement | null {
   const inFlightRef = useRef(false);
 
   const loadEvidence = useCallback((): Promise<void> | undefined => {
-    const read = window.petriDesktop?.data?.lessonEvidence;
+    const read = getBridge('data')?.lessonEvidence;
     if (!read || inFlightRef.current) return undefined;
     inFlightRef.current = true;
     return read().then(
@@ -74,7 +75,7 @@ export function LessonEvidencePanel(): React.ReactElement | null {
     };
   }, [loadEvidence]);
 
-  if (!window.petriDesktop?.data?.lessonEvidence) return null;
+  if (!getBridge('data')?.lessonEvidence) return null;
 
   const trend = data?.incidentTrend ?? [];
   const peak = Math.max(1, ...trend.map((p) => p.count));
