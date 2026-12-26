@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { fetchWithTimeout } from '@/lib/fetchWithTimeout'; // W9-04
 import styles from './SettingsQuickwins.module.css';
+import { LocalTtsPreferenceBlock } from './LocalTtsPreferenceBlock';
 
 /**
  * ChannelPreferencePanel — item 40「语音」独立分区（v2 视觉稿，主人「过，开工」）。
@@ -331,6 +332,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
           <p className="petri-field__hint">
             开启后 agent 可用 transcribe_audio（工作区音频转写）与 speak_text（文本朗读，产物落 .petri/audio/）。
           </p>
+          <LocalTtsPreferenceBlock />
           {notice && <p className="petri-field__hint" role="alert">{notice}</p>}
       </div>
     </div>

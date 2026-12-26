@@ -1,0 +1,55 @@
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LocalTtsPreferenceBlock } from './LocalTtsPreferenceBlock';
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe('LocalTtsPreferenceBlock（UI-803 本地自然人声与语速设置）', () => {
+  it('加载 Kokoro 模型状态、切换引擎/音色与调整语速均实时 PUT local-tts-config', async () => {
+    const fetchMock = vi.fn().mockImplementation((url: string, init?: RequestInit) => {
+      if (url.includes('/speech/local-tts-config') && init?.method === 'PUT') {
+        const body = JSON.parse(typeof init.body === 'string' ? init.body : '{}') as Record<string, unknown>;
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            status: 'ok',
+            config: { engine: 'kokoro', modelId: 'kokoro-int8-multi-lang-v1_1', speakerId: 3, speed: 1.05, systemVoice: 'Tingting', ...body },
+          }),
+        });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({
+          status: 'ok',
+          config: { engine: 'system', modelId: 'kokoro-int8-multi-lang-v1_1', speakerId: 3, speed: 1.05, systemVoice: 'Tingting' },
+          models: [{ id: 'kokoro-int8-multi-lang-v1_1', label: 'Kokoro v1.1', installed: true }],
+          systemVoices: [{ id: 'Tingting', label: 'Tingting（中文普通话）' }],
+          kokoroSpeakers: [{ id: 3, label: '中文女声 · zf_001（默认）' }, { id: 58, label: '中文男声 · zm_009' }],
+        }),
+      });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<LocalTtsPreferenceBlock />);
+    await waitFor(() => {
+      expect(screen.getByTestId('local-tts-use-kokoro')).toBeTruthy();
+    });
+
+    fireEvent.click(screen.getByTestId('local-tts-use-kokoro'));
+    await waitFor(() => {
+      expect(screen.getByTestId('local-tts-speaker')).toBeTruthy();
+    });
+
+    fireEvent.change(screen.getByTestId('local-tts-speed'), { target: { value: '1.25' } });
+    await waitFor(() => {
+      const putCalls = fetchMock.mock.calls.filter(([, init]) => (init as RequestInit | undefined)?.method === 'PUT');
+      expect(putCalls.length).toBeGreaterThanOrEqual(2);
+      const lastBody = (putCalls.at(-1)?.[1] as RequestInit | undefined)?.body;
+      expect(typeof lastBody === 'string' ? lastBody : '').toContain('1.25');
+    });
+  });
+});

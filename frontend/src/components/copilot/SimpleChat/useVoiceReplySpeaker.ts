@@ -63,7 +63,7 @@ export function useVoiceReplySpeaker({
   text,
   streaming,
   assistantError = false,
-  voice = 'Tingting',
+  voice,
 }: UseVoiceReplySpeakerOptions): { speaking: boolean } {
   const [speaking, setSpeaking] = useState(false);
   const mountedRef = useRef(true);
@@ -108,7 +108,7 @@ export function useVoiceReplySpeaker({
     setSpeakingSafe.current(false);
   });
 
-  const pumpNext = useRef(async (targetVoice: string, currentRunKey: string): Promise<void> => {
+  const pumpNext = useRef(async (targetVoice: string | undefined, currentRunKey: string): Promise<void> => {
     if (playingRef.current) return;
     if (queueRef.current.length === 0) return;
 
@@ -135,7 +135,7 @@ export function useVoiceReplySpeaker({
             'Content-Type': 'application/json',
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
-          body: JSON.stringify({ text: sentence, voice: targetVoice }),
+          body: JSON.stringify(targetVoice ? { text: sentence, voice: targetVoice } : { text: sentence }),
           signal: ctrl.signal,
         });
         if (abortedRef.current || ctrl.signal.aborted) break;

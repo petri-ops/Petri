@@ -216,19 +216,72 @@ module.exports = function mountRuntimeConfig(app) {
     }
   });
 
-  // 实时语音第 2A 步 — 零下载本机离线朗读（macOS /usr/bin/say → 16kHz PCM WAV）。
+  // 实时语音第 2A / 2B 步 — 本地离线朗读（Kokoro 常驻 worker 或 macOS /usr/bin/say）。
   // 返回 raw audio/wav 供前端 HTMLAudioElement 即时播放与 stopVoicePlayback() 瞬断。
+  app.get('/api/speech/local-tts-config', (_req, res) => {
+    try {
+      const ttsCfg = require('../helpers/media/local-tts-config');
+      const ttsModel = require('../helpers/media/local-tts-model');
+      return res.json({
+        status: 'ok',
+        config: ttsCfg.readLocalTtsConfig(),
+        models: ttsModel.listLocalTtsModels(),
+        systemVoices: ttsCfg.SYSTEM_VOICES,
+        kokoroSpeakers: ttsCfg.KOKORO_SPEAKERS,
+      });
+    } catch (error) {
+      return res.status(500).json({ status: 'error', error: error.message });
+    }
+  });
+
+  app.put('/api/speech/local-tts-config', express.json({ limit: '8kb' }), (req, res) => {
+    try {
+      const ttsCfg = require('../helpers/media/local-tts-config');
+      const next = ttsCfg.saveLocalTtsConfig(req.body || {});
+      return res.json({ status: 'ok', config: next });
+    } catch (error) {
+      return res.status(400).json({ status: 'error', error: error.message });
+    }
+  });
+
+  app.post('/api/speech/local-tts-models/:id/download', async (req, res) => {
+    try {
+      const ttsModel = require('../helpers/media/local-tts-model');
+      const result = await ttsModel.downloadLocalTtsModel(req.params.id);
+      if (!result.ok) {
+        return res.status(400).json({ status: 'error', error: result.code, message: result.message });
+      }
+      return res.json({ status: 'ok', ...result });
+    } catch (error) {
+      return res.status(500).json({ status: 'error', error: error.message });
+    }
+  });
+
+  app.delete('/api/speech/local-tts-models/:id', (req, res) => {
+    try {
+      const ttsModel = require('../helpers/media/local-tts-model');
+      const result = ttsModel.deleteLocalTtsModel(req.params.id);
+      if (!result.ok) return res.status(400).json({ status: 'error', error: result.code });
+      return res.json({ status: 'ok', ...result });
+    } catch (error) {
+      return res.status(500).json({ status: 'error', error: error.message });
+    }
+  });
+
   app.post('/api/speech/speak-local', express.json({ limit: '16kb' }), async (req, res) => {
     try {
-      const { synthesizeLocalSpeech } = require('../helpers/media/local-tts');
-      const result = await synthesizeLocalSpeech({
+      const { synthesizeSpeechAuto } = require('../helpers/media/local-tts');
+      const result = await synthesizeSpeechAuto({
         text: req.body && req.body.text,
         voice: req.body && req.body.voice,
+        sid: req.body && req.body.sid,
+        speed: req.body && req.body.speed,
       });
       if (!result.ok) {
         return res.status(400).json({ status: 'error', error: result.code, message: result.message });
       }
       res.setHeader('Content-Type', 'audio/wav');
+      res.setHeader('X-Petri-Tts-Provider', result.provider);
       res.setHeader('Cache-Control', 'no-store');
       return res.send(result.audio);
     } catch (error) {
