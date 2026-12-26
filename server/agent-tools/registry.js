@@ -494,8 +494,9 @@ const TOOL_BY_NAME = new Map(
   TOOL_REGISTRY.map((entry) => [entry.definition.function.name, entry])
 );
 
-// BLOCK-156 P3 — MCP 工具动态投影层（require 置后避免装载序耦合；投影自身零连接=零追加）
+// BLOCK-156 P3 — MCP 动态投影；按需领域工具元入口（零静态 TOOL_DEFS 漂移）
 const mcpProjection = require('./mcp-projection');
+const { DEFERRED_DOMAIN_TOOL_NAME, getDeferredDomainToolEntry } = require('./domain-tool-loader');
 
 function getProviderToolDefs() {
   // 静态注册表 + 已连接 MCP server 工具投影（R1：投影失败不影响静态面）
@@ -530,15 +531,11 @@ function listBuiltinToolNames() {
 }
 
 function getToolEntry(name) {
-  // 静态优先（内建永不被 MCP 投影遮蔽）；mcp_* 前缀走投影兜底
   const entry = TOOL_BY_NAME.get(name);
   if (entry) return entry;
+  if (name === DEFERRED_DOMAIN_TOOL_NAME) return getDeferredDomainToolEntry();
   if (typeof name === 'string' && name.startsWith('mcp_')) {
-    try {
-      return mcpProjection.getMcpToolEntry(name);
-    } catch {
-      return undefined;
-    }
+    try { return mcpProjection.getMcpToolEntry(name); } catch { return undefined; }
   }
   return undefined;
 }
@@ -549,7 +546,7 @@ function getToolHandler(name) {
 }
 
 function getToolContract(name) {
-  const entry = TOOL_BY_NAME.get(name);
+  const entry = TOOL_BY_NAME.get(name) || (name === DEFERRED_DOMAIN_TOOL_NAME ? getDeferredDomainToolEntry() : undefined);
   return entry && entry.contract;
 }
 

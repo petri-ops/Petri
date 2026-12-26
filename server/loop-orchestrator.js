@@ -434,38 +434,28 @@ async function runLoop({
         } catch { /* fail-open：成本观测面故障不熔断任务 */ }
       }
 
-      // BLOCK-51 P2 / CP-5 / CP-7 / W1-F02 — 上下文预算步骤（BLOCK-366 外提至 agent-tools/context-budget-step）
+      // BLOCK-51 P2 / CP-5 / CP-7 / W1-F02 — 上下文预算步骤（按本轮活跃工具集动态计费）
+      const activeTools = config.toolSurface ? config.toolSurface.getActiveTools() : config.tools;
+      const iterToolDefsTokens = config.toolSurface ? config.toolSurface.getActiveToolsTokens(countTokens) : toolDefinitionsTokens;
+      lastToolDefinitionsTokens = iterToolDefsTokens;
       ({ contextBudgetTrims, contextBudgetHysteresisUntil } = await runContextBudgetStep({
-        messages, loopContextWindow, reqMaxTokens, toolDefinitionsTokens, modelName,
+        messages, loopContextWindow, reqMaxTokens, toolDefinitionsTokens: iterToolDefsTokens, modelName,
         contextBudgetTrims, contextBudgetHysteresisUntil,
         callChatProvider, callProviderWithNetworkRetry, providerName, apiKey, userId, profileId, baseUrl,
         activeConvId: _activeConv && _activeConv.id, iter, emit: _emit,
       }));
 
-      // BLOCK-155 — 真·单通道 vision：visionInline 开启时，本轮用户消息里的图片
-      // 附件行（[附件: path（大小）]）在**请求体侧**内联为 image_url 部件。只影响
-      // reqBody——messages 本体（agent-runner 持有的 fullMessages）绝不突变，
-      // 上下文断路器/trim/事件面继续看到字符串 content。纯函数恒等场景（无图片行/
-      // 全部读失败）返回原数组引用；任何异常 fail-closed 回旧路径（模型仍可走
-      // read_image 工具兜底）。每轮迭代重算（消息数组会追加 assistant/tool 消息），
-      // 磁盘/远端读经 visionImageCache 记忆化。
+      // BLOCK-155 — 真·单通道 vision：请求体侧内联图片附件，messages 本体不突变；fail-closed 回旧 read_image 路径。
       let requestMessages = messages;
       if (visionInline) {
         try {
-          requestMessages = await inlineVisionImagesForRequest(messages, {
-            readImageDataUrl: visionImageCache.read,
-          });
+          requestMessages = await inlineVisionImagesForRequest(messages, { readImageDataUrl: visionImageCache.read });
         } catch (e) {
           try { console.warn('[block155] vision inline failed, falling back to plain messages:', e && e.message); } catch {}
           requestMessages = messages;
         }
-        // BLOCK-155 工具门：把「本 run 已成功内联的路径集合」挂到 toolCtx——模型若仍对
-        // 当前轮已内联图片调 read_image（实测降概率不归零），vision-tools 门确定性短路，
-        // 不花第二次视觉调用；历史轮图片与结果图（toolJobId）不受影响。
         if (requestMessages !== messages && toolCtx && typeof toolCtx === 'object') {
-          const inlined = new Set(
-            lastUserAttachmentImagePaths(messages).filter((p) => visionImageCache.get(p)),
-          );
+          const inlined = new Set(lastUserAttachmentImagePaths(messages).filter((p) => visionImageCache.get(p)));
           if (inlined.size > 0) toolCtx.block155InlinedImagePaths = inlined;
         }
       }
@@ -473,10 +463,9 @@ async function runLoop({
       const reqBody = {
         ...(modelName ? { model: modelName } : {}),
         messages: requestMessages,
-        // BLOCK-172 CP-7 — 全局缺省可配（ai-settings generation/env；未配置=0.4/16384）
         temperature: reqTemperature,
-        max_tokens: reqMaxTokens, // 方案 B：用足够大的值让模型自然停止，而不是物理截断
-        tools: finalizing ? undefined : config.tools,
+        max_tokens: reqMaxTokens,
+        tools: finalizing ? undefined : activeTools,
         tool_choice: finalizing
           ? undefined
           : (resultEditCompletionGuard.requiresToolExecution()
@@ -548,7 +537,7 @@ async function runLoop({
       let assistantContentForHistory = msg.content || '';
       if (toolCalls.length === 0) {
         const repairScan = scanPlainTextToolCalls(streamedText || msg.content || '', {
-          availableToolNames: block179AvailableToolNames,
+          availableToolNames: config.toolSurface ? config.toolSurface.getActiveToolNames() : block179AvailableToolNames,
         });
         if (repairScan.decision === 'repair' && repairScan.calls.length > 0) {
           _emit({
@@ -660,6 +649,7 @@ async function runLoop({
           });
         },
         execute: async ({ name, args, callId }) => {
+          if (config.toolSurface) config.toolSurface.noteToolCalled(name);
           if (name === 'run_tool' && executionPolicy.allowExecution) {
             _loopInit(toolCtx.projectId, toolCtx.conversationId);
           }

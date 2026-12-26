@@ -511,11 +511,9 @@ async function runAgentLoop({
   // BLOCK-249（Q4a）— 子代理工具约束（只收紧）：deny 优先、allow 取交集；
   // 未配置 policy 时原样返回（零行为变化）。
   const tools = require('./helpers/tools/tool-filter').filterToolDefs(baseTools, context && context.toolPolicy);
-  // BLOCK-113 W1-3 — 工具两跳预路由（默认关 PETRI_JEV_TOOL_ROUTE=1）：
-  // 主任务且无既有子集时，最近一条用户消息经决策原语九域+all 分类；采纳（特定域且
-  // conf≥θ）→ defs 收窄为「路由域 ∪ session 基础件」；all/低置信/任何失败 → 全量
-  // （现行为）。policy 层零变化（accessMode/审批门照常全量生效）。
+  // BLOCK-113 W1-3 — 工具两跳预路由（默认关 PETRI_JEV_TOOL_ROUTE=1）；policy 层零变化。
   let effectiveTools = tools;
+  let routedByBlock113 = false;
   if (kind === 'primary' && !(context && context.toolSubset)) {
     const _lastUserMsg = [...messages].reverse().find((m) => m && m.role === 'user');
     if (_lastUserMsg && String(_lastUserMsg.content || '').trim()) {
@@ -524,30 +522,28 @@ async function runAgentLoop({
         const route = await resolveToolRoute(String(_lastUserMsg.content));
         if (route.route) {
           effectiveTools = narrowToolDefsByFamily(tools, route.family, DOMAIN_TOOL_DEFS);
-          // 观测事件（BLOCK-113）：走单一事件通道落 task_events；前端未知事件天然 no-op。
-          // A1 A 类：路由观测事件/日志失败不影响已选定的工具集（_emit 自身亦 fail-soft）。
+          routedByBlock113 = true;
           try { _emit({ event: 'tool_route', family: route.family, confidence: route.confidence, defs: `${effectiveTools.length}/${tools.length}` }); } catch { /* 观测失败不阻断路由 */ }
           try { console.log(`[block113] tool route adopted: family=${route.family} confidence=${route.confidence} defs=${effectiveTools.length}/${tools.length}`); } catch { /* 日志自身失败不阻断 */ }
         }
       } catch (e) {
-        // A1 A 类：兜底日志自身失败不改变「回落到完整工具集」的既有降级行为。
         try { console.warn('[block113] tool route failed, falling back to full defs:', e && e.message); } catch { /* warn 自身失败可忽略 */ }
       }
     }
   }
-
-  // BLOCK-202 W3 — 工具曝光黑名单（设置面 runtime.toolDeny）：只摘掉模型可见列表中的项，
-  // 不是安全边界（policy/审批层照常生效）；放在路由收窄之后，避免被路由结果覆盖。
-  try {
-    effectiveTools = require('./helpers/runtime-policy').filterToolDefs(effectiveTools);
-  } catch (e) {
-    // A1 A 类：deny 过滤器异常已走回落（完整工具集），warn 自身失败无需再上报。
+  // BLOCK-202 W3 — 工具曝光黑名单（runtime.toolDeny）+ 领域工具按需展开（核心常驻，专业域延迟加载）。
+  try { effectiveTools = require('./helpers/runtime-policy').filterToolDefs(effectiveTools); } catch (e) {
     try { console.warn('[block202] tool deny filter skipped:', e && e.message); } catch { /* warn 自身失败可忽略 */ }
   }
+  const toolSurface = require('./agent-tools/domain-tool-loader').createDeferredToolSurface(effectiveTools, {
+    context, userText: latestUserText(messages), enabled: !(context && context.toolSubset) && !routedByBlock113,
+  });
+  effectiveTools = toolSurface.getActiveTools();
 
   // Build tool context
   const toolCtx = {
     userId,
+    toolSurface,
     // BLOCK-244 — 审批卡来源变体：side-task（子代理）vs main。
     taskKind: kind || 'primary',
     // BLOCK-172 CP-7 + 试用反馈③深化：带意图上下文按 env>覆盖>旧值>自动档解析，
@@ -600,6 +596,7 @@ async function runAgentLoop({
     context,
     executionPolicy,
     tools: effectiveTools,
+    toolSurface,
     MAX_AGENT_TOOL_CALLS,
     // BLOCK-51 P2 — 上下文熔断：loop 内每轮请求前的预算检查复用同一 ctxWindow
     contextWindow: safeCtx,
