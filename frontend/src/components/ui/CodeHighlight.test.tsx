@@ -50,6 +50,32 @@ describe('CodeHighlight', () => {
     expect(container.querySelector('script')).toBeNull();
   });
 
+  it('enhances bash highlighting for commands, flags, args, operators, and escapes markup', () => {
+    const { container } = render(
+      <pre>
+        <HighlightedCode
+          code={'npm install && cd frontend --watch <script> # comment'}
+          language="bash"
+        />
+      </pre>,
+    );
+    const builtIns = Array.from(container.querySelectorAll('.hljs-built_in')).map((el) => el.textContent);
+    const keywords = Array.from(container.querySelectorAll('.hljs-keyword')).map((el) => el.textContent);
+    const attrs = Array.from(container.querySelectorAll('.hljs-attr')).map((el) => el.textContent);
+    const strings = Array.from(container.querySelectorAll('.hljs-string')).map((el) => el.textContent);
+    const comments = Array.from(container.querySelectorAll('.hljs-comment')).map((el) => el.textContent);
+
+    expect(builtIns).toContain('npm');
+    expect(builtIns).toContain('cd');
+    expect(keywords).toContain('&&');
+    expect(attrs).toContain('--watch');
+    expect(strings).toContain('install');
+    expect(strings).toContain('frontend');
+    expect(comments.join('')).toContain('# comment');
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.textContent).toContain('<script>');
+  });
+
   it('未就位时诚实降级：不猜语言、渲染纯文本，就位后升级上色', async () => {
     // 独立模块实例（resetModules）以复现「chunk 尚未到货」的启动窗口
     vi.resetModules();

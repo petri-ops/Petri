@@ -127,6 +127,34 @@ test('ChatCraft.module.css polishes center chat typography, code blocks, tables,
   assert.match(stripped, /:global\(\.sc-composer:focus-within\)/);
 });
 
+test('UI-826 upgrades chat file refs to borderless blue icon links, distinct language glyphs, external arrows, and full-width floating tables', () => {
+  const css = readIfExists(CSS_PATH);
+  assert.ok(css, 'ChatCraft.module.css must exist');
+  const stripped = stripComments(css);
+
+  // Borderless blue file-reference links (matching UI-825 & chat screenshot).
+  const fileRefBlock = stripped.match(/:global\(\.cp-md\s+a\.cp-file-ref\)\s*\{([^}]*)\}/)?.[1] ?? '';
+  assert.match(fileRefBlock, /color:\s*var\(--petri-code-function\)/);
+  assert.match(fileRefBlock, /border:\s*0\b/);
+  assert.match(fileRefBlock, /background:\s*transparent\b/);
+
+  // Distinct icon rules for .tsx, .jsx, .ts, .js/.mjs/.cjs, .md/.mdx, and .css/.scss/.less.
+  assert.match(stripped, /:global\(\.cp-md\s+a\.cp-file-ref:is\([^)]*\.tsx'[^)]*\)\)::before/s);
+  assert.match(stripped, /:global\(\.cp-md\s+a\.cp-file-ref:is\([^)]*\.jsx'[^)]*\)\)::before/s);
+  assert.match(stripped, /:global\(\.cp-md\s+a\.cp-file-ref:is\([^)]*\.ts'[^)]*\)\)::before/s);
+  assert.match(stripped, /:global\(\.cp-md\s+a\.cp-file-ref:is\([^)]*\.js'[^)]*\.mjs'[^)]*\.cjs'[^)]*\)\)::before/s);
+  assert.match(stripped, /:global\(\.cp-md\s+a\.cp-file-ref:is\([^)]*\.md'[^)]*\.mdx'[^)]*\)\)::before/s);
+  assert.match(stripped, /:global\(\.cp-md\s+a\.cp-file-ref:is\([^)]*\.css'[^)]*\.scss'[^)]*\.less'[^)]*\)\)::before/s);
+
+  // External link arrow + GitHub mark.
+  assert.match(stripped, /\[href\^='https:\/\/'\][^{]*::after/);
+  assert.match(stripped, /github\.com[^{]*::before/);
+
+  // Floating table tools + full-width display: table override.
+  assert.match(stripped, /:global\(\.cp-md\s+\.cp-table-tools\)\s*\{[^}]*position:\s*absolute/s);
+  assert.match(stripped, /:global\(\.cp-md\s+\.cp-table\)\s*\{[^}]*display:\s*table/s);
+});
+
 test('copilot-ui-repo.pin.json remains untouched (zero cross-repo freeze-hash mutation)', () => {
   const diff = execFileSync('git', ['diff', '--', 'copilot-ui-repo.pin.json'], {
     cwd: ROOT,

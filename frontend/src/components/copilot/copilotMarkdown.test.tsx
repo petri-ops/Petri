@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CopilotMarkdown } from './copilotMarkdown';
 import { __resetFileReferenceCache, type ResolveResponse } from '@/lib/chat-file-references';
+import { petriEvents } from '@/lib/events';
 
 describe('CopilotMarkdown file references', () => {
   beforeEach(() => {
@@ -126,7 +127,8 @@ describe('CopilotMarkdown file references', () => {
       />,
     );
 
-    const link = await screen.findByRole('link', { name: 'results/final report.html' });
+    const link = await screen.findByRole('link', { name: 'final report.html' });
+    expect(link.getAttribute('title')).toBe('results/final report.html');
     fireEvent.click(link);
     expect(onFileReferenceClick).toHaveBeenCalledTimes(1);
     const refArg = onFileReferenceClick.mock.calls[0]?.[0] as {
@@ -135,6 +137,49 @@ describe('CopilotMarkdown file references', () => {
     };
     expect(refArg.raw).toBe('results/final report.html');
     expect(refArg.resolved).toMatchObject({ relativePath: 'results/final report.html' });
+  });
+
+  it('displays basename only for path file references while preserving full path in title and custom prose labels', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve({
+      ok: true,
+      status: 200,
+      json: () => Promise.resolve({
+        ok: true,
+        results: [
+          {
+            reference: 'frontend/src/robot.js',
+            resolved: {
+              kind: 'workspace',
+              projectId: 'proj-1',
+              relativePath: 'frontend/src/robot.js',
+              name: 'robot.js',
+            },
+          },
+          {
+            reference: 'docs/ci.md',
+            resolved: {
+              kind: 'workspace',
+              projectId: 'proj-1',
+              relativePath: 'docs/ci.md',
+              name: 'ci.md',
+            },
+          },
+        ],
+      } satisfies ResolveResponse),
+    } as Response));
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(
+      <CopilotMarkdown
+        text={'已更新 `frontend/src/robot.js`，详见 [CI/CD 说明](docs/ci.md)。'}
+        resolveContext={{ projectId: 'proj-1' }}
+      />,
+    );
+
+    const robotLink = await screen.findByRole('link', { name: 'robot.js' });
+    expect(robotLink.getAttribute('title')).toBe('frontend/src/robot.js');
+    const customLink = await screen.findByRole('link', { name: 'CI/CD 说明' });
+    expect(customLink.getAttribute('title')).toBe('docs/ci.md');
   });
 
   it('auto-links a verified binary data file inside a table cell', async () => {
@@ -275,5 +320,113 @@ describe('CopilotMarkdown file references', () => {
     fireEvent.click(copyButton);
     await waitFor(() => expect(writeText).toHaveBeenCalledWith('文件\t状态\nFig1\t✅ 完成\nFig8\t❌ 未完成'));
     expect(screen.getByRole('button', { name: '已复制' })).toBeTruthy();
+  });
+});
+
+describe('CopilotMarkdown internal browser link routing (UI-826)', () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('routes workspace http(s) link clicks to petriEvents.browserOpen', () => {
+    const received: Array<{ url: string }> = [];
+    const listener = (event: Event) => {
+      received.push((event as CustomEvent<{ url: string }>).detail);
+    };
+    window.addEventListener(petriEvents.browserOpen, listener);
+
+    render(
+      <CopilotMarkdown
+        text="查看 [GitHub](https://github.com/petri-ops/petri)"
+        resolveContext={{ projectId: 'proj-1' }}
+      />,
+    );
+
+    const link = screen.getByRole('link', { name: 'GitHub' });
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    const notPrevented = link.dispatchEvent(clickEvent);
+    window.removeEventListener(petriEvents.browserOpen, listener);
+
+    expect(notPrevented).toBe(false);
+    expect(received).toEqual([{ url: 'https://github.com/petri-ops/petri' }]);
+  });
+
+  it('leaves Cmd/Ctrl+click on external links for the system browser', () => {
+    const received: Array<{ url: string }> = [];
+    const listener = (event: Event) => {
+      received.push((event as CustomEvent<{ url: string }>).detail);
+    };
+    window.addEventListener(petriEvents.browserOpen, listener);
+
+    render(
+      <CopilotMarkdown
+        text="查看 [Docs](https://petri.dev/docs)"
+        resolveContext={{ projectId: 'proj-1' }}
+      />,
+    );
+
+    const link = screen.getByRole('link', { name: 'Docs' });
+    const metaNotPrevented = link.dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, metaKey: true }),
+    );
+    const ctrlNotPrevented = link.dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ctrlKey: true }),
+    );
+    window.removeEventListener(petriEvents.browserOpen, listener);
+
+    expect(metaNotPrevented).toBe(true);
+    expect(ctrlNotPrevented).toBe(true);
+    expect(received).toEqual([]);
+  });
+
+  it('does not dispatch browserOpen outside a workspace context', () => {
+    window.history.replaceState({}, '', '/settings');
+    const received: Array<{ url: string }> = [];
+    const listener = (event: Event) => {
+      received.push((event as CustomEvent<{ url: string }>).detail);
+    };
+    window.addEventListener(petriEvents.browserOpen, listener);
+
+    render(
+      <CopilotMarkdown
+        text="查看 [Docs](https://petri.dev/docs)"
+        resolveContext={null}
+      />,
+    );
+
+    const link = screen.getByRole('link', { name: 'Docs' });
+    const notPrevented = link.dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }),
+    );
+    window.removeEventListener(petriEvents.browserOpen, listener);
+
+    expect(notPrevented).toBe(true);
+    expect(received).toEqual([]);
+  });
+
+  it('lets explicit onLinkClick take precedence without double-dispatching browserOpen', () => {
+    const onLinkClick = vi.fn();
+    const received: Array<{ url: string }> = [];
+    const listener = (event: Event) => {
+      received.push((event as CustomEvent<{ url: string }>).detail);
+    };
+    window.addEventListener(petriEvents.browserOpen, listener);
+
+    render(
+      <CopilotMarkdown
+        text="查看 [Docs](https://petri.dev/docs)"
+        resolveContext={{ projectId: 'proj-1' }}
+        onLinkClick={onLinkClick}
+      />,
+    );
+
+    const link = screen.getByRole('link', { name: 'Docs' });
+    fireEvent.click(link);
+    window.removeEventListener(petriEvents.browserOpen, listener);
+
+    expect(onLinkClick).toHaveBeenCalledTimes(1);
+    expect(received).toEqual([]);
   });
 });

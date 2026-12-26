@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { enhanceHighlightedShellHtml } from './shellHighlight';
 import './code-highlight.css';
 
 /**
@@ -127,10 +128,11 @@ export function HighlightedCode({
   const normalized = normalizeCodeLanguage(language || undefined);
   if (!normalized || !hljsInstance) return <code>{code}</code>;
 
-  const html = hljsInstance.highlight(code, {
+  const rawHtml = hljsInstance.highlight(code, {
     language: normalized,
     ignoreIllegals: true,
   }).value;
+  const html = normalized === 'bash' ? enhanceHighlightedShellHtml(rawHtml) : rawHtml;
   return (
     <code
       className={`hljs language-${normalized}`}

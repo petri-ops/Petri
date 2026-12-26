@@ -11034,6 +11034,25 @@
       ]
     },
     {
+      "id": "ui-826-chat-markdown-craft",
+      "classifiesScripts": false,
+      "note": "UI-826：主对话 Markdown 对标精修（无边框蓝字图标链接、路径仅显文件名、共享 Shell 高亮、行内胶囊、满宽浮层表格卡与内嵌浏览器路由）。",
+      "patterns": [
+        "frontend/src/components/ui/shellHighlight.ts",
+        "frontend/src/components/ui/CodeHighlight.tsx",
+        "frontend/src/components/ui/CodeHighlight.test.tsx",
+        "frontend/src/components/copilot/copilotMarkdown.test.tsx",
+        "acceptance/ui-826-chat-markdown-craft-2026-12-27/**"
+      ],
+      "tests": [
+        "test/chat-craft-phase35-ui818.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ]
+    },
+    {
       "id": "phase4-voice-and-domain-tools-coverage",
       "classifiesScripts": false,
       "note": "Phase 4：补齐既有语音实时链路与领域工具按需展开测试在 impact-map 中的覆盖登记。",

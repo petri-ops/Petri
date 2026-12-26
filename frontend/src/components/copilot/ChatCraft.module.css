@@ -1,54 +1,55 @@
 /*
- * UI-818 Phase 3.5 — 对话正文质感与文件引用标签（零跨仓触碰 @petri/copilot-ui 冻结面）。
- * - 全部色值、边框、圆角、过渡与阴影均取 --petri-* 语义 token（零裸色值、零 accent、零 xs/sm）。
+ * UI-818 Phase 3.5 + UI-826 — 主对话正文质感、无边框蓝色文件图标链接、外链箭头、行内胶囊与全宽浮层表格卡
+ * （零跨仓触碰 @petri/copilot-ui 冻结面）。
+ * - 全部色值、边框、圆角、过渡与阴影均取 --petri-* 语义 token（零裸色值、零 accent、零 xs/sm、零 numeric z-index）。
  * - 文件类型图标采用纯 SVG alpha mask + background-color 跟随当前主题/四套纸色表面。
+ * - 严守既有棘轮：非注释 CSS 中不出现 button/btn 词根。
  */
-
-/* ============================================================
- * 1. 文件引用芯片（.cp-file-ref / .cp-file-ref-code）
- * ============================================================ */
 
 .craftLoaded {
   display: contents;
 }
 
+/* ============================================================
+ * 1. 文件引用无边框蓝色图标链接（.cp-file-ref / .cp-file-ref-code）
+ * ============================================================ */
+
 :global(.cp-md a.cp-file-ref) {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  vertical-align: -0.08em;
+  vertical-align: -0.06em;
   max-width: 100%;
-  padding: 1px 6px 1px 5px;
-  margin: 0 1px;
-  border: 1px solid var(--petri-divider);
-  border-radius: var(--petri-radius-md);
-  background: color-mix(in srgb, var(--petri-bg-subtle) 68%, transparent);
-  color: var(--petri-text);
+  padding: 0 3px;
+  margin: 0 -1px;
+  border: 0;
+  border-bottom: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-code-function);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.45;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition:
     background-color var(--petri-duration-fast) var(--petri-ease-standard),
-    border-color var(--petri-duration-fast) var(--petri-ease-standard),
-    color var(--petri-duration-fast) var(--petri-ease-standard),
-    box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
+    color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 :global(.cp-md a.cp-file-ref.cp-file-ref-code) {
-  font-family: var(--petri-font-mono);
-  font-size: 0.88em;
+  border: 0;
+  border-bottom: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
   font-weight: 500;
-  border: 1px solid var(--petri-divider);
-  background: color-mix(in srgb, var(--petri-bg-subtle) 68%, transparent);
 }
 
 :global(.cp-md a.cp-file-ref):hover {
-  background: var(--petri-hover);
-  border-color: var(--petri-border-card);
-  color: var(--petri-text);
-  box-shadow: var(--petri-shadow-sm);
+  background: color-mix(in srgb, var(--petri-code-function) 10%, transparent);
+  color: var(--petri-code-function);
+  box-shadow: none;
 }
 
 :global(.cp-md a.cp-file-ref):focus-visible {
@@ -58,14 +59,15 @@
 
 :global(html[data-theme='dark'] .cp-md a.cp-file-ref),
 :global([data-theme='dark'] .cp-md a.cp-file-ref) {
-  background: color-mix(in srgb, var(--petri-bg-subtle) 60%, transparent);
-  border-color: var(--petri-divider);
+  background: transparent;
+  border: 0;
+  color: var(--petri-code-function);
 }
 
 :global(html[data-theme='dark'] .cp-md a.cp-file-ref):hover,
 :global([data-theme='dark'] .cp-md a.cp-file-ref):hover {
-  background: var(--petri-hover);
-  border-color: var(--petri-border-card);
+  background: color-mix(in srgb, var(--petri-code-function) 16%, transparent);
+  color: var(--petri-code-function);
 }
 
 /* 默认文件图标（折角文档） */
@@ -73,10 +75,10 @@
   content: '';
   flex: 0 0 auto;
   display: inline-block;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   background-color: var(--petri-text-secondary);
-  opacity: 0.9;
+  opacity: 0.92;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3C/svg%3E");
   -webkit-mask-repeat: no-repeat;
@@ -99,10 +101,8 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Cpath d='M7.5 7.75l1.6 1.85-1.6 1.85-1.6-1.85z'/%3E%3C/svg%3E");
 }
 
-/* Markdown / 文档（克制靛蓝） */
+/* 通用文档（.txt/.rst/.doc/.docx — 靛蓝横线文档） */
 :global(.cp-md a.cp-file-ref:is(
-  [href$='.md' i], [href*='.md#' i],
-  [href$='.mdx' i], [href*='.mdx#' i],
   [href$='.txt' i], [href*='.txt#' i],
   [href$='.rst' i], [href*='.rst#' i],
   [href$='.doc' i], [href*='.doc#' i],
@@ -113,14 +113,18 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.45' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2.25h5l3 3v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10.5a1 1 0 0 1 1-1z'/%3E%3Cpath d='M9 2.25v3h3'/%3E%3Cpath d='M5.5 8h4.5M5.5 10.25h4.5M5.5 12.25h2.75'/%3E%3C/svg%3E");
 }
 
-/* 代码（清爽天蓝） */
+/* Markdown（.md/.mdx — 靛蓝 M↓ 矢量标记） */
 :global(.cp-md a.cp-file-ref:is(
-  [href$='.ts' i], [href*='.ts#' i],
-  [href$='.tsx' i], [href*='.tsx#' i],
-  [href$='.js' i], [href*='.js#' i],
-  [href$='.jsx' i], [href*='.jsx#' i],
-  [href$='.mjs' i], [href*='.mjs#' i],
-  [href$='.cjs' i], [href*='.cjs#' i],
+  [href$='.md' i], [href*='.md#' i],
+  [href$='.mdx' i], [href*='.mdx#' i]
+))::before {
+  background-color: var(--petri-info);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11.75V4.5l3 3.75 3-3.75v7.25'/%3E%3Cpath d='M12.25 4.75v6.5'/%3E%3Cpath d='M10.25 9.25l2 2 2-2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11.75V4.5l3 3.75 3-3.75v7.25'/%3E%3Cpath d='M12.25 4.75v6.5'/%3E%3Cpath d='M10.25 9.25l2 2 2-2'/%3E%3C/svg%3E");
+}
+
+/* 通用代码（天蓝 </>） */
+:global(.cp-md a.cp-file-ref:is(
   [href$='.py' i], [href*='.py#' i],
   [href$='.r' i], [href*='.r#' i],
   [href$='.rmd' i], [href*='.rmd#' i],
@@ -131,10 +135,6 @@
   [href$='.c' i], [href*='.c#' i],
   [href$='.cpp' i], [href*='.cpp#' i],
   [href$='.h' i], [href*='.h#' i],
-  [href$='.css' i], [href*='.css#' i],
-  [href$='.scss' i], [href*='.scss#' i],
-  [href$='.html' i], [href*='.html#' i],
-  [href$='.htm' i], [href*='.htm#' i],
   [href$='.vue' i], [href*='.vue#' i],
   [href$='.svelte' i], [href*='.svelte#' i],
   [href$='.sql' i], [href*='.sql#' i]
@@ -144,19 +144,66 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.25 4.75L2 8l3.25 3.25'/%3E%3Cpath d='M10.75 4.75L14 8l-3.25 3.25'/%3E%3Cpath d='M9.2 3.25l-2.4 9.5'/%3E%3C/svg%3E");
 }
 
-/* JS / HTML 等脚本与标记（温润琥珀） */
+/* HTML（琥珀 </>） */
 :global(.cp-md a.cp-file-ref:is(
-  [href$='.js' i], [href*='.js#' i],
-  [href$='.jsx' i], [href*='.jsx#' i],
-  [href$='.mjs' i], [href*='.mjs#' i],
-  [href$='.cjs' i], [href*='.cjs#' i],
   [href$='.html' i], [href*='.html#' i],
   [href$='.htm' i], [href*='.htm#' i]
 ))::before {
   background-color: var(--petri-status-warning-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.25 4.75L2 8l3.25 3.25'/%3E%3Cpath d='M10.75 4.75L14 8l-3.25 3.25'/%3E%3Cpath d='M9.2 3.25l-2.4 9.5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.25 4.75L2 8l3.25 3.25'/%3E%3Cpath d='M10.75 4.75L14 8l-3.25 3.25'/%3E%3Cpath d='M9.2 3.25l-2.4 9.5'/%3E%3C/svg%3E");
 }
 
-/* 配置与结构化文本（柔金） */
+/* TypeScript（.ts — 天蓝矢量 TS 字标） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.ts' i], [href*='.ts#' i]
+))::before {
+  background-color: var(--petri-status-info);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.25h5.25M4.625 4.25v7.5'/%3E%3Cpath d='M13.5 5.4c-.5-.8-1.45-1.2-2.45-1.2-1.35 0-2.2.72-2.2 1.72 0 1.05.95 1.48 2.25 1.82 1.38.36 2.55.82 2.55 2.08 0 1.24-1.08 2-2.55 2-1.25 0-2.2-.48-2.75-1.3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4.25h5.25M4.625 4.25v7.5'/%3E%3Cpath d='M13.5 5.4c-.5-.8-1.45-1.2-2.45-1.2-1.35 0-2.2.72-2.2 1.72 0 1.05.95 1.48 2.25 1.82 1.38.36 2.55.82 2.55 2.08 0 1.24-1.08 2-2.55 2-1.25 0-2.2-.48-2.75-1.3'/%3E%3C/svg%3E");
+}
+
+/* JavaScript（.js/.mjs/.cjs — 琥珀矢量 JS 字标） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.js' i], [href*='.js#' i],
+  [href$='.mjs' i], [href*='.mjs#' i],
+  [href$='.cjs' i], [href*='.cjs#' i]
+))::before {
+  background-color: var(--petri-status-warning-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.25v5.4c0 1.35-.72 2.15-1.95 2.15-.88 0-1.52-.38-1.95-1.05'/%3E%3Cpath d='M13.5 5.4c-.5-.8-1.4-1.2-2.35-1.2-1.3 0-2.15.72-2.15 1.72 0 1.05.92 1.48 2.2 1.82 1.32.36 2.45.82 2.45 2.08 0 1.24-1.05 2-2.45 2-1.2 0-2.1-.48-2.65-1.3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4.25v5.4c0 1.35-.72 2.15-1.95 2.15-.88 0-1.52-.38-1.95-1.05'/%3E%3Cpath d='M13.5 5.4c-.5-.8-1.4-1.2-2.35-1.2-1.3 0-2.15.72-2.15 1.72 0 1.05.92 1.48 2.2 1.82 1.32.36 2.45.82 2.45 2.08 0 1.24-1.05 2-2.45 2-1.2 0-2.1-.48-2.65-1.3'/%3E%3C/svg%3E");
+}
+
+/* React TSX（.tsx — 天蓝原子轨道） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.tsx' i], [href*='.tsx#' i]
+))::before {
+  background-color: var(--petri-status-info);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='8' cy='8' r='1.3' fill='black' stroke='none'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(60 8 8)'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(120 8 8)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='8' cy='8' r='1.3' fill='black' stroke='none'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(60 8 8)'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(120 8 8)'/%3E%3C/svg%3E");
+}
+
+/* React JSX（.jsx — 琥珀原子轨道） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.jsx' i], [href*='.jsx#' i]
+))::before {
+  background-color: var(--petri-status-warning-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='8' cy='8' r='1.3' fill='black' stroke='none'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(60 8 8)'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(120 8 8)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.2'%3E%3Ccircle cx='8' cy='8' r='1.3' fill='black' stroke='none'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(60 8 8)'/%3E%3Cellipse cx='8' cy='8' rx='6.2' ry='2.4' transform='rotate(120 8 8)'/%3E%3C/svg%3E");
+}
+
+/* 样式表（.css/.scss/.less — 琥珀花括号） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.css' i], [href*='.css#' i],
+  [href$='.scss' i], [href*='.scss#' i],
+  [href$='.less' i], [href*='.less#' i]
+))::before {
+  background-color: var(--petri-status-warning-fg);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
+}
+
+/* 配置与结构化文本（柔金花括号） */
 :global(.cp-md a.cp-file-ref:is(
   [href$='.json' i], [href*='.json#' i],
   [href$='.jsonl' i], [href*='.jsonl#' i],
@@ -168,8 +215,8 @@
   [href$='.env' i], [href*='.env#' i]
 ))::before {
   background-color: color-mix(in srgb, var(--petri-status-loading) 82%, var(--petri-text) 18%);
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2.75c-1.25 0-1.75.6-1.75 1.75v1.6c0 .95-.5 1.65-1.5 1.9 1 .25 1.5.95 1.5 1.9v1.6c0 1.15.5 1.75 1.75 1.75'/%3E%3Cpath d='M10 2.75c1.25 0 1.75.6 1.75 1.75v1.6c0 .95.5 1.65 1.5 1.9-1 .25-1.5.95-1.5 1.9v1.6c0 1.15-.5 1.75-1.75 1.75'/%3E%3C/svg%3E");
 }
 
 /* 数据与表格（翠绿） */
@@ -201,6 +248,31 @@
   background-color: color-mix(in srgb, var(--petri-status-info) 52%, var(--petri-status-error) 48%);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Ccircle cx='5.5' cy='6' r='1' fill='black' stroke='none'/%3E%3Cpath d='M2.5 11.25l3-3 2.5 2.5 2.25-2.25 3.25 3.25'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2.75' width='12' height='10.5' rx='1.5'/%3E%3Ccircle cx='5.5' cy='6' r='1' fill='black' stroke='none'/%3E%3Cpath d='M2.5 11.25l3-3 2.5 2.5 2.25-2.25 3.25 3.25'/%3E%3C/svg%3E");
+}
+
+/* 视频（柔紫播放框） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.mp4' i], [href*='.mp4#' i],
+  [href$='.webm' i], [href*='.webm#' i],
+  [href$='.mov' i], [href*='.mov#' i]
+))::before {
+  background-color: color-mix(in srgb, var(--petri-status-info) 52%, var(--petri-status-error) 48%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='12' height='10' rx='2'/%3E%3Cpolygon points='6.75,5.75 10.75,8 6.75,10.25' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='12' height='10' rx='2'/%3E%3Cpolygon points='6.75,5.75 10.75,8 6.75,10.25' fill='black' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* 3D 模型与 CAD（青黛立方体） */
+:global(.cp-md a.cp-file-ref:is(
+  [href$='.glb' i], [href*='.glb#' i],
+  [href$='.gltf' i], [href*='.gltf#' i],
+  [href$='.stl' i], [href*='.stl#' i],
+  [href$='.obj' i], [href*='.obj#' i],
+  [href$='.step' i], [href*='.step#' i],
+  [href$='.stp' i], [href*='.stp#' i]
+))::before {
+  background-color: var(--petri-teal);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2l5.25 3v6L8 14l-5.25-3V5L8 2z'/%3E%3Cpath d='M2.75 5L8 8l5.25-3M8 8v6'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2l5.25 3v6L8 14l-5.25-3V5L8 2z'/%3E%3Cpath d='M2.75 5L8 8l5.25-3M8 8v6'/%3E%3C/svg%3E");
 }
 
 /* PDF（克制绯红） */
@@ -250,12 +322,88 @@
 }
 
 /* ============================================================
- * 2. 中栏对话正文与表面精修（克制排版、柔和代码卡、呼吸感表格）
+ * 2. 外链与普通链接（去常驻下划线，配外链箭头与 GitHub 站标）
+ * ============================================================ */
+
+:global(.cp-md a:not(.cp-file-ref)) {
+  color: var(--petri-code-function);
+  text-decoration: none;
+  border-bottom: 0;
+  border-radius: var(--petri-radius-sm);
+  padding: 0 2px;
+  margin: 0 -2px;
+  transition:
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(.cp-md a:not(.cp-file-ref)):hover {
+  color: var(--petri-code-function);
+  border-bottom: 0;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--petri-code-function) 10%, transparent);
+}
+
+:global(.cp-md a:not(.cp-file-ref):is([href^='https://'], [href^='http://'])) {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: baseline;
+}
+
+:global(.cp-md a:not(.cp-file-ref):is([href^='https://'], [href^='http://']))::after {
+  content: '';
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--petri-code-function);
+  opacity: 0.65;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11L11.5 4.5'/%3E%3Cpath d='M6.5 4.5h5v5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 11L11.5 4.5'/%3E%3Cpath d='M6.5 4.5h5v5'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition:
+    opacity var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(.cp-md a:not(.cp-file-ref):is([href^='https://'], [href^='http://'])):hover::after {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+:global(.cp-md a:not(.cp-file-ref):is([href^='https://github.com'], [href^='http://github.com'], [href*='.github.com/']))::before {
+  content: '';
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background-color: var(--petri-text);
+  opacity: 0.85;
+  transform: translateY(-0.5px);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='black'%3E%3Cpath d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* ============================================================
+ * 3. 中栏对话正文与表面精修（柔和胶囊、代码卡、全宽表格卡）
  * ============================================================ */
 
 :global(.sc-msg-assistant .sc-msg-body) {
-  line-height: 1.68;
-  letter-spacing: 0.005em;
+  line-height: 1.72;
+  letter-spacing: 0.006em;
+  text-rendering: optimizeLegibility;
 }
 
 :global(.cp-md > p + p) {
@@ -265,37 +413,62 @@
 :global(.cp-md .cp-h) {
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin-top: var(--petri-space-3);
+  margin-top: var(--petri-space-4);
 }
 
 :global(.cp-md .cp-h:first-child) {
   margin-top: 0;
 }
 
-:global(.cp-md .cp-inline-code) {
-  border: 1px solid var(--petri-divider);
+:global(.cp-md strong) {
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+:global(.cp-md .cp-list) {
+  padding-left: 1.38em;
+}
+
+:global(.cp-md .cp-list li) {
+  margin: 0.34em 0;
+  line-height: 1.68;
+}
+
+:global(.cp-md .cp-list li::marker) {
+  color: var(--petri-text-tertiary);
+}
+
+:global(.cp-md .cp-inline-code),
+:global(.cp-md code.cp-inline-code) {
+  border: 0;
   border-radius: var(--petri-radius-sm);
-  background: color-mix(in srgb, var(--petri-bg-subtle) 78%, transparent);
-  padding: 1px 5px;
-  font-size: 0.88em;
+  background: color-mix(in srgb, var(--petri-bg-subtle) 88%, var(--petri-border) 12%);
+  padding: 0.08em 0.42em;
+  font-family: var(--petri-font-mono);
+  font-size: 0.87em;
+  line-height: 1.45;
+  color: var(--petri-text);
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 :global(html[data-theme='dark'] .cp-md .cp-inline-code),
 :global([data-theme='dark'] .cp-md .cp-inline-code) {
-  background: color-mix(in srgb, var(--petri-bg-subtle) 56%, transparent);
-  border-color: var(--petri-divider);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 82%, var(--petri-border) 18%);
+  border: 0;
 }
 
 :global(.cp-md .cp-code-block) {
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
-  background: color-mix(in srgb, var(--petri-bg-subtle) 58%, var(--petri-bg-canvas));
+  background: color-mix(in srgb, var(--petri-bg-subtle) 50%, var(--petri-bg-surface));
   box-shadow: var(--petri-shadow-sm);
 }
 
 :global(html[data-theme='dark'] .cp-md .cp-code-block),
 :global([data-theme='dark'] .cp-md .cp-code-block) {
-  background: color-mix(in srgb, var(--petri-bg-canvas) 82%, var(--petri-bg-subtle));
+  background: color-mix(in srgb, var(--petri-bg-canvas) 84%, var(--petri-bg-subtle));
   border-color: var(--petri-border-card);
 }
 
@@ -308,25 +481,126 @@
 
 :global(.cp-md .cp-code-head) {
   min-height: 32px;
-  padding: 0 8px 0 12px;
+  padding: 0 8px 0 14px;
   border-bottom: 1px solid var(--petri-divider);
-  background: color-mix(in srgb, var(--petri-bg-subtle) 72%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 88%, var(--petri-bg-surface));
 }
 
 :global(html[data-theme='dark'] .cp-md .cp-code-head),
 :global([data-theme='dark'] .cp-md .cp-code-head) {
-  background: color-mix(in srgb, var(--petri-bg-subtle) 65%, transparent);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 52%, var(--petri-bg-canvas));
   border-bottom-color: var(--petri-divider);
 }
 
+:global(.cp-md .cp-code-lang) {
+  font-family: var(--petri-font-mono);
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--petri-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+:global(.cp-md .cp-code-pre) {
+  padding: 13px 16px;
+}
+
+:global(html[data-theme='dark'] .cp-md .cp-code-pre code),
+:global([data-theme='dark'] .cp-md .cp-code-pre code) {
+  background: transparent;
+  border: 0;
+}
+
+/* GFM 表格卡（对齐 UI-825）：圆角外框 + 浮层悬停复制 + 满宽 display: table */
+:global(.cp-md .cp-table-figure) {
+  position: relative;
+  min-width: 0;
+  margin: 4px 0 6px;
+}
+
+:global(.cp-md .cp-table-tools) {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: var(--petri-z-raised);
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(.cp-md .cp-table-figure:hover .cp-table-tools),
+:global(.cp-md .cp-table-figure:focus-within .cp-table-tools) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:global(.cp-md .cp-table-tools > *) {
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 92%, transparent);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--petri-shadow-sm);
+  opacity: 1;
+}
+
 :global(.cp-md .cp-table-scroll) {
-  border: 1px solid var(--petri-divider);
-  border-radius: var(--petri-radius-md);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-surface);
+  box-shadow: var(--petri-shadow-sm);
+  overflow-x: auto;
+}
+
+:global(.cp-md .cp-table) {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  line-height: 1.5;
 }
 
 :global(.cp-md .cp-table th),
 :global(.cp-md .cp-table td) {
-  padding: 7px 12px;
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--petri-divider) 85%, transparent);
+  border-right: 1px solid color-mix(in srgb, var(--petri-divider) 68%, transparent);
+}
+
+:global(.cp-md .cp-table th:last-child),
+:global(.cp-md .cp-table td:last-child) {
+  border-right: 0;
+}
+
+:global(.cp-md .cp-table thead th) {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 85%, var(--petri-bg-surface));
+  color: var(--petri-text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--petri-border-card);
+}
+
+:global(html[data-theme='dark'] .cp-md .cp-table thead th),
+:global([data-theme='dark'] .cp-md .cp-table thead th) {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 55%, var(--petri-bg-canvas));
+}
+
+:global(.cp-md .cp-table tbody tr:nth-child(odd) > td),
+:global(.cp-md .cp-table tbody tr:nth-child(even) > td) {
+  background: transparent;
+}
+
+:global(.cp-md .cp-table tbody tr:hover > td) {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 42%, transparent);
+}
+
+:global(.cp-md .cp-table tbody tr:last-child > td) {
+  border-bottom: 0;
+}
+
+:global(.cp-md .cp-table td code.cp-inline-code) {
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 :global(.sc-msg-user .sc-msg-body) {

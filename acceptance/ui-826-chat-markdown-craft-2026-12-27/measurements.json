@@ -1,0 +1,348 @@
+{
+  "mounted": {
+    "fileRefCount": 7,
+    "inlineCodeCount": 9,
+    "hljsCount": 12
+  },
+  "light": {
+    "rootSurface": "color-mix(in srgb, #eaeef2 86%, white)",
+    "zoom": "1",
+    "dpr": 1.600000023841858,
+    "fileRefsCount": 7,
+    "uniqueMasks": 7,
+    "allBorderless": true,
+    "allTransparentRestBg": true,
+    "fileRefColor": "rgb(7, 94, 174)",
+    "robotShortened": {
+      "text": "robot.js",
+      "title": "frontend/src/robot.js"
+    },
+    "fileRefDetails": [
+      {
+        "text": "MarkdownBlocks.tsx",
+        "maskColor": "rgb(59, 130, 246)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "markdownBashHighlight.ts",
+        "maskColor": "rgb(59, 130, 246)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "code-highlight.css",
+        "maskColor": "rgb(180, 83, 9)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "readme-light.png",
+        "maskColor": "color(srgb 0.570196 0.393098 0.629647)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "measurements.json",
+        "maskColor": "color(srgb 0.806902 0.538431 0.080549)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "ui-productization-audit.md",
+        "maskColor": "rgb(21, 101, 192)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "robot.js",
+        "maskColor": "rgb(180, 83, 9)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "inlineCode": {
+      "borderTopWidth": "0px",
+      "backgroundColor": "color(srgb 0.916433 0.930054 0.944093 / 0.8992)",
+      "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "bashSpans": {
+      "builtIn": [
+        "npm",
+        "cd",
+        "npm",
+        "npm"
+      ],
+      "keyword": [
+        "&&"
+      ],
+      "attr": [
+        "--watch"
+      ],
+      "string": [
+        "install",
+        "frontend",
+        "install",
+        "run",
+        "dev"
+      ],
+      "comment": [
+        "# start dev stack"
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "builtInColor": "rgb(7, 94, 174)",
+      "keywordColor": "rgb(117, 64, 161)",
+      "attrColor": "rgb(52, 93, 139)",
+      "stringColor": "rgb(154, 69, 31)",
+      "commentColor": "color(srgb 0.349412 0.398039 0.460392)"
+    },
+    "table": {
+      "display": "table",
+      "tableWidth": 695,
+      "scrollClientWidth": 695,
+      "fillsCard": true,
+      "topGap": 0,
+      "cardBorderTop": "0.625px"
+    },
+    "externalLinks": {
+      "hasGithubBeforeMask": true,
+      "hasExternalAfterMask": true,
+      "docUnderline": "0px"
+    },
+    "overflowX": 0
+  },
+  "dark": {
+    "rootSurface": "color-mix(in srgb, #1b2b40 84%, #eaeef2)",
+    "zoom": "1",
+    "dpr": 1.600000023841858,
+    "fileRefsCount": 7,
+    "uniqueMasks": 7,
+    "allBorderless": true,
+    "allTransparentRestBg": true,
+    "fileRefColor": "rgb(127, 188, 248)",
+    "robotShortened": {
+      "text": "robot.js",
+      "title": "frontend/src/robot.js"
+    },
+    "fileRefDetails": [
+      {
+        "text": "MarkdownBlocks.tsx",
+        "maskColor": "rgb(96, 165, 250)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "markdownBashHighlight.ts",
+        "maskColor": "rgb(96, 165, 250)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "code-highlight.css",
+        "maskColor": "rgb(251, 191, 36)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "readme-light.png",
+        "maskColor": "color(srgb 0.662588 0.549177 0.72251)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "measurements.json",
+        "maskColor": "color(srgb 0.972314 0.782196 0.286588)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "ui-productization-audit.md",
+        "maskColor": "rgb(96, 165, 250)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "robot.js",
+        "maskColor": "rgb(251, 191, 36)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "inlineCode": {
+      "borderTopWidth": "0px",
+      "backgroundColor": "color(srgb 0.3191 0.369485 0.434327 / 0.8452)",
+      "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "bashSpans": {
+      "builtIn": [
+        "npm",
+        "cd",
+        "npm",
+        "npm"
+      ],
+      "keyword": [
+        "&&"
+      ],
+      "attr": [
+        "--watch"
+      ],
+      "string": [
+        "install",
+        "frontend",
+        "install",
+        "run",
+        "dev"
+      ],
+      "comment": [
+        "# start dev stack"
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "builtInColor": "rgb(139, 197, 255)",
+      "keywordColor": "rgb(213, 166, 255)",
+      "attrColor": "rgb(167, 200, 237)",
+      "stringColor": "rgb(244, 180, 138)",
+      "commentColor": "color(srgb 0.690353 0.719216 0.753569)"
+    },
+    "table": {
+      "display": "table",
+      "tableWidth": 695,
+      "scrollClientWidth": 695,
+      "fillsCard": true,
+      "topGap": 0,
+      "cardBorderTop": "0.625px"
+    },
+    "externalLinks": {
+      "hasGithubBeforeMask": true,
+      "hasExternalAfterMask": true,
+      "docUnderline": "0px"
+    },
+    "overflowX": 0
+  },
+  "narrow": {
+    "rootSurface": "color-mix(in srgb, #eaeef2 86%, white)",
+    "zoom": "1",
+    "dpr": 1.600000023841858,
+    "fileRefsCount": 7,
+    "uniqueMasks": 7,
+    "allBorderless": true,
+    "allTransparentRestBg": true,
+    "fileRefColor": "rgb(13, 99, 178)",
+    "robotShortened": {
+      "text": "robot.js",
+      "title": "frontend/src/robot.js"
+    },
+    "fileRefDetails": [
+      {
+        "text": "MarkdownBlocks.tsx",
+        "maskColor": "rgb(59, 130, 246)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "markdownBashHighlight.ts",
+        "maskColor": "rgb(59, 130, 246)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "code-highlight.css",
+        "maskColor": "rgb(180, 83, 9)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "readme-light.png",
+        "maskColor": "color(srgb 0.570196 0.393098 0.629647)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "measurements.json",
+        "maskColor": "color(srgb 0.806902 0.538431 0.080549)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "ui-productization-audit.md",
+        "maskColor": "rgb(21, 101, 192)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "text": "robot.js",
+        "maskColor": "rgb(180, 83, 9)",
+        "borderTopWidth": "0px",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "inlineCode": {
+      "borderTopWidth": "0px",
+      "backgroundColor": "color(srgb 0.916433 0.930054 0.944093 / 0.8992)",
+      "fontFamily": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    },
+    "bashSpans": {
+      "builtIn": [
+        "npm",
+        "cd",
+        "npm",
+        "npm"
+      ],
+      "keyword": [
+        "&&"
+      ],
+      "attr": [
+        "--watch"
+      ],
+      "string": [
+        "install",
+        "frontend",
+        "install",
+        "run",
+        "dev"
+      ],
+      "comment": [
+        "# start dev stack"
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "builtInColor": "rgb(7, 94, 174)",
+      "keywordColor": "rgb(117, 64, 161)",
+      "attrColor": "rgb(52, 93, 139)",
+      "stringColor": "rgb(154, 69, 31)",
+      "commentColor": "color(srgb 0.349412 0.398039 0.460392)"
+    },
+    "table": {
+      "display": "table",
+      "tableWidth": 375,
+      "scrollClientWidth": 375,
+      "fillsCard": true,
+      "topGap": 0,
+      "cardBorderTop": "0.625px"
+    },
+    "externalLinks": {
+      "hasGithubBeforeMask": true,
+      "hasExternalAfterMask": true,
+      "docUnderline": "0px"
+    },
+    "overflowX": 0
+  },
+  "linkRouting": {
+    "normalIntercepted": true,
+    "metaLeftToSystem": true,
+    "events": [
+      "https://petri.dev/docs"
+    ]
+  },
+  "assertions": {
+    "sevenBorderlessBlueFileLinks": true,
+    "sevenDistinctFileTypeIcons": true,
+    "pathRefShowsBasenameOnly": true,
+    "inlineCodeBorderlessPill": true,
+    "bashRichSyntaxColors": true,
+    "darkPreCodeTransparent": true,
+    "tableFullWidthFloatingTools": true,
+    "externalArrowAndGithubMark": true,
+    "internalBrowserRouting": true,
+    "zeroOverflowStandardAndNarrow": true
+  },
+  "allPass": true
+}

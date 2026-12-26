@@ -7,6 +7,8 @@
  * 命令词、参数、标志与管道/逻辑操作符，零新增依赖，且所有产物类均经 sanitize 白名单校验。
  */
 
+import { SHELL_LANG_RE, tokenizeShellText, type ShellTokenState } from '../ui/shellHighlight';
+
 interface HastTextNode {
   type: 'text';
   value: string;
@@ -26,11 +28,6 @@ interface HastRootNode {
 
 type HastNode = HastTextNode | HastElementNode | HastRootNode | { type: string; children?: HastNode[] };
 
-const SHELL_LANG_RE = /^language-(?:bash|sh|zsh|shell)$/i;
-const SHELL_TOKEN_RE = /(\r?\n|[ \t]+|&&|\|\||>>|[|;><]|[^\s&|;><]+)/g;
-const SHELL_OP_RE = /^(?:&&|\|\||>>|[|;><])$/;
-const SHELL_FLAG_RE = /^-{1,2}[A-Za-z0-9][\w-]*$/;
-
 function getClassNames(node: HastElementNode): string[] {
   const raw = node.properties?.className;
   if (Array.isArray(raw)) return raw.filter((v): v is string => typeof v === 'string');
@@ -47,51 +44,19 @@ function makeSpan(className: string, value: string): HastElementNode {
   };
 }
 
-function tokenizeShellText(
-  value: string,
-  state: { atCommandStart: boolean },
-): HastNode[] {
-  const out: HastNode[] = [];
-  let match: RegExpExecArray | null;
-  SHELL_TOKEN_RE.lastIndex = 0;
-  while ((match = SHELL_TOKEN_RE.exec(value)) !== null) {
-    const token = match[0];
-    if (token === '\n' || token === '\r\n') {
-      state.atCommandStart = true;
-      out.push({ type: 'text', value: token });
-      continue;
-    }
-    if (/^[ \t]+$/.test(token)) {
-      out.push({ type: 'text', value: token });
-      continue;
-    }
-    if (SHELL_OP_RE.test(token)) {
-      state.atCommandStart = true;
-      out.push(makeSpan('hljs-keyword', token));
-      continue;
-    }
-    if (SHELL_FLAG_RE.test(token)) {
-      state.atCommandStart = false;
-      out.push(makeSpan('hljs-attr', token));
-      continue;
-    }
-    if (state.atCommandStart) {
-      state.atCommandStart = false;
-      out.push(makeSpan('hljs-built_in', token));
-      continue;
-    }
-    out.push(makeSpan('hljs-string', token));
-  }
-  return out;
-}
-
 function enhanceShellCodeNode(codeNode: HastElementNode): void {
   if (!codeNode.children || codeNode.children.length === 0) return;
-  const state = { atCommandStart: true };
+  const state: ShellTokenState = { atCommandStart: true };
   const nextChildren: HastNode[] = [];
   for (const child of codeNode.children) {
     if (child.type === 'text' && 'value' in child && typeof child.value === 'string') {
-      nextChildren.push(...tokenizeShellText(child.value, state));
+      for (const seg of tokenizeShellText(child.value, state)) {
+        if (seg.kind === 'text') {
+          nextChildren.push({ type: 'text', value: seg.value });
+        } else {
+          nextChildren.push(makeSpan(seg.kind, seg.value));
+        }
+      }
       continue;
     }
     if (child.type === 'element') {
