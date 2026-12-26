@@ -81,6 +81,10 @@ export function groupGeneratedActivities(activities: ToolActivityItem[]): Genera
       artifacts: [],
       durationMs: null,
     };
+    // 组耗时只用于整组统计。多输出的同一次工具调用没有单项计时。
+    if (artifacts.length === 1 && typeof activity.durationMs === 'number' && Number.isFinite(activity.durationMs)) {
+      artifacts[0].durationMs = activity.durationMs;
+    }
     group.artifacts.push(...artifacts);
     if (typeof activity.durationMs === 'number' && Number.isFinite(activity.durationMs)) {
       group.durationMs = (group.durationMs || 0) + activity.durationMs;

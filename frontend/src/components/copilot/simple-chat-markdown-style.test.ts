@@ -35,4 +35,20 @@ describe('SimpleChat Markdown visual contract', () => {
     expect(declarations).toContain('border: 0');
     expect(declarations).toContain('border-bottom: 0.5px');
   });
+
+  it('clamps markdown tracks, allows narrow table wrapping, and styles horizontal scrollbars with tokens', () => {
+    const mdDeclarations = css.match(/(?:^|\n)\.cp-md\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(mdDeclarations).toContain('grid-template-columns: minmax(0, 1fr)');
+    expect(mdDeclarations).toContain('min-width: 0');
+
+    const tableDeclarations = css.match(/(?:^|\n)\.cp-table\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(tableDeclarations).toContain('width: 100%');
+    expect(tableDeclarations).toContain('margin: 0');
+    expect(tableDeclarations).not.toContain('min-width: max-content');
+
+    const codeInnerDeclarations = css.match(/(?:^|\n)\.cp-md \.cp-code-pre code\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(codeInnerDeclarations).toContain('background: transparent');
+    expect(codeInnerDeclarations).toContain('border: 0');
+    expect(css).toContain('.cp-md .cp-code-pre::-webkit-scrollbar-thumb');
+  });
 });

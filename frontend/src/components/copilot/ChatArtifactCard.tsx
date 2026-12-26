@@ -1,4 +1,8 @@
 import React from 'react';
+import { Icon } from '@/components/icons/Icon';
+import { ImagePreviewModal } from './SimpleChat/ImagePreviewModal';
+import { formatToolDuration } from './toolActivity';
+import styles from './ChatArtifact.module.css';
 import { HtmlViewer } from '@/components/viewers/HtmlViewer';
 // BLOCK-511 S4.2 — 3D 场景改走懒加载（同 Model3DSurface:46 的 lazy 包装），首屏不静态引入 three
 const Model3DScene = React.lazy(() =>
@@ -29,6 +33,7 @@ import {
 export interface ChatArtifact {
   name: string;
   filename?: string;
+  durationMs?: number;
   path?: string;
   url?: string;
   sha256?: string;
@@ -56,6 +61,7 @@ interface ChatArtifactCardProps {
   durationMs?: number | null;
   /** item 83 补：generate.* 活动无 toolJobId，直接传 resultData 归一化的产物 */
   artifacts?: ChatArtifact[] | null;
+  onMediaSize?: (kind: 'image' | 'video', width: number, height: number) => void;
 }
 
 /** item 83 补：agent 工具 generate.* 的 resultData 是 artifact 描述符（单/数组），
@@ -95,7 +101,7 @@ const HTML_EXTENSIONS = new Set(['.html', '.htm']);
 
 // item 83 UX：默认缩略上限（320–400 区间）；缩放档位只记本次会话（模块内、有界），不落盘。
 const IMAGE_THUMB_MAX_HEIGHT = 360;
-const IMAGE_THUMB_MAX_WIDTH = 480;
+
 const ZOOM_LEVELS = [0.75, 1, 1.5, 2];
 const zoomPreferences = new Map<string, number>();
 function zoomKeyFor(projectId: string, artifact: ChatArtifact): string {
@@ -112,18 +118,44 @@ function rememberZoom(key: string, index: number): void {
   }
 }
 
-const ACTION_BUTTON_STYLE: React.CSSProperties = {
-  fontSize: 'var(--petri-font-size-xs, 11px)',
-  background: 'none',
-  border: 'none',
-  padding: 0,
-  cursor: 'pointer',
-  color: 'var(--accent, #3b82f6)',
-};
-
 function ext(name: string): string {
   const dot = name.lastIndexOf('.');
   return dot >= 0 ? name.slice(dot).toLowerCase() : '';
+}
+
+export function artifactKind(artifact: ChatArtifact) {
+  const extension = ext(artifact.name || artifact.filename || '');
+  if (IMAGE_EXTENSIONS.has(extension)) return 'image';
+  if (VIDEO_EXTENSIONS.has(extension)) return 'video';
+  if (MODEL_3D_EXTENSIONS.has(extension)) return 'model';
+  if (HTML_EXTENSIONS.has(extension)) return 'html';
+  return 'file';
+}
+
+function ArtifactDetails({ artifacts, durationMs }: { artifacts: ChatArtifact[]; durationMs?: number | null }) {
+  const first = artifacts[0];
+  const kind = artifactKind(first);
+  const media = artifacts.length === 1 && (kind === 'image' || kind === 'video');
+  const elapsed = formatToolDuration(durationMs ?? undefined);
+  if (!media && !elapsed && !artifacts.some(item => item.source)) return null;
+  return (
+    <details className={styles.meta} data-testid="chat-artifact-meta">
+      <summary>
+        <Icon name={media ? kind === 'image' ? 'image' : 'play' : 'info'} size={15} />
+        {media ? kind === 'image' ? '图片' : '视频' : '产物详情'}
+        {elapsed && <span>生成耗时 {elapsed}</span>}
+        <Icon name="chevron-right" size={13} />
+      </summary>
+      {artifacts.map(({ name, source }, index) => (
+        <dl key={`${name}:${index}`}>
+          <dt>文件</dt><dd>{name}</dd>
+          {source?.provider && <><dt>来源</dt><dd>{source.provider}</dd></>}
+          {source?.model && <><dt>模型</dt><dd>{source.model}</dd></>}
+          {source?.taskId && <><dt>任务</dt><dd>{source.taskId}</dd></>}
+        </dl>
+      ))}
+    </details>
+  );
 }
 
 interface ChatArtifactPayload {
@@ -164,8 +196,11 @@ function sceneSnapshotPath(outDir: string, artifact: ChatArtifact): string {
   return slash >= 0 ? `${artifactPath.slice(0, slash)}/scene.json` : '';
 }
 
-export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight = false, durationMs, artifacts: directArtifacts }: ChatArtifactCardProps): React.ReactElement | null {
-  const [artifacts, setArtifacts] = React.useState<ChatArtifact[] | null>(directArtifacts || null);
+export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight = false, durationMs, artifacts: directArtifacts, onMediaSize }: ChatArtifactCardProps): React.ReactElement | null {
+  const [fetched, setArtifacts] = React.useState<ChatArtifact[] | null>(null);
+  const artifacts = directArtifacts || fetched;
+  const [failedMedia, setFailedMedia] = React.useState(new Set<string>());
+  const markFailed = (url: string) => setFailedMedia(prev => new Set(prev).add(url));
   const [error, setError] = React.useState<string | null>(null);
   const [zoomedImage, setZoomedImage] = React.useState<string | null>(null);
   const [show3D, setShow3D] = React.useState(false);
@@ -173,7 +208,7 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
   const [outDir, setOutDir] = React.useState('');
 
   React.useEffect(() => {
-    // 直挂产物已在 useState 初始化；此处不再同步 setState（避免 effect 级联渲染）。
+    // 直挂产物随当前消息更新，只有 job 需要另取状态。
     if (directArtifacts || !expanded || !toolJobId) return;
     let cancelled = false;
     fetchToolArtifacts(toolJobId).then((result) => {
@@ -187,21 +222,21 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
       }
     }).catch(() => { if (!cancelled) setError('tool_status_fetch_failed'); });
     return () => { cancelled = true; };
-  }, [expanded, toolJobId]);
+  }, [expanded, toolJobId, directArtifacts]);
 
   // item 83 补：跨源 media 会被 Chromium 的 URL safety check 拒（见 csp-config.js:44-47），
   // 与 VideoResultViewer 同方案——fetch 字节后建 blob:（渲染进程自建，不回扩网络面）。
   const [videoBlobs, setVideoBlobs] = React.useState<Record<string, string>>({});
   const [activeImageIndex, setActiveImageIndex] = React.useState(0);
   const [, setZoomRevision] = React.useState(0);
+  // 父级流式重绘会重建描述符，只有视频地址改变时才重取字节并释放旧 blob。
+  const videoSources = JSON.stringify(artifacts?.filter(a => artifactKind(a) === 'video').map(generatedApiUrl) || []);
   React.useEffect(() => {
-    if (!expanded || !artifacts) return;
+    if (!expanded || videoSources === '[]') return;
     let cancelled = false;
     const created: string[] = [];
     void (async () => {
-      for (const artifact of artifacts) {
-        if (!VIDEO_EXTENSIONS.has(ext(artifact.name || ''))) continue;
-        const apiUrl = generatedApiUrl(artifact);
+      for (const apiUrl of JSON.parse(videoSources) as string[]) {
         if (!apiUrl) continue;
         try {
           const token = getToken();
@@ -213,16 +248,16 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
             new Blob([buffer], { type: response.headers.get('content-type') || 'video/mp4' }),
           );
           created.push(blobUrl);
-          if (!cancelled) setVideoBlobs((prev) => ({ ...prev, [artifact.name]: blobUrl }));
+          if (!cancelled) setVideoBlobs((prev) => ({ ...prev, [apiUrl]: blobUrl }));
         } catch { /* 读取失败保留原文件出口，不伪造可播 */ }
       }
     })();
     return () => { cancelled = true; for (const url of created) URL.revokeObjectURL(url); };
-  }, [expanded, artifacts]);
+  }, [expanded, videoSources]);
 
   if (!expanded || (!toolJobId && !directArtifacts)) return null;
-  if (error) return <div className="chat-artifact-error" style={{ padding: '4px 8px', fontSize: 'var(--petri-font-size-xs, 11px)', color: '#999' }}>产物信息获取失败</div>;
-  if (artifacts === null) return <div style={{ padding: '4px 8px', fontSize: 'var(--petri-font-size-xs, 11px)', color: '#888' }}>加载产物…</div>;
+  if (error) return <div className={styles.notice}>产物信息获取失败</div>;
+  if (artifacts === null) return <div className={styles.notice}>加载产物…</div>;
   if (artifacts.length === 0) return null;
 
   // 后端 artifacts.url 是 API 相对路径（/api/workspaces/…），渲染进程在 dev 下
@@ -245,17 +280,15 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
 
   if (lightweight && !detailOpen) {
     return (
-      <div
-        data-testid="chat-artifact-summary"
-        style={{ margin: '4px 0', padding: '6px 8px', border: `1px solid var(--petri-border-card, var(--petri-border))`, borderRadius: 8, background: 'var(--petri-bg-subtle)', display: 'flex', alignItems: 'center', gap: 10 }}
-      >
-        <span style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)' }}>
+      <div data-testid="chat-artifact-summary" className={styles.summary}>
+        <Icon name="layers" size={15} />
+        <span>
           {`已生成 ${visibleArtifacts.length} 个产物 · ${visibleArtifacts[0]?.name || '结果'}`}
         </span>
         <button
           type="button"
           data-testid="chat-artifact-open-detail"
-          style={ACTION_BUTTON_STYLE}
+          className={styles.action}
           onClick={() => setDetailOpen(true)}
         >
           查看结果详情
@@ -264,42 +297,33 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
     );
   }
 
-  const model3dArtifacts = visibleArtifacts.filter((a) => MODEL_3D_EXTENSIONS.has(ext(a.name || a.filename || '')));
-  const imageArtifacts = visibleArtifacts.filter((a) => IMAGE_EXTENSIONS.has(ext(a.name || a.filename || '')));
-  const videoArtifacts = visibleArtifacts.filter((a) => VIDEO_EXTENSIONS.has(ext(a.name || a.filename || '')));
-  const htmlArtifacts = visibleArtifacts.filter((a) => HTML_EXTENSIONS.has(ext(a.name || a.filename || '')));
-  const otherArtifacts = visibleArtifacts.filter(
-    (a) => !MODEL_3D_EXTENSIONS.has(ext(a.name || a.filename || ''))
-      && !IMAGE_EXTENSIONS.has(ext(a.name || a.filename || ''))
-      && !VIDEO_EXTENSIONS.has(ext(a.name || a.filename || ''))
-      && !HTML_EXTENSIONS.has(ext(a.name || a.filename || '')),
-  );
+  const model3dArtifacts = visibleArtifacts.filter(a => artifactKind(a) === 'model');
+  const imageArtifacts = visibleArtifacts.filter(a => artifactKind(a) === 'image');
+  const videoArtifacts = visibleArtifacts.filter(a => artifactKind(a) === 'video');
+  const htmlArtifacts = visibleArtifacts.filter(a => artifactKind(a) === 'html');
+  const otherArtifacts = visibleArtifacts.filter(a => artifactKind(a) === 'file');
 
   return (
-    <div
-      data-testid="chat-artifact-card"
-      style={{ margin: '4px 0', padding: 8, border: '1px solid rgba(128,152,177,0.25)', borderRadius: 8, background: 'rgba(128,152,177,0.06)' }}
-    >
+    <div data-testid="chat-artifact-card" className={styles.card}>
+      <ArtifactDetails artifacts={visibleArtifacts} durationMs={durationMs} />
       {lightweight ? (
-        <button type="button" data-testid="chat-artifact-close-detail" style={ACTION_BUTTON_STYLE} onClick={() => setDetailOpen(false)}>
+        <button type="button" data-testid="chat-artifact-close-detail" className={styles.action} onClick={() => setDetailOpen(false)}>
           收起结果详情
         </button>
       ) : null}
       {/* 3D 预览 */}
       {model3dArtifacts.length > 0 && (
-        <div style={{ marginBottom: 8 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-            <span style={{ fontSize: 'var(--petri-font-size-xs, 11px)', fontWeight: 600, color: 'var(--text-secondary, #888)' }}>3D 预览</span>
-            <button
-              type="button"
-              style={{ fontSize: 'var(--petri-font-size-xs, 11px)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--accent, #3b82f6)' }}
+        <div>
+          <div className={styles.toolbar}>
+            <span>3D 预览</span>
+            <button type="button" className={styles.action}
               onClick={() => setShow3D((v) => !v)}
             >
               {show3D ? '收起' : '展开 3D 预览'}
             </button>
           </div>
           {show3D && model3dArtifacts.map((artifact) => (
-            <div key={artifact.name} data-testid="chat-artifact-3d-preview" style={{ height: 220, border: '1px solid rgba(128,152,177,0.2)', borderRadius: 6, overflow: 'hidden' }}>
+            <div key={artifact.name} data-testid="chat-artifact-3d-preview" className={styles.scene}>
               <Model3DSceneWrapper url={fileUrl(artifact)} />
             </div>
           ))}
@@ -311,12 +335,12 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
               <div
                 key={`actions:${artifact.name || artifact.path || artifact.url}`}
                 data-testid="chat-artifact-3d-actions"
-                style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 'var(--petri-font-size-xs, 11px)', marginTop: 6 }}
+                className={styles.toolbar}
               >
-                <span style={{ color: 'var(--text-secondary, #888)' }}>{artifact.name}</span>
+                <span>{artifact.name}</span>
                 <button
                   type="button"
-                  style={ACTION_BUTTON_STYLE}
+                  className={styles.action}
                   onClick={() => dispatchPetriEvent(petriEvents.projectOpenArtifact, {
                     jobId: toolJobId,
                     artifactName: artifact.name,
@@ -327,11 +351,7 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
                 </button>
                 <button
                   type="button"
-                  style={{
-                    ...ACTION_BUTTON_STYLE,
-                    color: canOpenWorkbench ? 'var(--accent, #3b82f6)' : 'var(--text-secondary, #888)',
-                    cursor: canOpenWorkbench ? 'pointer' : 'not-allowed',
-                  }}
+                  className={styles.action}
                   disabled={!canOpenWorkbench}
                   title={!projectId
                     ? '需要已打开的项目工作区'
@@ -350,7 +370,7 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
                 >
                   在 3D 工作台打开
                 </button>
-                <a href={fileUrl(artifact)} download={artifact.name} style={{ ...ACTION_BUTTON_STYLE, textDecoration: 'none' }}>
+                <a href={fileUrl(artifact)} download={artifact.name} className={styles.action}>
                   下载
                 </a>
               </div>
@@ -359,199 +379,112 @@ export function ChatArtifactCard({ toolJobId, expanded, projectId, lightweight =
         </div>
       )}
 
-      {/* BLOCK-509 视频结果：轻量摘要后点击展开才内联播放，避免聊天主链被媒体撑满 */}
-      {videoArtifacts.length > 0 && (
-        <div style={{ marginBottom: 8 }}>
-          {videoArtifacts.map((artifact) => (
-            <div key={`video:${artifact.name || artifact.path || artifact.url}`} style={{ marginBottom: 6 }}>
-              <video
-                data-testid="chat-artifact-video"
-                controls
-                preload="metadata"
-                src={videoBlobs[artifact.name] || fileUrl(artifact)}
-                style={{ display: 'block', width: '100%', maxWidth: 640, maxHeight: 360, borderRadius: 6, background: 'var(--petri-bg-subtle)' }}
-              />
-              <a
-                data-testid="chat-artifact-video-download"
-                href={fileUrl(artifact)}
-                download={artifact.name}
-                style={ACTION_BUTTON_STYLE}
-              >
-                下载视频 · {artifact.name}
-              </a>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* item 83 HTML 产物：会话内沙箱预览——仅 allow-scripts，保持 opaque origin，
-          与工作区 HtmlViewer 同安全边界；不可给 allow-same-origin（会逃逸隔离）。 */}
-      {htmlArtifacts.length > 0 && (
-        <div style={{ marginBottom: 8 }}>
-          {htmlArtifacts.map((artifact) => (
-            <div key={`html:${artifact.name}`} style={{ marginBottom: 6 }}>
-              <HtmlViewer
-                src={fileUrl(artifact)}
-                title={artifact.name}
-                sandbox="allow-scripts"
-                testId="chat-artifact-html"
-              />
-              <a
-                data-testid="chat-artifact-html-download"
-                href={fileUrl(artifact)}
-                download={artifact.name}
-                style={ACTION_BUTTON_STYLE}
-              >
-                下载 HTML · {artifact.name}
-              </a>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* item 83 元信息：model/provider/taskId 来自 artifact.source，耗时来自工具活动；
-          费用未写入 ai_usage（generate.* 未记账），缺值不展示、不伪造 0。 */}
-      {(() => {
-        const sources = visibleArtifacts
-          .map((a) => a.source)
-          .filter((s): s is NonNullable<ChatArtifact['source']> => Boolean(s));
-        const models = [...new Set(sources.map((s) => s.model).filter((v): v is string => Boolean(v)))];
-        const providers = [...new Set(sources.map((s) => s.provider).filter((v): v is string => Boolean(v)))];
-        const taskIds = [...new Set(sources.map((s) => s.taskId).filter((v): v is string => Boolean(v)))];
-        if (!models.length && !providers.length && !taskIds.length && !durationMs) return null;
+      {videoArtifacts.map(artifact => {
+        const url = fileUrl(artifact);
+        const src = videoBlobs[generatedApiUrl(artifact)] || url;
         return (
-          <div data-testid="chat-artifact-meta" style={{ fontSize: 'var(--petri-font-size-xs)', color: 'var(--petri-text-secondary)', marginBottom: 8 }}>
-            {providers.map((v) => <span key={`p:${v}`}>provider {v} · </span>)}
-            {models.map((v) => <span key={`m:${v}`}>模型 {v} · </span>)}
-            {taskIds.map((v) => <span key={`t:${v}`}>task {v} · </span>)}
-            {durationMs ? <span>耗时 {Math.round(durationMs / 1000)}s</span> : null}
+          <div key={url} className={styles.media}>
+            {failedMedia.has(src) ? <div className={styles.unavailable}>视频暂时无法播放</div> : (
+              <video data-testid="chat-artifact-video" className={styles.video} controls preload="metadata"
+                src={src} aria-label={artifact.name}
+                onLoadedMetadata={({ currentTarget: video }) => onMediaSize?.('video', video.videoWidth, video.videoHeight)}
+                onError={() => markFailed(src)} />
+            )}
+            <div className={styles.toolbar}>
+              <span className={styles.filename} title={artifact.name}>{artifact.name}</span>
+              <a data-testid="chat-artifact-video-download" href={url} download={artifact.name}
+                className={styles.action} title={`下载视频 · ${artifact.name}`}>
+                <Icon name="download" size={15} />下载视频
+              </a>
+            </div>
           </div>
         );
-      })()}
+      })}
 
-      {/* 渲染图：默认缩略 + 编号 tabs（多结果只显示当前一张，不堆一长串）+ 会话内缩放 */}
+      {htmlArtifacts.map(artifact => (
+        <div key={artifact.name} className={styles.media}>
+          <HtmlViewer src={fileUrl(artifact)} title={artifact.name} sandbox="allow-scripts" testId="chat-artifact-html" />
+          <a data-testid="chat-artifact-html-download" href={fileUrl(artifact)} download={artifact.name} className={styles.action}>
+            <Icon name="download" size={15} />下载 HTML · {artifact.name}
+          </a>
+        </div>
+      ))}
+
       {imageArtifacts.length > 0 && (() => {
         const safeIndex = Math.min(activeImageIndex, imageArtifacts.length - 1);
-        const active = imageArtifacts[safeIndex];
+        const active = imageArtifacts.at(safeIndex)!;
+        const url = fileUrl(active);
         const key = zoomKeyFor(projectId || '', active);
         const zoomIndex = zoomIndexFor(key);
-        const scale = ZOOM_LEVELS[zoomIndex] ?? 1;
+        const scale = ZOOM_LEVELS.at(zoomIndex) ?? 1;
         const changeZoom = (delta: number) => {
           rememberZoom(key, Math.max(0, Math.min(ZOOM_LEVELS.length - 1, zoomIndex + delta)));
-          setZoomRevision((v) => v + 1);
+          setZoomRevision(v => v + 1);
         };
+        const unavailable = failedMedia.has(url);
         return (
-          <div style={{ marginBottom: 8 }}>
+          <div className={styles.media}>
             {imageArtifacts.length > 1 && (
-              <div data-testid="chat-artifact-tabs" style={{ display: 'flex', gap: 4, marginBottom: 4 }}>
+              <div data-testid="chat-artifact-tabs" className={styles.actions}>
                 {imageArtifacts.map((artifact, index) => (
-                  <button
-                    key={`tab:${artifact.name}`}
-                    type="button"
-                    data-testid="chat-artifact-tab"
-                    aria-pressed={index === safeIndex}
-                    style={ACTION_BUTTON_STYLE}
-                    onClick={() => setActiveImageIndex(index)}
-                  >
+                  <button key={`tab:${artifact.name}`} type="button" data-testid="chat-artifact-tab"
+                    aria-pressed={index === safeIndex} className={styles.action} onClick={() => setActiveImageIndex(index)}>
                     {`${index + 1}/${imageArtifacts.length}`}
                   </button>
                 ))}
               </div>
             )}
-            <div
-              data-testid="chat-artifact-image-frame"
-              style={{ display: 'flex', justifyContent: 'center', width: '100%' }}
-            >
-              <img
-                data-testid="chat-artifact-image"
-                src={fileUrl(active)}
-                alt={active.name}
-                style={{
-                  maxWidth: Math.round(IMAGE_THUMB_MAX_WIDTH * scale),
-                  maxHeight: Math.round(IMAGE_THUMB_MAX_HEIGHT * scale),
-                  borderRadius: 4,
-                  cursor: 'pointer',
-                  border: '1px solid var(--petri-border)',
-                }}
-                onClick={() => setZoomedImage(fileUrl(active))}
-                loading="lazy"
-              />
+            {unavailable ? <div className={styles.unavailable}>图片暂时无法显示</div> : (
+              <div data-testid="chat-artifact-image-frame" className={styles.frame} style={{ display: 'flex', justifyContent: 'center' }}>
+                <button className={styles.preview} type="button" onClick={() => setZoomedImage(url)}
+                  aria-label={`查看原图 ${active.name}`} title="查看原图">
+                  <img data-testid="chat-artifact-image" src={url} alt={active.name} loading="lazy"
+                    style={{ maxHeight: Math.round(IMAGE_THUMB_MAX_HEIGHT * scale), transform: `scale(${scale})` }}
+                    onLoad={({ currentTarget: img }) => onMediaSize?.('image', img.naturalWidth, img.naturalHeight)}
+                    onError={() => markFailed(url)} />
+                </button>
+              </div>
+            )}
+            <div className={styles.toolbar}>
+              <div className={styles.actions}>
+                <button type="button" data-testid="chat-artifact-zoom-out" disabled={unavailable || zoomIndex === 0}
+                  aria-label="缩小图片" title="缩小图片" onClick={() => changeZoom(-1)}><Icon name="minus" size={15} /></button>
+                <button type="button" data-testid="chat-artifact-zoom-toggle" disabled={unavailable} title="查看原图"
+                  onClick={() => setZoomedImage(prev => prev ? null : url)}>
+                  <Icon name="expand" size={14} />{zoomedImage ? '还原' : '放大'}
+                </button>
+                <button type="button" data-testid="chat-artifact-zoom-in" disabled={unavailable || zoomIndex === ZOOM_LEVELS.length - 1}
+                  aria-label="放大图片" title="放大图片" onClick={() => changeZoom(1)}><Icon name="plus" size={15} /></button>
+              </div>
+              <div className={styles.actions}>
+                <button type="button" data-testid="chat-artifact-copy-image" title="复制图片" aria-label="复制图片" disabled={unavailable}
+                  onClick={() => { void copyGeneratedImage('image', active.name); }}><Icon name="copy" size={15} /></button>
+                <button type="button" data-testid="chat-artifact-export" title="另存为" aria-label="另存为"
+                  onClick={() => { void downloadGeneratedArtifact(url, active.name); }}><Icon name="download" size={15} /></button>
+                <button type="button" data-testid="chat-artifact-open-folder" title="打开所在文件夹" aria-label="打开所在文件夹"
+                  disabled={!active.path} onClick={() => { void showGeneratedArtifactFolder(active.path || ''); }}><Icon name="folder" size={15} /></button>
+                <button type="button" data-testid="chat-artifact-open-system" title="系统查看器打开" aria-label="系统查看器打开"
+                  disabled={!active.path} onClick={() => { void openGeneratedArtifact(active.path || ''); }}><Icon name="arrow-up-right" size={16} /></button>
+              </div>
             </div>
-            <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
-              <button type="button" data-testid="chat-artifact-zoom-out" style={ACTION_BUTTON_STYLE} onClick={() => changeZoom(-1)}>-</button>
-              <button
-                type="button"
-                data-testid="chat-artifact-zoom-toggle"
-                style={ACTION_BUTTON_STYLE}
-                onClick={() => setZoomedImage((prev) => (prev ? null : fileUrl(active)))}
-              >
-                {zoomedImage ? '还原' : '放大'}
-              </button>
-              <button type="button" data-testid="chat-artifact-zoom-in" style={ACTION_BUTTON_STYLE} onClick={() => changeZoom(1)}>+</button>
-            </div>
-            {/* item 83 打磨批：只做查看/带出/复制的常规操作；不提供裁剪/标注/滤镜等编辑入口。 */}
-            <div style={{ display: 'flex', gap: 8, marginTop: 4, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                data-testid="chat-artifact-copy-image"
-                style={ACTION_BUTTON_STYLE}
-                onClick={() => { void copyGeneratedImage('image', active.name); }}
-              >
-                复制图片
-              </button>
-              <button
-                type="button"
-                data-testid="chat-artifact-export"
-                style={ACTION_BUTTON_STYLE}
-                onClick={() => { void downloadGeneratedArtifact(fileUrl(active), active.name); }}
-              >
-                另存为
-              </button>
-              <button
-                type="button"
-                data-testid="chat-artifact-open-folder"
-                style={ACTION_BUTTON_STYLE}
-                onClick={() => { void showGeneratedArtifactFolder(active.path || ''); }}
-              >
-                打开所在文件夹
-              </button>
-              <button
-                type="button"
-                data-testid="chat-artifact-open-system"
-                style={ACTION_BUTTON_STYLE}
-                onClick={() => { void openGeneratedArtifact(active.path || ''); }}
-              >
-                系统查看器打开
-              </button>
-            </div>
+            {zoomedImage && (
+              <div data-testid="chat-artifact-lightbox">
+                <ImagePreviewModal attachment={{ id: url, name: active.name, previewUrl: zoomedImage, type: active.mime || '', size: 0 }}
+                  onClose={() => setZoomedImage(null)} />
+              </div>
+            )}
           </div>
         );
       })()}
 
-      {/* 其他产物下载 */}
-      {otherArtifacts.map((artifact) => (
-        <div key={artifact.name} style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-          <span style={{ fontSize: 'var(--petri-font-size-xs, 11px)' }}>{artifact.name}</span>
-          <a
-            href={fileUrl(artifact)}
-            download={artifact.name}
-            style={{ fontSize: 'var(--petri-font-size-xs, 11px)', color: 'var(--accent, #3b82f6)', textDecoration: 'none' }}
-          >
-            下载
+      {otherArtifacts.map(artifact => (
+        <div key={artifact.name} className={styles.toolbar}>
+          <span className={styles.filename} title={artifact.name}>{artifact.name}</span>
+          <a href={fileUrl(artifact)} download={artifact.name} className={styles.action}>
+            <Icon name="download" size={15} />下载
           </a>
         </div>
       ))}
-
-      {/* 图片放大灯箱 */}
-      {zoomedImage && (
-        <div
-          data-testid="chat-artifact-lightbox"
-          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--petri-z-lightbox)' }}
-          onClick={() => setZoomedImage(null)}
-        >
-          <img src={zoomedImage} alt="放大预览" style={{ maxWidth: '90%', maxHeight: '90%' }} />
-        </div>
-      )}
     </div>
   );
 }

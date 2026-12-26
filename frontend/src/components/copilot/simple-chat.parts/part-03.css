@@ -113,6 +113,8 @@
 
 .cp-md {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 9px;
 }
 
@@ -158,6 +160,9 @@
   padding: 1px var(--petri-space-1);
   font-family: var(--petri-font-mono);
   font-size: 0.9em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .cp-file-ref-code {
@@ -280,6 +285,22 @@
   line-height: 1.55;
 }
 
+.cp-md .cp-code-pre::-webkit-scrollbar,
+.cp-table-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cp-md .cp-code-pre::-webkit-scrollbar-track,
+.cp-table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cp-md .cp-code-pre::-webkit-scrollbar-thumb,
+.cp-table-scroll::-webkit-scrollbar-thumb {
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-border-strong);
+}
+
 .cp-md .cp-code-block-plain .cp-code-pre {
   margin-right: 34px;
   padding: 10px 2px;
@@ -290,7 +311,12 @@
   background: transparent;
 }
 
-.cp-code-pre code {
+.cp-md .cp-code-pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-family: var(--petri-font-mono);
 }
 
@@ -310,7 +336,6 @@
 .cp-table-scroll {
   overflow-x: auto;
   background: transparent;
-  scrollbar-width: thin;
 }
 
 .cp-table-figure:hover .cp-copy-button,
@@ -320,7 +345,7 @@
 
 .cp-table {
   width: 100%;
-  min-width: max-content;
+  margin: 0;
   border: 0;
   border-collapse: collapse;
   background: transparent;
@@ -347,6 +372,7 @@
   background: color-mix(in srgb, var(--petri-bg-subtle) 55%, transparent 45%);
   background-image: none;
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 .cp-md .cp-table tbody tr:nth-child(odd) > td {
@@ -371,7 +397,7 @@
 }
 
 .cp-md .cp-table tbody tr:last-child > td {
-  border-bottom: 0.5px solid color-mix(in srgb, var(--petri-border) 22%, transparent 78%);
+  border-bottom: 0;
 }
 
 [data-theme='dark'] .cp-md .cp-inline-code {

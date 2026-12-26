@@ -1,0 +1,189 @@
+.batch {
+  container: batch / inline-size;
+  margin-block: var(--petri-space-2);
+  min-width: 0;
+}
+
+.heading, .summary, .meta summary, .toolbar, .actions, .action, .actions button {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.heading, .summary, .notice {
+  color: var(--petri-text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--petri-space-2);
+}
+
+.summary {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.summary span { flex: 1 1 12em; overflow-wrap: anywhere; }
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--petri-space-3);
+}
+
+.tile {
+  flex: 1 1 232px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tile[data-wide] { flex-basis: 100%; }
+
+.card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--petri-space-2) var(--petri-space-1);
+  border: 1px solid var(--petri-border-card);
+  background: color-mix(in srgb, var(--petri-bg-surface) 76%, transparent);
+  border-radius: var(--petri-radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.meta summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--petri-text-secondary);
+  min-height: 36px;
+  font-weight: 500;
+  padding-inline: var(--petri-space-1);
+  border-radius: var(--petri-radius-md);
+}
+
+.meta summary::-webkit-details-marker { display: none; }
+
+.meta summary span {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  color: var(--petri-text-tertiary);
+}
+
+.meta[open] summary svg:last-child { transform: rotate(90deg); }
+
+.meta dl {
+  margin: 0 var(--petri-space-1) var(--petri-space-3);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--petri-space-1) var(--petri-space-3);
+  color: var(--petri-text-secondary);
+  font-size: 0.93em;
+}
+
+.meta dt { color: var(--petri-text-tertiary); }
+.meta dd { margin: 0; user-select: text; }
+
+.frame, .video, .unavailable, .scene {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--petri-bg-subtle);
+  border-radius: var(--petri-radius-md);
+  overflow: hidden;
+}
+
+.scene { height: 220px; }
+.video { object-fit: contain; max-height: 360px; }
+.frame { align-items: center; }
+.unavailable {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  color: var(--petri-text-secondary);
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@container batch (min-width: 590px) {
+  .grid[data-layout='pair'] {
+    display: grid;
+    grid-template-columns: var(--columns);
+    --pair-height: min(360px, (100cqi - var(--petri-space-3) - 4 * var(--petri-space-2) - 4px) / var(--ratio-sum));
+  }
+
+  .grid[data-layout='pair'] :is(.frame, .video, .unavailable) {
+    height: var(--pair-height);
+  }
+
+  .grid[data-layout='pair'] :is(.preview, .preview img) { height: 100%; }
+}
+
+.toolbar, .actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--petri-space-1);
+}
+
+.toolbar {
+  margin-top: var(--petri-space-1);
+  min-height: 30px;
+  font-size: 0.93em;
+  color: var(--petri-text-secondary);
+}
+
+.actions { gap: 0; }
+
+.action, .actions button {
+  display: inline-flex;
+  justify-content: center;
+  gap: var(--petri-space-1);
+  min-width: 28px;
+  min-height: 28px;
+  padding: var(--petri-space-1);
+  color: var(--petri-text-secondary);
+  font: inherit;
+  line-height: 1.4;
+  border: none;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  text-decoration: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.action:hover, .actions button:hover, .actions button[aria-pressed='true'], .meta summary:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.card button:disabled { opacity: 0.45; cursor: default; }
+.card :is(summary, button, a):focus-visible, .action:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: -2px;
+}
+
+.filename {
+  flex: 1 1 5em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text-tertiary);
+}

@@ -1,0 +1,293 @@
+{
+  "mount": {
+    "imgLoaded": true,
+    "imgNatural": [
+      1536,
+      1024
+    ],
+    "vidReady": 4,
+    "vidNatural": [
+      1280,
+      720
+    ]
+  },
+  "checks": {
+    "wideLight": {
+      "stageWidth": 856,
+      "overflow": 0,
+      "layout": "pair",
+      "tiles": [
+        {
+          "x": 40,
+          "y": 72,
+          "w": 373,
+          "h": 316,
+          "right": 413,
+          "bottom": 388
+        },
+        {
+          "x": 421,
+          "y": 72,
+          "w": 443,
+          "h": 316,
+          "right": 864,
+          "bottom": 388
+        }
+      ],
+      "frame": {
+        "x": 47,
+        "y": 109,
+        "w": 360,
+        "h": 240,
+        "right": 407,
+        "bottom": 349
+      },
+      "image": {
+        "x": 47,
+        "y": 109,
+        "w": 360,
+        "h": 240,
+        "right": 407,
+        "bottom": 349
+      },
+      "video": {
+        "x": 428,
+        "y": 109,
+        "w": 429,
+        "h": 240,
+        "right": 857,
+        "bottom": 349
+      },
+      "sideBySide": true,
+      "mediaHeightDelta": 0,
+      "summaries": [
+        "图片生成耗时 8.9 s",
+        "视频生成耗时 1m 39s"
+      ],
+      "detailsOpen": [
+        false,
+        false
+      ],
+      "escaped": []
+    },
+    "mdLight": {
+      "stageWidth": 416,
+      "stageOverflow": 0,
+      "tableScrollWidth": 367,
+      "tableClientWidth": 367,
+      "tableOverflow": 0,
+      "tableHeight": 128,
+      "tableMarginBottom": "0px",
+      "tableContained": true,
+      "codeScrollWidth": 946,
+      "codeClientWidth": 367,
+      "codeContained": true,
+      "codeInnerBg": "rgba(0, 0, 0, 0)",
+      "syntaxHighlighted": true,
+      "inlineOverflow": 0
+    },
+    "detailsExpanded": {
+      "stageWidth": 856,
+      "overflow": 0,
+      "layout": "pair",
+      "tiles": [
+        {
+          "x": 40,
+          "y": 72,
+          "w": 373,
+          "h": 420,
+          "right": 413,
+          "bottom": 492
+        },
+        {
+          "x": 421,
+          "y": 72,
+          "w": 443,
+          "h": 420,
+          "right": 864,
+          "bottom": 492
+        }
+      ],
+      "frame": {
+        "x": 47,
+        "y": 188,
+        "w": 360,
+        "h": 240,
+        "right": 407,
+        "bottom": 429
+      },
+      "image": {
+        "x": 47,
+        "y": 188,
+        "w": 360,
+        "h": 240,
+        "right": 407,
+        "bottom": 429
+      },
+      "video": {
+        "x": 428,
+        "y": 213,
+        "w": 429,
+        "h": 240,
+        "right": 857,
+        "bottom": 454
+      },
+      "sideBySide": true,
+      "mediaHeightDelta": 0,
+      "summaries": [
+        "图片生成耗时 8.9 s",
+        "视频生成耗时 1m 39s"
+      ],
+      "detailsOpen": [
+        true,
+        true
+      ],
+      "escaped": []
+    },
+    "narrowLight": {
+      "stageWidth": 416,
+      "overflow": 0,
+      "layout": "pair",
+      "tiles": [
+        {
+          "x": 40,
+          "y": 72,
+          "w": 384,
+          "h": 322,
+          "right": 424,
+          "bottom": 395
+        },
+        {
+          "x": 40,
+          "y": 403,
+          "w": 384,
+          "h": 284,
+          "right": 424,
+          "bottom": 686
+        }
+      ],
+      "frame": {
+        "x": 47,
+        "y": 109,
+        "w": 371,
+        "h": 247,
+        "right": 417,
+        "bottom": 356
+      },
+      "image": {
+        "x": 47,
+        "y": 109,
+        "w": 371,
+        "h": 247,
+        "right": 417,
+        "bottom": 356
+      },
+      "video": {
+        "x": 47,
+        "y": 439,
+        "w": 371,
+        "h": 209,
+        "right": 417,
+        "bottom": 648
+      },
+      "sideBySide": false,
+      "mediaHeightDelta": 38,
+      "summaries": [
+        "图片生成耗时 8.9 s",
+        "视频生成耗时 1m 39s"
+      ],
+      "detailsOpen": [
+        false,
+        false
+      ],
+      "escaped": []
+    },
+    "wideDark": {
+      "stageWidth": 856,
+      "overflow": 0,
+      "layout": "pair",
+      "tiles": [
+        {
+          "x": 40,
+          "y": 72,
+          "w": 373,
+          "h": 316,
+          "right": 413,
+          "bottom": 388
+        },
+        {
+          "x": 421,
+          "y": 72,
+          "w": 443,
+          "h": 316,
+          "right": 864,
+          "bottom": 388
+        }
+      ],
+      "frame": {
+        "x": 47,
+        "y": 109,
+        "w": 360,
+        "h": 240,
+        "right": 407,
+        "bottom": 349
+      },
+      "image": {
+        "x": 47,
+        "y": 109,
+        "w": 360,
+        "h": 240,
+        "right": 407,
+        "bottom": 349
+      },
+      "video": {
+        "x": 428,
+        "y": 109,
+        "w": 429,
+        "h": 240,
+        "right": 857,
+        "bottom": 349
+      },
+      "sideBySide": true,
+      "mediaHeightDelta": 0,
+      "summaries": [
+        "图片生成耗时 8.9 s",
+        "视频生成耗时 1m 39s"
+      ],
+      "detailsOpen": [
+        false,
+        false
+      ],
+      "escaped": []
+    },
+    "mdDark": {
+      "stageWidth": 416,
+      "stageOverflow": 0,
+      "tableScrollWidth": 367,
+      "tableClientWidth": 367,
+      "tableOverflow": 0,
+      "tableHeight": 128,
+      "tableMarginBottom": "0px",
+      "tableContained": true,
+      "codeScrollWidth": 946,
+      "codeClientWidth": 367,
+      "codeContained": true,
+      "codeInnerBg": "rgba(0, 0, 0, 0)",
+      "syntaxHighlighted": true,
+      "inlineOverflow": 0
+    }
+  },
+  "assertions": {
+    "widePairSideBySide": true,
+    "wideMatchedMediaHeight": true,
+    "wideNoEscape": true,
+    "narrowStacksNoEscape": true,
+    "individualDurations": true,
+    "detailsCollapsedByDefault": true,
+    "detailsExpandable": true,
+    "mdTableNoHorizontalOverflowIn416px": true,
+    "mdCodeBlockContainedAndClean": true,
+    "mdInlineCodeNoOverflow": true
+  },
+  "allPass": true
+}

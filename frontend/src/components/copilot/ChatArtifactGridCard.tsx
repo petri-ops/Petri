@@ -1,73 +1,65 @@
-import React from 'react';
-import { ChatArtifactCard } from './ChatArtifactCard';
+import React, { useState } from 'react';
+import { Icon } from '@/components/icons/Icon';
+import { ChatArtifactCard, artifactKind, type ChatArtifact } from './ChatArtifactCard';
 import type { GeneratedArtifactGroup } from '@/lib/generatedArtifactGroups';
+import styles from './ChatArtifact.module.css';
 
-/** 视频/3D 播放器需要宽度，独占整行；图片/HTML 走自适应多列。 */
-const WIDE_TILE_RE = /\.(mp4|webm|mov|glb|gltf)$/i;
+type Project = { projectId?: string | null };
 
-/**
- * item83 追加④：同一轮产物聚合到一个网格卡（多行多列自适应），不同轮次各卡。
- * 单项行为复用 ChatArtifactCard（放大/工具条/blob 播放/沙箱/元信息），不复制交互逻辑。
- */
-export function ChatArtifactGridCard({
-  groups,
-  projectId,
-}: {
-  groups: GeneratedArtifactGroup[];
-  projectId?: string | null;
-}): React.ReactElement | null {
-  if (!groups.length) return null;
+function ArtifactBatch({ group, projectId }: Project & { group: GeneratedArtifactGroup }) {
+  const { artifacts } = group;
+  const kinds = artifacts.map(artifactKind);
+  const pair = artifacts.length === 2 && kinds.includes('image') && kinds.includes('video');
+  const [ratios, setRatios] = useState({ image: 1.5, video: 16 / 9 });
+  // 保持 DOM 与原始生成顺序。只按真实媒体比例分配列宽，不挪动正在播放的视频。
+  const weights = kinds.map(kind => kind === 'video' ? ratios.video : ratios.image);
+  const geometry = pair ? {
+    '--columns': weights.map(weight => `minmax(0, ${weight}fr)`).join(' '),
+    '--ratio-sum': ratios.video + ratios.image,
+  } as React.CSSProperties : undefined;
+  const onSize = (kind: 'image' | 'video', width: number, height: number) => {
+    if (!width || !height) return;
+    const ratio = Math.min(2, Math.max(1, width / height));
+    setRatios((prev) => {
+      if (kind === 'video') return prev.video === ratio ? prev : { ...prev, video: ratio };
+      return prev.image === ratio ? prev : { ...prev, image: ratio };
+    });
+  };
   return (
-    <>
-      {groups.map((group) => (
-        <section
-          key={`round:${group.iteration}`}
-          data-testid="chat-artifact-grid-card"
-          style={{
-            margin: '4px 0',
-            padding: 8,
-            border: '1px solid var(--petri-border-card, var(--petri-border))',
-            borderRadius: 8,
-            background: 'var(--petri-bg-subtle)',
-          }}
-        >
-          <div
-            data-testid="chat-artifact-grid-header"
-            style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)', marginBottom: 6 }}
-          >
-            {`本轮产物 ${group.artifacts.length} 项`}
-          </div>
-          <div
-            data-testid="chat-artifact-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))',
-              gap: 'var(--petri-space-3)',
-            }}
-          >
-            {group.artifacts.map((artifact, index) => {
-              const wide = WIDE_TILE_RE.test(artifact.name) || /video|model/i.test(artifact.mime || '');
-              const tileStyle: React.CSSProperties = { minWidth: 0, gridColumn: wide ? '1 / -1' : undefined };
-              return (
-                <div key={`${artifact.name}:${index}`} data-testid="chat-artifact-grid-tile" style={tileStyle}>
-                  <div
-                    data-testid={`chat-artifact-grid-tile-${wide ? 'video' : 'image'}`}
-                    style={{ gridColumn: wide ? '1 / -1' : undefined }}
-                  >
-                    <ChatArtifactCard
-                      toolJobId=""
-                      expanded
-                      projectId={projectId}
-                      durationMs={group.durationMs}
-                      artifacts={[artifact]}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-    </>
+    <section className={styles.batch} data-testid="chat-artifact-grid-card">
+      <div className={styles.heading} data-testid="chat-artifact-grid-header">
+        <Icon name="layers" size={15} />
+        {`本轮产物 ${artifacts.length} 项`}
+      </div>
+      <div className={styles.grid} data-layout={pair ? 'pair' : 'flow'} style={geometry} data-testid="chat-artifact-grid">
+        {artifacts.map((artifact, index) => (
+          <ArtifactTile key={`${artifact.url || artifact.path || artifact.name}:${index}`}
+            artifact={artifact} projectId={projectId} onSize={pair ? onSize : undefined} />
+        ))}
+      </div>
+    </section>
   );
+}
+
+function ArtifactTile({ artifact, projectId, onSize }: Project & {
+  artifact: ChatArtifact;
+  onSize?: (kind: 'image' | 'video', width: number, height: number) => void;
+}) {
+  const kind = artifactKind(artifact);
+  const wide = kind === 'video' || kind === 'model' || kind === 'html';
+  return (
+    <div className={styles.tile} data-wide={wide || undefined} data-testid="chat-artifact-grid-tile">
+      <div data-wide={wide || undefined} data-testid={`chat-artifact-grid-tile-${wide ? 'video' : 'image'}`}>
+        <ChatArtifactCard toolJobId="" expanded projectId={projectId}
+          durationMs={artifact.durationMs} artifacts={[artifact]} onMediaSize={onSize} />
+      </div>
+    </div>
+  );
+}
+
+export function ChatArtifactGridCard({ groups, projectId }: Project & { groups: GeneratedArtifactGroup[] }) {
+  if (!groups.length) return null;
+  return <>{groups.map(group => (
+    <ArtifactBatch key={group.traceId || `round:${group.iteration}`} group={group} projectId={projectId} />
+  ))}</>;
 }

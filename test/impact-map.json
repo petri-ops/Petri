@@ -7949,7 +7949,9 @@
         "frontend/src/lib/generatedArtifactGroups.ts",
         "server/helpers/model3d/model3d-fallback.js",
         "frontend/src/components/copilot/SimpleChat/Model3DFallbackDialog.tsx",
-        "frontend/src/components/copilot/ChatArtifactGridCard.tsx"
+        "frontend/src/components/copilot/ChatArtifactGridCard.tsx",
+        "frontend/src/components/copilot/ChatArtifact.module.css",
+        "acceptance/ui-823-reading-2026-12-27/**"
       ],
       "tests": [
         "test/generate-builtin-tools.test.mjs",

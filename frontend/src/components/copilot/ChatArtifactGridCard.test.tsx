@@ -49,15 +49,27 @@ describe('item83 多结果网格卡', () => {
     expect(groups.length).toBe(1);
     render(<ChatArtifactGridCard groups={groups} projectId={null} />);
     const grid = screen.getByTestId('chat-artifact-grid');
-    expect(grid.style.display).toBe('grid');
-    expect(grid.style.gridTemplateColumns).toContain('repeat(auto-fit,minmax(');
-    expect(grid.style.gap).toContain('var(--petri-space-');
+    expect(grid.getAttribute('data-layout')).toBe('flow');
     expect(screen.getByTestId('chat-artifact-grid-header').textContent).toContain('本轮产物 3 项');
     expect(screen.getAllByTestId('chat-artifact-grid-tile').length).toBe(3);
     const videoTile = screen.getByTestId('chat-artifact-grid-tile-video');
-    expect(videoTile.style.gridColumn).toBe('1 / -1');
+    expect(videoTile.getAttribute('data-wide')).toBe('true');
     const imageTiles = screen.getAllByTestId('chat-artifact-grid-tile-image');
-    expect(imageTiles[0].style.gridColumn).toBe('');
+    expect(imageTiles[0].hasAttribute('data-wide')).toBe(false);
+  });
+
+  it('同一 trace 的历史图文按原序混排，耗时归属各自的调用，详情默认收起', () => {
+    const groups = groupGeneratedActivities([
+      { ...activity('img', 'image', 1, 2), traceId: 'run', durationMs: 8909.9 },
+      { ...activity('vid', 'video', 1, 5), traceId: 'run', durationMs: 99226.7 },
+    ]);
+    render(<ChatArtifactGridCard groups={groups} projectId={null} />);
+    expect(screen.getByTestId('chat-artifact-grid').getAttribute('data-layout')).toBe('pair');
+    const tiles = screen.getAllByTestId('chat-artifact-grid-tile');
+    expect(tiles[0].querySelector('summary')?.textContent).toContain('8.9 s');
+    expect(tiles[1].querySelector('summary')?.textContent).toContain('1m 39s');
+    expect(tiles[0].querySelector('details')?.open).toBe(false);
+    expect(tiles[1].querySelector('video')?.controls).toBe(true);
   });
 
   it('HK-01 跨轮不合并：按 iteration 分组后各轮独立成卡', () => {
