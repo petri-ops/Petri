@@ -192,6 +192,10 @@ const BASELINE = new Set([
   // 禁止 server/ 反向 require src/platform-compat.js（arch-bridge 棘轮），故登记留痕。
   'server/helpers/agent/os-sandbox.js',
   'test/os-sandbox-env.test.mjs',
+  // 实时语音 2A（macOS /usr/bin/say 离线朗读）：按平台判定原生二进制可用性，
+  // 禁止 server/ 反向 require src/platform-compat.js（arch-bridge 棘轮），登记留痕。
+  'server/helpers/media/local-tts.js',
+  'test/local-tts.test.mjs',
 ]);
 
 function scan() {
