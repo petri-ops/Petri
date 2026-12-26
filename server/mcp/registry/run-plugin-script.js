@@ -38,6 +38,12 @@ const { resolveRLibsForPlugin } = require('../../domain/r-libs-resolver');
 const { ensureBundlesForPlugin, formatRequiredBundleFailure } = require('../../domain/capability-bundles');
 const { R_SERVER } = require('./runtime-paths');
 const { _normalizeArtifacts, _resolveStagedInputPath } = require('./artifact-normalize');
+const {
+  failToolJob,
+  stagePluginInputsAndHelpers,
+  buildFailureResult,
+  rewriteRemoteParamsForDispatch,
+} = require('./plugin-run-helpers');
 const pluginLoader = require(path.join(R_SERVER, 'plugin-loader.js'));
 
 async function _runPluginScript(
@@ -144,23 +150,11 @@ async function _runPluginScript(
       }
     }
 
-    // BLOCK-146 #9：必需 bundle 未就绪 → 建档后立即失败（历史可见 + plan 步骤
-    // 归因同步），不派生脚本进程。
+    // BLOCK-146 #9：必需 bundle 未就绪 → 建档后立即失败，不派生脚本进程。
     if (requiredBundleFailureText) {
-      const errText = requiredBundleFailureText;
-      if (db && toolJobId) {
-        try {
-          db.updateToolJob(toolJobId, {
-            status: 'failed',
-            error: errText,
-            completedAt: Date.now(),
-          });
-          publishJobTerminalState(toolJobId, 'failed');
-          if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', errText);
-        } catch {}
-      }
+      failToolJob({ db, plans, toolJobId, errText: requiredBundleFailureText, publishJobTerminalState, logger });
       return resolve({
-        content: [{ type: 'text', text: errText }],
+        content: [{ type: 'text', text: requiredBundleFailureText }],
         isError: true,
         toolJobId,
       });
@@ -177,20 +171,9 @@ async function _runPluginScript(
       jobDir = layout.jobDir;
       outputDir = layout.outputDir;
     } catch (e) {
-      // 有 projectId 但解析失败（不存在/归档/无权限/不可写）→ 硬失败，不静默写全局。
       const errText = `执行失败: 项目结果目录解析失败: ${e.message}`;
       logger.warn('[mcp-registry] resolveProjectRunLayout failed:', e.message);
-      if (db && toolJobId) {
-        try {
-          db.updateToolJob(toolJobId, {
-            status: 'failed',
-            error: errText,
-            completedAt: Date.now(),
-          });
-          publishJobTerminalState(toolJobId, 'failed');
-          if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', errText);
-        } catch {}
-      }
+      failToolJob({ db, plans, toolJobId, errText, publishJobTerminalState, logger });
       return resolve({
         content: [{ type: 'text', text: errText }],
         isError: true,
@@ -198,168 +181,41 @@ async function _runPluginScript(
       });
     }
 
-    // 1. 写 params.json（脚本从 args[1]=jobDir 读它）。
-    // BLOCK-57：executionTargetId 为会话保留键（composer/模型显式指定），剥离后
-    // 不进脚本参数面；仅在远程分派分支消费。
-    const sessionExecutionTargetId = args && typeof args.executionTargetId === 'string' && args.executionTargetId.trim()
-      ? args.executionTargetId.trim()
-      : null;
-    const scriptParams = { ...(args || {}) };
-    if (sessionExecutionTargetId) delete scriptParams.executionTargetId;
-    fs.writeFileSync(path.join(jobDir, 'params.json'), JSON.stringify(scriptParams));
-
-    // 1b. file 类型输入：复制文件到 jobDir/<input_id>。
-    // Petri 工具脚本有两种读文件约定：
-    //   (a) volcano-plot: 从 params$deg_table 读绝对路径
-    //   (b) deseq2: list.files(job_dir, pattern="^counts") 在 jobDir 找文件
-    // 为兼容两者，file input 既保留在 params（路径），又复制到 jobDir/<id>。
-    // 复刻 tools-executor.js:572-578 的 files 写入约定（文件名 = input id）。
-    // BLOCK-146 #4：required file 输入路径不存在 → fail-fast（此前静默 continue
-    // 裸跑，脚本侧以晦涩的读文件报错收场、agent 无归因）；非 required 输入
-    // 维持跳过（可选输入合法回退语义不变）。
+    // 1–2b. params.json / 文件输入暂存 / 域校验 / 快照 / 脚本与模板拷贝（见 plugin-run-helpers.js）
     const toolDef = pluginLoader.getToolDefinition(plugin.id);
-    const stagedInputFiles = [];
-    if (toolDef && Array.isArray(toolDef.inputs)) {
-      for (const inp of toolDef.inputs) {
-        if (inp.type !== 'file' || !inp.id) continue;
-        const srcPath = args && args[inp.id];
-        if (typeof srcPath !== 'string' || !fs.existsSync(srcPath)) {
-          if (inp.required) {
-            const shownPath = typeof srcPath === 'string'
-              ? srcPath
-              : `<未提供（收到 ${srcPath === undefined ? 'undefined' : typeof srcPath} 类型）>`;
-            const errText = `执行失败: 输入 ${inp.id} 路径不存在: ${shownPath}（需本地绝对路径）`;
-            if (db && toolJobId) {
-              try {
-                db.updateToolJob(toolJobId, {
-                  status: 'failed',
-                  error: errText,
-                  completedAt: Date.now(),
-                });
-                publishJobTerminalState(toolJobId, 'failed');
-                if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', errText);
-              } catch {}
-            }
-            return resolve({
-              content: [{ type: 'text', text: errText }],
-              isError: true,
-              toolJobId,
-            });
-          }
-          continue;
-        }
-        // 文件名 = input id（+ 原扩展名），deseq2 的 list.files("^counts") 才能命中。
-        // Descriptor id is still untrusted plugin data, so contain it before writing.
-        const staged = _resolveStagedInputPath(jobDir, inp.id, srcPath);
-        if (!staged.ok) {
-          const errText = `执行失败: 插件文件输入定义无效 (${staged.error})`;
-          if (db && toolJobId) {
-            try {
-              db.updateToolJob(toolJobId, {
-                status: 'failed',
-                error: errText,
-                completedAt: Date.now(),
-              });
-              publishJobTerminalState(toolJobId, 'failed');
-            } catch {}
-          }
-          return resolve({
-            content: [{ type: 'text', text: errText }],
-            isError: true,
-            toolJobId,
-          });
-        }
-        fs.copyFileSync(srcPath, staged.stagedPath);
-        stagedInputFiles.push(staged.stagedPath);
-      }
-    }
-
-    // 1c. BLOCK-146 B 轨（审视发现 #7）：域校验主路径化——暂存进 jobDir 的
-    // file 型输入与 HTTP 上传路径（tools-executor.js handleToolRun，BLOCK-131）
-    // 同源过 validateDomainUploads（单源复用，规则体零复制）。此前域校验只在
-    // HTTP multipart 直跑路径触发，agent run_tool（MCP/会话）与 UI 表单链
-    // （AnalysisLaunchPanel 组装 prompt → 会话 → run_tool → 本函数）不触发，
-    // 小数 counts 被脚本静默 round 后出假成功。识别=单源模块的文件名约定
-    // （暂存名=<input_id><原扩展名>，即「在册插件输入白名单」起版；deseq2 的
-    // counts/coldata 命中，deg_table 等非域命名不做域校验不虚构）。findings
-    // 非空 → 中文 fail-closed（带文件名+规则名，UI-457 同源消息体），失败
-    // 形态与 #4/#9 一致：job failed + plans 同步 + 不派生脚本进程。
-    const domainFindings = validateDomainUploads(
+    const staged = stagePluginInputsAndHelpers({
+      args,
+      plugin,
+      toolDef,
+      scriptPath,
       jobDir,
-      stagedInputFiles.map((stagedPath) => path.basename(stagedPath))
-    ).findings;
-    if (domainFindings.length > 0) {
-      const errText = `执行失败: 输入数据域校验未通过（${domainFindings
-        .map((finding) => `${finding.code}｜${finding.message}`)
-        .join('；')}）——请修正上述输入文件后重试`;
-      if (db && toolJobId) {
-        try {
-          db.updateToolJob(toolJobId, {
-            status: 'failed',
-            error: errText,
-            completedAt: Date.now(),
-          });
-          publishJobTerminalState(toolJobId, 'failed');
-          if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', errText);
-        } catch {}
-      }
+      R_SERVER,
+      _resolveStagedInputPath,
+      validateDomainUploads,
+      captureStagedInputSnapshots,
+    });
+    if (!staged.ok) {
+      failToolJob({
+        db,
+        plans: staged.syncPlan ? plans : null,
+        toolJobId,
+        errText: staged.errText,
+        publishJobTerminalState,
+        logger,
+      });
       return resolve({
-        content: [{ type: 'text', text: errText }],
+        content: [{ type: 'text', text: staged.errText }],
         isError: true,
         toolJobId,
       });
     }
-    let stagedInputSnapshots;
-    try {
-      stagedInputSnapshots = captureStagedInputSnapshots(stagedInputFiles);
-    } catch (error) {
-      const errText = `执行失败: 暂存输入快照失败 (${error.message})`;
-      if (db && toolJobId) {
-        try {
-          db.updateToolJob(toolJobId, {
-            status: 'failed',
-            error: errText,
-            completedAt: Date.now(),
-          });
-          publishJobTerminalState(toolJobId, 'failed');
-        } catch {}
-      }
-      return resolve({
-        content: [{ type: 'text', text: errText }],
-        isError: true,
-        toolJobId,
-      });
-    }
-
-    // 2. 复制脚本到 jobDir（run-script.R），避免污染插件原脚本目录
-    const scriptExt = plugin.language === 'r' ? '.R' : '.py';
-    const runScript = path.join(jobDir, 'run-script' + scriptExt);
-    fs.copyFileSync(scriptPath, runScript);
-
-    // 2b. R 工具：复制 _petri-theme.R 到 jobDir（脚本顶部 source 它）。
-    // 复刻 tools-executor.js:361-374：插件脚本目录优先（build-plugin.sh 已复制），
-    // 其次 petri-server/tool-scripts/。漏这步会导致 source("_petri-theme.R") 找不到文件。
-    if (plugin.language === 'r') {
-      const helperSearchDirs = [
-        path.dirname(scriptPath), // 插件 scripts/ 目录
-        path.join(R_SERVER, 'tool-scripts'), // 内置工具脚本目录
-      ];
-      for (const dir of helperSearchDirs) {
-        const src = path.join(dir, '_petri-theme.R');
-        if (fs.existsSync(src)) {
-          fs.copyFileSync(src, path.join(jobDir, '_petri-theme.R'));
-          break;
-        }
-      }
-    }
-
-    // Keep report generation identical to the HTTP executor: plugin report
-    // templates are copied into the isolated job directory under the stable
-    // name consumed by tool scripts.
-    const reportTemplate = path.join(plugin.pluginDir, plugin.id + '-report-template.html');
-    if (fs.existsSync(reportTemplate)) {
-      fs.copyFileSync(reportTemplate, path.join(jobDir, 'report-template.html'));
-    }
+    const {
+      sessionExecutionTargetId,
+      scriptParams,
+      stagedInputFiles,
+      stagedInputSnapshots,
+      runScript,
+    } = staged;
 
     // 3. 构造执行命令（local 模式）
     const { getExecutor } = require(path.join(R_SERVER, 'compat/executors'));
@@ -413,35 +269,31 @@ async function _runPluginScript(
     if (!runtimeReady.ready) {
       const errText = `执行失败: ${runtimeReady.reason}`;
       const failedProvenance = provenanceFor();
-      if (db && toolJobId) {
-        try {
-          db.updateToolJob(toolJobId, {
-            status: 'failed',
-            error: errText,
-            resultJson: {
-              toolJobId,
-              jobDir,
-              outputDir,
-              canonicalJobDir: canonicalizePath(jobDir),
-              canonicalOutputDir: canonicalizePath(outputDir),
-              execution: initialExecutionContext,
-              tool: {
-                id: plugin.id,
-                version: plugin.version || null,
-                language: plugin.language || null,
-              },
-              failure: { phase: 'runtime', reason: runtimeReady.reason },
-              executionProvenance: failedProvenance.provenance,
-              provenanceRef: { provenanceHash: failedProvenance.provenance.provenanceHash, path: failedProvenance.provenancePath, toolJobId },
-            },
-            completedAt: Date.now(),
-          });
-          publishJobTerminalState(toolJobId, 'failed');
-          if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', errText);
-        } catch (e) {
-          logger.warn('[mcp-registry] updateToolJob(runtime failed) failed:', e.message);
-        }
-      }
+      failToolJob({
+        db,
+        plans,
+        toolJobId,
+        errText,
+        resultJson: {
+          toolJobId,
+          jobDir,
+          outputDir,
+          canonicalJobDir: canonicalizePath(jobDir),
+          canonicalOutputDir: canonicalizePath(outputDir),
+          execution: initialExecutionContext,
+          tool: {
+            id: plugin.id,
+            version: plugin.version || null,
+            language: plugin.language || null,
+          },
+          failure: { phase: 'runtime', reason: runtimeReady.reason },
+          executionProvenance: failedProvenance.provenance,
+          provenanceRef: { provenanceHash: failedProvenance.provenance.provenanceHash, path: failedProvenance.provenancePath, toolJobId },
+        },
+        publishJobTerminalState,
+        logger,
+        logLabel: 'updateToolJob(runtime failed)',
+      });
       return resolve({
         content: [{ type: 'text', text: errText }],
         isError: true,
@@ -540,58 +392,19 @@ async function _runPluginScript(
             });
         }
         if (err) {
-          const errText = `执行失败: ${err.killed ? '超时（>300s）' : stderr || err.message}\n\nSTDOUT:\n${stdout || ''}`;
-          const blockedManifestPath = [
-            path.join(outputDir, 'artifact-manifest.json'),
-            path.join(jobDir, 'artifact-manifest.json'),
-          ].find((candidate) => fs.existsSync(candidate));
-          let blockedManifest = null;
-          if (blockedManifestPath) {
-            try {
-              const parsed = JSON.parse(fs.readFileSync(blockedManifestPath, 'utf8'));
-              if (parsed && parsed.status === 'blocked') blockedManifest = parsed;
-            } catch (manifestError) {
-              logger.warn('[mcp-registry] blocked artifact manifest parse failed:', manifestError.message);
-            }
-          }
-          const failedProvenance = provenanceFor({
-            command: { executable: runCmd[0], args: runCmd.slice(1), cwd: jobDir },
-          });
-          const structuredFailureMode = blockedManifest?.failureMode || null;
-          const failureResult = {
-            toolJobId,
-            jobDir,
+          const { errText, failureResult } = buildFailureResult({
             outputDir,
-            tool: { id: plugin.id, version: plugin.version || null, language: plugin.language || null },
-            status: blockedManifest ? 'blocked' : 'failed',
-            failureMode: structuredFailureMode,
-            manifest: blockedManifest,
-            failure: {
-              phase: blockedManifest ? 'plugin_validation' : 'execution',
-              reason: structuredFailureMode || (err.killed ? 'timeout' : 'nonzero_exit'),
-              exitCode: err.code ?? null,
-              stderr: String(stderr || '').slice(-2000),
-              stdout: String(stdout || '').slice(-2000),
-            },
-            executionProvenance: failedProvenance.provenance,
-            provenanceRef: { provenanceHash: failedProvenance.provenance.provenanceHash, path: failedProvenance.provenancePath, toolJobId },
-          };
-          // 失败：更新 tool_jobs 状态
-          if (db && toolJobId) {
-            try {
-              db.updateToolJob(toolJobId, {
-                status: 'failed',
-                error: errText,
-                resultJson: failureResult,
-                completedAt: Date.now(),
-              });
-              publishJobTerminalState(toolJobId, 'failed');
-              // 同步 plan step 状态（方案 C，agent-led Task 2）
-              if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', errText);
-            } catch (e) {
-              logger.warn('[mcp-registry] updateToolJob(failed) failed:', e.message);
-            }
-          }
+            jobDir,
+            toolJobId,
+            plugin,
+            err,
+            stdout,
+            stderr,
+            runCmd,
+            provenanceFor,
+            logger,
+          });
+          failToolJob({ db, plans, toolJobId, errText, resultJson: failureResult, publishJobTerminalState, logger });
           return resolve({
             content: [{ type: 'text', text: JSON.stringify(failureResult) }],
             isError: true,
@@ -736,23 +549,16 @@ async function _runPluginScript(
               .filter((issue) => issue.severity === 'error')
               .map((issue) => issue.message)
               .join('; ') || 'Required result artifacts are missing.';
-          if (db && toolJobId) {
-            try {
-              db.updateToolJob(toolJobId, {
-                status: 'failed',
-                error: truthError,
-                resultJson: summary,
-                completedAt: Date.now(),
-              });
-              publishJobTerminalState(toolJobId, 'failed');
-              if (plans) plans.syncPlanStepStatusFromToolJob(toolJobId, 'failed', truthError);
-            } catch (e) {
-              logger.warn(
-                '[mcp-registry] updateToolJob(artifact validation failed) failed:',
-                e.message
-              );
-            }
-          }
+          failToolJob({
+            db,
+            plans,
+            toolJobId,
+            errText: truthError,
+            resultJson: summary,
+            publishJobTerminalState,
+            logger,
+            logLabel: 'updateToolJob(artifact validation failed)',
+          });
           return resolve({
             content: [{ type: 'text', text: JSON.stringify(summary, null, 2) }],
             isError: true,
@@ -788,26 +594,7 @@ async function _runPluginScript(
     // 共用收尾。超预算：尽力取消节点侧作业并诚实失败（不悬挂模型回合）。
     if (sessionExecutionTargetId) {
       return (async () => {
-        // 远程分派前重写 file 型输入为 jobDir 内文件名（bundled copy 命名约定：
-        // <input_id><原扩展名>，与 1b 拷贝步骤一致）。启发式：字符串参数值指向
-        // 本机真实存在的文件 → 即为 bundled 输入（不依赖 tool-definition 声明，
-        // 部分 插件 的 inputs 为空数组）。脚本侧 cwd=jobDir，绝对本地路径在节点上
-        // 不存在（macOS 路径 ≠ Linux 路径）。
-        try {
-          const rewritten = { ...scriptParams };
-          for (const [key, value] of Object.entries(rewritten)) {
-            if (typeof value === 'string' && value.trim()) {
-              try {
-                if (path.isAbsolute(value) && fs.existsSync(value) && fs.statSync(value).isFile()) {
-                  rewritten[key] = key + path.extname(value);
-                }
-              } catch {}
-            }
-          }
-          fs.writeFileSync(path.join(jobDir, 'params.json'), JSON.stringify(rewritten));
-        } catch (e) {
-          logger.warn('[mcp-registry] remote file-input rewrite failed:', e.message);
-        }
+        rewriteRemoteParamsForDispatch({ scriptParams, jobDir, logger });
         const remoteOutcome = await runPluginToolRemote({
           sessionExecutionTargetId,
           jobDir,

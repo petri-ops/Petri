@@ -83,7 +83,8 @@ test('terminal CAS primitives publish only when the row actually transitions', a
 test('source-scan guard: every direct terminal write path stays wired to publication', () => {
   const read = (rel) => fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
   const executorSrc = read('vendor/kernel-adapters/tools/tools-executor.js');
-  const mcpSrc = read('server/mcp/registry/run-plugin-script.js');
+  const mcpSrc = read('server/mcp/registry/run-plugin-script.js')
+    + '\n' + read('server/mcp/registry/plugin-run-helpers.js');
   const metadataSrc = read('server/routes/tools-metadata.js');
   const activeJobSrc = read('vendor/kernel-adapters/tools/active-job.js');
 

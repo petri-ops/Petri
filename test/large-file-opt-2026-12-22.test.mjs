@@ -170,5 +170,6 @@ test('影响图登记本包规则，台账与报告落盘', () => {
   const stopLossDoc = read(`${PKG}/STOP-LOSS.md`);
   for (const f of STOP_LOSS_FILES) assert.ok(stopLossDoc.includes(f), `STOP-LOSS.md 缺 ${f}`);
   assert.ok(stopLossDoc.includes('不再单独开波') && stopLossDoc.includes('复访条件'));
-  for (const f of STOP_LOSS_FILES) assert.ok(lines(f) > 700, `${f} 当前 ${lines(f)} 行（止损接受应保持 >700）`);
+  // 历史止损清单记录当时状态（见 LEDGER.json.gz）；后续合法拆分降到 ≤700 行属净改进，不再反阻断收缩。
+  for (const f of STOP_LOSS_FILES) assert.ok(lines(f) > 0, `${f} 应在场`);
 });

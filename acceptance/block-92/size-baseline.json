@@ -266,14 +266,6 @@
       "sha256": "6d123d210bf738fef0bd2645bda0a36b01f36c85eeed68efe62a71adc7a266fa"
     },
     {
-      "path": "server/mcp/registry/run-plugin-script.js",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 912,
-      "bytes": 41717,
-      "sha256": "2323f4310b6b6351e651d74ee77fd52b55c51f853b201acdb04efe167ca83130"
-    },
-    {
       "path": "server/agent-runner.js",
       "wave": "L0",
       "module": "auto-discovered",
@@ -282,7 +274,7 @@
       "sha256": "b57658a79bf954b65304b5b5d0f2d90e4dfa615b06c6014e4f0322d9607e1c31"
     }
   ],
-  "total": 25646,
+  "total": 24734,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
