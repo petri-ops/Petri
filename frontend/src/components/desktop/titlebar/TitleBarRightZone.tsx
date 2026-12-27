@@ -2,9 +2,9 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
-import { formatShortstatBadge } from '@/components/copilot/conversationChangesStore';
 import { useWorkspacePanelsContext } from '../WorkspacePanelsContext';
 import styles from '../TitleBar.module.css';
+import badgeStyles from './TitleBarBadges.module.css';
 import { getIsMac, getIsProjection, parseWorkspaceRoute, WindowControls } from './shared';
 import { NotificationCenterBell } from './NotificationCenterBell';
 import { GlobalVoiceButton } from './GlobalVoiceButton';
@@ -36,6 +36,24 @@ export function tabStripShouldCompact(labels: readonly string[], railWidth: numb
   if (labels.length <= 1 || railWidth <= 0) return false;
   const estimated = labels.reduce((sum, label) => sum + 58 + Math.min(label.length * 13, 96), 0) + 32;
   return railWidth < estimated;
+}
+
+function renderShortstatBadge(
+  count: number,
+  stat: { added: number; removed: number } | null | undefined,
+): React.ReactNode {
+  if (count <= 0) return null;
+  if (stat && (stat.added > 0 || stat.removed > 0)) {
+    return (
+      <>
+        <span>{count}</span>
+        <span className={badgeStyles.diffSep}>·</span>
+        <span className={badgeStyles.diffAdded}>+{stat.added}</span>
+        <span className={badgeStyles.diffRemoved}>−{stat.removed}</span>
+      </>
+    );
+  }
+  return String(count);
 }
 
 export function TitleBarRightZone(): React.ReactElement {
@@ -137,9 +155,11 @@ export function TitleBarRightZone(): React.ReactElement {
                 >
                   <Icon name={tab.icon} size={14} />
                   <span className={styles.tabPillText}>{tab.label}</span>
-                  {/* UI-446 v4 — tab 级未审文件数徽章；UI-449（C-16）带 ±行数（git shortstat 权威源） */}
+                  {/* UI-446 v4 — tab 级未审文件数徽章；UI-449（C-16）带 ±行数；UI-836 语义绿/红着色 */}
                   {tab.reviewCount ? (
-                    <span className={styles.tabCountBadge} data-testid="review-tab-count">{formatShortstatBadge(tab.reviewCount, tab.reviewStat)}</span>
+                    <span className={`${styles.tabCountBadge} ${badgeStyles.badgeInline}`} data-testid="review-tab-count">
+                      {renderShortstatBadge(tab.reviewCount, tab.reviewStat)}
+                    </span>
                   ) : null}
                 </button>
                 {tab.closable && onCloseTab && (
@@ -155,6 +175,24 @@ export function TitleBarRightZone(): React.ReactElement {
               </div>
             );
           })}
+          {/* UI-836 — 审阅 tab 未打开但有未审改动时，给独立的「审阅」快捷胶囊直达入口，
+              不再把计数塞进固定 28×28 的「⋯」纯图标按钮导致挤压变形。 */}
+          {(panels.titleBar.reviewCount ?? 0) > 0 && !tabs.some((tab) => tab.id === 'review') && (
+            <button
+              type="button"
+              className={badgeStyles.reviewQuickPill}
+              onClick={() => onSelectToolItem?.('review')}
+              title={`打开审阅（${panels.titleBar.reviewCount} 个待审改动）`}
+              aria-label={`打开审阅（${panels.titleBar.reviewCount} 个待审改动）`}
+              data-testid="review-quick-pill"
+            >
+              <Icon name="git-branch" size={13} />
+              <span className={badgeStyles.reviewQuickLabel}>审阅</span>
+              <span className={`${styles.tabCountBadge} ${badgeStyles.badgeInline}`} data-testid="review-menu-count">
+                {renderShortstatBadge(panels.titleBar.reviewCount ?? 0, panels.titleBar.reviewStat)}
+              </span>
+            </button>
+          )}
           <div className={styles.toolMenuAnchor}>
             <button
               ref={moreButtonRef}
@@ -180,15 +218,8 @@ export function TitleBarRightZone(): React.ReactElement {
               aria-expanded={toolMenuOpen}
               aria-controls="titlebar-tool-menu"
             >
-              {/* UI-606 — 图标从 plus 换 more-horizontal：plus 语义是「新建」，与
-                  「更多工具面板」菜单行为错位——用户点 + 预期新建项，弹出工具清单
-                  即体感「点击无效」。more-horizontal（⋯）准确表达「更多」。 */}
+              {/* UI-606 — 图标从 plus 换 more-horizontal：准确表达「更多」。 */}
               <Icon name="more-horizontal" size={15} />
-              {/* UI-446 v4 — 审阅 tab 未打开时，计数徽章挂此按钮引导入口（点开审阅即熄）。
-                  注意 >0 判定：&& 直接接 reviewCount 会在 0 时把数字渲染出来（React 渲染 falsy 数字）。 */}
-              {(panels.titleBar.reviewCount ?? 0) > 0 && !tabs.some((tab) => tab.id === 'review') && (
-                <span className={styles.tabCountBadge} data-testid="review-menu-count">{formatShortstatBadge(panels.titleBar.reviewCount ?? 0, panels.titleBar.reviewStat)}</span>
-              )}
             </button>
             {toolMenuOpen && createPortal(
               <>

@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from '@/components/icons/Icon';
 import { useAppRailOptional } from '@/components/desktop/AppRailContext';
 import styles from '../TitleBar.module.css';
+import badgeStyles from './TitleBarBadges.module.css';
 import {
   clearNotices,
   getNoticePrefs,
@@ -85,7 +86,7 @@ export function NotificationCenterBell(): React.ReactElement {
     <div className={styles.toolMenuAnchor}>
       <button
         type="button"
-        className={styles.iconBtn}
+        className={`${styles.iconBtn}${unread > 0 ? ` ${badgeStyles.iconBadgeTrigger}` : ''}`}
         onClick={() => setOpen((value) => !value)}
         title={unread > 0 ? `通知中心（${unread} 条未读）` : '通知中心'}
         aria-label={unread > 0 ? `通知中心（${unread} 条未读）` : '通知中心'}

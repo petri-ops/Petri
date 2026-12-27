@@ -1,0 +1,132 @@
+{
+  "capturedAt": "2026-12-27T06:06:04.277Z",
+  "light": {
+    "url": "http://localhost:3000/project/p_mwo92wsv_x90e",
+    "viewport": {
+      "w": 2154,
+      "h": 1476,
+      "dpr": 1.1988270282745361
+    },
+    "theme": "light",
+    "filesTab": {
+      "x": 1238,
+      "y": 7,
+      "w": 81,
+      "h": 24,
+      "right": 1319,
+      "bottom": 31
+    },
+    "pill": {
+      "x": 1405,
+      "y": 7,
+      "w": 127,
+      "h": 24,
+      "right": 1532,
+      "bottom": 31
+    },
+    "pillText": "审阅3·+52−14",
+    "pillBadgeText": "3·+52−14",
+    "pillBg": "color(srgb 0.996235 0.997176 0.998745)",
+    "pillBorder": "color(srgb 0.0627451 0.0980392 0.14902 / 0.0768)",
+    "diffAddedColor": "rgb(5, 150, 105)",
+    "diffRemovedColor": "rgb(220, 38, 38)",
+    "more": {
+      "x": 1535,
+      "y": 5,
+      "w": 28,
+      "h": 28,
+      "right": 1563,
+      "bottom": 33
+    },
+    "moreContainsBadge": false,
+    "pillBeforeMore": true,
+    "pillHeightClean": true,
+    "moreIsSquare28": true,
+    "bell": {
+      "x": 2030,
+      "y": 5,
+      "w": 55,
+      "h": 28,
+      "right": 2085,
+      "bottom": 33
+    },
+    "bellText": "50",
+    "bellBadge": {
+      "x": 2055,
+      "y": 11,
+      "w": 24,
+      "h": 16,
+      "right": 2079,
+      "bottom": 27
+    },
+    "bellBadgeInsideBell": true,
+    "cropInfo": "2582x1770 -> crop(1465,0,2582,110) = 1117x110"
+  },
+  "dark": {
+    "url": "http://localhost:3000/project/p_mwo92wsv_x90e",
+    "viewport": {
+      "w": 2154,
+      "h": 1476,
+      "dpr": 1.1988270282745361
+    },
+    "theme": "dark",
+    "filesTab": {
+      "x": 1238,
+      "y": 7,
+      "w": 81,
+      "h": 24,
+      "right": 1319,
+      "bottom": 31
+    },
+    "pill": {
+      "x": 1405,
+      "y": 7,
+      "w": 127,
+      "h": 24,
+      "right": 1532,
+      "bottom": 31
+    },
+    "pillText": "审阅3·+52−14",
+    "pillBadgeText": "3·+52−14",
+    "pillBg": "color(srgb 0.205176 0.236706 0.282667)",
+    "pillBorder": "color(srgb 0.952941 0.964706 0.984314 / 0.0952)",
+    "diffAddedColor": "rgb(74, 222, 128)",
+    "diffRemovedColor": "rgb(248, 113, 113)",
+    "more": {
+      "x": 1535,
+      "y": 5,
+      "w": 28,
+      "h": 28,
+      "right": 1563,
+      "bottom": 33
+    },
+    "moreContainsBadge": false,
+    "pillBeforeMore": true,
+    "pillHeightClean": true,
+    "moreIsSquare28": true,
+    "bell": {
+      "x": 2030,
+      "y": 5,
+      "w": 55,
+      "h": 28,
+      "right": 2085,
+      "bottom": 33
+    },
+    "bellText": "50",
+    "bellBadge": {
+      "x": 2055,
+      "y": 11,
+      "w": 24,
+      "h": 16,
+      "right": 2079,
+      "bottom": 27
+    },
+    "bellBadgeInsideBell": true,
+    "cropInfo": "2582x1770 -> crop(1465,0,2582,110) = 1117x110"
+  },
+  "clickTest": {
+    "clicked": true,
+    "reviewTabOpened": true,
+    "pillHiddenWhileReviewOpen": true
+  }
+}

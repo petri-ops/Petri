@@ -1,7 +1,7 @@
 // UI-446 v4 — 审阅 tab 计数徽章（红绿先行：由 dot 升格为未审文件数计数）。
 // 语义：当前会话有未看工作区改动 → 徽章显示未审文件数；打开审阅 tab 即 acknowledge 归零。
 // 不复活 2026-09-09 被用户裁决移除的聊天区卡片（c0e92dd0）——徽章只服务右栏入口。
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { TitleBarRightZone } from './TitleBarRightZone';
@@ -55,12 +55,18 @@ describe('TitleBarRightZone 审阅 tab 计数徽章（UI-446 v4）', () => {
     expect(screen.queryByTestId('review-tab-count')).toBeNull();
   });
 
-  it('审阅 tab 未打开 + titleBar.reviewCount>0 → 「+」按钮亮计数徽章', () => {
+  it('审阅 tab 未打开 + titleBar.reviewCount>0 → 独立「审阅」快捷胶囊亮计数且直达审阅（「⋯」按钮保持纯图标）', () => {
     mockPanels.titleBar.reviewCount = 2;
+    mockPanels.titleBar.onSelectToolItem.mockClear();
     try {
       mountWithTabs([{ id: 'files', label: '文件', icon: 'folder', closable: true }]);
+      const pill = screen.getByTestId('review-quick-pill');
       expect(screen.getByTestId('review-menu-count').textContent).toBe('2');
       expect(screen.queryByTestId('review-tab-count')).toBeNull();
+      const moreBtn = screen.getByRole('button', { name: '展开更多工具' });
+      expect(moreBtn.contains(screen.getByTestId('review-menu-count'))).toBe(false);
+      fireEvent.click(pill);
+      expect(mockPanels.titleBar.onSelectToolItem).toHaveBeenCalledWith('review');
     } finally {
       mockPanels.titleBar.reviewCount = 0;
     }

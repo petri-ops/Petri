@@ -1,0 +1,77 @@
+/* UI-836 — 顶栏审阅快捷胶囊、语义 diff 行数着色与带徽章图标按钮自适应宽度 */
+.iconBadgeTrigger {
+  width: auto;
+  min-width: 28px;
+  padding: 0 var(--petri-space-2);
+  gap: var(--petri-space-1);
+}
+
+.iconBadgeTrigger > span {
+  margin-left: 0;
+}
+
+.reviewQuickPill {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 var(--petri-space-2);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.reviewQuickPill:hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.reviewQuickPill:active {
+  transform: scale(0.96);
+}
+
+.reviewQuickPill:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
+.reviewQuickLabel {
+  font-size: 0.92em;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.badgeInline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.reviewQuickPill .badgeInline {
+  margin-left: 0;
+}
+
+.diffSep {
+  margin: 0 2px;
+  opacity: 0.6;
+}
+
+.diffAdded {
+  color: var(--petri-status-success-fg);
+}
+
+.diffRemoved {
+  color: var(--petri-status-error-fg);
+}
