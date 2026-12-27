@@ -22,7 +22,7 @@ const effectiveSpawnConcurrency = subagentProfiles.effectiveSpawnConcurrency;
 function resolveSpawnConcurrencyLimit() {
   // BLOCK-202 W3 — 先读设置面策略（文件），env PETRI_SPAWN_CONCURRENCY_LIMIT 仍优先；
   // 两者都没有时回落历史默认 3。钳制 1-8 与语义（软指引非硬拒）不变。
-  return require('../helpers/runtime-policy').getSpawnConcurrency();
+  return require('../helpers/runtime/runtime-policy').getSpawnConcurrency();
 }
 
 // BLOCK-173 CP-8 — 派生深度受控放开：env PETRI_SPAWN_MAX_DEPTH（≥1，缺省 1=
@@ -31,7 +31,7 @@ function resolveSpawnConcurrencyLimit() {
 // 「父为 primary 或（子且当前代数 < maxDepth-1）」。
 function resolveSpawnMaxDepth() {
   // BLOCK-202 W3 — 同上：设置面可配，env 优先，缺省 1（=子不可再生子的既有行为）。
-  return require('../helpers/runtime-policy').getSpawnMaxDepth();
+  return require('../helpers/runtime/runtime-policy').getSpawnMaxDepth();
 }
 const WAIT_MIN_TIMEOUT_MS = 1000;
 const WAIT_MAX_TIMEOUT_MS = 600000;

@@ -8,7 +8,7 @@
  * 故解析结果仅为策略判定，实际连接仍由 fetch 自行解析——此残余边界如实登记。
  */
 async function _assertPublicPlotUrl(rawUrl) {
-  const policy = require('../web-fetch-policy');
+  const policy = require('../web/web-fetch-policy');
   const parsed = policy.parseTargetUrl(rawUrl);
   if (!parsed.ok) return false;
   let addrs;

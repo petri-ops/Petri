@@ -93,7 +93,7 @@ export function localRealProviderSettings() {
     const settingsPath = path.join(dir, 'ai-settings.json');
     if (!fsx.existsSync(settingsPath)) continue;
     try {
-      const { createCredentialStore } = require(path.join(ROOT_DIR, 'server', 'helpers', 'credential-store.js'));
+      const { createCredentialStore } = require(path.join(ROOT_DIR, 'server', 'helpers', 'config', 'credential-store.js'));
       const store = createCredentialStore({ settingsDir: dir });
       return { settings: JSON.parse(fsx.readFileSync(settingsPath, 'utf8')), settingsFound: true, getCredential: (p) => store.get(p), settingsDir: dir, lookedIn: candidates };
     } catch { /* 该候选目录读取失败，继续下一个 */ }

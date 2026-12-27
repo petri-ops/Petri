@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const { retentionSweep } = require(path.join(ROOT, 'server/helpers/task/tool-jobs-retention.js'));
-const eventBus = require(path.join(ROOT, 'server/helpers/event-bus.js'));
+const eventBus = require(path.join(ROOT, 'server/helpers/runtime/event-bus.js'));
 
 test('P2-3① retentionSweep 支持项目级 resolveJobDir，且 FS 删除失败时保留 DB 行等待重试', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-p2-3-ret-'));

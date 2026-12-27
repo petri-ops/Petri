@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../vendor/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * helpers/user-prefs.js — 多端用户偏好（主题/字号/强调色）落点单源（BLOCK-203 W4a P2）。
@@ -23,9 +23,9 @@ const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 const fs = require('fs');
 const path = require('node:path');
-const schema = require('../../vendor/shared-config/config-schema.js');
-const dataPaths = require('../../libs/libcore/data-paths.js');
-const { atomicWriteJson } = require('../../vendor/std/atomic-file');
+const schema = require('../../../vendor/shared-config/config-schema.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
 
 const FAMILY = 'user-prefs';
 const FILENAME = 'user-prefs.json';

@@ -55,7 +55,7 @@ before(async () => {
   dbMod = require(resolve('server/db'));
   require(resolve('server/helpers/conversations'));
   sqlite = dbMod.getDatabase();
-  compaction = require(resolve('server/helpers/conversation-compaction'));
+  compaction = require(resolve('server/helpers/memory/conversation-compaction'));
 
   await sqlite.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
     .run(CONV, USER_ID, 't', 'active', new Date().toISOString(), new Date().toISOString());

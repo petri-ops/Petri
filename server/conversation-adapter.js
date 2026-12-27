@@ -32,7 +32,7 @@ const {
   saveMemoryVector,
   MAX_CONTENT_LEN,
 } = require('./helpers/memory/memory-vectors');
-const { backgroundExtractFacts } = require('./helpers/user-facts');
+const { backgroundExtractFacts } = require('./helpers/memory/user-facts');
 const {
   getChatSummaryAsync,
   summarizeMessages,

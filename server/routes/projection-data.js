@@ -162,7 +162,7 @@ module.exports = function registerProjectionDataRoutes(app) {
   // pack 停用/卸载即消失；不暴露 packRoot，不执行包内代码。
   app.get('/api/packs/contributions', (_req, res) => {
     try {
-      const { loadPackContributions } = require('../helpers/pack-contributions');
+      const { loadPackContributions } = require('../helpers/pack/pack-contributions');
       const result = loadPackContributions({ dataDir: resolveDataDir() });
       res.json({ ok: true, packs: result.packs, diagnostics: result.diagnostics });
     } catch (error) {

@@ -22,7 +22,7 @@ const { normalizeModelConfig, resolveModelContextWindow } = require('../../vendo
 // BLOCK-454 P1 — 迁移判据复用 model-gateway 的 OPENAI_FAMILY 归一（image_url 转换
 // 同款白名单），不新造第二份 provider 家族清单。
 const { OPENAI_FAMILY_PROVIDERS } = require('../../vendor/kernel-adapters/providers/model-gateway.js');
-const { createCredentialStore, normalizeProvider } = require('./credential-store');
+const { createCredentialStore, normalizeProvider } = require('./config/credential-store');
 // BLOCK-199 P2 — 生成参数形状（类型/区间/取整）取配置 schema 单源，数值语义不在这里复制。
 const {
   CONFIG_FAMILIES, findKeyEntry: findConfigKey, validateValue: validateConfigValue, commitGuard: commitGuardConfig,

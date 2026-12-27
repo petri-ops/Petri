@@ -11,7 +11,7 @@ const {
   PUBLIC_DEMO_JOB_IDS,
   safeJoinUnder,
   createToolsAssetHandlers,
-} = require('../helpers/tools-assets');
+} = require('../helpers/tools/tools-assets');
 const {createToolsExecutor} = require('../helpers/tools-executor');
 const {createToolsMetadataRoutes} = require('./tools-metadata');
 const {createToolsPlatformRoutes} = require('./tools-platform');

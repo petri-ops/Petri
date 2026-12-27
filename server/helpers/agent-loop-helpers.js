@@ -145,7 +145,7 @@ function buildLoopObservationEvidence(input) {
 function _applyProjectTrustCeiling(context) {
   const explicit = context && (context.accessMode === 'read' || context.accessMode === 'workspace-write' || context.accessMode === 'plan' || context.accessMode === 'full')
     ? context.accessMode
-    : require('./runtime-policy').getDefaultApprovalMode();
+    : require('./runtime/runtime-policy').getDefaultApprovalMode();
   try {
     const trust = require('./approval/trust-policy');
     const level = trust.levelForProject(context && context.projectId);

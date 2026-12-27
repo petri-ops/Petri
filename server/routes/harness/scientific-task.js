@@ -40,7 +40,7 @@ const {
 } = require('../../domain/scientific-replay-package');
 require('../../domain/scientific-task-spec');
 const { resolveProjectRunLayout } = require('../../domain/project-run-layout');
-const { isRealPathInsideRoot } = require('../../helpers/chat-file-references');
+const { isRealPathInsideRoot } = require('../../helpers/ui/chat-file-references');
 const {
   userId,
   isAdminOrInternal,

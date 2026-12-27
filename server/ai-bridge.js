@@ -55,7 +55,7 @@ const {
   _cleanRScriptForExport,
   _scriptHeader,
   _pythonEquivalent,
-} = require('./helpers/methods-export');
+} = require('./helpers/pack/methods-export');
 
 /**
  * Expose AI helpers on globalThis._petri for modular routes.

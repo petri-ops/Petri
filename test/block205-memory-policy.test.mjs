@@ -23,7 +23,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'b205-memory-policy-'));
 process.env.PETRI_LOCAL_DATA_DIR = dir;
 
 const policy = require(path.join(ROOT, 'server/helpers/config/memory-policy.js'));
-const compaction = require(path.join(ROOT, 'server/helpers/conversation-compaction.js'));
+const compaction = require(path.join(ROOT, 'server/helpers/memory/conversation-compaction.js'));
 
 const rows = (n, chars = 40) => Array.from({ length: n }, (_, i) => ({
   rowid: i + 1,

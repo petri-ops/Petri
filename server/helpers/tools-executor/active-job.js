@@ -4,6 +4,6 @@
 const { createActiveJob } = require('../../../vendor/kernel-adapters/tools/active-job.js');
 
 module.exports = createActiveJob({
-  processLifecycle: require('../process-lifecycle'),
+  processLifecycle: require('../tools/process-lifecycle'),
   publishJobTerminalState: require('../observability/job-events').publishJobTerminalState,
 });

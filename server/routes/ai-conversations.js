@@ -229,7 +229,7 @@ module.exports = function mountConversations(app) {
   app.post('/api/ai/conversations/:id/compact', async (req, res) => {
     const userId = req.user && req.user.id;
     if (!userId) return res.status(401).json({status:'error', error:'未授权'});
-    const { isSessionCompactionEnabled, compactConversationNow } = require('../helpers/conversation-compaction');
+    const { isSessionCompactionEnabled, compactConversationNow } = require('../helpers/memory/conversation-compaction');
     if (!isSessionCompactionEnabled(process.env)) {
       return res.status(409).json({status:'error', error:'session compaction disabled'});
     }

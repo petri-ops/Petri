@@ -320,7 +320,7 @@ test('knowledge_status 工具：状态投影', () => {
 
 // ---------- P1：摄取管道 ----------
 
-const ingest = require('../server/helpers/knowledge-ingest.js');
+const ingest = require('../server/helpers/knowledge/knowledge-ingest.js');
 
 test('摄取管道: uploaded→parsing→chunking→embedding→ready，分块+FTS+向量落库', async () => {
   const content = [

@@ -15,7 +15,7 @@ const {
   clearActiveToolJobLifecycleTimers,
   releaseActiveToolJob,
 } = require('../../helpers/tools-executor/active-job');
-const { resolveLifecycleDurations } = require('../../helpers/process-lifecycle');
+const { resolveLifecycleDurations } = require('../../helpers/tools/process-lifecycle');
 const { activeToolJobs, countActiveUserToolJobs, notifyScheduler } = require('../../../vendor/kernel/task/tool-job-lifecycle-registry.js');
 // 装置层（心跳/硬超时）直接走 better-sqlite3 原句柄；db 参数是高层模块。
 let lifecycleDb = null;

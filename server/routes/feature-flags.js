@@ -6,7 +6,7 @@
  */
 
 const express = require('express');
-const featureFlags = require('../helpers/feature-flags');
+const featureFlags = require('../helpers/config/feature-flags');
 
 module.exports = function mountFeatureFlags(app) {
   app.get('/api/feature-flags', (req, res) => {

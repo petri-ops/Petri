@@ -14,8 +14,8 @@
  * Async helpers use the Promise facade over desktop SQLite.
  */
 
-const dbMod = require('../db');
-const logger = require('../logger');
+const dbMod = require('../../db');
+const logger = require('../../logger');
 
 // Local sqlite reference for sync methods
 let _sqlite = null;

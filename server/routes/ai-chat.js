@@ -20,7 +20,7 @@ const { callModelTask } = require('../helpers/model/model-tasks');
 const { buildSystemPromptParts } = require('../helpers/system-prompt');
 const { assembleMessages } = require('../helpers/prompt-assembly');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/web/site-snapshot');
-const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/user-facts');
+const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/memory/user-facts');
 const { armAbortTimeout } = require('../../vendor/kernel/model/model-timeout.js');
 const {
   getChatSummaryAsync,

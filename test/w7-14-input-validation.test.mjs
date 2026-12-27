@@ -23,12 +23,12 @@ test('W7-14-1 MCP App 工具调用：路由必须过 mcp-tool-policy 生效策�
 });
 
 test('W7-14-2 browser-connector：assertPublicUrl 用策略单源 parseTargetUrl + DNS 复检', async () => {
-  const src = read('server/helpers/browser-connector.js');
+  const src = read('server/helpers/web/browser-connector.js');
   assert.doesNotMatch(src, /typeof policy\.normalizeUrl/);
   assert.match(src, /parseTargetUrl/);
   assert.match(src, /resolveHostAddresses/);
   assert.match(src, /isPublicAddress/);
-  const { assertPublicUrl } = require(path.join(ROOT, 'server/helpers/browser-connector.js'));
+  const { assertPublicUrl } = require(path.join(ROOT, 'server/helpers/web/browser-connector.js'));
   for (const u of ['http://foo.localhost/x', 'http://127.0.0.1/x', 'http://169.254.169.254/x', 'file:///etc/passwd']) {
     const check = await assertPublicUrl(u);
     assert.equal(check.ok, false, `${u} 必须被拒`);
@@ -36,7 +36,7 @@ test('W7-14-2 browser-connector：assertPublicUrl 用策略单源 parseTargetUrl
 });
 
 test('W7-14-3 REST browser 面：mutating 验真门已落地（复用 agent 签发，不新增签发面）', () => {
-  const helper = read('server/helpers/browser-connector.js');
+  const helper = read('server/helpers/web/browser-connector.js');
   const tools = read('server/agent-tools/browser-tools.js');
   const route = read('server/routes/browser-connector.js');
   // helper 层 ackToken 存在性门保留（第一道）；agent 链 ensureControlConfirmation 保留；

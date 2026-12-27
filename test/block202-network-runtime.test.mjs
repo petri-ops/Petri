@@ -21,7 +21,7 @@ const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'b202-runtime-'));
 process.env.PETRI_LOCAL_DATA_DIR = sandbox;
 
 const network = require(path.join(ROOT, 'server/helpers/web/network-config.js'));
-const runtime = require(path.join(ROOT, 'server/helpers/runtime-policy.js'));
+const runtime = require(path.join(ROOT, 'server/helpers/runtime/runtime-policy.js'));
 
 test.after(() => {
   try { fs.rmSync(sandbox, { recursive: true, force: true }); } catch { /* 清理失败不影响结论 */ }

@@ -19,7 +19,7 @@ const fixture = installDemoPackFixture();
 after(() => fixture.cleanup());
 
 const { loadPublicDemoAssets } = require(path.join(ROOT, 'server/helpers/pack/pack-demo-assets.js'));
-const { PUBLIC_DEMO_ASSETS, PUBLIC_DEMO_JOB_IDS } = require(path.join(ROOT, 'server/helpers/tools-assets.js'));
+const { PUBLIC_DEMO_ASSETS, PUBLIC_DEMO_JOB_IDS } = require(path.join(ROOT, 'server/helpers/tools/tools-assets.js'));
 
 const tempDirs = [];
 after(() => {

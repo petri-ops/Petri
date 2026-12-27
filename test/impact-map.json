@@ -746,7 +746,7 @@
       "note": "BLOCK-230 Q-DOMAIN P4 切片 — modality 默认 general + pack provides.modalities + 校验；不迁移存量、不改权限。",
       "patterns": [
         "server/domain/project-modality.js",
-        "server/helpers/pack-contributions.js",
+        "server/helpers/pack/pack-contributions.js",
         "server/api-data.js",
         "server/db.js"
       ],
@@ -1230,7 +1230,7 @@
         "server/domain/artifact-profiles.js",
         "server/domain/agent-workflow.js",
         "server/domain/pack-artifact-profile-actors.js",
-        "server/helpers/tools-assets.js",
+        "server/helpers/tools/tools-assets.js",
         "server/helpers/pack/pack-demo-assets.js"
       ],
       "tests": [
@@ -1380,7 +1380,7 @@
       "id": "chf0-critical",
       "patterns": [
         "src/main.js",
-        "server/helpers/process-lifecycle.js",
+        "server/helpers/tools/process-lifecycle.js",
         "server/helpers/tools-executor.js",
         "server/routes/files.js",
         "server/routes/tools-platform.js",
@@ -2350,7 +2350,7 @@
       "note": "BLOCK-98 Agent 长任务韧性：microcompact 视图层折叠 + 阈值公式化 9 章节摘要 + 防呆状态机 + reactive 原地重试 + ai_usage 韧性遥测列 + 输入插队队列（steer 路由/loop 边界注入/前端排队可见）。",
       "patterns": [
         "server/helpers/agent-resilience.js",
-        "server/helpers/conversation-compaction.js",
+        "server/helpers/memory/conversation-compaction.js",
         "server/helpers/ai-usage.js",
         "server/agent-runner.js",
         "server/routes/ai-agent/chat.js",
@@ -2399,7 +2399,7 @@
       "note": "BLOCK-94 知识空间专业化：F1 启动恢复/嵌入模型一致性/召回挂点收敛 buildTurnInjection/列表分页 + F2 PDF 解析（pdfjs-dist 复用）+ F3 拖拽/逐文件聚合/粘贴入库 + F4 预览/批量 + F5 知识溯源 knowledge_citations 事件/docId 过滤/降级诚实化/knowledge_read + F6 规模观测。",
       "patterns": [
         "server/helpers/knowledge-space.js",
-        "server/helpers/knowledge-ingest.js",
+        "server/helpers/knowledge/knowledge-ingest.js",
         "server/helpers/knowledge/knowledge-parsers.js",
         "server/routes/knowledge.js",
         "server/agent-tools/knowledge-tools.js",
@@ -2483,7 +2483,7 @@
         "vendor/kernel/model/protocol-usage.js",
         "vendor/kernel-adapters/providers/deepseek.js",
         "vendor/kernel-adapters/providers/anthropic.js",
-        "server/helpers/conversation-compaction.js",
+        "server/helpers/memory/conversation-compaction.js",
         "test/block95-b2-compaction.test.mjs",
         "test/block95-b3-cache-fields.test.mjs",
         "scripts/block95-a2-frame-live.cjs"
@@ -2532,7 +2532,7 @@
       "note": "BLOCK-99 知识空间多空间版：G1 空间 CRUD/参数化/G4 会话台工具族+确认门+子集/注入管道 conversationId/G5 失配统计按空间/G6 启动恢复跨空间 + 前端会话台/切换器/事件总线 + dev-verify flow 与实机证据脚本。",
       "patterns": [
         "server/helpers/knowledge-space.js",
-        "server/helpers/knowledge-ingest.js",
+        "server/helpers/knowledge/knowledge-ingest.js",
         "server/helpers/knowledge/knowledge-confirm.js",
         "server/agent-tools/knowledge-tools.js",
         "server/agent-tools/knowledge-console-tools.js",
@@ -2886,7 +2886,7 @@
         "server/helpers/decision/decision-thresholds.js",
         "server/helpers/decision-api.js",
         "server/helpers/decision-config.js",
-        "server/helpers/credential-store.js",
+        "server/helpers/config/credential-store.js",
         "server/helpers/approval/mcp-env-crypto.js",
         "server/routes/ai-agent/decisions.js",
         "src/migrations/011_decision_log.sql",
@@ -3002,7 +3002,7 @@
       "note": "BLOCK-182 记忆生命周期治理：helpers/memory-lifecycle.js（衰减/合并/替代/审计单源）+user-facts 接线+ai-memory 路由（纠错语义/审计端点）+迁移 013+policy memory 维度（审批门）+MemoryPanel 纠错面；agent-tool-policy.js 本体归 block160 规则。",
       "patterns": [
         "server/helpers/memory/memory-lifecycle.js",
-        "server/helpers/user-facts.js",
+        "server/helpers/memory/user-facts.js",
         "server/routes/ai-memory.js",
         "src/migrations/013_memory_lifecycle.sql",
         "test/memory-lifecycle.test.mjs",
@@ -3225,7 +3225,7 @@
       "id": "ck03-events-bus",
       "note": "CK-03（C-02 轮询→SSE 第一批：jobs 域失效通知）：helpers/event-bus.js（SSE 客户端注册表+publishInvalidation+心跳）+ routes/events-bus.js（GET /api/events 通道）+ agent-task-store 4 发布点（create/markDone/markFailed/markCancelled）+ 前端 hooks/useInvalidationStream（fetch-SSE 解析+指数退避重连）+ 消费方接入（useConversationJobs/project-workspace/WorkspaceSummaryCard 706 jobs 轮询降频）。契约=test/ck03-events-bus.test.mjs。 UI-442 自然取证目录（acceptance/ui-442/）随本规则登记。",
       "patterns": [
-        "server/helpers/event-bus.js",
+        "server/helpers/runtime/event-bus.js",
         "server/routes/events-bus.js",
         "server/agent-task-store.js",
         "frontend/src/hooks/useInvalidationStream.ts",
@@ -3888,7 +3888,7 @@
       "note": "BLOCK-199 阶段 3 首包·配置 schema 层与统一配置服务（P1-1）。地基=vendor/shared-config/config-schema.js（键注册表 + 校验 + 逐族 precedence + 未知键\"读不炸写不进\"单源 + 共享层零 require 零依赖）；落位由架构规则决定（R4 明写 vendor 是前后端合法共享层、R5 禁 src→server）。契约=test/block199-config-schema.test.mjs（键唯一/族存在/字段齐/env 别名真实性扫描/优先级逐族照现状/env 三态解析/值校验与归一化/未知键诊断/共享层纯度与零校验依赖）+ 拆前行为基线 test/block199-config-compat.test.mjs（三族胜负关系与形状冻结，重构后一字不许动）+ 生效性测 test/block199-threshold-runtime.test.mjs（tool-route 阈值改运行时读，改配置即改判定，且无 stored 覆盖时行为零变化）。 另：P0 测绘发现 feature-flags/decision-config 此前**无任何 impact-map 规则覆盖**（改它们会 fail-closed 升级全量），本规则同时补上这条盲区。 P3 追加=写侧守卫 commitGuard（未注册键/非法值/只读键一律拒绝并回结构化诊断，null 仍为清键）+ envShadowedKeys（算出\"设置页的值正被环境变量盖住\"并区分是否真改动生效值）+ `npm run config:doctor` 诊断出口（读不炸写不进遮蔽可见三件一起，测在 test/block199-write-guard.test.mjs 6/6，含 Windows 路径拼接陷阱：夹具须用 path.join 不能写死正斜杠）。 P4② 追加=report-guard 从注册表外隐藏开关收编进 RUNTIME_POINTS（默认关与 env 0/1 语义一字未改，新增能力=设置页可显式开并落盘），测在 test/block199-report-guard-point.test.mjs。 P4③ 追加=ThemeProvider 跨端写失败可见化（prefsSync 状态 + 控制台留痕；本端仍立即生效不回滚，15s 拉取继续收敛到服务端真相），测在 frontend/src/themes/ThemeProvider.sync.test.tsx 4 项。 P5 漂移门=注册表族↔设置面承载↔写路由 4xx↔RUNTIME_POINTS 集合四向对账（含 envKey 同源），已在落地当天抓到一次真实漂移（report-guard 进了 RUNTIME_POINTS 却没进注册表）。",
       "patterns": [
         "vendor/shared-config/**",
-        "server/helpers/feature-flags.js",
+        "server/helpers/config/feature-flags.js",
         "server/helpers/decision-config.js",
         "server/helpers/decision/decision-thresholds.js",
         "server/helpers/ai-settings.js",
@@ -3951,7 +3951,7 @@
       "id": "block201-settings-transfer",
       "note": "BLOCK-201 W2 设置搜索/分区过滤/按区重置/全景导出导入：注册表 6 族的导出/导入/重置（helpers/config-transfer.js + routes/config-transfer.js）、设置面板搜索与工具栏、配置备份面板。",
       "patterns": [
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "server/routes/config-transfer.js",
         "server/helpers/decision-config.js",
         "server/helpers/config/reasoning-config.js",
@@ -3988,12 +3988,12 @@
       "patterns": [
         "vendor/shared-config/**",
         "server/helpers/web/network-config.js",
-        "server/helpers/runtime-policy.js",
+        "server/helpers/runtime/runtime-policy.js",
         "server/routes/runtime-config.js",
         "server/server.js",
         "server/agent-runner.js",
         "server/agent-tools/spawn-agent-tools.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.test.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.tsx",
@@ -4018,10 +4018,10 @@
       "note": "BLOCK-203 W4a 落点收编（P1+P2 user-prefs、P3 skills-prefs）：schema 加族与「代码侧字段」语义（owner:code 读不报只读噪音/写仍拒）；user-prefs 落点 helper 单源、未知键 400；skills-prefs 按点路径登记、读丢脏条目不连坐、IPC 写面 id 形状 fail-closed；config-transfer 两族扩入（导出/导入/按区重置），drift 门加 NON_HTTP_WRITE_FAMILIES 登记无 HTTP 写面族。  P4：agent-rules 集合型落点收编——schema 加 <item> 精确寻址（findItemFieldEntry/itemFieldPaths）+ 通用 sanitizeItem/diagnoseItem（读写共用），agent-user-rules 改由注册表供形状（旧错误码保持，新增 rule_field_unknown），config-transfer/doctor 接入集合诊断。  P5：mcp-servers 集合型落点收编——族级 maxItems（条目数）+ 字段 domain.maxItems（args）；env 按 object 整体透传（密文落盘/明文读回），导出剥离 env、导入按 id 保留（D-2）。  P6：ai-settings 顶层白名单（派生自 normalize 输出 ∪ 注册表 store root ∪ 显式 legacy）——未知顶层键不写盘并自愈、诊断回传（D-W4a-3 不 400）；doctor 以 ai-settings-root 点名。  P7：外观缓存的键名/枚举/钳位边界收到 frontend/src/themes/prefCache.ts，ThemeProvider 不再直接摸 localStorage（漂移测与注册表 user-prefs 族双向对账；生产代码仍不 import core/**）。  P8（D-2 rider）：models 渠道导出默认脱敏（构建器内部打码，masked:false 才出明文），文件名校验/CSV 列形状不变。  W4b P0/P1：落点总账（14 处逐条归属，运行时态/授权不进注册表）+ 目录单源 shared-backend/core/data-paths（两个有名字的根，四只手写链消失，user-prefs 旧位置只读兼容）。",
       "patterns": [
         "vendor/shared-config/**",
-        "server/helpers/user-prefs.js",
+        "server/helpers/config/user-prefs.js",
         "server/routes/user-prefs.js",
         "server/compat/skill-prefs.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "scripts/block199-config-doctor.mjs",
         "frontend/src/themes/ThemeProvider.tsx",
         "frontend/src/themes/accents.ts",
@@ -4060,7 +4060,7 @@
         "server/agent-tools/mcp-projection.js",
         "server/mcp/client-manager.js",
         "server/routes/mcp-client.js",
-        "server/helpers/config-transfer.js"
+        "server/helpers/config/config-transfer.js"
       ],
       "tests": [
         "test/block201-settings-baseline.test.mjs",
@@ -4074,11 +4074,11 @@
       "patterns": [
         "vendor/shared-config/**",
         "server/helpers/config/memory-policy.js",
-        "server/helpers/conversation-compaction.js",
+        "server/helpers/memory/conversation-compaction.js",
         "server/helpers/memory/memory-vectors.js",
         "server/helpers/memory/memory-lifecycle.js",
         "server/routes/ai-memory.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "test/block205-*.test.mjs"
       ],
       "tests": [
@@ -4128,7 +4128,7 @@
         "server/agent-tools/spawn-agent-tools.js",
         "server/routes/subagent-profiles.js",
         "server/routes/index.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "frontend/src/components/copilot/SimpleChat/slashExecute.ts",
         "frontend/src/components/copilot/SimpleChat/slashExecute.test.ts",
         "test/block206-*.test.mjs"
@@ -4152,7 +4152,7 @@
         "server/routes/trust-policy.js",
         "server/routes/index.js",
         "server/agent-runner.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "test/block207-*.test.mjs"
       ],
       "tests": [
@@ -4183,7 +4183,7 @@
         "server/helpers/storage/data-dir-migration.js",
         "server/routes/data-retention.js",
         "server/routes/index.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "test/block210-*.test.mjs"
       ],
       "tests": [
@@ -4318,7 +4318,7 @@
         "frontend/src/components/copilot/SimpleChat.tsx",
         "frontend/src/components/copilot/conversationChangesStore.ts",
         "libs/shared-pack-assets/**",
-        "server/helpers/pack-contributions.js",
+        "server/helpers/pack/pack-contributions.js",
         "server/routes/projection-data.js",
         "src/main/pack-ui/**",
         "src/main.js",
@@ -4366,7 +4366,7 @@
         "server/agent-tools/tool-defs/session.js",
         "server/agent-runner.js",
         "server/helpers/system-prompt.js",
-        "server/helpers/pack-contributions.js",
+        "server/helpers/pack/pack-contributions.js",
         "frontend/src/lib/events.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.ts",
         "frontend/src/components/copilot/copilotClient/types.ts",
@@ -4401,7 +4401,7 @@
         "frontend/src/components/work-surface/PackSurfaceFrame.tsx",
         "frontend/src/components/workspace-panels/CenterPanel.tsx",
         "frontend/src/components/workspace-panels/CenterPanel.test.tsx",
-        "server/helpers/pack-contributions.js",
+        "server/helpers/pack/pack-contributions.js",
         "test/block218-*.test.mjs"
       ],
       "tests": [
@@ -4448,9 +4448,9 @@
         "server/domain/agent-workflow.js",
         "server/domain/artifact-profiles.js",
         "server/domain/pack-artifact-profile-actors.js",
-        "server/helpers/tools-assets.js",
+        "server/helpers/tools/tools-assets.js",
         "server/helpers/pack/pack-demo-assets.js",
-        "server/helpers/methods-export.js",
+        "server/helpers/pack/methods-export.js",
         "server/domain/pack-scientific-profiles.js",
         "server/domain/result-scientific-compare.js",
         "server/domain/result-scientific-rerun.js",
@@ -4465,7 +4465,7 @@
         "server/agent-tools/learning.js",
         "server/helpers/agent/agent-loop-control.js",
         "server/helpers/agent/interpret.js",
-        "server/helpers/user-facts.js",
+        "server/helpers/memory/user-facts.js",
         "server/routes/ai-legacy.js",
         "server/agent-tools/tool-defs/browser.js",
         "server/packs/result/tool-defs.js",
@@ -4728,7 +4728,7 @@
       "note": "BLOCK-247 Q2b — 联网检索与抓取：出网策略层（SSRF/重定向/大小/content-type/超时）+ 检索后端抽象（SearXNG）+ web_search/web_fetch 工具 + 授权设置面（默认关）。",
       "patterns": [
         "server/helpers/web/web-search-config.js",
-        "server/helpers/web-fetch-policy.js",
+        "server/helpers/web/web-fetch-policy.js",
         "server/helpers/web/web-search-provider.js",
         "server/agent-tools/web-tools.js",
         "server/agent-tools/tool-defs/web.js",
@@ -4867,7 +4867,7 @@
       "id": "block252-v-rem-live-evidence",
       "note": "BLOCK-252 V-REM：pack result tabs（源码/比较）/ 结果面身份水化 / 图像批注 ellipse+arrow 实机腿。",
       "patterns": [
-        "server/helpers/pack-contributions.js",
+        "server/helpers/pack/pack-contributions.js",
         "frontend/src/lib/workSurface/packTabData.ts",
         "frontend/src/lib/workSurface/usePackTabData.ts",
         "frontend/src/components/work-surface/PackSurfaceFrame.tsx",
@@ -5081,7 +5081,7 @@
         "vendor/shared-config/**",
         "server/helpers/mcp/mcp-settings.js",
         "server/helpers/mcp/mcp-oauth-store.js",
-        "server/helpers/config-transfer.js",
+        "server/helpers/config/config-transfer.js",
         "server/mcp/client-manager.js",
         "server/mcp/oauth-provider.js",
         "server/routes/mcp-client.js",
@@ -5213,7 +5213,7 @@
         "server/routes/app-activity.js",
         "server/helpers/ui/assistant-suggestions.js",
         "server/helpers/model/model-access.js",
-        "server/helpers/browser-connector.js",
+        "server/helpers/web/browser-connector.js",
         "server/routes/ai-agent/suggestions.js",
         "server/routes/ai-settings-api.js",
         "src/main/computer-use-pip.js",
@@ -5301,7 +5301,7 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/b269-browser-bridge-live.cjs",
         "server/agent-tools/browser-tools.js",
         "server/routes/browser-connector.js",
-        "server/helpers/browser-connector.js",
+        "server/helpers/web/browser-connector.js",
         "frontend/src/lib/browser-action-bridge.ts",
         "frontend/src/lib/browser-action-bridge.test.ts",
         "frontend/src/pages/project-workspace/BrowserPanel.tsx"
@@ -6051,7 +6051,7 @@
         "src/ipc/_ipc-trust.js",
         "src/main/backend-proc-manager.js",
         "libs/libcore/local-request-boundary.js",
-        "server/helpers/credential-store.js",
+        "server/helpers/config/credential-store.js",
         "vendor/kernel-adapters/providers/io-transcript.js",
         "server/routes/ai-agent/llm-transcripts.js",
         "server/routes/ai-agent/index.js",
@@ -6076,7 +6076,7 @@
         "server/agent-tools/tool-defs/skill.js",
         "src/mcp-server.js",
         "server/routes/tools-platform.js",
-        "server/helpers/tools-assets.js",
+        "server/helpers/tools/tools-assets.js",
         "server/helpers/decision/reason-codes.js",
         "frontend/src/lib/browser-url.ts",
         "frontend/src/lib/projectionDataBridges.ts",
@@ -6451,7 +6451,7 @@
       "id": "block446-credential-file-encryption",
       "note": "BLOCK-446 凭据 file 后端加密化+错误语义分离：credential-store 落盘零明文（mcp-env-crypto 单源 AES-256-GCM）/整组迁移/损坏 fail-closed/status() 三态。改任一即跑凭据加密契约与既有凭据/安全契约。",
       "patterns": [
-        "server/helpers/credential-store.js",
+        "server/helpers/config/credential-store.js",
         "docs/block-446-credential-file-encryption-plan.md"
       ],
       "tests": [
@@ -7205,7 +7205,7 @@
       "note": "BLOCK-464 W11 P4：compose spec 模板库（resources/gen-ui/compose-templates）+ pack.json provides.composeTemplates 投影段 + visualize skill 双形态补章。改这些面必跑 compose 模板命中契约与投影契约测试 + skills:check。（2026-11-18 BLOCK-493 补挂 acceptance/block464/** 证据目录认领——收口带入时漏登，对标 block139/140/142 先例）",
       "patterns": [
         "resources/gen-ui/compose-templates/**",
-        "server/helpers/pack-contributions.js",
+        "server/helpers/pack/pack-contributions.js",
         "resources/skills/visualize/**",
         "frontend/src/components/copilot/gen-ui/compose/templates.test.tsx"
       ],
@@ -8031,7 +8031,7 @@
       "note": "item 86 部分——verify:clean 一条命令（临时全新 checkout+npm ci+CI 等价门禁，脏树预检拒绝；自测=干净跑通/脏跑红/门失败红/默认清单防漂移钉）+ arch-cycles 修绿（11 现存环真解耦非豁免：kernel-registry 组合根 locator 反转 A/B/C 族、tool-defs 纯数据化解 D 族、permissions-contract 纯面抽取解 E 族、FileTree 组件并模块解 G、PetriOpenFileDevBridge 自环直出 default；基线 13→0，值岗断言 item86-kernel-registry HK-86-4/5 + post-s7-h9-cycle-decay 13→0）。顺笔修：item84 误入 tests 数组的 acceptance 目录 pattern 移回 patterns（上游 9048486a8 错位，test:changed 解析即红被更早的门挡住未暴露）。",
       "patterns": [
         "scripts/verify-clean.mjs",
-        "server/helpers/kernel-registry.js",
+        "server/helpers/runtime/kernel-registry.js",
         "vendor/kernel/**",
         "server/helpers/approval/permissions.js",
         "server/helpers/approval/guest-permissions.js",
@@ -8313,8 +8313,8 @@
       "note": "W7-08 出网点收敛：docs-index（裸 http.get）与 methods-export（裸 fetch 取 PDF 图片）并入 web-fetch-policy 单源。docs-index 删除私网/本机候选 URL 全走 guardedFetch；methods-export 二进制取图在 fetch 前用 parseTargetUrl/resolveHostAddresses/isPublicAddress 做策略预检（DNS rebinding 残余如实登记）。契约=test/w7-08-egress-convergence.test.mjs。",
       "patterns": [
         "server/helpers/knowledge/docs-index.js",
-        "server/helpers/methods-export.js",
-        "server/helpers/web-fetch-policy.js"
+        "server/helpers/pack/methods-export.js",
+        "server/helpers/web/web-fetch-policy.js"
       ],
       "tests": [
         "test/w7-08-egress-convergence.test.mjs",
@@ -8327,7 +8327,7 @@
       "patterns": [
         "server/routes/mcp-client.js",
         "server/helpers/mcp/mcp-tool-policy.js",
-        "server/helpers/browser-connector.js",
+        "server/helpers/web/browser-connector.js",
         "server/routes/browser-connector.js",
         "server/agent-tools/browser-tools.js"
       ],
@@ -8359,7 +8359,7 @@
         "server/agent-tools/federation-tools.js",
         "server/agent-tools/spawn-agent-tools.js",
         "server/helpers/agent-fallback.js",
-        "server/helpers/conversation-compaction.js",
+        "server/helpers/memory/conversation-compaction.js",
         "server/routes/ai-agent/task-actions.js",
         "server/routes/ai-agent/resume.js",
         "server/routes/files.js",
@@ -8596,8 +8596,8 @@
         "test/upg-p1-02-*.test.mjs",
         "acceptance/upgrade-2026-12-14/UPG-P1-02-*",
         "server/helpers/memory/**",
-        "server/helpers/user-facts.js",
-        "server/helpers/conversation-compaction.js",
+        "server/helpers/memory/user-facts.js",
+        "server/helpers/memory/conversation-compaction.js",
         "server/helpers/agent-resilience.js",
         "server/routes/ai-memory.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/MemoryPanel.tsx"
@@ -9018,7 +9018,7 @@
         "server/helpers/tools-executor/private-file-handlers.js",
         "server/helpers/tools-executor/ssh-direct-cluster.js",
         "server/helpers/agent-resilience.js",
-        "server/helpers/conversation-compaction.js",
+        "server/helpers/memory/conversation-compaction.js",
         "server/helpers/memory/memory-vectors.js",
         "server/helpers/observability/funnel-log.js",
         "server/helpers/observability/job-events.js"
@@ -10420,7 +10420,7 @@
         "server/domain/scientific-replay-package*.js",
         "server/packs/svg/svg-ops.js",
         "server/packs/svg/svg-parse.js",
-        "server/helpers/methods-export*.js",
+        "server/helpers/pack/methods-export*.js",
         "server/helpers/pack/methods-export-report.js",
         "frontend/src/components/icons/Icon.tsx",
         "frontend/src/components/icons/icon-*.ts*",
@@ -11346,7 +11346,7 @@
       "id": "m2-browser-security",
       "patterns": [
         "server/helpers/web/web-content-guard.js",
-        "server/helpers/browser-connector.js",
+        "server/helpers/web/browser-connector.js",
         "server/agent-tools/browser-tools.js",
         "server/routes/browser-connector.js",
         "frontend/src/lib/browser-control-client.ts",

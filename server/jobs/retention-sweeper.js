@@ -136,7 +136,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
     const { resolveProjectRunLayout } = require('../domain/project-run-layout');
     // config-helper 导出 Proxy（字段访问直通 getConfig()，无 {config} 具名导出）
     const config = require('../../libs/libcore/config-helper');
-    const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools-assets');
+    const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools/tools-assets');
     const jobsDir = jobsDirParam || pathMod.join(
       config.localResultsDir || pathMod.join(osMod.homedir(), 'Documents', 'Petri-Local', 'results'),
       'tool-jobs',
@@ -209,7 +209,7 @@ function runRetentionSweep({ db, warn = console.warn, jobsDir: jobsDirParam } = 
   try {
     const rawDays = module.exports.resolveToolJobsRetentionDays(process.env.PETRI_TOOL_JOBS_RETENTION_DAYS);
     const { retentionSweep } = require('../helpers/task/tool-jobs-retention');
-    const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools-assets');
+    const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools/tools-assets');
     const pathMod = require('node:path');
     const osMod = require('node:os');
     // config-helper 导出 Proxy（字段访问直通 getConfig()，无 {config} 具名导出）

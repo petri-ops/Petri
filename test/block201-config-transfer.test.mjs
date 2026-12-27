@@ -22,8 +22,8 @@ const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'b201-transfer-'));
 process.env.PETRI_LOCAL_DATA_DIR = sandbox;
 process.env.PETRI_DECISION_CONFIG_PATH = path.join(sandbox, 'decision-config.json');
 
-const transfer = require(path.join(ROOT, 'server/helpers/config-transfer.js'));
-const flags = require(path.join(ROOT, 'server/helpers/feature-flags.js'));
+const transfer = require(path.join(ROOT, 'server/helpers/config/config-transfer.js'));
+const flags = require(path.join(ROOT, 'server/helpers/config/feature-flags.js'));
 const keymap = require(path.join(ROOT, 'server/helpers/config/keymap.js'));
 const aiSettings = require(path.join(ROOT, 'server/helpers/ai-settings.js'));
 const reasoning = require(path.join(ROOT, 'server/helpers/config/reasoning-config.js'));

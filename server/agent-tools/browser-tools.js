@@ -11,8 +11,8 @@
  * 回传 resolve。面板未打开/未回传 = 25s 超时如实失败（不假装操作成功）。
  */
 
-const connector = require('../helpers/browser-connector');
-const eventBus = require('../helpers/event-bus');
+const connector = require('../helpers/web/browser-connector');
+const eventBus = require('../helpers/runtime/event-bus');
 
 // M2-BROWSER-SECURITY — 共享控制权状态变化经 event-bus 实时推送到 BrowserPanel。
 connector.subscribeControlChange((snapshot) => {

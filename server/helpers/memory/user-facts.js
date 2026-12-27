@@ -15,11 +15,11 @@
  * Async helpers use the Promise facade over desktop SQLite.
  */
 
-const dbMod = require('../db');
-const logger = require('../logger');
+const dbMod = require('../../db');
+const logger = require('../../logger');
 const { v4: uuidv4 } = require('uuid');
-const memoryGuard = require('../../vendor/kernel/memory/memory-guard.js');
-const memoryOutbound = require('./memory/memory-outbound');
+const memoryGuard = require('../../../vendor/kernel/memory/memory-guard.js');
+const memoryOutbound = require('./memory-outbound');
 
 // One-time table create (idempotent)
 let _tableChecked = false;
@@ -52,7 +52,7 @@ async function _ensureTable() {
 
 // 惰性 require 防初始化环（memory-lifecycle 不反向依赖本模块，但保持装配顺序自由）。
 function lifecycleEnsure() {
-  return require('./memory/memory-lifecycle').ensureLifecycleColumns;
+  return require('./memory-lifecycle').ensureLifecycleColumns;
 }
 
 const FACT_CATEGORIES = [
@@ -96,7 +96,7 @@ async function upsertUserFactAsync({ id = null, userId, projectId = null, catego
   if (!userId || !content || !category) return null;
   await _ensureTable();
   const adb = dbMod.getAsyncDatabase();
-  const lifecycle = require('./memory/memory-lifecycle');
+  const lifecycle = require('./memory-lifecycle');
   const sqlite = dbMod.getDatabase();
   const guard = memoryGuard.checkFactCandidate({ category, content, source });
   if (!guard.ok) {
@@ -162,7 +162,7 @@ async function clearUserFactsAsync(userId, projectId = null) {
   }
   // BLOCK-182 — 全链审计：清空动作留痕（删的是哪些类别随行记 note，行级历史在 llm-transcripts）。
   try {
-    require('./memory/memory-lifecycle').appendAudit(dbMod.getDatabase(), {
+    require('./memory-lifecycle').appendAudit(dbMod.getDatabase(), {
       userId, actor: 'user', action: 'clear', detail: { projectId: projectId || null },
     });
   } catch { /* 审计失败不阻塞 */ }
@@ -225,7 +225,7 @@ function _formatFactsBlock(facts, maxChars = 1200) {
 async function buildFactsBlockAsync(userId, maxChars = 1200, projectId = null) {
   // BLOCK-182 — 惰性衰减顺带触发（与 sync 版同款，读路径顺手扫）。
   try {
-    require('./memory/memory-lifecycle').lazyDecayFacts(dbMod.getDatabase(), userId);
+    require('./memory-lifecycle').lazyDecayFacts(dbMod.getDatabase(), userId);
   } catch { /* 衰减失败不阻塞注入 */ }
   const facts = await listUserFactsAsync(userId, 80, projectId);
   return _formatFactsBlock(facts, maxChars);
@@ -236,7 +236,7 @@ function buildFactsBlock(userId, maxChars = 1200, projectId = null) {
   const sqlite = dbMod.getDatabase();
   // BLOCK-182 — 惰性衰减顺带触发（读路径顺手扫，同 BLOCK-180 TTL 模式）。
   try {
-    require('./memory/memory-lifecycle').lazyDecayFacts(sqlite, userId);
+    require('./memory-lifecycle').lazyDecayFacts(sqlite, userId);
   } catch { /* 衰减失败不阻塞注入 */ }
   let rows;
   try {
@@ -288,7 +288,7 @@ async function extractFactsFromMessages(messages, existingFacts) {
 
   const userPrompt = '从以下对话提取用户档案事实：\n\n' + lines + existingBlock;
 
-  const { callModelTask, parseJsonText } = require('./model/model-tasks');
+  const { callModelTask, parseJsonText } = require('../model/model-tasks');
   const outboundSqlite = dbMod.getDatabase();
   const outboundChars = sysPrompt.length + userPrompt.length;
   const outboundCount = messages.length;
@@ -349,7 +349,7 @@ async function backgroundExtractFacts(userId, messages, projectId = null) {
     const rawFacts = await extractFactsFromMessages(messages, existing);
     if (!rawFacts || rawFacts.length === 0) return;
     const sqlite = dbMod.getDatabase();
-    const lifecycle = require('./memory/memory-lifecycle');
+    const lifecycle = require('./memory-lifecycle');
     const filtered = memoryGuard.filterFactCandidates(rawFacts, { source: 'auto' });
     for (const rejected of filtered.rejected) {
       lifecycle.appendAudit(sqlite, {

@@ -23,7 +23,7 @@ const { randomUUID } = require('crypto');
 const express = require('express');
 const logger = require('../../logger');
 const db = require('../../db');
-const { projectHarnessWorkflowJob } = require('../../helpers/harness-workflow-state');
+const { projectHarnessWorkflowJob } = require('../../helpers/harness/harness-workflow-state');
 const {
   appendWorkflowRecoveryAudit,
   createRecoveryConfirmationStore,

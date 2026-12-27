@@ -177,7 +177,7 @@ function verifyGeneratedDescriptor(descriptor, outDir, kind, urlFor = null) {
 
 function resolveCredential(provider, options) {
   if (Object.prototype.hasOwnProperty.call(options, 'apiKey')) return options.apiKey;
-  const { createCredentialStore } = require('../../helpers/credential-store');
+  const { createCredentialStore } = require('../../helpers/config/credential-store');
   const { resolveDataDir } = require('../../../libs/libcore/data-paths');
   return createCredentialStore({ settingsDir: resolveDataDir() }).get(provider);
 }

@@ -15,7 +15,7 @@
 const {
   sanitizeUntrustedWebText,
   detectPageBarrier,
-} = require('./web/web-content-guard');
+} = require('./web-content-guard');
 
 const SESSION_TTL_MS = 30 * 60 * 1000;
 const DEFAULT_TAKEOVER_IDLE_TIMEOUT_MS = 2 * 60 * 1000;

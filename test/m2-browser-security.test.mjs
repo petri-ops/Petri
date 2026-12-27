@@ -18,7 +18,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const guard = require(path.join(ROOT, 'server/helpers/web/web-content-guard.js'));
-const connector = require(path.join(ROOT, 'server/helpers/browser-connector.js'));
+const connector = require(path.join(ROOT, 'server/helpers/web/browser-connector.js'));
 
 test('M2-1: sanitizeUntrustedWebText 剥离零宽/Bidi 字符、中和边界逃逸并检出注入信号', () => {
   const malicious = [

@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const schema = require('../vendor/shared-config/config-schema.js');
 // BLOCK-203 W4a：外观落点的**真实**回落链由 helper 给出——doctor 不得自己再猜一遍
 // （自猜就是第五份 data root 知识；这条链本身的合一属 W4b）。
-const userPrefs = require('../server/helpers/user-prefs.js');
+const userPrefs = require('../server/helpers/config/user-prefs.js');
 const skillPrefs = require('../server/compat/skill-prefs.js');
 const userRules = require('../server/helpers/agent-user-rules.js');
 const mcpSettings = require('../server/helpers/mcp/mcp-settings.js');

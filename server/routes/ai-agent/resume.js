@@ -272,7 +272,7 @@ module.exports = {
       // item 86 环解耦：默认分支改走组合根 locator（注入优先语义不变）。
       // 服务重启冷启动由 server-main 预加载 agent-runner 组合根保证 registry 已注册。
       const runAgentLoop = injectedRunAgentLoop
-        || require('../../helpers/kernel-registry').getAgentLoopEntry();
+        || require('../../helpers/runtime/kernel-registry').getAgentLoopEntry();
       setImmediate(() => {
         runAgentLoop({
           messages: resumeMessages,

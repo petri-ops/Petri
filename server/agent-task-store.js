@@ -6,7 +6,7 @@
  * execution belongs to run_tool -> tool_job -> artifact truth.
  */
 
-const eventBus = require('./helpers/event-bus');
+const eventBus = require('./helpers/runtime/event-bus');
 const logger = require('./logger');
 const { createAgentTaskMaintenance } = require('./agent-task-maintenance');
 const { createAgentTaskLifecycle } = require('./agent-task-lifecycle');

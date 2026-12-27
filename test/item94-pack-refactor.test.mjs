@@ -34,7 +34,7 @@ const { runMigrations } = requireFrom('src/migration-runner.js');
 const packRegistry = requireFrom('server/domain/pack-registry.js');
 const { SkillRegistry } = requireFrom('server/compat/skill-registry.js');
 const { renderPackPromptFragments } = requireFrom('server/helpers/pack/pack-prompt-fragments.js');
-const { loadPackContributions } = requireFrom('server/helpers/pack-contributions.js');
+const { loadPackContributions } = requireFrom('server/helpers/pack/pack-contributions.js');
 const toolRegistry = requireFrom('server/tool-registry.js');
 const citationVerify = requireFrom('server/domain/citation-verify.js');
 

@@ -33,7 +33,7 @@ process.env.PETRI_DECISION_CONFIG_PATH = path.join(sandbox, 'decision-config.jso
 const flagsFile = path.join(sandbox, 'feature-flags.json');
 const decisionFile = path.join(sandbox, 'decision-config.json');
 
-const flags = require(path.join(ROOT, 'server/helpers/feature-flags.js'));
+const flags = require(path.join(ROOT, 'server/helpers/config/feature-flags.js'));
 const costCap = require(path.join(ROOT, 'server/helpers/cost-cap.js'));
 
 test.after(() => {

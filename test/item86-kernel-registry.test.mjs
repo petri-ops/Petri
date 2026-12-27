@@ -29,7 +29,7 @@ const {
   registerBuiltinToolNames,
   getBuiltinToolNames,
   __resetKernelRegistryForTest,
-} = requireFrom('server/helpers/kernel-registry.js');
+} = requireFrom('server/helpers/runtime/kernel-registry.js');
 
 test('HK-86-1：register→get 往返，未注册时 fail-fast 抛错', () => {
   __resetKernelRegistryForTest();

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const store = fs.readFileSync(path.join(ROOT, 'server/helpers/credential-store.js'), 'utf8');
+const store = fs.readFileSync(path.join(ROOT, 'server/helpers/config/credential-store.js'), 'utf8');
 
 test('HK-01-1：credential-store 默认 file（不再按 darwin 自动 keychain）', () => {
   const at = store.indexOf('const backend =');

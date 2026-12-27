@@ -17,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { isRealPathInsideRoot } = require('../../helpers/chat-file-references');
+const { isRealPathInsideRoot } = require('../../helpers/ui/chat-file-references');
 
 const DEFAULT_MAX_ENTRIES = 50000;
 

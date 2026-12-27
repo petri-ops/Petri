@@ -21,7 +21,7 @@
 
 const express = require('express');
 const network = require('../helpers/web/network-config');
-const runtime = require('../helpers/runtime-policy');
+const runtime = require('../helpers/runtime/runtime-policy');
 // BLOCK-247（Q2b）— 联网检索授权面（默认关；即时生效，无"需重启"语义）
 const webSearch = require('../helpers/web/web-search-config');
 // BLOCK-454（P3）— 扫描件 OCR 授权面（默认关；即时生效；key 走凭据族）

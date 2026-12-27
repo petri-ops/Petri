@@ -15,7 +15,7 @@
  */
 
 const express = require('express');
-const userPrefs = require('../helpers/user-prefs.js');
+const userPrefs = require('../helpers/config/user-prefs.js');
 
 module.exports = function registerUserPrefs(app, { dataDir } = {}) {
   const dir = dataDir || userPrefs.resolveDataDir();

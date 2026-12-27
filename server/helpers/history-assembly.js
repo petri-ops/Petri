@@ -20,7 +20,7 @@ const SERVER_HISTORY_ASSEMBLY_ENV = 'PETRI_SERVER_HISTORY_ASSEMBLY';
 
 function isServerHistoryAssemblyEnabled(env) {
   // BLOCK-95 B1 灰度收编：解析权在 feature-flags（env 强制 > 设置页持久化 > 默认开）
-  const { resolveFlag } = require('./feature-flags');
+  const { resolveFlag } = require('./config/feature-flags');
   return resolveFlag('server_history_assembly', env);
 }
 

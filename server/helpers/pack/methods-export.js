@@ -2,7 +2,7 @@
  * helpers/methods-export.js — GENERATE_METHODS_v1 + EXPORT_REPORT_v1 + EXPORT_SCRIPT_v1（2026-12-22 拆分：报告/上下文 helpers → methods-export-report.js）
  */
 
-const packMethods = require('./pack/pack-methods');
+const packMethods = require('./pack-methods');
 const {
   _assertPublicPlotUrl,
   _gatherAnalysisContextForMethods,
@@ -15,7 +15,7 @@ const {
   _renderReportPdf,
   _cleanRScriptForExport,
   _scriptHeader
-} = require('./pack/methods-export-report');
+} = require('./methods-export-report');
 
 function _pythonPlaceholderValues(analysis) {
   const p = (analysis && analysis.params) || {};

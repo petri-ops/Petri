@@ -42,7 +42,7 @@ const CANDIDATE_FILES = [
   'vendor/kernel/lib/budget-constants.js',
   'server/helpers/agent-resilience.js',
   'server/helpers/agent-loop-helpers.js',
-  'server/helpers/conversation-compaction.js',
+  'server/helpers/memory/conversation-compaction.js',
   'server/helpers/message-trimmer.js',
   'server/helpers/token-estimator.js',
   'server/helpers/tools-executor.js',

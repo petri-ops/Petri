@@ -15,7 +15,7 @@ function baseDeps() {
     MAX_VERIFY_RETRIES,
     getProject: (id) => require('../../db').getProject(id),
     getLatestContextCheckpoint: (projectId, conversationId) => require('../../db').getLatestContextCheckpoint(projectId, conversationId),
-    getActivePlanForUser: (userId, conversationId) => require('../plans').getActivePlanForUser(userId, conversationId),
+    getActivePlanForUser: (userId, conversationId) => require('../automation/plans').getActivePlanForUser(userId, conversationId),
   };
 }
 

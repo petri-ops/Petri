@@ -38,7 +38,7 @@ const { createTargetRegistry, newTargetId } = require(
   path.join(repoRoot, 'server/helpers/remote-execution/target-registry.js')
 );
 const { markUnownedStaleJobs } = require(
-  path.join(repoRoot, 'server/helpers/process-lifecycle.js')
+  path.join(repoRoot, 'server/helpers/tools/process-lifecycle.js')
 );
 
 function tempDb() {

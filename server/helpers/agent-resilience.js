@@ -4,7 +4,7 @@
 const { createAgentResilience } = require('../../vendor/kernel-adapters/agent/agent-resilience.js');
 
 module.exports = createAgentResilience({
-  resolveFlag: (key, env) => require('./feature-flags').resolveFlag(key, env),
+  resolveFlag: (key, env) => require('./config/feature-flags').resolveFlag(key, env),
   tokenEstimator: {
     countMessages: (...args) => require('./token-estimator').countMessages(...args),
     countTokens: (...args) => require('./token-estimator').countTokens(...args),

@@ -321,7 +321,7 @@ function launchSubAgent({ parentTaskId, userId, parentParams, parentContext, use
   }
 
   // item 86 环解耦：反向 require agent-runner 构成 A 族环，改走组合根 locator（依赖反转）
-  const runAgentLoop = require('../helpers/kernel-registry').getAgentLoopEntry();
+  const runAgentLoop = require('../helpers/runtime/kernel-registry').getAgentLoopEntry();
   const dbMod = require('../db');
   let parentLoopRunId = null;
   try {

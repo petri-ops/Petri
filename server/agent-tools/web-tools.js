@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 
 const config = require('../helpers/web/web-search-config');
-const policy = require('../helpers/web-fetch-policy');
+const policy = require('../helpers/web/web-fetch-policy');
 const { searchWeb } = require('../helpers/web/web-search-provider');
 // QODER-L1/L2 — 行为合同输出投影（additive：只补 summary/authority，不改出网/正文/审计）
 const { projectSearchResults, projectFetchMetadata } = require('../domain/web-result-projection');

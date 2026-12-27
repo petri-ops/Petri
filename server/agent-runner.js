@@ -47,12 +47,12 @@ const {
   resolveToolDefsForContext,
   KNOWLEDGE_CONSOLE_PROMPT_SECTION,
 } = require('./agent-tools/knowledge-console-tools');
-const { buildFactsBlockAsync } = require('./helpers/user-facts');
+const { buildFactsBlockAsync } = require('./helpers/memory/user-facts');
 const {
   _getChatSummary,
   getChatSummaryAsync,
 } = require('./helpers/agent/chat-summary');
-const { getActivePlanForUserAsync, renderActivePlanForPrompt, PLAN_MODE_PROMPT_SECTION } = require('./helpers/plans');
+const { getActivePlanForUserAsync, renderActivePlanForPrompt, PLAN_MODE_PROMPT_SECTION } = require('./helpers/automation/plans');
 // BLOCK-109 候选落地——自动计划意图恢复 + 终态对账
 const { detectAutoPlanIntent, latestUserText } = require('./helpers/automation/plan-intent');
 const { computeReconciliationNotice } = require('../vendor/kernel/agent/agent-reconciliation.js');
@@ -72,7 +72,7 @@ const { runLoop } = require('./loop-orchestrator');
 
 // S-06（2026-12-19）：projectHarnessWorkflowJob 注入改由 server 直调 agent-workflow
 // （libs 纯共享层不再反向 require server/domain/agent-workflow）。
-const harnessWorkflowState = require('./helpers/harness-workflow-state');
+const harnessWorkflowState = require('./helpers/harness/harness-workflow-state');
 const agentWorkflow = require('./domain/agent-workflow');
 agentWorkflow.configure({ projectHarnessWorkflowJob: harnessWorkflowState.projectHarnessWorkflowJob });
 
@@ -116,7 +116,7 @@ const { inferExecutionPolicy } = require('../vendor/kernel/agent/agent-execution
 const {
   _gatherAnalysisContextForMethods,
   _renderMethodsParagraph,
-} = require('./helpers/methods-export');
+} = require('./helpers/pack/methods-export');
 
 const agentTaskStore = require('./agent-task-store');
 
@@ -681,7 +681,7 @@ async function runAgentLoop({
 
 // item 86 环解耦：组合根在此向 kernel-registry 注册运行期服务，
 // 下游（spawn-agent-tools/agent-fallback/resume）经 locator 取用，不再反向 require 本模块。
-require('./helpers/kernel-registry').registerAgentLoopEntry({ runAgentLoop });
+require('./helpers/runtime/kernel-registry').registerAgentLoopEntry({ runAgentLoop });
 
 module.exports = {
   runAgentLoop,

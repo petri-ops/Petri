@@ -19,16 +19,16 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
-const ks = require('./knowledge-space');
-const logger = require('../logger');
-const { parseDocument, checkSupported } = require('./knowledge/knowledge-parsers');
+const ks = require('../knowledge-space');
+const logger = require('../../logger');
+const { parseDocument, checkSupported } = require('./knowledge-parsers');
 // BLOCK-454 P3 — 扫描件（无文本层）PDF 的 OCR 补解析（云 adapter，默认关；见 ocr-config）。
-const ocrProvider = require('./media/ocr-provider');
+const ocrProvider = require('../media/ocr-provider');
 // BLOCK-454 P4 — Files API 窄口 + file_id 归属注册表（显式动作，不自动触发）。
-const filesProvider = require('./model/files-provider');
-const filesRegistry = require('./model/files-registry');
+const filesProvider = require('../model/files-provider');
+const filesRegistry = require('../model/files-registry');
 
-const sqlite = require('../db').getDatabase();
+const sqlite = require('../../db').getDatabase();
 
 const EMBED_BATCH_SIZE = 10;
 const MAX_DOCUMENT_BYTES = 50 * 1024 * 1024; // P1 文本族 50MB 上限（原始大媒体文件属 P3/P4）
@@ -72,7 +72,7 @@ async function attemptOcrParse(buffer, filename, docId, { ocrFn, ocrConfig } = {
     || (() => {
       try {
          
-        const { getEffectiveConfig } = require('./media/ocr-config');
+        const { getEffectiveConfig } = require('../media/ocr-config');
         return getEffectiveConfig();
       } catch {
         return { enabled: false, provider: 'none', purpose: 'rich_layout_recognition', timeoutMs: 60000 };
@@ -222,7 +222,7 @@ async function ingestDocument(docId, { embed, ocrFn, ocrConfig } = {}) {
         dim: vec ? vec.length : null,
       };
     });
-    const workerPool = require('../db/sqlite-worker-pool');
+    const workerPool = require('../../db/sqlite-worker-pool');
     let wroteViaWorker = false;
     if (workerPool.isSqliteWorkerEnabled(sqlite)) {
       try {

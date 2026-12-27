@@ -21,7 +21,7 @@ const { runMigrations } = require('../src/migration-runner');
 await runMigrations(process.env.PETRI_DB_PATH, path.join(TEST_DIR, '../src/migrations'));
 
 const lifecycle = require('../server/helpers/memory/memory-lifecycle');
-const userFacts = require('../server/helpers/user-facts');
+const userFacts = require('../server/helpers/memory/user-facts');
 const dbMod = require('../server/db');
 const policy = require('../server/agent-tools/agent-tool-policy');
 

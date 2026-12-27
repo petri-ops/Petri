@@ -64,7 +64,7 @@ function recoverSealedResultEditArgs(name, value) {
  */
 function resolveQuickIntentCues() {
   try {
-    const { loadPackContributions } = require('../pack-contributions');
+    const { loadPackContributions } = require('../pack/pack-contributions');
     const packs = loadPackContributions().packs || [];
     const cues = [];
     for (const pack of packs) {

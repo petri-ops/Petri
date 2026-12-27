@@ -11,7 +11,7 @@
 const { TOOL_DEFS } = require('./tool-defs');
 const { tool_query, tool_read_page, tool_search } = require('./query-tools');
 const { tool_act } = require('./act-tools');
-const { listPackUiActions } = require('../helpers/pack-contributions');
+const { listPackUiActions } = require('../helpers/pack/pack-contributions');
 const { tool_plan } = require('./plan-ui-tools');
 const { tool_todo_write } = require('./todo-tools');
 const { tool_decision_summary, tool_decision_recent } = require('./decision-tools');
@@ -556,7 +556,7 @@ function getToolRegistry() {
 
 // item 86 环解耦：内置工具名单在此向 kernel-registry 注册，
 // automation-store 经 locator 取用，不再反向 require 本模块（C 族环消亡）。
-require('../helpers/kernel-registry').registerBuiltinToolNames(listBuiltinToolNames());
+require('../helpers/runtime/kernel-registry').registerBuiltinToolNames(listBuiltinToolNames());
 
 module.exports = {
   CONTRACT_VERSION,

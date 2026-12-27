@@ -170,7 +170,7 @@ function createToolsPlatformRoutes({
             const job = await db.prepare('SELECT * FROM tool_jobs WHERE id = ?').get(id);
             if (!job) { results.push({ id, ok: false, error: 'not_found' }); continue; }
             if (!canAccessToolJob(req, job)) { results.push({ id, ok: false, error: 'forbidden' }); continue; }
-            const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools-assets');
+            const { PUBLIC_DEMO_JOB_IDS } = require('../helpers/tools/tools-assets');
             if (job.is_public || PUBLIC_DEMO_JOB_IDS.has(id)) { results.push({ id, ok: false, error: 'cannot_delete_public_demo' }); continue; }
             if (!['completed', 'failed', 'cancelled', 'done'].includes(job.status)) {
               results.push({ id, ok: false, error: 'job_not_terminal', status: job.status });

@@ -32,7 +32,7 @@ function ownValue(obj, key) {
 }
 
 function buildKeyWriters() {
-  const runtimePolicy = require('../helpers/runtime-policy');
+  const runtimePolicy = require('../helpers/runtime/runtime-policy');
   return {
     runtime: {
       read: () => runtimePolicy.readStore(),

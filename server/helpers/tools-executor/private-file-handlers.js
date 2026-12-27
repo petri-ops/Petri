@@ -6,7 +6,7 @@ const { createPrivateFileHandlersFactory } = require('../../../vendor/kernel-ada
 module.exports = createPrivateFileHandlersFactory({
     logger: require('../../../vendor/kernel-adapters/lib/logger.js'),
     artifactContentTypeHint: require('../artifact-truth').artifactContentTypeHint,
-    ...require('../verified-file-snapshot'),
+    ...require('./verified-file-snapshot'),
     ...require('../artifact/report-theme'),
     materializeFinalReport: require('../artifact/final-report').materializeFinalReport,
     createJobOutputReader: require('../remote-execution/job-output-reader').createJobOutputReader,

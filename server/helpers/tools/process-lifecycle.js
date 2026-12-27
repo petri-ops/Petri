@@ -1,4 +1,4 @@
-const logger = require('../logger');
+const logger = require('../../logger');
 
 const DEFAULT_TERM_GRACE_MS = 5000;
 const DEFAULT_KILL_CONFIRM_MS = 2000;

@@ -10,7 +10,7 @@ const dbMod = require('../db');
 const logger = require('../logger');
 const sqlite = dbMod.getDatabase();
 const { v4: uuidv4 } = require('uuid');
-const { listPackUiActions } = require('../helpers/pack-contributions');
+const { listPackUiActions } = require('../helpers/pack/pack-contributions');
 
 const CORE_ACT_TYPES = Object.freeze([
   'rename_project',

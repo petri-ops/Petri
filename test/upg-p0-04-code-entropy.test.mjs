@@ -89,10 +89,10 @@ test('helpers 域化：顶层 ≤60、基线一致、std 单源（isPlainObject/
     'server/helpers/model3d/model3d-assets.js',
     'server/helpers/model3d/model3d-scene-store.js',
     'server/helpers/git/worktree-contract.js',
-    'server/helpers/user-prefs.js',
+    'server/helpers/config/user-prefs.js',
     'server/helpers/model/files-registry.js',
     'server/helpers/automation/workflow-journal.js',
-    'server/helpers/credential-store.js',
+    'server/helpers/config/credential-store.js',
   ];
   for (const f of atomicUsers) {
     if (!exists(f)) continue;

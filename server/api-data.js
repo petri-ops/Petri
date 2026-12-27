@@ -204,7 +204,7 @@ router.post('/projects', (req, res) => {
   // domain packs can extend the allowed set via pack.json provides.modalities.
   let packModalities = [];
   try {
-    const { loadPackContributions } = require('./helpers/pack-contributions');
+    const { loadPackContributions } = require('./helpers/pack/pack-contributions');
     packModalities = loadPackContributions().packs.flatMap((pack) => pack.modalities || []);
   } catch {
     packModalities = [];

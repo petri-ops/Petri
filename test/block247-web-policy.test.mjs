@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 
-const policy = require('../server/helpers/web-fetch-policy.js');
+const policy = require('../server/helpers/web/web-fetch-policy.js');
 const { searchWeb, normalizeSearxngResults } = require('../server/helpers/web/web-search-provider.js');
 
 // ── 1. 地址分类：私网/保留/元数据必须被拒，公网放行 ──────────────────────

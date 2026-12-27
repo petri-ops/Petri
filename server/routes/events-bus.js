@@ -7,7 +7,7 @@
  * 数据面零改动：本通道只发失效信号，前端按需走既有 REST 刷新。
  */
 
-const eventBus = require('../helpers/event-bus');
+const eventBus = require('../helpers/runtime/event-bus');
 
 module.exports = function register(app) {
     app.get('/api/events', (req, res) => {

@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packRegistry = require(path.join(ROOT, 'server/domain/pack-registry.js'));
 const packSdk = require(path.join(ROOT, 'server/compat/pack-sdk.js'));
-const { loadPackContributions } = require(path.join(ROOT, 'server/helpers/pack-contributions.js'));
+const { loadPackContributions } = require(path.join(ROOT, 'server/helpers/pack/pack-contributions.js'));
 const promptFragments = require(path.join(ROOT, 'server/helpers/pack/pack-prompt-fragments.js'));
 const skillRegistry = require(path.join(ROOT, 'server/compat/skill-registry.js'));
 

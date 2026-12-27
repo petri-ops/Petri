@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const {safeJoinUnder} = require('../../libs/libcore/path-safe');
+const {safeJoinUnder} = require('../../../libs/libcore/path-safe');
 // L2-5（L-06）：sendThemedHtmlFile 随 handlePublicFile 退役（唯一消费方）移除。
-const {loadPublicDemoAssets} = require('./pack/pack-demo-assets');
+const {loadPublicDemoAssets} = require('../pack/pack-demo-assets');
 
 // Published demo assets are immutable local job output directories. They must
 // remain visible even if the mutable tool_jobs table is re-migrated, truncated,
@@ -59,7 +59,7 @@ function createToolsAssetHandlers({
     }
     // 2. 插件 demo-data/ 目录（桌面版已装插件）
     try {
-      const { getDemoDataDir } = require('../plugin-loader');
+      const { getDemoDataDir } = require('../../plugin-loader');
       const pluginDemoDir = getDemoDataDir(req.params.toolId);
       if (pluginDemoDir) {
         const filePath = safeJoinUnder(pluginDemoDir, req.params.filename);
@@ -77,7 +77,7 @@ function createToolsAssetHandlers({
     }
     // 2. 插件 demo-data/（桌面版已装插件）
     try {
-      const { getDemoDataDir } = require('../plugin-loader');
+      const { getDemoDataDir } = require('../../plugin-loader');
       const pluginDemoDir = getDemoDataDir(req.params.toolId);
       if (pluginDemoDir) {
         const filePath = safeJoinUnder(pluginDemoDir, req.params.filename);
@@ -101,7 +101,7 @@ function createToolsAssetHandlers({
     }
     // 插件 demo-data/（桌面版已装插件）
     try {
-      const { getDemoDataDir } = require('../plugin-loader');
+      const { getDemoDataDir } = require('../../plugin-loader');
       const pluginDemoDir = getDemoDataDir(req.params.toolId);
       if (pluginDemoDir && fs.existsSync(pluginDemoDir)) {
         const files = fs.readdirSync(pluginDemoDir).map((f) => ({

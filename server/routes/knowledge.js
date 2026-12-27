@@ -13,7 +13,7 @@ const multer = require('multer');
 const sqlite = require('../db').getDatabase();
 const { embeddingRoleAvailable } = require('../helpers/memory/embedding-availability');
 const ks = require('../helpers/knowledge-space');
-const ingest = require('../helpers/knowledge-ingest');
+const ingest = require('../helpers/knowledge/knowledge-ingest');
 const { getAiSettings } = require('../helpers/ai-settings');
 
 const upload = multer({

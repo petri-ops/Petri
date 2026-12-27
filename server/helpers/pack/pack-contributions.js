@@ -16,17 +16,17 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const packRegistry = require('../domain/pack-registry');
-const { resolveDataDir } = require('../../libs/libcore/data-paths');
-const { validateSurfaceWritesDecl } = require('../domain/pack-write-bridge-contract');
+const packRegistry = require('../../domain/pack-registry');
+const { resolveDataDir } = require('../../../libs/libcore/data-paths');
+const { validateSurfaceWritesDecl } = require('../../domain/pack-write-bridge-contract');
 const {
   resolvePackAssetPath,
   mimeForPackAsset,
-} = require('../../libs/shared-pack-assets');
+} = require('../../../libs/shared-pack-assets');
 const {
   MAX_EXTENSION_MODALITIES,
   normalizeModalities,
-} = require('../domain/project-modality');
+} = require('../../domain/project-modality');
 
 const LIMITS = Object.freeze({
   views: 50,

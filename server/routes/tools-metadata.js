@@ -12,7 +12,7 @@ const { resolveProjectRunLayout } = require('../domain/project-run-layout');
 // <workspace>/results/jobs/<id>，复用导出端 C-21 同款候选链纯函数。
 const { resolveToolJobExportDirs } = require('../helpers/tools-executor/result-files');
 // W8-21 — 事件驱动即时推送 + 低频兜底（心跳/TTL 类 interval 不动）
-const { onInvalidation } = require('../helpers/event-bus');
+const { onInvalidation } = require('../helpers/runtime/event-bus');
 
 function selectArtifactResultDir({ job, result, jobsDir = '' } = {}) {
   const persistedResultDir = result?.artifactTruth?.resultDir;

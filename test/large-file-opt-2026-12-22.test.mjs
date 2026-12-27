@@ -30,7 +30,7 @@ const SPLIT = {
   'frontend/src/components/icons/Icon.tsx': ['frontend/src/components/icons/icon-types.ts', 'frontend/src/components/icons/icon-paths.tsx', 'frontend/src/components/icons/icon-paths-a.tsx', 'frontend/src/components/icons/icon-paths-b.tsx'],
   'frontend/src/components/annotations/AnnotationOverlay.tsx': ['frontend/src/components/annotations/annotationGeometry.tsx'],
   'server/packs/svg/svg-ops.js': ['server/packs/svg/svg-parse.js'],
-  'server/helpers/methods-export.js': ['server/helpers/pack/methods-export-report.js'],
+  'server/helpers/pack/methods-export.js': ['server/helpers/pack/methods-export-report.js'],
   // wave-2b（2026-12-22）：A 类 11 个 >700 行文件拆到 <700
   'server/domain/artifact-profiles.js': ['server/domain/artifact-profile-definitions.js'],
   'server/domain/result-contracts.js': ['server/domain/result-contracts-selection.js', 'server/domain/result-contracts-shared.js'],

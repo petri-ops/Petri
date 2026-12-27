@@ -21,9 +21,9 @@
 const fs = require('fs');
 const path = require('path');
 const childProcess = require('child_process');
-const logger = require('../logger');
-const { atomicWriteJson } = require('../../vendor/std/atomic-file');
-const { encryptSecret, decryptSecret } = require('./approval/mcp-env-crypto');
+const logger = require('../../logger');
+const { atomicWriteJson } = require('../../../vendor/std/atomic-file');
+const { encryptSecret, decryptSecret } = require('../approval/mcp-env-crypto');
 
 const KEYCHAIN_SERVICE = 'com.petri.desktop.ai';
 const ENC_PREFIX = 'enc:v1:';

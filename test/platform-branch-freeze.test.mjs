@@ -69,7 +69,7 @@ const BASELINE = new Set([
   'server/agent-tools/workspace-tools.js',
   'server/helpers/agent/workspace-tools-internals.js',
   'server/federation-terminal.js',
-  'server/helpers/chat-file-references.js',
+  'server/helpers/ui/chat-file-references.js',
   'server/packs/computer/computer-use-host.js',
   // NEXT-04A — Blender 可执行文件发现天然是 OS 路径差异（Windows Program Files /
   // macOS .app / where|which），属外部能力探测原语；不涉及产品行为分支，登记留痕。

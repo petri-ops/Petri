@@ -59,7 +59,7 @@ try {
 // helpers/plans.js：tool_jobs 状态变化同步 plan step（agent-led Task 2）
 let plans = null;
 try {
-  plans = require(path.join(R_SERVER, 'helpers', 'plans.js'));
+  plans = require(path.join(R_SERVER, 'helpers', 'automation', 'plans.js'));
 } catch (e) {
   noteRegistryIssue('plans.js（plan step 同步不可用）', e, { critical: false });
 }

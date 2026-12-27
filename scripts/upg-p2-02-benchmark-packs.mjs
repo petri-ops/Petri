@@ -28,7 +28,7 @@ const reportPath = (args.find((a) => a.startsWith('--report=')) || '').split('='
 
 const packRegistry = require(path.join(ROOT, 'server/domain/pack-registry.js'));
 const packSdk = require(path.join(ROOT, 'server/compat/pack-sdk.js'));
-const { loadPackContributions } = require(path.join(ROOT, 'server/helpers/pack-contributions.js'));
+const { loadPackContributions } = require(path.join(ROOT, 'server/helpers/pack/pack-contributions.js'));
 const skillRegistry = require(path.join(ROOT, 'server/compat/skill-registry.js'));
 const AUTH = { 'Content-Type': 'application/json', Authorization: 'Bearer desktop-local' };
 const PACK_IDS = ['petri-pack-bench-bio', 'petri-pack-bench-cad3d', 'petri-pack-bench-svcdoc'];

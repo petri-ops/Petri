@@ -5,7 +5,7 @@ const { createJobSupportFactory } = require('../../../vendor/kernel-adapters/too
 
 module.exports = createJobSupportFactory({
     logger: require('../../../vendor/kernel-adapters/lib/logger.js'),
-    processLifecycle: require('../process-lifecycle'),
+    processLifecycle: require('../tools/process-lifecycle'),
     activeJob: require('./active-job'),
     preflight: require('./preflight'),
     loadProjectNoticeStore: () => require('../storage/project-notice-store'),

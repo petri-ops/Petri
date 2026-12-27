@@ -239,7 +239,7 @@ async function resolveAgentToolSurface({
       }
     }
   }
-  try { effectiveTools = require('../runtime-policy').filterToolDefs(effectiveTools); } catch (e) {
+  try { effectiveTools = require('../runtime/runtime-policy').filterToolDefs(effectiveTools); } catch (e) {
     try { logger.warn('[block202] tool deny filter skipped', { error: e && e.message }); } catch { /* warn 自身失败可忽略 */ }
   }
   const toolSurface = createDeferredToolSurface(effectiveTools, {

@@ -128,7 +128,7 @@ test('explicit enrichment recovery forces only the sealed context enrichment too
   // 末尾再验「无声明→核心不猜领域词，走通用 required」新契约。
   const pathMod = require('node:path');
   const urlMod = require('node:url');
-  const packPath = pathMod.resolve(pathMod.dirname(urlMod.fileURLToPath(import.meta.url)), '..', 'server', 'helpers', 'pack-contributions.js');
+  const packPath = pathMod.resolve(pathMod.dirname(urlMod.fileURLToPath(import.meta.url)), '..', 'server', 'helpers', 'pack', 'pack-contributions.js');
   const originalPack = require.cache[packPath];
   require.cache[packPath] = {
     id: packPath,

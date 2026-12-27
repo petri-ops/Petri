@@ -15,7 +15,7 @@ bootstrapTestDb();
 const dbMod = require('../server/db.js');
 const sqlite = dbMod.getDatabase();
 const memories = require('../server/helpers/memory/memory-vectors.js');
-const facts = require('../server/helpers/user-facts.js');
+const facts = require('../server/helpers/memory/user-facts.js');
 const summaries = require('../server/helpers/agent/chat-summary.js');
 const { buildSiteSnapshotAsync } = require('../server/helpers/web/site-snapshot.js');
 const { tool_query, tool_search } = require('../server/agent-tools/query-tools.js');

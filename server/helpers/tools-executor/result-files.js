@@ -4,7 +4,7 @@
 // 本文件为 Petri 宿主薄 binder。
 const { createResultFiles } = require('../../../vendor/kernel-adapters/tools/result-files.js');
 const { isInternalArtifactName, isSafeFlatFilename } = require('../artifact-truth');
-const { createVerifiedFileSnapshot } = require('../verified-file-snapshot');
+const { createVerifiedFileSnapshot } = require('./verified-file-snapshot');
 const {
   getToolSizeLimitMB,
   listCsvValidationToolIds,

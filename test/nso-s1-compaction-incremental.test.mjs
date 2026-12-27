@@ -51,7 +51,7 @@ test.before(async () => {
   const dbMod = require(resolve('server/db'));
   require(resolve('server/helpers/conversations')); // copilot_conversations 建表（b2 同款）
   sqlite = dbMod.getDatabase();
-  compaction = require(resolve('server/helpers/conversation-compaction'));
+  compaction = require(resolve('server/helpers/memory/conversation-compaction'));
   agentTaskStore = require(resolve('server/agent-task-store'));
 
   await sqlite.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')

@@ -91,7 +91,7 @@ test("accessMode='plan' 档位等效 planMode：mutating 拒绝 + plan/只读放
 });
 
 test('UI-303 — PLAN_MODE_PROMPT_SECTION 共享常量导出且两条 agent 路径同源', () => {
-  const { PLAN_MODE_PROMPT_SECTION } = require('../server/helpers/plans.js');
+  const { PLAN_MODE_PROMPT_SECTION } = require('../server/helpers/automation/plans.js');
   assert.match(PLAN_MODE_PROMPT_SECTION, /=== 计划模式（Spec 门）===/);
   assert.match(PLAN_MODE_PROMPT_SECTION, /plan\(op="create"/);
 });

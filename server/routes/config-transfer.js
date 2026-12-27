@@ -12,7 +12,7 @@
  */
 
 const express = require('express');
-const transfer = require('../helpers/config-transfer');
+const transfer = require('../helpers/config/config-transfer');
 
 module.exports = function mountConfigTransfer(app) {
   app.get('/api/config/export', (req, res) => {

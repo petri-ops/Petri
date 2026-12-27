@@ -39,11 +39,11 @@ const {
   applyCompactionView,
   maybeCompactInBackground,
   resolveCompactionMode,
-} = require('../../helpers/conversation-compaction');
+} = require('../../helpers/memory/conversation-compaction');
 const {
   _gatherAnalysisContextForMethods,
   _renderMethodsParagraph,
-} = require('../../helpers/methods-export');
+} = require('../../helpers/pack/methods-export');
 
 module.exports = {
   /**

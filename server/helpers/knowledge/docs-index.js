@@ -65,7 +65,7 @@ function fetchDocsIndex() {
 
   const urls = DOCS_INDEX_URL_CANDIDATES;
   return (async () => {
-    const { guardedFetch } = require('../web-fetch-policy'); // W7-08 — 唯一出网口
+    const { guardedFetch } = require('../web/web-fetch-policy'); // W7-08 — 唯一出网口
     for (const url of urls) {
       try {
         const result = await guardedFetch(url, { timeoutMs: 5000 });

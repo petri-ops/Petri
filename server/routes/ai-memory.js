@@ -70,7 +70,7 @@ function ensureMemorySchema() {
   if (!_memorySchemaReady) {
     _memorySchemaReady = (async () => {
       try {
-        await require('../helpers/user-facts').ensureUserFactsTable();
+        await require('../helpers/memory/user-facts').ensureUserFactsTable();
       } catch { /* owner 模块建表失败不阻塞读路径，由下游查询返回既有错误信封 */ }
       try {
         require('../helpers/memory/memory-vectors'); // 模块加载即幂等建 memory_vectors 表

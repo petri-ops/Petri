@@ -199,7 +199,7 @@ test('S9 memory-vectors / agent-resilience / conversation-compaction adapter：�
   assert.equal(compaction.resolveCompactionMode({}, () => true).mode, 'resilience');
   assert.equal(compaction.resolveCompactionMode({}, () => false).mode, 'disabled');
   assert.ok(!read(`${AD}/agent/conversation-compaction.js`).includes("require('./feature-flags')"));
-  assert.ok(read('server/helpers/conversation-compaction.js').includes('createConversationCompaction'));
+  assert.ok(read('server/helpers/memory/conversation-compaction.js').includes('createConversationCompaction'));
 });
 
 test('S9 tools-executor 子模块 adapter：job-support/job-run-finalizer/private-file-handlers/ssh-direct-cluster 工厂 + 宿主 binder', async () => {
@@ -381,5 +381,5 @@ test('S9 G-17 迁移面：11 个 adapter 实现在场，旧路径保持薄 binde
   }
   assert.ok(!read('server/helpers/tools-executor.js').includes('function executeJob('), '旧路径必须为薄 binder');
   assert.ok(!read('server/helpers/agent-resilience.js').includes('function microcompactMessages('), '旧路径必须为薄 binder');
-  assert.ok(!read('server/helpers/conversation-compaction.js').includes('function compactConversationNow('), '旧路径必须为薄 binder');
+  assert.ok(!read('server/helpers/memory/conversation-compaction.js').includes('function compactConversationNow('), '旧路径必须为薄 binder');
 });

@@ -6,7 +6,7 @@ const thresholds = require('./decision/decision-thresholds');
 // BLOCK-199 P2 — 启用档优先级取配置 schema 单源（阈值/gates 的数值与证据仍归 decision-thresholds）。
 const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../vendor/shared-config/config-schema.js');
 // W7-05 — 决策模型 apiKey 走凭据库（与 ai-settings 同一ai-credentials.json/加密单源）。
-const { createCredentialStore, normalizeProvider } = require('./credential-store');
+const { createCredentialStore, normalizeProvider } = require('./config/credential-store');
 
 const POINT_FAMILY = 'decision-points';
 const DECISION_CREDENTIAL_PROVIDER = normalizeProvider('decision');

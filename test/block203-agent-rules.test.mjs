@@ -120,7 +120,7 @@ test('BLOCK-203 P4 — 读侧宽容：脏规则只丢该条，合法规则与 fi
 }));
 
 test('BLOCK-203 P4 — 导入侧：未知条目字段进诊断（整批拒绝），重置清空规则', () => {
-  const { validateImport } = require(path.join(ROOT, 'server/helpers/config-transfer.js'));
+  const { validateImport } = require(path.join(ROOT, 'server/helpers/config/config-transfer.js'));
   const envelope = (families) => ({ format: 'petri-config', version: 1, families });
 
   assert.equal(validateImport(envelope({ 'agent-rules': { rules: [valid()] } })).ok, true);

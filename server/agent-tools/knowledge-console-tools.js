@@ -19,7 +19,7 @@
  */
 
 const ks = require('../helpers/knowledge-space');
-const ingest = require('../helpers/knowledge-ingest');
+const ingest = require('../helpers/knowledge/knowledge-ingest');
 const confirmStore = require('../helpers/knowledge/knowledge-confirm');
 
 const DOC_LIST_LIMIT = 50;

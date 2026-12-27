@@ -28,8 +28,8 @@ const db = require('../../db');
 const {
   normalizeReference,
   hasUsableArtifactTruth,
-} = require('../../helpers/chat-file-references');
-const { isRealPathInsideRoot } = require('../../helpers/chat-file-references');
+} = require('../../helpers/ui/chat-file-references');
+const { isRealPathInsideRoot } = require('../../helpers/ui/chat-file-references');
 const { jobsDir, parseJsonMaybe, canAccessProject, canAccessJob } = require('../_helpers/harness-shared');
 const {
   normalizeRelativePath,
