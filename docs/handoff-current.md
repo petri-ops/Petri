@@ -1,15 +1,15 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改），仅保留最新工作交接状态。
-> 生成时间：2026-12-27 · HEAD：`b534f6e64` · 分支：`main` · 工作树：有 10 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-27 · HEAD：`9b671112d` · 分支：`main` · 工作树：有 5 个未提交改动（closeout 后提交）
 
 ## 最近提交
-- b534f6e64 UI-830: 全工作台克制微动效与触感反馈升级（含 UI-828/UI-829 签收 verified）
-- 668282185 UI-829: 彻底删除速记板并移除输入框左侧知识空间开关（含 UI-827 签收 verified）
-- fb32bb032 FEAT: C-57 UI-828 — 内置原创界面审校技能、受控分章与用量浮窗无障碍反馈
-- 03967b883 docs(intake): 登记 C-57 Finesse UI 工艺双轨内化评审稿与 provenance（零产品改动）
-- 9d2e48171 UI-827: 精修输入框上下文用量浮窗与右侧内置浏览器单行地址栏
-- fdd5e9d9b docs(ui-audit): owner 实机验收签收 UI-826（verified）
+- 9b671112d docs(audit): 签收 UI-840 为 verified
+- 8a957af57 docs(audit): 签收 UI-841 与 UI-842 为 verified
+- 47c525849 feat(files): UI-842 撤除预览悬浮空白带，目录与编辑收进顶栏并去重面包屑
+- 05ba59eb2 feat(files): UI-841 文件区顶栏精简、五项更多菜单、换行搜索与树内筛选
+- 5bf5292e6 docs(reference): 沉淀 Codex 与 Antigravity 工业级桌面端洁净室对标参考（跨机同步）
+- c34a5bbb1 feat(titlebar): UI-840 右侧菜单隐藏总览与计划收敛为 5 项高频入口
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-27 · C57-FINESSE-UI-CRAFT-INTAKE-2026-12-27** — C57-FINESSE-UI-CRAFT-INTAKE-2026-12-27 收口 + UI-830 签收 verified：用户原话「翻了 / 我说行」→ UI-830（b534f6e64）与 UI-828（fb32bb032）均 verified（dev Electron 边界内）；专项测 11/11、skills:check 15/15、docs:r…

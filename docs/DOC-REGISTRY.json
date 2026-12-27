@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 299,
+    "documentCount": 300,
     "lastUpdated": "2026-12-27",
-    "managedMarkdown": 271
+    "managedMarkdown": 272
   },
   "documents": [
     {
@@ -6376,13 +6376,33 @@
       "entrypoint": "docs/README.md",
       "archivePolicy": "retain_stable_path",
       "registeredAt": "2026-12-22",
-      "lastVerifiedAt": "2026-12-22",
+      "lastVerifiedAt": "2026-12-27",
       "tags": [
         "handoff",
         "auto-generated",
         "current-state"
       ],
-      "notes": "收口自动交接（HANDOFF-AUTO-2026-12-22）：由 scripts/handoff-auto.mjs 在 npm run closeout 末尾自动重写（勿手改）；聚合 AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等。深度说明仍见 docs/handoff-2026-12-22.md。",
+      "notes": "收口自动交接（HANDOFF-AUTO-2026-12-22）：由 scripts/handoff-auto.mjs 在 npm run closeout 末尾自动重写（勿手改）；聚合 AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等。深度说明见 docs/handoff-2026-12-27.md（历史快照 docs/handoff-2026-12-22.md）。",
+      "phase": "ACTIVE"
+    },
+    {
+      "id": "HANDOFF-2026-12-27",
+      "path": "docs/handoff-2026-12-27.md",
+      "kind": "handoff",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "handoff-2026-12-27",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27",
+      "tags": [
+        "handoff",
+        "current-state",
+        "architecture",
+        "roadmap"
+      ],
+      "notes": "2026-12-27 综合交接文档（面向下一位 Agent 与跨端开发者）：UI-834–842 全 verified 收口、37.1 万行四大板块与 7 独立仓架构定性、4 处可清理臃肿点、工业级洁净室对标现状对照与里程碑 1–4、工程红线与最小接手提示词。",
       "phase": "ACTIVE"
     },
     {
