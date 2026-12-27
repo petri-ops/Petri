@@ -11053,6 +11053,29 @@
       ]
     },
     {
+      "id": "c57-ui-craft",
+      "note": "UI-828 与独立 UI 手册。章节越界、索引预算、注册表和离线模板验证。",
+      "patterns": [
+        "server/compat/skill-sections.js",
+        "test/ui-craft.test.mjs",
+        "acceptance/c57-ui-craft/**",
+        "resources/skills/ui-craft/**",
+        "resources/skills/visualize/**",
+        "resources/skills/design-brief/**",
+        "resources/skills/manifest.json",
+        "resources/gen-ui/templates/comparison.html",
+        "server/agent-tools/skill-tools.js",
+        "server/agent-tools/tool-defs/skill.js",
+        "server/mcp/registry/skill-tools.js",
+        "scripts/skill-scaffold.mjs"
+      ],
+      "tests": [
+        "test/ui-craft.test.mjs",
+        "test/agent-tool-registry.test.mjs"
+      ],
+      "commands": ["docs-check", "ui-audit"]
+    },
+    {
       "id": "ui-827-budget-browser-polish",
       "classifiesScripts": false,
       "note": "UI-827：精修输入框上下文用量浮窗（去裸色/全 token CSS Module）与右侧内置浏览器单行胶囊地址栏。",

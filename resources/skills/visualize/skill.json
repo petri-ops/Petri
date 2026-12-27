@@ -16,7 +16,7 @@
     "default": "default"
   },
   "prompts": {
-    "system": "prompts/system.md",
+    "system_file": "prompts/system.md",
     "user_templates": []
   }
 }

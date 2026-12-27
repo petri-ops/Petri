@@ -18,12 +18,11 @@
  * MCP server 侧同一注册表；懒加载单例，加载失败如实降级不抛）。
  */
 
+const { PROMPT_CHAR_BUDGET, boundSkillPrompts, projectSkillSection } = require('../compat/skill-sections');
 const logger = require('../logger');
 
 const DISCOVER_HARD_LIMIT = 50;
 const DISCOVER_DESC_LIMIT = 160;
-const PROMPT_CHAR_BUDGET = 8000;
-const TRUNCATION_MARKER = '…[truncated]';
 
 // BLOCK-177 — 治理偏好单源（停用过滤：agent 面整体不可见不可执行）
 let _skillPrefs = null;
@@ -79,15 +78,6 @@ function boundDiscoverRows(skills, limit = DISCOVER_HARD_LIMIT) {
   return { rows, total, truncated: total > rows.length };
 }
 
-/** prompt 正文有界截断（纯函数，测试直打）：超预算截断带标记。 */
-function boundSkillPrompts(skill, budget = PROMPT_CHAR_BUDGET) {
-  const prompts = skill && skill.prompts ? JSON.parse(JSON.stringify(skill.prompts)) : undefined;
-  if (prompts && typeof prompts.system === 'string' && prompts.system.length > budget) {
-    prompts.system = prompts.system.slice(0, budget) + TRUNCATION_MARKER;
-  }
-  return { ...skill, prompts };
-}
-
 /**
  * skill_discover — 列产品技能（内置 + 已安装），支持 source/category/search 过滤。
  * @param {{source?: string, category?: string, search?: string}} args
@@ -138,7 +128,7 @@ async function tool_skill_discover(args = {}) {
 
 /**
  * skill_get — 读单个技能完整信息（含 prompts 手册；prompt 内容有界截断）。
- * @param {{id: string}} args
+ * @param {{id?: string, ref?: string}} args
  */
 async function tool_skill_get(args = {}) {
   const id = args && typeof args.id === 'string' ? args.id.trim() : '';
@@ -159,11 +149,16 @@ async function tool_skill_get(args = {}) {
     if (prefs && prefs.isSkillDisabled(id)) {
       return { ok: false, error: 'skill_disabled', message: `技能「${skill.name}」已停用（用户可在 Skills 页重新启用后再用）。` };
     }
+    if (args.ref !== undefined) {
+      const section = projectSkillSection(skill, args.ref);
+      if (!section) return { ok: false, error: 'invalid_ref', message: '章节不可用，请核对 prompts.refs。' };
+      return { ok: true, skill: section, message: '已读取指定章节。' };
+    }
     const bounded = boundSkillPrompts(skill);
     return {
       ok: true,
       skill: bounded,
-      message: '已加载完整手册；请把 prompts 内容作为该任务的执行指引（步骤/参数/恢复策略按手册走）。',
+      message: '已读取主手册，可用 ref 按 prompts.refs 取章节；请把 prompts 内容作为该任务的执行指引（步骤/参数/恢复策略按手册走）。',
     };
   } catch (e) {
     logger.error('[skill-tools] get error', { error: e && e.message ? e.message : String(e) });
@@ -218,27 +213,22 @@ async function tool_skill_preflight(args = {}) {
 
 /**
  * KNW-2 — 技能索引常驻块（agent-runner 注入；纯函数，测试直打）。
- * 有界：≤12 条 × 描述 ≤100 字符，整块 ≤2200 字符；空清单返回 null（零注入）。
+ * 摘要按剩余空间均分，预留发现提示和读取说明。空清单不注入。
  */
 function buildSkillsIndexBlock(skills) {
-  const list = Array.isArray(skills) ? skills : [];
-  if (list.length === 0) return null;
-  const lines = list.slice(0, 12).map((s) => {
-    const desc = String(s.description || '').replace(/\s+/g, ' ').slice(0, 100);
-    return `- ${s.id}（${s.category}）：${desc}`;
-  });
-  let block = [
-    '=== 可用技能（产品标准流程包）===',
-    ...lines,
-    list.length > 12 ? `（另有 ${list.length - 12} 个未列出，可用 skill_discover 查询）` : '',
-    '纪律：用户的任务与某技能匹配时，先 skill_get <id> 读完整手册，再按手册的步骤/参数约定执行；不匹配则忽略本节。',
-  ]
-    .filter(Boolean)
-    .join('\n');
-  if (block.length > 2200) {
-    block = block.slice(0, 2200) + TRUNCATION_MARKER;
+  if (!Array.isArray(skills) || !skills.length) return null;
+  const header = '=== 可用技能（产品标准流程包）===';
+  const footer = '任务匹配时先用 skill_get <id> 读主手册，按需传 ref 取章节。更多技能用 skill_discover 查询。';
+  const rows = [];
+  let remaining = 2200 - header.length - footer.length - 1;
+  for (const skill of skills) {
+    const label = `- ${skill.id}（${skill.category}）：`.replace(/\s+/g, ' ');
+    if (label.length + 1 > remaining) continue;
+    rows.push({ label, description: String(skill.description || '').replace(/\s+/g, ' ') });
+    remaining -= label.length + 1;
   }
-  return block;
+  const width = Math.min(100, Math.floor(remaining / Math.max(rows.length, 1)));
+  return [header, ...rows.map(({ label, description }) => label + description.slice(0, width)), footer].join('\n');
 }
 
 module.exports = {

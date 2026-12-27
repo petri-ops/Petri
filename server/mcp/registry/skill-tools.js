@@ -78,6 +78,7 @@ function createSkillTools({ noteRegistryIssue, clearRegistryIssue }) {
         inputSchema: {
           type: 'object',
           properties: {
+            ref: { type: 'string', description: 'Optional chapter from prompts.refs' },
             id: {
               type: 'string',
               description: 'Skill ID (e.g., "bioinformatics-sequence-analysis")',
@@ -208,10 +209,15 @@ function createSkillTools({ noteRegistryIssue, clearRegistryIssue }) {
         };
       }
 
-      // 返回完整信息（含 prompts）
+      const { boundSkillPrompts, projectSkillSection } = require('../../compat/skill-sections');
+      const prefs = require('../../compat/skill-prefs');
+      if (prefs.isSkillDisabled(skill.id)) {
+        return { content: [{ type: 'text', text: JSON.stringify({ error: 'skill_disabled' }) }], isError: true };
+      }
+      const result = args.ref === undefined ? boundSkillPrompts(skill) : projectSkillSection(skill, args.ref);
       return {
-        content: [{ type: 'text', text: JSON.stringify(skill, null, 2) }],
-        isError: false,
+        content: [{ type: 'text', text: JSON.stringify(result || { error: 'invalid_ref' }, null, 2) }],
+        isError: !result,
       };
     } catch (e) {
       logger.error('[mcp-registry] skill_get error: ' + (e && (e.stack || e.message || e)));

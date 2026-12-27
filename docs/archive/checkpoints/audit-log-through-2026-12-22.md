@@ -20,3 +20,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-25T02:32:18.343Z -->
 最后更新：2026-12-22（✅ **HANDOFF-AUTO-2026-12-22 收口（收口自动交接 · 轻量包）**：`scripts/handoff-auto.mjs` 挂 `npm run closeout` 末尾自动重写 `docs/handoff-current.md`（AUDIT-LOG 最近完成 + DOC-REGISTRY active 计划未完成项 + 最近提交/HEAD/工作树；幂等）；skill/checklist 补自动交接约定；HK-01 `test/handoff-auto.test.mjs` 5/5 + docs:check/closeout 全绿；证据 `acceptance/handoff-auto-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-27T01:55:32.706Z -->
+最后更新：2026-12-22（✅ **LARGE-FILE-OPT W2B 续波（大文件拆分 wave-2b · A 类 11 文件全部清零）**：后端 7（`artifact-profiles` 701→441 / `result-contracts` 721→524 / `result-selection-tools` 742→617 / `agent-loop-control` 713→586 / `registry` 703→583 / `learning` 1256→676 / `knowledge-space` 880→655）+ 前端 4（`SvgEditorCanvas` 747→649 / `WorkspaceFilePreview` 727→665 / `LeftPanel` 977→525 / `Model3DSurface` 922→676）共 11 个 >700 行文件拆到 <700（最大 676），新增 23 模块（全部 <700，最大 603）；台账 128 基线 / 24 拆分 / 6 余 wave-2（B 类 2 + C 类 4）/ 23 CSS / 75 观察；HK-01 5/5 + 后端定向 + 前端 vitest + checkjs 1650/1663 + lint ledger + knip + code-size 基线 48→37 文件 37,617→28,528 行 + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

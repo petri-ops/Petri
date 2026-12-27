@@ -30,7 +30,7 @@ const SKILLS_DIR = path.join(ROOT, 'resources', 'skills');
 const PLUGINS_DIR = path.join(ROOT, 'resources', 'built-in-plugins');
 
 // 单源复用产品侧校验逻辑（skill-registry 同时服务 MCP skill_* 工具）
-const { validateSkillManifest, isValidSkillId, normalizeDependencies, loadSkillMdEntry } = require(
+const { validateSkillManifest, normalizeDependencies, loadSkillMdEntry } = require(
   path.join(ROOT, 'server', 'compat/skill-registry.js'),
 );
 
@@ -113,6 +113,20 @@ function checkSkillDir(skillDir, dir, label, registered, pluginRoots, source, pr
   for (const [key, rel] of Object.entries((format === 'skill-json' && skill.prompts) || {})) {
     if (typeof rel !== 'string') continue;
     if (!fs.existsSync(path.join(skillDir, rel))) problems.push(`${label}: prompts.${key} 指向不存在的文件 ${rel}`);
+  }
+
+  if (format === 'skill-json' && skill.prompts?.refs !== undefined) {
+    const { readSkillSection } = require('../server/compat/skill-sections');
+    const refs = skill.prompts.refs;
+    if (!Array.isArray(refs) || new Set(refs).size !== refs.length) {
+      problems.push(`${label}: prompts.refs 必须是不重复的章节名列表`);
+    } else {
+      for (const ref of refs) {
+        if (!readSkillSection({ ...skill, source, _baseDir: skillDir }, ref)) {
+          problems.push(`${label}: prompts.refs 章节不可用 ${ref}`);
+        }
+      }
+    }
   }
 
   // required = 硬依赖，必须是真实存在的插件（desktop 内置或 pack 仓 plugins*，见
@@ -211,21 +225,9 @@ function scaffold(args) {
     console.error('用法: node scripts/skill-scaffold.mjs --scaffold <id> --name "<名称>" [--category <c>] [--version <v>]');
     process.exit(2);
   }
-  if (!isValidSkillId(id)) {
-    console.error(`非法 Skill id: ${id}（必须 kebab-case）`);
-    process.exit(2);
-  }
   const category = get('--category', 'bioinformatics/general');
   const version = get('--version', '1.0.0');
-  const skillDir = path.join(SKILLS_DIR, id);
-  if (fs.existsSync(skillDir)) {
-    console.error(`目录已存在: ${skillDir}`);
-    process.exit(2);
-  }
-
-  const kebabCaps = id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  fs.mkdirSync(path.join(skillDir, 'prompts', 'user'), { recursive: true });
-  fs.writeFileSync(path.join(skillDir, 'skill.json'), JSON.stringify({
+  const manifest = {
     skillManifestVersion: 1,
     id,
     name,
@@ -247,7 +249,21 @@ function scaffold(args) {
       created: new Date().toISOString().slice(0, 10),
       updated: new Date().toISOString().slice(0, 10),
     },
-  }, null, 2) + '\n');
+  };
+  const validation = validateSkillManifest(manifest);
+  if (!validation.ok) {
+    console.error(validation.errors.join('\n'));
+    process.exit(2);
+  }
+  const skillDir = path.join(SKILLS_DIR, id);
+  if (fs.existsSync(skillDir)) {
+    console.error(`目录已存在: ${skillDir}`);
+    process.exit(2);
+  }
+
+  const kebabCaps = id.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  fs.mkdirSync(path.join(skillDir, 'prompts', 'user'), { recursive: true });
+  fs.writeFileSync(path.join(skillDir, 'skill.json'), JSON.stringify(manifest, null, 2) + '\n');
   fs.writeFileSync(path.join(skillDir, 'README.md'),
     `# ${name}（${kebabCaps}）\n\n> 脚手架占位：在此写清本 Skill 的适用场景、输入约定与产出。\n\n- 状态：scaffold，未实现\n- 校验：\`npm run skills:check\`（登记进顶层 manifest 前会 FAIL，属预期 fail-closed）\n`);
   fs.writeFileSync(path.join(skillDir, 'prompts', 'system.md'),

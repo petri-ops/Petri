@@ -27,3 +27,11 @@ Quiet, token-governed, state-complete, verifiable. **Internal mode** = Petri's o
 ## Hard rules
 
 No second color/font/token system; no ratchet widening without a recorded user ruling; motion only for feedback or state change; no external UI library replacing `SimpleChat` or a product runtime without a BLOCK ruling; no brand/logo/copy/illustration/layout copying; no `verified` from static evidence alone; record external licenses + sources.
+
+## 工作台操作验收
+
+- 先截一张静止画面。应能分别找到刚交付的文件、当前运行的动作及可以接手的入口。流式追加不重播容器入场，阅读历史时保留滚动位置。停止操作在窄栏也须键盘可达。
+- 审批前同时给出对象、写入范围和拒绝后果。结束时能从摘要追到工具记录、耗时和用量。缓存读数标明来自上次运行，未知成本不得写成零。
+- 局部反馈沿用宪章 D6。浮层从触点附近短距离显现，关闭立即解除遮挡。拖拽过程中不补间，松手后才收束。中途反向、快速重开、系统减弱和应用内减弱各测一次，动作结果不得依赖动画事件。
+- 在真实窗口逐次按 Tab、Enter、Escape，检查名称、展开关联、可见焦点、关闭回位与主动移焦。只读提示避免逐字播报。颜色以外保留文字或形状，检查强制色、窄屏和放大时焦点未被裁剪。
+- 复查改动行的全属性过渡、硬编码色、失效资源和缺少静态终态的动画。主题契约约束 token，交互用行为测试和截图单独验收。

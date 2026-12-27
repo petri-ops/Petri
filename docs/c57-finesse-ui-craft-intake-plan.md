@@ -1,18 +1,18 @@
 ---
 capability: c57-finesse-ui-craft-intake
-status: planned
-goal: 基于本地归档的 Finesse 系列方法论，完成洁净室双轨 UI 工艺内化方案评审：轨道 A 强化 Petri 自身开发与克制微动效规范；轨道 B 为 Petri 通用 Agent 内置原创零依赖产品 Skill 并打通技能手册分层渐进披露。
+status: active
+goal: 基于本地归档的 Finesse 系列方法论，独立实现双轨 UI 工艺：轨道 A 强化 Petri 自身开发与克制微动效规范；轨道 B 为 Petri 通用 Agent 内置原创零依赖产品 Skill 并打通技能手册分层渐进披露。
 acceptance:
-  - 仅登记候选与评审稿，启动产品实现前须获用户显式发令（单工作包串行）。
+  - 用户已授权双轨实施，定向回归、离屏实机、完整性与收口门禁留证。
   - 零新运行时依赖；产品面全部采用洁净室原创文字与零外部依赖样例，不复制上游代码/文案/GSAP/Apple 媒体。
   - 轨道 A 不破坏 Petri 沉稳克制气质、docs/design-charter.md 与 theme-token-contract 棘轮。
   - 轨道 B 解决 server/agent-tools/skill-tools.js 的 8000 字符与 12 条索引上限，使大模型可按需分段读取手册。
 reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP），须另立依赖裁决票；本包不覆盖 G1+。
 ---
 
-# C-57 — Finesse UI 工艺双轨内化评审稿（planned · pending_user_ruling）
+# C-57 — UI 工艺双轨内化
 
-> 状态：**planned / pending_user_ruling**（2026-12-27）：按 `capability-intake` 三步闭环登记候选与评审稿，**零产品代码改动、零技能正文改动、0 新依赖**；启动实现须等用户显式发令。
+用户于 2026-12-27 明确要求「在保持 Petri 沉稳克制气质的前提下，吸收其微动效与无障碍标准」「第二轨将其转化为独立 Skill」。按 P0 → P1 → P2 串行实施。证据目录 `acceptance/c57-ui-craft/`。共用现有索引和注册表，分章替代长文堆叠。UI 观感独立记账。
 
 ## §1 来源与本地只读归档快照
 
@@ -36,11 +36,11 @@ reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP
 
 ## §2 版权合规与产品面免署名方案（洁净室原创重写）
 
-- **法律边界**：若直接复制 MIT 仓库的代码、文案或模板文件，按 MIT 条款必须随副本保留版权声明；不可在直接复制的前提下隐藏来源。
+- **引入限制**：若直接复制 MIT 仓库的代码、文案或模板文件，按 MIT 条款必须随副本保留版权声明；不可在直接复制的前提下隐藏来源。
 - **合规路径**：实施阶段采用**洁净室原创重写（Clean-Room Rewrite）**：
   - 只提炼不受著作权保护的抽象概念：场景分类逻辑、设计旋钮维度、反廉价检查项、配色中性阶梯原则、状态完备度、微交互物理阻尼与节拍规律；
   - 所有落入 Petri 产品目录（`resources/skills/`、`resources/gen-ui/`）与开发规范（`.agents/skills/`）的文字、代码、CSS 变量与零依赖 HTML 示例均由 Petri 从零独立编写，不使用上游原句、原变量名、原品牌案例或第三方图片/JS 包；
-  - 因此 Petri 产品面向用户的内置 Skill 与样例属于 Petri 原创资产，**产品面无需挂外部来源**，同时内部 `provenance.jsonl` 保留完整只读参考审计记录以满足仓内 `capability-intake` 门禁。
+  - 本次内置 Skill 与样例独立编写，产品面不展示上游来源，同时内部 `provenance.jsonl` 保留完整只读参考审计记录以满足仓内 `capability-intake` 门禁。
 
 ## §3 原子化拆解与 Petri 现状缺口对照
 
@@ -72,7 +72,7 @@ reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP
   1. 新增原创内置产品 Skill `resources/skills/ui-craft/`（含分层 `prompts/` 参考册，注册进 `resources/skills/manifest.json` 并由 `scripts/post-s7-skill-integrity.mjs --write` 生成 `builtinSha256`）；
   2. 升级 `resources/skills/design-brief/`（清晰分流「Petri 内部界面」与「用户通用网页/工作台规格」，补业务对象与数据底座章节）；
   3. 升级 `resources/skills/visualize/` 与 `resources/gen-ui/templates/`（补原创纯 CSS/SVG、零外链 CDN、零字体请求、自适应暗亮变量的高质感交互样例）。
-- **必须先解的底座约束（现读源码事实）**：
+- **启动时的底座约束（实施前快照）**：
   - `server/agent-tools/skill-tools.js:25` 当前硬编码 `PROMPT_CHAR_BUDGET = 8000` 字符截断；
   - `server/agent-tools/skill-tools.js:226` `buildSkillsIndexBlock` 当前硬编码 `list.slice(0, 12)`，而 `resources/skills/manifest.json` 已有 **14 个**内置 Skill，新增 `ui-craft` 会挤出索引；
   - 方案：给 `skill_get` 增加可选的受控 `section` / `ref` 参数（白名单校验仅允许读取该 Skill 目录内的 `.md` 参考文件，严防路径逃逸），同时保留单次 8000 字符预算实现真渐进披露；索引块优先按相关性排序或适度放宽摘要上限并保持 ≤2200 字符硬顶。
@@ -85,9 +85,9 @@ reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP
   3. **证据自证**：交付必区分「静态门禁通过」与「实机渲染/人眼观感」，观感零代签。
 - 不造第二套治理/设计体系/Skill 注册表；不碰 G1+。
 
-## §6 实施切片与待裁决项
+## §6 实施切片与验收
 
-建议按三切片串行推进（**全部 `pending_user_ruling`，未获发令不开工**）：
+按以下三切片验收：
 
 | 切片 | 范围 | 预期门禁 | 风险与缓解 |
 | --- | --- | --- | --- |
@@ -96,4 +96,25 @@ reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP
 | P2 轨道 B | 新增原创 `resources/skills/ui-craft/` + 升级 `design-brief` / `visualize` / 原创零依赖模板 + `manifest.json` `builtinSha256` | `skills:check` / `post-s7-skill-integrity.mjs --check` / `test:changed` | 风险：版权混入。缓解：洁净室重写 + 禁止拷贝上游 HTML/JS/媒体 |
 
 - **依赖变更**：0 新依赖。
-- **待用户裁决**：确认是否批准上述三切片范围（尤其轨道 A 克制微动效边界、P1 `skill_get` 增 `ref` 分段读取、轨道 B 全量洁净室原创重写）。
+
+## §7 实施记录
+
+- P0 沿用宪章 D6 和现有焦点环。浮窗原位显现，关闭立即回位，主动移焦不回抢。两处开发技能的发现桥均为相对软链接。新增动效、外链、色值与引用按更改面检查。
+- P1 注册表保留单入口。内置技能在 `prompts.refs` 声明章节名，Agent 与 MCP 共用只读投影，仅接受本技能 prompts 下的普通 Markdown 文件。章节与主手册正文上限均含截断标记。索引在 2200 字符内先保留名称，均分摘要空间。
+- P2 `ui-craft` 随内置清单交付，五章按需读取。设计说明分流宿主和用户项目，`visualize` 改用正文文件契约。比较图按表格实值绘制，缺测不补零，无外部请求。
+- 原创范围为新增手册、示例及本次交互逻辑。参考仓仅供归纳原理。未引入媒体、库、字体、上游模板或任何运行依赖。
+- [离屏证据](../acceptance/c57-ui-craft/) 含键盘、动效和模板。UI-828 为 `in_progress`。未进行读屏软件实测与人眼签收。
+
+## §8 验收边界（2026-12-27）
+
+实施已落地，完整收口未通过，状态保持 active。无新依赖，不修改历史验收资产和门禁阈值。
+
+| 检查 | 本轮结果 |
+| --- | --- |
+| 技能 | 15 个内置条目的清单、目录摘要通过。当前本机 19 条可见技能的索引占 2037 字符，包含 ui-craft。 |
+| 原创与离线 | 新增手册和样例未引入上游资源。比对三份归档的技能 Markdown 与样例 HTML，长度至少 32 的相同整行仅一条标准 CSS 等宽数字声明。此检查只验证文字重合范围。 |
+| 直接回归 | Node 30/30，含双入口、索引、越界、软链接、预算及离线巡检。Vitest 相关文件 71/71、映射文件 69/69，范围有交集。主题契约与浮窗单跑 31/31。TypeScript 通过，ESLint 0 error。 |
+| 实机 | [浮窗记录](../acceptance/c57-ui-craft/ui-828-budget-live-darwin.json) 9/9。[图表记录](../acceptance/c57-ui-craft/comparison.json) 使用本机 Electron 与 Gen UI 外壳，在 320 CSS 像素下逐项检查亮暗两色、缺测、零值和空集合。 |
+| 仓库门禁 | 技能、完整性、卫生、文档及 UI 台账通过。最终 closeout 在 test:changed 停止，Node 694 通过、4 跳过、6 失败。四项跳过涉及打包产物、领域插件及 live 样例。 |
+
+六项失败均在本包前的 `03967b883` 独立检出复现。涉及 helpers 与 agent-tools 既有双向依赖、kernel 消费文件计数、性能基线源码指纹、主循环尺寸锚、已删除设置组件的测试映射以及旧测试文件命名。另查到存量 console、MCP 采样与内联色值负测、历史证据体积问题。仅记录，不以跨机采样重写性能基线，不为过门修改无关代码。

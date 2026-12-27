@@ -1,0 +1,76 @@
+<section id="proof-comparison" aria-labelledby="proof-title">
+  <style>
+    #proof-comparison {
+      font: inherit;
+      color: var(--foreground);
+      background: var(--background);
+      padding: 1rem;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    #proof-comparison h3 { margin: 0 0 .5rem; font-size: 1.1em }
+    #proof-comparison p { margin: .5rem 0; color: var(--muted-foreground) }
+    #proof-comparison figure { margin: 1rem 0 }
+    #proof-comparison svg { display: block; width: 100%; height: 2rem }
+    #proof-comparison summary { cursor: pointer; padding-block: .65rem; border-top: 1px solid var(--border) }
+    #proof-comparison summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+    #proof-comparison table { width: 100%; table-layout: fixed; border-collapse: collapse }
+    #proof-comparison :is(th,td) { padding: .45rem .2rem; text-align: end }
+    #proof-comparison th:first-child { text-align: start }
+  </style>
+  <h3 id="proof-title">待核页数变化</h3>
+  <p>示例数据 · 空心为初校，实心为复校</p>
+  <div aria-hidden="true" data-plots></div>
+  <details open>
+    <summary>查看原始页数</summary>
+    <table aria-label="各卷待核页数">
+      <thead><tr><th scope="col">卷名</th><th scope="col">初校</th><th scope="col">复校</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">甲卷</th><td>18</td><td>11</td></tr>
+        <tr><th scope="row">乙卷</th><td>6</td><td>9</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <template>
+    <figure>
+      <figcaption></figcaption>
+      <svg width="100%" height="32" focusable="false">
+        <line x1="0" x2="100%" y1="16" y2="16" stroke="var(--border)" />
+        <circle cy="16" r="7" stroke="currentColor" stroke-width="2" fill="var(--background)" />
+        <circle cy="16" r="4" fill="var(--primary)" />
+      </svg>
+    </figure>
+  </template>
+  <script>
+    (() => {
+      const root = document.getElementById('proof-comparison');
+      const rows = Array.from(root.querySelectorAll('tbody tr'), row => {
+        const values = Array.from(row.querySelectorAll('td'), cell => {
+          const text = cell.textContent.trim();
+          const value = Number(text);
+          return text && Number.isSafeInteger(value) && value >= 0 ? value : null;
+        });
+        return { name: row.cells[0].textContent, values };
+      });
+      const plots = root.querySelector('[data-plots]');
+      if (!rows.length) {
+        plots.removeAttribute('aria-hidden');
+        plots.textContent = '暂无校对记录';
+        return;
+      }
+      const max = rows.reduce((limit, row) => Math.max(limit, ...row.values.map(v => v ?? 0)), 1);
+      for (const { name, values } of rows) {
+        const figure = root.querySelector('template').content.cloneNode(true);
+        figure.querySelector('figcaption').textContent =
+          name + ' · ' + values.map(v => v === null ? '缺测' : v + ' 页').join(' → ');
+        figure.querySelectorAll('circle').forEach((dot, index) => {
+          const value = values[index];
+          if (value == null) dot.remove();
+          else dot.setAttribute('cx', (5 + 90 * value / max) + '%');
+        });
+        plots.append(figure);
+      }
+      root.querySelector('details').open = false;
+    })();
+  </script>
+</section>

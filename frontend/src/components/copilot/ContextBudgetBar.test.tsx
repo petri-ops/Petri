@@ -135,3 +135,19 @@ describe('ContextBudgetButton（UI-622 真实构成）', () => {
     expect(track?.getAttribute('stroke')).toBe('var(--petri-border)');
   });
 });
+
+it('UI-828 浮窗获焦并关联读数，Escape 归还焦点，Tab 离开不抢焦点', () => {
+  render(<><ContextBudgetButton budget={budget()} /><button>下一项</button></>);
+  const button = screen.getByRole('button', { name: '上下文用量' });
+  fireEvent.click(button);
+  const panel = screen.getByRole('dialog');
+  expect(document.activeElement).toBe(panel);
+  expect(button.getAttribute('aria-controls')).toBe(panel.id);
+  expect(document.getElementById(panel.getAttribute('aria-describedby')!)?.textContent).toContain('45%');
+  fireEvent.keyDown(panel, { key: 'Escape' });
+  expect(document.activeElement).toBe(button);
+  expect(button.hasAttribute('aria-controls')).toBe(false);
+  fireEvent.click(button);
+  fireEvent.blur(screen.getByRole('dialog'), { relatedTarget: screen.getByText('下一项') });
+  expect(screen.queryByRole('dialog')).toBeNull();
+});

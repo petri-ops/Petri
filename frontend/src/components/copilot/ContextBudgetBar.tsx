@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useId, useState, useRef, useEffect } from 'react';
 // UI-523 — 数字格式单一源（与 composer 计量条共用；K/M/B 阶梯与既有输出逐字一致）
 import { formatTokens } from './formatCount';
 import styles from './ContextBudgetBar.module.css';
@@ -184,6 +184,9 @@ function Ring({ pct, stroke }: { pct: number; stroke: string }) {
 export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudgetButtonProps) {
   const [open, setOpen] = useState(false);
   const [lastBudget, setLastBudget] = useState<TokenBudget | null>(null);
+  const panelId = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   // 缓存最近一次 budget，待机时显示（渲染期派生调整，避免 effect 内同步 setState）
@@ -193,17 +196,22 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
 
   useEffect(() => {
     if (!open) return undefined;
+    panel.current?.focus({ preventScroll: true });
     const onMouseDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(false);
+      trigger.current?.focus({ preventScroll: true });
     };
     document.addEventListener('mousedown', onMouseDown);
-    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('keydown', onKeyDown, true);
     return () => {
       document.removeEventListener('mousedown', onMouseDown);
-      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('keydown', onKeyDown, true);
     };
   }, [open]);
 
@@ -222,13 +230,21 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
   const pctOf = (value: number): number => (denominator > 0 ? Math.min(100, (value / denominator) * 100) : 0);
 
   return (
-    <div ref={ref} className={styles.root}>
+    <div
+      ref={ref}
+      className={styles.root}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <button
         type="button"
         className={`sc-context-budget-btn ${styles.trigger}`}
         onClick={() => setOpen((v) => !v)}
         title="上下文用量（点击查看详情）"
         aria-label="上下文用量"
+        ref={trigger}
+        aria-controls={open ? panelId : undefined}
         aria-haspopup="dialog"
         aria-expanded={open}
       >
@@ -236,10 +252,18 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
       </button>
 
       {open && (
-        <div className={styles.popover} role="dialog" aria-label="上下文用量">
+        <div
+          id={panelId}
+          ref={panel}
+          tabIndex={-1}
+          className={styles.popover}
+          role="dialog"
+          aria-label="上下文用量"
+          aria-describedby={panelId + '-usage'}
+        >
           <div className={styles.header}>
             <span className={styles.title}>上下文用量</span>
-            <span className={`${styles.pctReadout} ${pctToneClass(tone)}`}>
+            <span id={panelId + '-usage'} className={`${styles.pctReadout} ${pctToneClass(tone)}`}>
               {hasData ? `${pct}%` : '待机'}
               {isIdle && lastBudget && <span className={styles.idleTag}> · 上次</span>}
             </span>

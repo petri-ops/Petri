@@ -295,3 +295,31 @@
 .catOutputReserve {
   background: var(--petri-text-muted);
 }
+
+.trigger:focus-visible,
+.popover:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes revealBudget {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .popover {
+  animation: revealBudget var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(html[data-motion='reduced']) .root * {
+  transition-property: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion='full'])) .root * {
+    animation-name: none;
+    transition-property: none;
+  }
+}

@@ -46,6 +46,7 @@ module.exports = [
       parameters: {
         type: 'object',
         properties: {
+          ref: { type: 'string', description: '可选章节名，取自主手册 prompts.refs' },
           id: {
             type: 'string',
             description: '技能 id（来自 skill_discover 返回，如 "coding-playbook"）'

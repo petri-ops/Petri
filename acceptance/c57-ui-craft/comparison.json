@@ -1,0 +1,78 @@
+[
+  {
+    "mode": "light",
+    "folded": true,
+    "expanded": true,
+    "fit": true,
+    "labels": [
+      "甲卷 · 18 页 → 11 页",
+      "乙卷 · 6 页 → 9 页"
+    ],
+    "positions": [
+      "95%",
+      "60%",
+      "35%",
+      "50%"
+    ],
+    "empty": false
+  },
+  {
+    "mode": "dark",
+    "folded": true,
+    "expanded": true,
+    "fit": true,
+    "labels": [
+      "甲卷 · 18 页 → 11 页",
+      "乙卷 · 6 页 → 9 页"
+    ],
+    "positions": [
+      "95%",
+      "60%",
+      "35%",
+      "50%"
+    ],
+    "empty": false
+  },
+  {
+    "mode": "missing",
+    "folded": true,
+    "expanded": true,
+    "fit": true,
+    "labels": [
+      "甲卷 · 18 页 → 缺测",
+      "乙卷 · 6 页 → 9 页"
+    ],
+    "positions": [
+      "95%",
+      "35%",
+      "50%"
+    ],
+    "empty": false
+  },
+  {
+    "mode": "empty",
+    "folded": false,
+    "expanded": false,
+    "fit": true,
+    "labels": [],
+    "positions": [],
+    "empty": true
+  },
+  {
+    "mode": "zero",
+    "folded": true,
+    "expanded": true,
+    "fit": true,
+    "labels": [
+      "甲卷 · 0 页 → 0 页",
+      "乙卷 · 0 页 → 0 页"
+    ],
+    "positions": [
+      "5%",
+      "5%",
+      "5%",
+      "5%"
+    ],
+    "empty": false
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "skillManifestVersion": 1,
+  "id": "ui-craft",
+  "name": "界面设计与交互审校",
+  "version": "1.0.0",
+  "description": "设计和审校网页、工作台与交互图表，检查信息层级、微动效、键盘和读屏可达性，给出可复测的改进。",
+  "category": "design/ui",
+  "tags": [
+    "UI",
+    "界面",
+    "无障碍",
+    "动效",
+    "键盘",
+    "工作台",
+    "图表",
+    "accessibility"
+  ],
+  "source": "built-in",
+  "capabilities": [
+    "ui-design",
+    "interaction-review",
+    "accessibility-review"
+  ],
+  "plugins": {
+    "required": [],
+    "optional": []
+  },
+  "workflows": {
+    "default": null,
+    "variants": []
+  },
+  "prompts": {
+    "system_file": "prompts/system.md",
+    "refs": [
+      "layout",
+      "workspace",
+      "motion",
+      "access",
+      "data"
+    ],
+    "user_templates": [
+      "检查 {target} 的键盘路径与动效，给出复测步骤"
+    ]
+  },
+  "parameters": {
+    "required": [],
+    "optional": {
+      "target": {
+        "type": "string",
+        "description": "页面、组件或用户任务"
+      }
+    }
+  },
+  "outputs": {
+    "primary": [
+      {
+        "id": "review",
+        "type": "markdown",
+        "description": "设计决策、交互规格与复测记录"
+      }
+    ],
+    "secondary": []
+  }
+}

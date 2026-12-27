@@ -29,9 +29,9 @@
 | `docs/block475-c53-p6-skill-contract-plan.md` | **Petri 宿主专用（历史已收口）** | design-brief 产品 Skill v1.1 契约/C-53 设计上下文，留 Petri |
 | `docs/block-11-bioSkills-*.md`、`docs/block-214-qdomain-p1-pack-skills-plan.md` 等历史计划 | **Petri 宿主专用（历史）** | 领域/pack 技能历史规划；保持在档不迁移，不作为当前实现状态真源 |
 
-## 3. 内置产品技能（`resources/skills/`，14 项）
+## 3. 内置产品技能（`resources/skills/`，15 项）
 
-`design-brief`、`coding-playbook`、`visualize`、`obsidian-markdown`、`mermaid-visualizer`、`excalidraw-diagram`、`json-canvas`、`obsidian-bases`、`obsidian-cli`、`defuddle`、`knap`、`obsidian-setup`、`model3d-authoring`、`paper-writing`。
+`design-brief`、`coding-playbook`、`visualize`、`obsidian-markdown`、`mermaid-visualizer`、`excalidraw-diagram`、`json-canvas`、`obsidian-bases`、`obsidian-cli`、`defuddle`、`knap`、`obsidian-setup`、`model3d-authoring`、`paper-writing`、`ui-craft`。
 
 - 归属：**Petri 宿主专用（内置产品/领域内容包）**；由 `resources/skills/manifest.json` + `core/shared-backend/skill-*.js` + Petri UI/IPC 承载，不属于 host-sdk 1.0 公共 API 冻结面。
 - 说明：`coding-playbook` 等通用方法后续可按 pack 生态另裁共享；本轮 H5 不做移动/删除。

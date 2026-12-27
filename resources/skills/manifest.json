@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "source": "built-in",
-  "updated": "2026-11-19",
+  "updated": "2026-12-27",
   "skills": {
     "design-brief": {
       "id": "design-brief",
@@ -25,7 +25,7 @@
         }
       },
       "integrity": {
-        "builtinSha256": "4ed906444ef507bb4c6d6296363bde48bad82af29a82310ef0eab35035a5586b"
+        "builtinSha256": "12d20b9ab5ef7d37454c904491eb57fd82102364eae4ff9668f5a41a26bad4ae"
       }
     },
     "coding-playbook": {
@@ -74,7 +74,7 @@
         }
       },
       "integrity": {
-        "builtinSha256": "596c240184a20ea011b01adefd598638c44c63041ea7f80d4a3b59685ce540dc"
+        "builtinSha256": "08348c004877e3609d9bd4330080812a3e90161ac115e96e4f51ec6034cdc307"
       }
     },
     "obsidian-markdown": {
@@ -262,7 +262,7 @@
         }
       },
       "integrity": {
-        "builtinSha256": "c7197151d0ef10db1248da02464740bbabb74236006375ba9e083096d7c8f5ef"
+        "builtinSha256": "310edebb9294465a21a3a6b7eb8e0173155975e1c04df41f57d1f24014d7e670"
       },
       "workflows": {
         "default": "default"
@@ -309,6 +309,27 @@
       },
       "integrity": {
         "builtinSha256": "cab9bb6b980915bb118877595323b0958d386943a881b5e96be8e89c8deb71ee"
+      }
+    },
+    "ui-craft": {
+      "id": "ui-craft",
+      "version": "1.0.0",
+      "source": "built-in",
+      "category": "design/ui",
+      "capabilities": [
+        "ui-design",
+        "interaction-review",
+        "accessibility-review"
+      ],
+      "kind": "skill",
+      "artifacts": {
+        "built-in": {
+          "url": "built-in://skills/ui-craft",
+          "sha256": null
+        }
+      },
+      "integrity": {
+        "builtinSha256": "3a3fe7c05c0bc9557577bad66bf8c2b7bf6f452b9d57f1d06616d6bea196b20c"
       }
     }
   },

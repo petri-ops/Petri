@@ -31,6 +31,8 @@
 
 ## 模板优先（BLOCK-174 CP-12）
 
+比较两批非负计数可用 `resources/gen-ui/templates/comparison.html`。改动唯一数据表中的行名和两次数值即可，图形由表格派生。展开原值时保留键盘可达性与主题对比，缺测不得补零。
+
 常见图形**优先套用内置模板**（resources/gen-ui/templates/：bar/line/kpi/table），把模板中
 `data`/`headers`/`cards` 数组替换为真实数据后写入输出目录——比从零手写更快、主题一致性更好。
 模板要点：纯片段 + CSS 变量主题（--primary/--muted/--foreground 自动跟随明暗与主题色）+ 无网络 API。

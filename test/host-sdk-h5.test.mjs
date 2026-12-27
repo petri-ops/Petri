@@ -218,7 +218,7 @@ test('H5 skills 归属盘点与过期文档清理：三分类标注 + 7 project 
     }
   }
   const builtIn = readJson('resources/skills/manifest.json');
-  assert.equal(Object.keys(builtIn.skills).length, 14);
+  assert.equal(Object.keys(builtIn.skills).length, 15);
   for (const id of Object.keys(builtIn.skills)) assert.ok(inventory.includes(id), `inventory 缺内置技能 ${id}`);
   for (const doc of ['docs/skills-registry.md', 'docs/skills-schema.md', 'docs/skills-workflow-integration.md']) {
     const source = read(doc);

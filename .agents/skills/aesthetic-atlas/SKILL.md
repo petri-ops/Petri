@@ -19,3 +19,7 @@ Choosing or defending a visual world (color, form, icon, composition, motion); a
 4. 身份级改动前跑 `09-identity-test.md`；实机元素截图复验——静态数值不证明质量。
 
 Host design system wins: never override token contracts, accessibility floors, or governance rulings. On Petri Desktop read `docs/design-charter.md` and `petri-css-theme` first; identity changes are user-ruling items.
+
+## 时间与注意力
+
+先画操作前后两帧，圈出需要用户重新定位的对象。两帧之间只为该对象分配运动。高频工具保持坐标稳定，靠排版、间距与状态词区分层级。讲解页可逐段揭示因果，但跳过后必须直接看到结论。把图像转成静帧、删掉强调色、换成键盘操作，逐项复核来源、状态和下一步是否仍能辨认。若动画与文字同时争夺视线，先删动画。

@@ -23,6 +23,7 @@
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-816-phase2-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-817-shell-phase3-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/ui-818-chat-craft-live.cjs",
+        ".agents/skills/petri-dev-infra/dev-verify/flows/ui-828-budget.cjs",
         "acceptance/block-449/evidence/verify-deliverables.mjs",
         "acceptance/code-volume-audit-2026-12-22/audit.mjs",
         "acceptance/code-volume-phase1-2026-12-22/audit.mjs",
