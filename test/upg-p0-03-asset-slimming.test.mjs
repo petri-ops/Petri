@@ -13,11 +13,13 @@ import { spawnSync } from 'node:child_process';
 import {
   LIMITS,
   MANIFEST_REL,
+  PROTECTED_RAW_PNG_PREFIX,
   ROOT,
   collectRepoFiles,
   collectRepoEvidence,
   evaluateLargeObjects,
   evaluateWeight,
+  planRetention,
   resolveArchiveRoot,
   verifyManifest,
 } from '../scripts/asset-archive.mjs';
@@ -86,6 +88,58 @@ test('资产减重门禁接线：npm 脚本可用、closeout 含 gate:asset-weig
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/asset-archive.mjs'), '--gate'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
   assert.match(r.stdout, /\[asset-weight\] PASS/);
+});
+
+test('保留策略归档规划：最近收口/进行中/强依赖保留，旧收口进归档，超限 PNG 转 WebP 且保护原图', () => {
+  const pkg = readJson('package.json');
+  assert.equal(pkg.scripts['assets:archive'], 'node scripts/asset-archive.mjs --archive');
+
+  const manifest = {
+    conversion: { entries: [{ to: 'acceptance/old-conv/a.webp' }] },
+    compressed: { entries: [{ to: 'acceptance/old-comp/report.json.gz' }] },
+  };
+  const files = [
+    { path: 'acceptance/old-conv/a.webp', bytes: 100 },
+    { path: 'acceptance/old-comp/report.json.gz', bytes: 200 },
+    { path: 'acceptance/knip-dir/helper.cjs', bytes: 300 },
+    { path: 'acceptance/test-pinned/data.json', bytes: 400 },
+    { path: `${PROTECTED_RAW_PNG_PREFIX}raw.png`, bytes: 2 * 1024 * 1024 },
+    { path: 'acceptance/ui-833-latest/big.png', bytes: 2 * 1024 * 1024 },
+    { path: 'acceptance/ui-823-wip/shot.png', bytes: 100 * 1024 },
+    { path: 'acceptance/ui-820-closed/old.png', bytes: 1 * 1024 * 1024 },
+    { path: 'acceptance/ui-821-pinned/sample.png', bytes: 300 * 1024 },
+  ];
+
+  const plan = planRetention({
+    files,
+    manifest,
+    keepLatest: 'acceptance/ui-833-latest',
+    pinnedDirs: ['acceptance/test-pinned', 'acceptance/cultural-watermark', 'acceptance/ui-821-pinned'],
+    pinnedFiles: ['acceptance/knip-dir/helper.cjs'],
+    inProgressDirs: ['acceptance/ui-823-wip'],
+    convertDirs: ['acceptance/ui-821-pinned'],
+  });
+
+  assert.deepEqual(
+    plan.keepLatest.map((e) => e.path),
+    ['acceptance/ui-833-latest/big.png'],
+  );
+  assert.deepEqual(
+    plan.keepInProgress.map((e) => e.path),
+    ['acceptance/ui-823-wip/shot.png'],
+  );
+  assert.deepEqual(
+    plan.archive.map((e) => e.path),
+    ['acceptance/ui-820-closed/old.png'],
+  );
+  assert.ok(plan.keepPinned.some((e) => e.path === 'acceptance/old-conv/a.webp'));
+  assert.ok(plan.keepPinned.some((e) => e.path === 'acceptance/old-comp/report.json.gz'));
+  assert.ok(plan.keepPinned.some((e) => e.path === 'acceptance/knip-dir/helper.cjs'));
+  assert.ok(plan.keepPinned.some((e) => e.path === 'acceptance/test-pinned/data.json'));
+  assert.deepEqual(
+    plan.convertWebp.map((e) => e.path).sort(),
+    ['acceptance/ui-821-pinned/sample.png', 'acceptance/ui-833-latest/big.png'],
+  );
 });
 
 test('docs 减重：README 月滚索引在库、DOC-REGISTRY 登记、active canonical ≤100', () => {

@@ -70,12 +70,41 @@ function readEvidence(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
-function pngSize(file) {
-  const bytes = fs.readFileSync(file);
-  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
+function webpSize(bytes, file) {
+  assert.equal(bytes.subarray(0, 4).toString('ascii'), 'RIFF', file);
+  assert.equal(bytes.subarray(8, 12).toString('ascii'), 'WEBP', file);
+  const chunk = bytes.subarray(12, 16).toString('ascii');
+  let width = 0;
+  let height = 0;
+  if (chunk === 'VP8X') {
+    width = bytes.readUIntLE(24, 3) + 1;
+    height = bytes.readUIntLE(27, 3) + 1;
+  } else if (chunk === 'VP8L') {
+    assert.equal(bytes.at(20), 0x2f, file);
+    const bits = bytes.readUInt32LE(21);
+    width = (bits & 0x3fff) + 1;
+    height = ((bits >>> 14) & 0x3fff) + 1;
+  } else if (chunk === 'VP8 ') {
+    assert.equal(bytes.subarray(23, 26).toString('hex'), '9d012a', file);
+    width = bytes.readUInt16LE(26) & 0x3fff;
+    height = bytes.readUInt16LE(28) & 0x3fff;
+  } else {
+    assert.fail(`未知 WebP 块 ${chunk}: ${file}`);
+  }
+  assert.ok(width > 0 && height > 0, file);
+  return { width, height };
+}
+
+function imageSize(file) {
+  const target = fs.existsSync(file)
+    ? file
+    : (file.endsWith('.png') && fs.existsSync(file.replace(/\.png$/, '.webp')) ? file.replace(/\.png$/, '.webp') : file);
+  const bytes = fs.readFileSync(target);
+  if (target.endsWith('.webp')) return webpSize(bytes, target);
+  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', target);
   const width = bytes.readUInt32BE(16);
   const height = bytes.readUInt32BE(20);
-  assert.ok(width > 0 && height > 0, file);
+  assert.ok(width > 0 && height > 0, target);
   return { width, height };
 }
 
@@ -87,12 +116,12 @@ test('C57 浮窗对照：既有主题、关闭与布局证据，新三种动效�
     assert.equal(mode.hasDialog, true);
     assert.equal(mode.overflowInsideStage, false);
   }
-  for (const file of fs.readdirSync(before).filter(name => name.endsWith('.png'))) pngSize(path.join(before, file));
+  for (const file of fs.readdirSync(before).filter(name => /\.(png|webp)$/.test(name))) imageSize(path.join(before, file));
   const current = 'acceptance/c57-ui-craft';
   const report = readEvidence(current + '/ui-828-budget-live-darwin.json');
-  const full = pngSize(current + '/full.png');
+  const full = imageSize(current + '/full.png');
   for (const mode of ['full', 'reduced', 'system']) {
-    assert.deepEqual(pngSize(current + '/' + mode + '.png'), full);
+    assert.deepEqual(imageSize(current + '/' + mode + '.png'), full);
     for (const check of ['focus', 'motion', 'return']) {
       assert.ok(report.assertions.some(item => item.name === mode + '_' + check && item.pass));
     }
@@ -114,11 +143,11 @@ test('C57 明暗配色巡检：同一输入的主题对必须齐全、可见、�
       for (const row of pair) {
         assert.ok(row.visible !== false && row.width > 0 && row.height > 0);
         if (stage === 'verified') assert.ok(Object.keys(row.colors).length >= 2, name);
-        pngSize(path.join(dir, path.basename(name) + '-' + row.theme + '.png'));
+        imageSize(path.join(dir, path.basename(name) + '-' + row.theme + '.png'));
       }
     }
   }
-  for (const theme of ['dark', 'light']) pngSize(path.join(root, 'verified', 'markdown-code-' + theme + '.png'));
+  for (const theme of ['dark', 'light']) imageSize(path.join(root, 'verified', 'markdown-code-' + theme + '.png'));
 });
 
 test('比较图离屏证据：明暗两套同一尺度，缺测与全零可区分', () => {
@@ -128,7 +157,7 @@ test('比较图离屏证据：明暗两套同一尺度，缺测与全零可区�
     const view = get(theme);
     assert.ok(view.fit && view.folded && view.expanded);
     assert.deepEqual(view.positions, ['95%', '60%', '35%', '50%']);
-    pngSize('acceptance/c57-ui-craft/comparison-' + theme + '.png');
+    imageSize('acceptance/c57-ui-craft/comparison-' + theme + '.png');
   }
   assert.equal(get('missing').positions.length, 3);
   assert.match(get('missing').labels[0], /缺测/);

@@ -48,6 +48,7 @@
     "docs:touch:monitor": "node scripts/docs-touch-monitor.mjs",
     "gate:asset-weight": "node scripts/asset-archive.mjs --gate",
     "assets:verify": "node scripts/asset-archive.mjs --verify",
+    "assets:archive": "node scripts/asset-archive.mjs --archive",
     "assets:restore": "node scripts/asset-archive.mjs --restore",
     "ui:audit:check": "node scripts/check-ui-productization-audit.mjs",
     "ui:audit:triage": "node scripts/ui-ledger-triage.mjs --json acceptance/block-332/ui-ledger-triage.json",
