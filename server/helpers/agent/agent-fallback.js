@@ -16,19 +16,19 @@
  * 未配置 fallbackEnabled/bindings → 诚实失败（现行为，零回归）。
  */
 
-const agentTaskStore = require('../agent-task-store');
-const logger = require('../logger');
-const { buildProgressDigest } = require('./agent/agent-progress-digest');
+const agentTaskStore = require('../../agent-task-store');
+const logger = require('../../logger');
+const { buildProgressDigest } = require('./agent-progress-digest');
 const {
   classifyDegradableError,
   resolveTaskFallbackProfile,
   buildFallbackResumeMessages,
-} = require('../../vendor/kernel/model/model-fallback-policy.js');
+} = require('../../../vendor/kernel/model/model-fallback-policy.js');
 
 /** 从 ModelProfile 推导凭据（对齐 resolveChatModelCredential 的 refId 优先级）。 */
 function resolveProfileApiKey(profile) {
   try {
-    const { getApiKey } = require('./ai-settings');
+    const { getApiKey } = require('../ai-settings');
     const ref = String((profile && profile.credentialRef) || '');
     const refId = ref.includes(':') ? ref.slice(ref.indexOf(':') + 1) : ref;
     if (refId) {
@@ -84,7 +84,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
   // 配置：未启用/无有效备用 → 诚实失败（现行为）
   let profile = null;
   try {
-    const { modelGateway } = require('./llm-client');
+    const { modelGateway } = require('../model/llm-client');
     const config = typeof deps.gatewayConfig === 'function' ? deps.gatewayConfig() : (deps.gatewayConfig || modelGateway.getConfig());
     profile = resolveTaskFallbackProfile(config, previousProfileId, 'agent');
   } catch (e) { logger.warn('[agent-fallback] 备用 profile 解析失败（按无可用降级处理）', { error: e && e.message }); }
@@ -151,7 +151,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
   } catch (e) { logger.warn('[agent-fallback] 降级通知发送失败（续跑本身不受影响）', { error: e && e.message }); }
 
   // 并发槽 + loop 拉起（对齐 resume.js：primary 槽语义）
-  const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('./runtime');
+  const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../runtime');
   const acquired = aiTaskConcurrencyAcquire(task.user_id || params.userId, newTaskId, { isPrimary: true });
   if (!acquired || acquired.ok === false) {
     try { agentTaskStore.markAgentTaskFailed(newTaskId, '降级续跑因并发限制未能启动'); } catch (e) { logger.error('[agent-fallback] 降级任务终态落库失败（W5-02 同族，留痕交对账器收口）', { error: e && e.message }); }
@@ -166,7 +166,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
   let activeConv = _activeConv || null;
   try {
     if (!activeConv && params.conversationId) {
-      const convSync = require('./conversations');
+      const convSync = require('../conversations');
       activeConv = convSync.getOrCreateActiveConversation(task.user_id || params.userId, {
         conversationId: params.conversationId,
         page: params.context && params.context.page,
@@ -179,7 +179,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
   // item 86 环解耦：默认分支改走组合根 locator（deps 注入优先语义不变）
   const runAgentLoop = typeof deps.runAgentLoop === 'function'
     ? deps.runAgentLoop
-    : require('./runtime/kernel-registry').getAgentLoopEntry();
+    : require('../runtime/kernel-registry').getAgentLoopEntry();
   setImmediate(() => {
     runAgentLoop({
       messages: resumeMessages,
@@ -207,7 +207,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
         try {
           const RELAY = new Set(['run_started', 'agent_status', 'run_terminal', 'agent_cancelled', 'model_fallback']);
           if (!evt || !RELAY.has(evt.event)) return;
-          const store = require('../agent-task-store');
+          const store = require('../../agent-task-store');
           // W8-14 — 单点分配
           store.appendAgentTaskEventAuto(task.taskId, evt.event, {
             ...evt,

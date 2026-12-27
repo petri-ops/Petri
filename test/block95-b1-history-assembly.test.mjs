@@ -41,7 +41,7 @@ before(async () => {
   await runMigrations(dbPath, resolve('src/migrations'));
   require(resolve('server/helpers/conversations'));
   adb = require(resolve('server/db')).getAsyncDatabase();
-  assembly = require(resolve('server/helpers/history-assembly'));
+  assembly = require(resolve('server/helpers/agent/history-assembly'));
 
   await adb.prepare('INSERT INTO copilot_conversations(id, user_id, title, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
     .run(CONV, USER_ID, 't', 'active', new Date().toISOString(), new Date().toISOString());

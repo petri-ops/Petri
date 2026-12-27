@@ -16,7 +16,7 @@
  *   - Messages: remaining tokens
  */
 
-const { countTokens, countMessageTokens } = require('./token-estimator');
+const { countTokens, countMessageTokens } = require('../token-estimator');
 
 const PROTECTED_SYSTEM_RE = /本轮只读约束|计划模式|PLAN_MODE|未登录访客|子智能体角色专职约束|自动压缩摘要|安全约束/;
 

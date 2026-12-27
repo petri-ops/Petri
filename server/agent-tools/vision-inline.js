@@ -168,7 +168,7 @@ function chatVisionInlineCapable(profile) {
 // 本模块（chat.js 不再直 require helpers/llm-client；fail-closed 语义不变）。
 function chatVisionInlineCapableForProfile(presetId) {
   try {
-    const { modelGateway } = require('../helpers/llm-client');
+    const { modelGateway } = require('../helpers/model/llm-client');
     const resolved = modelGateway.resolve('agent', presetId);
     if (resolved && !resolved.error && resolved.profile) {
       // BLOCK-455 — 能力按解析出的实际模型（模型级覆写优先于渠道默认）。

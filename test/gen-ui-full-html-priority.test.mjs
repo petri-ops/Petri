@@ -46,7 +46,7 @@ test('用户明确索要文件位置时允许给真实绝对路径，但仍禁�
   assert.match(sys, /用户明确索要/);
   assert.match(sys, /不得猜测、编造/, '放宽的是「给真实路径」，不是「允许编造路径」');
 
-  const desktop = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'desktop-agent-prompt.js'), 'utf8');
+  const desktop = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'agent', 'desktop-agent-prompt.js'), 'utf8');
   assert.match(desktop, /用户明确索要文件存放位置时/);
   assert.match(desktop, /不得猜测或编造/);
 });

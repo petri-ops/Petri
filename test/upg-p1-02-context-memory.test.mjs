@@ -29,7 +29,7 @@ const memoryOutbound = require(path.join(ROOT, 'server/helpers/memory/memory-out
 const memoryVectors = require(path.join(ROOT, 'server/helpers/memory/memory-vectors.js'));
 const lifecycle = require(path.join(ROOT, 'server/helpers/memory/memory-lifecycle.js'));
 const userFacts = require(path.join(ROOT, 'server/helpers/memory/user-facts.js'));
-const agentResilience = require(path.join(ROOT, 'server/helpers/agent-resilience.js'));
+const agentResilience = require(path.join(ROOT, 'server/helpers/agent/agent-resilience.js'));
 const { runLoop } = require(path.join(ROOT, 'server/loop-orchestrator.js'));
 const db = require(path.join(ROOT, 'server/db.js'));
 

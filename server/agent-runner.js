@@ -1,7 +1,7 @@
 'use strict';
 // A1 静默吞错分级治理：用户可见失败走既有 error-log（BLOCK-520 OB-004 单源），零新依赖。
 const { logError } = require('./helpers/observability/error-log');
-const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('./helpers/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
+const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('./helpers/agent/agent-task-event-limits'); // post-H9 K2/K-12: 全量回放上限具名单源
 // A2 WAVE2 — 顶层纯函数 facade 重导出（实现落 helpers/agent-loop-helpers.js）；外部 require 零变化。
 const {
   resolveAgentTaskTerminal,
@@ -9,7 +9,7 @@ const {
   buildObservedReplacementAttempt,
   buildLoopObservationEvidence,
   _applyProjectTrustCeiling,
-} = require('./helpers/agent-loop-helpers');
+} = require('./helpers/agent/agent-loop-helpers');
 
 /**
  * agent-runner.js — agent loop 执行器（PHASE 3.1 thin facade）
@@ -22,12 +22,12 @@ const {
 const { estimateRequestTokens } = require('./helpers/token-estimator');
 const { getAiSettings, getGenerationDefaults } = require('./helpers/ai-settings');
 const { buildSystemPromptParts, loadWorkingTreeRejectEntries, resolveWorkingTreeRejectRoot } = require('./helpers/system-prompt');
-const { appendDesktopAgentInstructions, appendMemoryWriteGuide } = require('./helpers/desktop-agent-prompt');
+const { appendDesktopAgentInstructions, appendMemoryWriteGuide } = require('./helpers/agent/desktop-agent-prompt');
 const { renderPackPromptFragments } = require('./helpers/pack/pack-prompt-fragments');
 // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（渐进披露闭环）
 const { buildSkillsIndexBlock, tool_skill_discover } = require('./agent-tools/skill-tools');
-const llmClient = require('./helpers/llm-client');
-const agentResilience = require('./helpers/agent-resilience');
+const llmClient = require('./helpers/model/llm-client');
+const agentResilience = require('./helpers/agent/agent-resilience');
 const baseCallChatProvider =
   llmClient.callChatProvider ||
   (async (_providerName, apiKey, body, telemetry, onEvent, options) => {
@@ -381,7 +381,7 @@ async function runAgentLoop({
   const rolePrefix = roleDirective ? '\n\n=== 子智能体角色专职约束 ===\n' + roleDirective : '';
   const staticPrefix = staticPrompt + rolePrefix;
   const dynamicContext = require('./helpers/agent/voice-reply-directive').appendVoiceReplyDirective(systemPrompt, context);
-  const fullMessages = require('./helpers/prompt-assembly').assembleMessages({
+  const fullMessages = require('./helpers/agent/prompt-assembly').assembleMessages({
     staticPrefix,
     dynamicContext,
     messages,
@@ -659,7 +659,7 @@ async function runAgentLoop({
     }
     _emit({ event: 'run_terminal', taskId, traceId, status: terminal.status, error: terminal.error || null, filesChangedCount: Array.isArray(taskFilesChanged) ? taskFilesChanged.length : 0, at: new Date().toISOString() });
     if (terminal.status !== 'cancelled' && terminal.status !== 'completed') {
-      try { const { maybeLaunchTaskLevelFallback } = require('./helpers/agent-fallback'); maybeLaunchTaskLevelFallback({ taskId, error: terminal.error, modelFallbackOccurred: modelFallbackOccurred === true, previousProfileId: profileId || null, kind, _activeConv, emit: (evt) => _emit(evt) }); } catch { /* A1 A 类：可选降级续跑失败保持诚实失败终态 */ }
+      try { const { maybeLaunchTaskLevelFallback } = require('./helpers/agent/agent-fallback'); maybeLaunchTaskLevelFallback({ taskId, error: terminal.error, modelFallbackOccurred: modelFallbackOccurred === true, previousProfileId: profileId || null, kind, _activeConv, emit: (evt) => _emit(evt) }); } catch { /* A1 A 类：可选降级续跑失败保持诚实失败终态 */ }
     }
     emitPostTerminalSideEffects({
       kind, taskId, terminal, assistantText, reportGuardMeta,

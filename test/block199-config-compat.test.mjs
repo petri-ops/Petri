@@ -34,7 +34,7 @@ const flagsFile = path.join(sandbox, 'feature-flags.json');
 const decisionFile = path.join(sandbox, 'decision-config.json');
 
 const flags = require(path.join(ROOT, 'server/helpers/config/feature-flags.js'));
-const costCap = require(path.join(ROOT, 'server/helpers/cost-cap.js'));
+const costCap = require(path.join(ROOT, 'server/helpers/model/cost-cap.js'));
 
 test.after(() => {
   try { fs.rmSync(sandbox, { recursive: true, force: true }); } catch { /* 临时目录清理失败不影响结论 */ }

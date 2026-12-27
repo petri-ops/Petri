@@ -156,7 +156,7 @@ test('S9 memory-vectors / agent-resilience / conversation-compaction adapter：�
   assert.equal(resilience.pendingInputCount('t1'), 1);
   assert.equal(resilience.drainUserInput('t1').length, 1);
   assert.ok(!read(`${AD}/agent/agent-resilience.js`).includes("require('./feature-flags')"));
-  assert.ok(read('server/helpers/agent-resilience.js').includes('createAgentResilience'));
+  assert.ok(read('server/helpers/agent/agent-resilience.js').includes('createAgentResilience'));
 
   const compactionAdapter = require(path.join(ROOT, `${AD}/agent/conversation-compaction.js`));
   assert.equal(typeof compactionAdapter.createConversationCompaction, 'function');
@@ -380,6 +380,6 @@ test('S9 G-17 迁移面：11 个 adapter 实现在场，旧路径保持薄 binde
     assert.ok(fs.existsSync(path.join(ROOT, `${AD}/${rel}`)), `缺少 adapter 实现 ${rel}`);
   }
   assert.ok(!read('server/helpers/tools-executor.js').includes('function executeJob('), '旧路径必须为薄 binder');
-  assert.ok(!read('server/helpers/agent-resilience.js').includes('function microcompactMessages('), '旧路径必须为薄 binder');
+  assert.ok(!read('server/helpers/agent/agent-resilience.js').includes('function microcompactMessages('), '旧路径必须为薄 binder');
   assert.ok(!read('server/helpers/memory/conversation-compaction.js').includes('function compactConversationNow('), '旧路径必须为薄 binder');
 });

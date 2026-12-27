@@ -10,7 +10,7 @@
  * 红线：只生成建议文本，永不自动发送；正文截断 6000 字；输出 3 条各 ≤160 字。
  */
 
-const { modelGateway, getCredential } = require('../model-gateway');
+const { modelGateway, getCredential } = require('../model/model-gateway');
 const { getAiSettings, getChatProviderName } = require('../ai-settings');
 
 const MAX_INPUT_CHARS = 6000;

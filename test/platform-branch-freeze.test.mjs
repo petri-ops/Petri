@@ -74,7 +74,7 @@ const BASELINE = new Set([
   // NEXT-04A — Blender 可执行文件发现天然是 OS 路径差异（Windows Program Files /
   // macOS .app / where|which），属外部能力探测原语；不涉及产品行为分支，登记留痕。
   'server/helpers/blender-provider.js',
-  'server/helpers/desktop-agent-prompt.js',
+  'server/helpers/agent/desktop-agent-prompt.js',
   'server/helpers/remote-execution/ssh-multiplexer.js',
   'server/mcp/ide-tools/diff.js',
   'server/mobile-gateway/index.js',

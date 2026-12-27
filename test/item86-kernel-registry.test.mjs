@@ -65,7 +65,7 @@ test('HK-86-4（值岗）：真实模块已从 locator 取服务、不再反向 
   // spawn-agent-tools / agent-fallback / resume 不再 require agent-runner
   for (const rel of [
     'server/agent-tools/spawn-agent-tools.js',
-    'server/helpers/agent-fallback.js',
+    'server/helpers/agent/agent-fallback.js',
     'server/routes/ai-agent/resume.js',
   ]) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');

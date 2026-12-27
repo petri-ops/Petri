@@ -10,7 +10,7 @@ module.exports = /** @type {any} */ (createConversationCompaction)({
     countMessages: (...args) => require('../token-estimator').countMessages(.../** @type {[any, any?]} */ (args)),
     countTokens: (...args) => require('../token-estimator').countTokens(.../** @type {[any]} */ (args)),
   },
-  agentResilience: require('../agent-resilience'),
+  agentResilience: require('../agent/agent-resilience'),
   getCallModelTask: () => require('../model/model-tasks').callModelTask,
   memoryOutbound: require('./memory-outbound'),
   getChatModelPreset: (presetId) => require('../ai-settings').getChatModelPreset(presetId),

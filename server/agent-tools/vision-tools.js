@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const dbMod = require('../db');
 require('../config');
-const { callVision } = require('../helpers/llm-client');
+const { callVision } = require('../helpers/model/llm-client');
 const {
   IMAGE_EXT_RE,
   imageDataUrlFromBuffer,

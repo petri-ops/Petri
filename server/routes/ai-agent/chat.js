@@ -33,7 +33,7 @@ const {
 } = convSync;
 const { _getChatSummary } = require('../../helpers/agent/chat-summary');
 // BLOCK-95 B1 — 历史拼装权收归后端（组装单链唯一入口）
-const { isServerHistoryAssemblyEnabled, assembleServerHistory } = require('../../helpers/history-assembly');
+const { isServerHistoryAssemblyEnabled, assembleServerHistory } = require('../../helpers/agent/history-assembly');
 // BLOCK-95 B2 — 会话级 rolling compaction（视图层投影，DB 原文不动；开关默认关）
 const {
   applyCompactionView,
@@ -254,7 +254,7 @@ module.exports = {
                   const lastRow = assembledRows[assembledRows.length - 1];
                   if (lastRow.content !== original) lastRow.content = original;
                 }
-                const agentResilience = require('../../helpers/agent-resilience');
+                const agentResilience = require('../../helpers/agent/agent-resilience');
                 effectiveMessages = applyCompactionView(assembledRows, compactionRow, {
                   resilienceEnabled: compactionModeForView.mode === 'resilience',
                   transcriptPath: agentResilience.transcriptPathFor(_convIdForAssembly),

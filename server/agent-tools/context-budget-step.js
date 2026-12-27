@@ -10,7 +10,7 @@
  * @returns {Promise<{ contextBudgetTrims: number, contextBudgetHysteresisUntil: number }>}
  */
 const { estimateRequestTokens, computeContextBreakdown, isExactTokenizerAvailable } = require('../helpers/token-estimator');
-const { trimMessagesToBudget } = require('../helpers/message-trimmer');
+const { trimMessagesToBudget } = require('../helpers/agent/message-trimmer');
 const logger = require('../logger');
 
 async function runContextBudgetStep({

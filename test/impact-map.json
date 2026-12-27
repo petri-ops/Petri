@@ -389,7 +389,7 @@
         "docs/block-403-post-h9-*",
         "docs/post-h9-k*-decision-material.md",
         "docs/post-h9-2026-11-10-final-report.md",
-        "server/helpers/agent-task-event-limits.js",
+        "server/helpers/agent/agent-task-event-limits.js",
         "server/routes/ai-conversations.js",
         "server/helpers/conversations.js",
         "server/agent-task-store.js",
@@ -442,7 +442,7 @@
       "patterns": [
         "server/compat/llm-providers/stream-stall-watchdog.js",
         "vendor/kernel-adapters/providers/model-gateway.js",
-        "server/helpers/llm-client.js",
+        "server/helpers/model/llm-client.js",
         "server/helpers/decision/reason-codes.js",
         "server/routes/ai-chat.js",
         "scripts/block338-stall-repro.mjs",
@@ -2349,7 +2349,7 @@
       "id": "block98-agent-resilience",
       "note": "BLOCK-98 Agent 长任务韧性：microcompact 视图层折叠 + 阈值公式化 9 章节摘要 + 防呆状态机 + reactive 原地重试 + ai_usage 韧性遥测列 + 输入插队队列（steer 路由/loop 边界注入/前端排队可见）。",
       "patterns": [
-        "server/helpers/agent-resilience.js",
+        "server/helpers/agent/agent-resilience.js",
         "server/helpers/memory/conversation-compaction.js",
         "server/helpers/ai-usage.js",
         "server/agent-runner.js",
@@ -2478,7 +2478,7 @@
         "test/block95-messages-cursor.test.mjs",
         "acceptance/block-95/**",
         "server/routes/ai-agent/chat.js",
-        "server/helpers/history-assembly.js",
+        "server/helpers/agent/history-assembly.js",
         "test/block95-b1-history-assembly.test.mjs",
         "vendor/kernel/model/protocol-usage.js",
         "vendor/kernel-adapters/providers/deepseek.js",
@@ -2944,7 +2944,7 @@
         "server/loop-orchestrator.js",
         "server/agent-runner.js",
         "server/conversation-adapter.js",
-        "server/helpers/history-assembly.js",
+        "server/helpers/agent/history-assembly.js",
         "server/routes/ai-agent/**",
         "scripts/arch-cycles-gate.mjs",
         "acceptance/block-109/**",
@@ -3202,7 +3202,7 @@
       "patterns": [
         "server/agent-tools/spawn-agent-tools.js",
         "server/agent-tools/tool-defs/agent-orchestration.js",
-        "server/helpers/agent-resilience.js",
+        "server/helpers/agent/agent-resilience.js",
         "server/agent-runner.js"
       ],
       "tests": [
@@ -3821,7 +3821,7 @@
       "id": "block176-w6",
       "note": "BLOCK-176 W6 竞争力波六：CP-16 联邦事件镜像（federation-tools mirror+mock 对端契约）/CP-17 工作树 checkpoint（shared-backend helper+working-tree-review IPC+ReviewMode 安全网入口）/CP-18 成本硬熔断（cost-cap 纯函数+route+loop 执行面+用量节设置面）。",
       "patterns": [
-        "server/helpers/cost-cap.js",
+        "server/helpers/model/cost-cap.js",
         "server/routes/ai-agent/cost-cap.js",
         "server/domain/workspace-checkpoint.js",
         "acceptance/block-176/**"
@@ -3892,7 +3892,7 @@
         "server/helpers/decision-config.js",
         "server/helpers/decision/decision-thresholds.js",
         "server/helpers/ai-settings.js",
-        "server/helpers/cost-cap.js",
+        "server/helpers/model/cost-cap.js",
         "server/helpers/tools/tool-router.js",
         "test/block199-*.test.mjs",
         "scripts/block199-config-doctor.mjs",
@@ -4232,7 +4232,7 @@
       "note": "BLOCK-212：system prompt 拆静态前缀/动态上下文，动态段搬到消息末尾（helpers/prompt-assembly），anthropic system 改 block 数组 + 静态段 cache_control:ephemeral，基线脚本加静态前缀规模与命中率阈值。",
       "patterns": [
         "server/helpers/system-prompt.js",
-        "server/helpers/prompt-assembly.js",
+        "server/helpers/agent/prompt-assembly.js",
         "server/agent-runner.js",
         "vendor/kernel/model/protocol-conversion.js"
       ],
@@ -6138,7 +6138,7 @@
       "id": "block355-trimmer-atomicity",
       "note": "BLOCK-355 C-45 契约：tool 链原子性与顺序还原。",
       "patterns": [
-        "server/helpers/message-trimmer.js",
+        "server/helpers/agent/message-trimmer.js",
         "docs/block-355-*.md"
       ],
       "tests": [],
@@ -8039,7 +8039,7 @@
         "server/agent-tools/tool-defs.js",
         "server/agent-tools/index.js",
         "server/agent-tools/spawn-agent-tools.js",
-        "server/helpers/agent-fallback.js",
+        "server/helpers/agent/agent-fallback.js",
         "server/routes/ai-agent/resume.js",
         "server/agent-runner.js",
         "server/agent-tools/registry.js",
@@ -8358,7 +8358,7 @@
         "server/agent-tools/agent-tool-interceptor.js",
         "server/agent-tools/federation-tools.js",
         "server/agent-tools/spawn-agent-tools.js",
-        "server/helpers/agent-fallback.js",
+        "server/helpers/agent/agent-fallback.js",
         "server/helpers/memory/conversation-compaction.js",
         "server/routes/ai-agent/task-actions.js",
         "server/routes/ai-agent/resume.js",
@@ -8390,7 +8390,7 @@
       "patterns": [
         "server/agent-tools/tool-defs/browser.js",
         "server/agent-tools/query-tools.js",
-        "server/helpers/desktop-agent-prompt.js",
+        "server/helpers/agent/desktop-agent-prompt.js",
         "test/w10-03-prompt-channel-contract.test.mjs"
       ],
       "tests": [
@@ -8598,7 +8598,7 @@
         "server/helpers/memory/**",
         "server/helpers/memory/user-facts.js",
         "server/helpers/memory/conversation-compaction.js",
-        "server/helpers/agent-resilience.js",
+        "server/helpers/agent/agent-resilience.js",
         "server/routes/ai-memory.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/MemoryPanel.tsx"
       ],
@@ -8650,7 +8650,7 @@
         "vendor/kernel-adapters/**",
         "server/server-main.js",
         "server/agent-runner.js",
-        "server/helpers/agent-resilience.js",
+        "server/helpers/agent/agent-resilience.js",
         "server/helpers/loop-orchestrator/provider-turn.js",
         "server/routes/ai-misc.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx",
@@ -9017,7 +9017,7 @@
         "server/helpers/tools-executor/job-run-finalizer.js",
         "server/helpers/tools-executor/private-file-handlers.js",
         "server/helpers/tools-executor/ssh-direct-cluster.js",
-        "server/helpers/agent-resilience.js",
+        "server/helpers/agent/agent-resilience.js",
         "server/helpers/memory/conversation-compaction.js",
         "server/helpers/memory/memory-vectors.js",
         "server/helpers/observability/funnel-log.js",
@@ -10170,7 +10170,7 @@
         "server/agent-runner.js",
         "server/agent-tools/**",
         "server/helpers/agent/**",
-        "server/helpers/agent-fallback.js",
+        "server/helpers/agent/agent-fallback.js",
         "server/helpers/loop-orchestrator/harness-integration.js",
         "server/loop-orchestrator.js",
         "server/port-guard.js",

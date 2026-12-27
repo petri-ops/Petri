@@ -167,16 +167,16 @@ test('P1.4 — legacy SSE 双轨退役 + 组装单链断言（源码契约，pla
   for (const banned of [
     'helpers/system-prompt',
     'helpers/knowledge-space',
-    'helpers/llm-client',
+    'helpers/model/llm-client',
     'helpers/web/site-snapshot',
     'helpers/memory/user-facts',
-    'helpers/desktop-agent-prompt',
+    'helpers/agent/desktop-agent-prompt',
     'agent-tools/knowledge-console-tools',
   ]) {
     const requirePattern = new RegExp(`require\\([^)]*${banned.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
     assert.ok(!requirePattern.test(chatSrc), `chat.js 不再直 require ${banned}（组装单链=history-assembly）`);
   }
-  assert.ok(chatSrc.includes('helpers/history-assembly'), 'chat.js 组装走 history-assembly 单链');
+  assert.ok(chatSrc.includes('helpers/agent/history-assembly'), 'chat.js 组装走 history-assembly 单链');
   // 前端 legacy 逃生口退役
   const streamSrc = fs.readFileSync(path.join(root, 'frontend', 'src', 'components', 'copilot', 'copilotClient', 'agentTaskStream.ts'), 'utf8');
   assert.ok(!streamSrc.includes('streamChatLegacy'), '前端 streamChatLegacy 已删除');

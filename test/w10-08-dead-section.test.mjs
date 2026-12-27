@@ -20,7 +20,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W10-08 desktop-agent-prompt 提供 appendMemoryWriteGuide（strip 后注入）', () => {
   const { appendDesktopAgentInstructions, appendMemoryWriteGuide } = require(
-    path.join(ROOT, 'server/helpers/desktop-agent-prompt.js')
+    path.join(ROOT, 'server/helpers/agent/desktop-agent-prompt.js')
   );
   assert.equal(typeof appendMemoryWriteGuide, 'function', 'appendMemoryWriteGuide 存在');
   const base = appendDesktopAgentInstructions('BASE');

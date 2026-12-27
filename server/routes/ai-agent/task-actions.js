@@ -1,7 +1,7 @@
 'use strict';
 const { clampInteger } = require('../../helpers/agent/workspace-tools-internals'); // W8-15
 
-const resilienceMod = require('../../helpers/agent-resilience');
+const resilienceMod = require('../../helpers/agent/agent-resilience');
 
 /**
  * routes/ai-agent/task-actions.js — BLOCK-65 P1-a/P2-c 子域

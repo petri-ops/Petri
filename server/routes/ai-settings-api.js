@@ -115,7 +115,7 @@ function computeVisionConfigured(settings, getCredentialFn) {
     if (typeof getCredentialFn !== 'function') {
       // 延迟 require：避免测试环境拉起完整 gateway 装配
        
-      getCredentialFn = require('../helpers/model-gateway').getCredential;
+      getCredentialFn = require('../helpers/model/model-gateway').getCredential;
     }
     const bindings = settings.model_role_bindings || {};
     const profiles = settings.model_profiles || [];

@@ -9,5 +9,5 @@ module.exports = createMemoryVectors({
   uuidv4: require('uuid').v4,
   memoryPolicy: require('../config/memory-policy'),
   memoryOutbound: require('./memory-outbound'),
-  getModelGateway: () => require('../model-gateway'),
+  getModelGateway: () => require('../model/model-gateway'),
 });

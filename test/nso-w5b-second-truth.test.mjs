@@ -66,7 +66,7 @@ test('W5b 重试分类单源：provider-reliability.shouldRetry 委托网关判�
 });
 
 test('W5b token 账本单源：trimmer 不再产出第二口径', () => {
-  const trimmerPath = path.join(ROOT, 'server', 'helpers', 'message-trimmer.js');
+  const trimmerPath = path.join(ROOT, 'server', 'helpers', 'agent', 'message-trimmer.js');
   const src = fs.readFileSync(trimmerPath, 'utf8');
   for (const symbol of ['stats.categories', 'function computeCategories', 'function analyzeMessageTokens']) {
     assert.ok(!src.includes(symbol), `${symbol} 应删除（唯一口径=computeContextBreakdown）`);

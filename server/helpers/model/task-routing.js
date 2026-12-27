@@ -39,7 +39,7 @@ function resolveTaskRoute(taskKind, opts = {}) {
   if (!role) {
     return { ok: false, taskKind: String(taskKind || ''), error: 'unknown_task_kind', message: `未知任务类型：${taskKind}` };
   }
-  const gateway = opts.gateway || require('../model-gateway').modelGateway;
+  const gateway = opts.gateway || require('./model-gateway').modelGateway;
   let config = opts.config;
   if (!config) {
     try { config = gateway.getConfig(); } catch { config = null; }

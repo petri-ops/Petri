@@ -53,7 +53,7 @@ const {
 // BLOCK-244 Q1-REM — 结构化提问资源随任务释放（超时/取消如实降级）
 const { releaseUserQuestions } = require('./helpers/agent/user-question-store');
 // BLOCK-176 CP-18 — 任务级成本硬熔断（ai-settings costCapCny；上限未配置=零行为变化）
-const { resolveCostCapCny, isCostCapExceeded } = require('./helpers/cost-cap');
+const { resolveCostCapCny, isCostCapExceeded } = require('./helpers/model/cost-cap');
 const { getAiSettings } = require('./helpers/ai-settings');
 const { summarizeAiUsage } = require('./helpers/ai-usage');
 // UI-523 — 每次模型调用的实测用量事件（composer 计量条数据源；纯函数构造）

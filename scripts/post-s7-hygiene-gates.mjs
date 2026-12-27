@@ -26,13 +26,13 @@ const OUT = path.join(ROOT, 'acceptance/post-s7-2026-11-10/h9');
 export const TOOL_RESULT_ASSEMBLY_POINTS = [
   { file: 'server/loop-orchestrator.js', symbol: "messages.push({role:'tool', ...})", guard: 'serializeToolResultForModel' },
   { file: 'server/agent-tools/tool-execution.js', symbol: 'serializeToolResultForModel', guard: 'interceptAgentToolCall 统一收口' },
-  { file: 'server/helpers/prompt-assembly.js', symbol: 'assembleMessages', guard: 'history→Provider messages' },
-  { file: 'server/helpers/history-assembly.js', symbol: 'assembleServerHistory', guard: '只取 user/assistant，不含 tool' },
+  { file: 'server/helpers/agent/prompt-assembly.js', symbol: 'assembleMessages', guard: 'history→Provider messages' },
+  { file: 'server/helpers/agent/history-assembly.js', symbol: 'assembleServerHistory', guard: '只取 user/assistant，不含 tool' },
   { file: 'server/agent-tools/trajectory-events.js', symbol: 'toTrajectoryEvent / summarizeEvent', guard: 'tool_result→轨迹投影' },
   { file: 'server/routes/ai-agent/resume.js', symbol: 'buildProgressDigest', guard: '恢复摘要投影' },
   // 2026-11-10 门当场发现（子代理探查漏项）：裁剪器按 role==='tool' 分层决定哪些工具结果进入上下文，
   // 属注入面而非纯文档提及，逐行核实后登记;
-  { file: 'server/helpers/message-trimmer.js', symbol: 'scoreMessages / trimMessages', guard: 'TIER_TOOL_RESULT 分层保留 + tool_call 链完整性' },
+  { file: 'server/helpers/agent/message-trimmer.js', symbol: 'scoreMessages / trimMessages', guard: 'TIER_TOOL_RESULT 分层保留 + tool_call 链完整性' },
 ];
 
 const ASSEMBLY_MARKERS = [/role:\s*['"]tool['"]/, /serializeToolResultForModel\s*\(/, /tool_result/];

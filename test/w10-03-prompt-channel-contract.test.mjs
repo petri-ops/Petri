@@ -74,7 +74,7 @@ test('W10-03 桌面规则块（模型真实可见提示）不再指示模型调 
   // 注：agent-runner.js 的旧「Tool Calling 指南」段在桌面路径被 desktop-agent-prompt strip
   // 切掉（W10-08 死段删除目标），模型真实可见的规则块是 desktop-agent-prompt 的输出。
   const { appendDesktopAgentInstructions } = require(
-    path.join(ROOT, 'server/helpers/desktop-agent-prompt.js')
+    path.join(ROOT, 'server/helpers/agent/desktop-agent-prompt.js')
   );
   const out = appendDesktopAgentInstructions('BASE');
   assert.ok(!out.includes('/plugin/'), '桌面规则块不含 /plugin 指令');

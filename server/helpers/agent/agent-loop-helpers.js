@@ -2,7 +2,7 @@
 
 // A2 WAVE2 位置变更：loop-contract 真源在 vendor/kernel/loop/loop-contract.js；
 // 本模块下移一层到 helpers/，直接 require 该真源（同一模块，零逻辑变化）。
-const { buildEvidence } = require('../../vendor/kernel/loop/loop-contract.js');
+const { buildEvidence } = require('../../../vendor/kernel/loop/loop-contract.js');
 
 /**
  * agent-loop-helpers.js — A2 WAVE2 纯函数聚宝盆拆解（纯搬运，行为零变化）
@@ -138,16 +138,16 @@ function buildLoopObservationEvidence(input) {
  * BLOCK-207（W7b）— 项目信任级天花板：请求档位 → 按项目信任级**只收紧**后的档位。
  * 边界：四档判定/审批/用户规则一字不动；这里只可能在进入判定前把写/执行降为 read。
  *
- * A2 WAVE2 位置变更：agent-runner.js 原惰性 require('./helpers/runtime-policy') 与
- * require('./helpers/trust-policy')，本模块位于 helpers/ 故路径改 ./runtime-policy / ./trust-policy
+ * A2 WAVE2 位置变更：agent-runner.js 原惰性 require('../helpers/runtime-policy') 与
+ * require('../helpers/trust-policy')，本模块位于 helpers/ 故路径改 ./runtime-policy / ./trust-policy
  * （同一模块；惰性 require + fail-open catch 语义逐字保留）。
  */
 function _applyProjectTrustCeiling(context) {
   const explicit = context && (context.accessMode === 'read' || context.accessMode === 'workspace-write' || context.accessMode === 'plan' || context.accessMode === 'full')
     ? context.accessMode
-    : require('./runtime/runtime-policy').getDefaultApprovalMode();
+    : require('../runtime/runtime-policy').getDefaultApprovalMode();
   try {
-    const trust = require('./approval/trust-policy');
+    const trust = require('../approval/trust-policy');
     const level = trust.levelForProject(context && context.projectId);
     return trust.applyTrustCeiling(explicit, level);
   } catch {

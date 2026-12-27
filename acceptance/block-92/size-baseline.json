@@ -270,8 +270,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 725,
-      "bytes": 37507,
-      "sha256": "790b97382cdfd5c911241ebcea77409b608e521f089d59273860149aa8ff23f1"
+      "bytes": 37513,
+      "sha256": "6dea924cf4733ba96d4a67e71ffbe3e99aa10caaf9bdcb74cb39aad3511d24f7"
     },
     {
       "path": "frontend/src/components/desktop/settings-redesign.css",

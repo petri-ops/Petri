@@ -20,7 +20,7 @@ function resolve(...segments) {
   return path.resolve(__dirname, '..', ...segments);
 }
 const runnerPath = resolve('server/agent-runner.js');
-const helpersPath = resolve('server/helpers/agent-loop-helpers.js');
+const helpersPath = resolve('server/helpers/agent/agent-loop-helpers.js');
 const runnerUrl = pathToFileURL(runnerPath).href;
 const helpersUrl = pathToFileURL(helpersPath).href;
 
@@ -204,7 +204,7 @@ describe('A2 WAVE2 — agent-runner.js 纯函数拆解 HK-01', () => {
     it('agent-runner 从 helper 导入并仍在 toolCtx 调用（未改调用点）', () => {
       const src = fs.readFileSync(runnerPath, 'utf8');
       assert.ok(
-        src.includes("require('./helpers/agent-loop-helpers')"),
+        src.includes("require('./helpers/agent/agent-loop-helpers')"),
         '必须从 helper 导入'
       );
       assert.ok(
@@ -233,7 +233,7 @@ describe('A2 WAVE2 — agent-runner.js 纯函数拆解 HK-01', () => {
       );
       // wave2 门禁力保留：拆解后主文件仍从 helper 重导出，注入点未被内联改写
       assert.ok(
-        src.includes("require('./helpers/agent-loop-helpers')"),
+        src.includes("require('./helpers/agent/agent-loop-helpers')"),
         'wave2 facade 重导出必须仍在场（注入点未被拆解内联破坏）'
       );
     });

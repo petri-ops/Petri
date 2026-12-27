@@ -5,7 +5,7 @@ const { getAiSettings, getChatModelPreset } = require('../helpers/ai-settings');
 const agentTaskStore = require('../agent-task-store');
 const subagentProfiles = require('../helpers/config/subagent-profile');
 const agentTeam = require('../helpers/agent/agent-team');
-const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../helpers/agent-task-event-limits');
+const { AGENT_TASK_EVENTS_ALL_LIMIT } = require('../helpers/agent/agent-task-event-limits');
 
 const MAX_STRUCTURED_RETRIES = 2;
 const MAX_TASK_CHARS = 8000;
@@ -223,7 +223,7 @@ function collectUndeliveredParentMessages(taskId) {
  */
 function enqueueSteeringForChild(childTaskId, text, parentMessageSeq, prefix) {
   try {
-    const agentResilience = require('../helpers/agent-resilience');
+    const agentResilience = require('../helpers/agent/agent-resilience');
     const enq = agentResilience.enqueueUserInput(
       childTaskId,
       `${prefix}${text}`,

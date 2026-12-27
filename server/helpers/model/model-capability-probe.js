@@ -8,7 +8,7 @@
  * 不写盘探测日志，只把 request_id、时间、模型等证据字段返回给调用方。
  */
 
-const { modelGateway } = require('../model-gateway');
+const { modelGateway } = require('./model-gateway');
 const { getAiSettings } = require('../ai-settings');
 const { isUnknownParameterError } = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
 

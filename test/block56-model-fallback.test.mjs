@@ -33,7 +33,7 @@ const {
   resolveTaskFallbackProfile,
   buildFallbackResumeMessages,
 } = require(resolve('vendor/kernel/model/model-fallback-policy'));
-const { maybeLaunchTaskLevelFallback } = require(resolve('server/helpers/agent-fallback'));
+const { maybeLaunchTaskLevelFallback } = require(resolve('server/helpers/agent/agent-fallback'));
 const agentTaskStore = require(resolve('server/agent-task-store'));
 
 const USER_ID = 'u_b56';

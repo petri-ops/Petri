@@ -14,13 +14,13 @@
  * 这是服务端 compaction（B2）/ cache 感知（B3）的架构前提。
  */
 
-const logger = require('../logger');
+const logger = require('../../logger');
 
 const SERVER_HISTORY_ASSEMBLY_ENV = 'PETRI_SERVER_HISTORY_ASSEMBLY';
 
 function isServerHistoryAssemblyEnabled(env) {
   // BLOCK-95 B1 灰度收编：解析权在 feature-flags（env 强制 > 设置页持久化 > 默认开）
-  const { resolveFlag } = require('./config/feature-flags');
+  const { resolveFlag } = require('../config/feature-flags');
   return resolveFlag('server_history_assembly', env);
 }
 

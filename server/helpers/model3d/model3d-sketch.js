@@ -8,7 +8,7 @@
  * 模型不得补造精确数值。
  */
 
-const { callVision } = require('../llm-client');
+const { callVision } = require('../model/llm-client');
 const { parseTaskSpecResponse } = require('../task/task-spec');
 
 const MAX_DATA_URL_CHARS = 12 * 1024 * 1024;

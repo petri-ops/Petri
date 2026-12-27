@@ -15,7 +15,7 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const SITES = [
   'server/agent-tools/agent-tool-interceptor.js',
   'server/agent-tools/federation-tools.js',
-  'server/helpers/agent-fallback.js',
+  'server/helpers/agent/agent-fallback.js',
   'vendor/kernel-adapters/agent/conversation-compaction.js',
   'server/routes/ai-agent/task-actions.js',
   'server/routes/ai-agent/resume.js',

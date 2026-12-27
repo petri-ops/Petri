@@ -22,13 +22,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-const LIMIT_MODULE_REL = 'server/helpers/agent-task-event-limits.js';
+const LIMIT_MODULE_REL = 'server/helpers/agent/agent-task-event-limits.js';
 const CALLSITES = Object.freeze([
   'server/routes/ai-agent/resume.js',
   'server/routes/ai-agent/task-actions.js',
   'server/routes/ai-agent/events.js',
   'vendor/kernel-adapters/agent/conversation-compaction.js',
-  'server/helpers/agent-fallback.js',
+  'server/helpers/agent/agent-fallback.js',
   'server/agent-runner.js',
   'server/mobile-gateway/agent-ws.js',
   'server/agent-tools/agent-tool-interceptor.js',

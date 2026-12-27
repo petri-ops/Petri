@@ -140,7 +140,7 @@ async function callModelTask({
       return { response: cached, text: responseText(cached), error: cached && cached.error, cached: true };
     }
   }
-  const targetGateway = gateway || require('../model-gateway').modelGateway;
+  const targetGateway = gateway || require('./model-gateway').modelGateway;
   const response = await targetGateway.chat({ role: effectiveRole, profileId, body, telemetry });
   if (cacheKey && response && !response.error) writeResponseCache(cacheKey, response);
   return { response, text: responseText(response), error: response && response.error, cached: false };

@@ -18,7 +18,7 @@ const { logChatAudit } = require('../helpers/memory/memory-privacy');
 const { appendMessageToConversation } = require('../helpers/conversations');
 const { callModelTask } = require('../helpers/model/model-tasks');
 const { buildSystemPromptParts } = require('../helpers/system-prompt');
-const { assembleMessages } = require('../helpers/prompt-assembly');
+const { assembleMessages } = require('../helpers/agent/prompt-assembly');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/web/site-snapshot');
 const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/memory/user-facts');
 const { armAbortTimeout } = require('../../vendor/kernel/model/model-timeout.js');
@@ -187,7 +187,7 @@ module.exports = function registerAiChatRoute(app) {
       require('../helpers/agent/session-workspace').applySessionWorkspacePath(context);
     } catch { /* 治理上下文装载失败不影响 chat */ }
 
-    const { modelGateway } = require('../helpers/model-gateway');
+    const { modelGateway } = require('../helpers/model/model-gateway');
     const resolvedIdentity = modelGateway.resolve('chat');
     const identityProfile = resolvedIdentity && resolvedIdentity.profile;
     const identityProvider = identityProfile && identityProfile.provider;

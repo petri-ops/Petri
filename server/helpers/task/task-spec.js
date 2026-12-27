@@ -8,7 +8,7 @@
  */
 
 const { extractOptimizedText, retryOnEmptyOutput } = require('../../../vendor/kernel/agent/prompt-enhance-retry.js');
-const { modelGateway, getCredential } = require('../model-gateway');
+const { modelGateway, getCredential } = require('../model/model-gateway');
 const { getAiSettings, getChatProviderName } = require('../ai-settings');
 
 const MAX_PROMPT_CHARS = 6000;
