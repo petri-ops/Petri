@@ -35,8 +35,8 @@ import { resumeInterruptedConversation } from '../conversationRunStore';
 import type { SimpleMessage } from './types';
 import type { ExtractContext, FileReferenceClickDetail } from '@/lib/chat-file-references';
 import type { FormattedError } from '../useErrorFormatter';
-import { parseInlineAttachments } from './attachmentInline';
-import { WorkspaceImageStrip } from './WorkspaceImageStrip';
+import { parseUserMessageChips } from './attachmentInline';
+import { UserMessageMediaChips } from './UserMessageMediaChips';
 import { MessageStatsPanel } from './MessageStatsPanel';
 // BLOCK-246 C4 — 动作注册表（复制/重新生成/分支/加入上下文/评价）
 import { buildMessageActions, polishPrompt, selectFollowupPrompts, type MessageActionId, type MessageRatingValue } from './messageActions';
@@ -144,9 +144,11 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
   onInsertComposerText,
   messageRating = null,
 }: SimpleChatMessageRowProps): React.ReactElement {
-  // BLOCK-150 加映（UI-477）— 用户消息图片附件内联渲染：图片附件行抽成 <img>
-  //（经 /file 端点按路径取图），不再停留为「[附件: 路径]」文本行。
-  const inlineImages = m.role === 'user' ? parseInlineAttachments(m.content || '') : { text: '', images: [] };
+  // UI-839 — 用户消息里的附件行与工作区文件/图片引用块统一抽成紧凑可点击芯片。
+  const parsedChips = m.role === 'user'
+    ? parseUserMessageChips(m.content || '')
+    : { text: '', images: [], files: [] };
+  const hasMessageChips = parsedChips.images.length > 0 || parsedChips.files.length > 0;
   // BLOCK-466（W11 P3）：流式 assistant 消息含 ::compose 时启用 Gen UI 流式投影。
   // 派生自 props（m.content/streaming/pending），身份稳定——不破坏 BLOCK-154 行 memo。
   // 纯字符串预筛仅决定是否进入投影；投影本身负责围栏豁免/防注入，误入也零行为变化。
@@ -238,17 +240,24 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
         {m.role === 'user' ? (
           <div className="sc-msg-user-col">
             <div className="sc-msg-body">
-              <CopilotMarkdown
-                text={inlineImages.images.length > 0
-                  ? (inlineImages.text || m.statusMessage || (m.pending ? '…' : ''))
-                  : (m.content || m.statusMessage || (m.pending ? '…' : ''))}
-                onFileReferenceClick={onFileReferenceClick}
-                resolveContext={m.pending ? null : settledContext}
-                resolveNonce={resolveNonce}
-                highlightCode={undefined}
-              />
-              {inlineImages.images.length > 0 && (
-                <WorkspaceImageStrip images={inlineImages.images} projectId={projectId} alignEnd />
+              {(!hasMessageChips || parsedChips.text || m.statusMessage || m.pending) && (
+                <CopilotMarkdown
+                  text={hasMessageChips
+                    ? (parsedChips.text || m.statusMessage || (m.pending ? '…' : ''))
+                    : (m.content || m.statusMessage || (m.pending ? '…' : ''))}
+                  onFileReferenceClick={onFileReferenceClick}
+                  resolveContext={m.pending ? null : settledContext}
+                  resolveNonce={resolveNonce}
+                  highlightCode={undefined}
+                />
+              )}
+              {hasMessageChips && (
+                <UserMessageMediaChips
+                  images={parsedChips.images}
+                  files={parsedChips.files}
+                  projectId={projectId}
+                  standalone={!parsedChips.text && !m.statusMessage && !m.pending}
+                />
               )}
             </div>
             {actionBar}

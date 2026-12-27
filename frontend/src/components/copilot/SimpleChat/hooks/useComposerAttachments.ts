@@ -26,6 +26,7 @@ import { uploadAttachment, type UploadedAttachmentRef } from '../attachmentUploa
 import { workspaceFileUrl } from '../attachmentInline';
 import { useComposerDrop, type ComposerDropHandlers } from './useComposerDrop';
 import { petriEvents, subscribePetriEvent } from '@/lib/events';
+import { useAppRailOptional } from '@/components/desktop/AppRailContext';
 import type { ComposerContextApi } from './useComposerContext';
 
 export interface ComposerAttachmentsApi {
@@ -73,9 +74,16 @@ export function useComposerAttachments({
     });
   }, [ownsCopilotAsk, setAttachments]);
 
-  // Drag/drop handlers（附件 + BLOCK-255 会话引用；逻辑在 hooks/useComposerDrop）
+  const appRail = useAppRailOptional();
+  const workspacePath = appRail?.currentProject?.id === projectId
+    ? appRail.currentProject.workspacePath
+    : appRail?.allProjects?.find((p) => p.id === projectId)?.workspacePath ?? null;
+
+  // Drag/drop handlers（附件 + BLOCK-255 会话引用 + UI-839 工作区短链；逻辑在 hooks/useComposerDrop）
   const { handleDragOver, handleDragLeave, handleDrop } = useComposerDrop({
     conversationId,
+    projectId,
+    workspacePath,
     addItem: composerContext.addItem,
     setAttachments,
     setIsDraggingOver,

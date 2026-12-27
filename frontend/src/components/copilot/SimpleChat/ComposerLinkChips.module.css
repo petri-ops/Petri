@@ -1,0 +1,214 @@
+/* UI-839 — 输入框与用户消息中的短链芯片与紧凑缩略图链接芯片样式。
+   严格使用 --petri-* 语义 token；零裸色值、零 accent 泛用。 */
+
+.chipLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chipLink:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.chipLink:disabled {
+  cursor: default;
+}
+
+.chipLink:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+.fileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  max-width: 240px;
+  min-width: 0;
+  height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.thumbChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  max-width: 260px;
+  min-width: 0;
+  height: 30px;
+  padding: 2px 6px 2px 3px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.thumbMini {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: var(--petri-radius-sm);
+  object-fit: cover;
+}
+
+.thumbLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text);
+}
+
+.thumbMeta {
+  min-width: 0;
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--petri-text-secondary);
+}
+
+.attachmentRow {
+  gap: var(--petri-space-2);
+}
+
+.attachmentRow .thumbAttachment.thumbAttachment {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  width: auto;
+  max-width: 240px;
+  min-width: 0;
+  height: 30px;
+  padding: 2px 6px 2px 3px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.attachmentRow .thumbAttachment.thumbAttachment .thumbAttachmentThumbWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+.thumbRemove,
+.attachmentRow .thumbAttachment.thumbAttachment .thumbRemove.thumbRemove {
+  position: static;
+  top: auto;
+  right: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  opacity: 1;
+  cursor: pointer;
+}
+
+.thumbRemove:hover,
+.attachmentRow .thumbAttachment.thumbAttachment .thumbRemove.thumbRemove:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+  opacity: 1;
+}
+
+.msgChipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--petri-space-1);
+  margin-top: var(--petri-space-1);
+}
+
+.msgChipsRowStandalone {
+  margin-top: 0;
+}
+
+.msgThumbChip,
+.msgFileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  max-width: 240px;
+  min-width: 0;
+  height: 30px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.msgThumbChip {
+  padding: 2px 8px 2px 3px;
+}
+
+.msgFileChip {
+  padding: 2px 8px 2px 6px;
+}
+
+.msgThumbChip:hover,
+.msgFileChip:hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.msgThumbChip:focus-visible,
+.msgFileChip:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+.brokenThumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+}

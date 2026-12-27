@@ -6,6 +6,7 @@ import { ComposerContextChips } from './ComposerContextChips';
 import type { ComposerContextItem } from './contextItems';
 import type { ImageReference } from './imageReferences';
 import type { SelectionReference } from './selectionReferences';
+import { petriEvents } from '@/lib/events';
 
 afterEach(cleanup);
 
@@ -70,5 +71,42 @@ describe('ComposerContextChips（BLOCK-245 P2）', () => {
     expect(container.querySelector('[data-context-kind="file"]')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '移除上下文引用' }));
     expect(onRemove).toHaveBeenCalledWith('ctx-file-src/a.R');
+  });
+
+  it('UI-839 — 文件与图片短链芯片支持点击派发工作区打开事件', () => {
+    const received: unknown[] = [];
+    const listener = (event: Event) => {
+      received.push((event as CustomEvent).detail);
+    };
+    window.addEventListener(petriEvents.projectOpenWorkspaceFile, listener);
+    try {
+      const fileItem: ComposerContextItem = {
+        id: 'ctx-file-docs/README.md',
+        kind: 'file',
+        group: 'reference',
+        label: 'README.md',
+        source: 'docs',
+        lines: ['【引用文件】', '> path：docs/README.md'],
+        dedupeKey: 'file|docs/README.md',
+        payload: { path: 'docs/README.md', type: 'file' },
+      };
+      render(
+        <ComposerContextChips
+          selections={[]}
+          images={[image]}
+          others={[fileItem]}
+          projectId="p_demo"
+          onRemove={vi.fn()}
+        />,
+      );
+      fireEvent.click(screen.getByTestId('composer-file-link'));
+      fireEvent.click(screen.getByTestId('composer-image-link'));
+      expect(received).toEqual([
+        expect.objectContaining({ projectId: 'p_demo', relativePath: 'docs/README.md', name: 'README.md' }),
+        expect.objectContaining({ projectId: 'p_demo', relativePath: 'figures/umap.png', name: 'umap.png' }),
+      ]);
+    } finally {
+      window.removeEventListener(petriEvents.projectOpenWorkspaceFile, listener);
+    }
   });
 });

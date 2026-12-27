@@ -1,0 +1,90 @@
+{
+  "dropResult": {
+    "ok": true
+  },
+  "metricsLight": {
+    "vw": 2154,
+    "vh": 1476,
+    "composer": {
+      "x": 480.37841796875,
+      "y": 1251.874755859375,
+      "w": 719.9876098632812,
+      "h": 181.59678649902344,
+      "right": 1200.3660278320312,
+      "bottom": 1433.4715423583984
+    },
+    "fileLinkText": "README.md",
+    "fileLinkRect": {
+      "x": 520.0134887695312,
+      "y": 1308.2188720703125,
+      "w": 78.68368530273438,
+      "h": 16.878477096557617,
+      "right": 598.6971740722656,
+      "bottom": 1325.0973491668701
+    },
+    "attLinkText": "pasted-demo.png",
+    "attLinkRect": {
+      "x": 525.0184326171875,
+      "y": 1267.25439453125,
+      "w": 112.17996978759766,
+      "h": 16.878477096557617,
+      "right": 637.1984024047852,
+      "bottom": 1284.1328716278076
+    },
+    "attThumbRect": {
+      "x": 497.03533935546875,
+      "y": 1263.6961669921875,
+      "w": 23.994808197021484,
+      "h": 23.994808197021484,
+      "right": 521.0301475524902,
+      "bottom": 1287.690975189209
+    },
+    "attCount": 1,
+    "fileChipCount": 1
+  },
+  "cropLight": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      547,
+      1472,
+      1467,
+      1747
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-839-composer-link-chips-2026-12-27/composer-chips-light.webp"
+  },
+  "cropDark": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      547,
+      1472,
+      1467,
+      1747
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-839-composer-link-chips-2026-12-27/composer-chips-dark.webp"
+  },
+  "fileLinkClickDispatched": [
+    {
+      "projectId": "p_mwo92wsv_x90e",
+      "relativePath": "README.md",
+      "name": "README.md",
+      "openWithSystemApp": false,
+      "line": 1,
+      "column": 0
+    }
+  ],
+  "origThemeRestored": "light"
+}

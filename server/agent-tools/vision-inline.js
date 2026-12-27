@@ -30,6 +30,9 @@ const { OPENAI_FAMILY_PROVIDERS } = require('../../vendor/kernel-adapters/provid
 
 /** 附件行：`[附件: path]` 或 `[附件: path（50.7KB）]`（全角括号大小标签可选）。 */
 const ATTACHMENT_LINE_RE = /^\[附件: (.+?)(?:（[^）]*）)?\]$/;
+/** 工作区引用图片块头与路径行（UI-839：工作区拖入图片不再重复上传 .chat-attachments/）。 */
+const IMAGE_QUOTE_HEADER_RE = /^【引用图片 .+】$/;
+const IMAGE_QUOTE_PATH_RE = /^> path[：:]\s*(.+?)$/;
 /**
  * 内联图片扩展白名单——比 vision-image-io 的 IMAGE_EXT_RE（png/jpg/jpeg/svg）**刻意收窄**：
  * svg 不内联（换眼评审 P2-1）。openai/anthropic chat 端点的 image_url media_type 均不收
@@ -39,15 +42,42 @@ const ATTACHMENT_LINE_RE = /^\[附件: (.+?)(?:（[^）]*）)?\]$/;
 const INLINE_IMAGE_EXT_RE = /\.(png|jpg|jpeg)$/i;
 
 /**
- * 从消息正文里抽出图片类附件行的工作区相对路径（保持出现顺序）。
+ * 从消息正文里抽出图片类附件行与工作区 `【引用图片 …】` 的相对路径（保持出现顺序、去重）。
  * @param {string} text
  * @returns {string[]}
  */
 function extractAttachmentImagePaths(text) {
   const paths = [];
+  const seen = new Set();
+  let inImageQuote = false;
+  const push = (relPath) => {
+    if (!relPath || !INLINE_IMAGE_EXT_RE.test(relPath) || seen.has(relPath)) return;
+    seen.add(relPath);
+    paths.push(relPath);
+  };
   for (const line of text.split('\n')) {
-    const m = ATTACHMENT_LINE_RE.exec(line.trim());
-    if (m && INLINE_IMAGE_EXT_RE.test(m[1])) paths.push(m[1]);
+    const trimmed = line.trim();
+    const m = ATTACHMENT_LINE_RE.exec(trimmed);
+    if (m) {
+      inImageQuote = false;
+      push(m[1]);
+      continue;
+    }
+    if (IMAGE_QUOTE_HEADER_RE.test(trimmed)) {
+      inImageQuote = true;
+      continue;
+    }
+    if (inImageQuote) {
+      const pm = IMAGE_QUOTE_PATH_RE.exec(trimmed);
+      if (pm) {
+        push(pm[1]);
+        inImageQuote = false;
+        continue;
+      }
+      if (!trimmed.startsWith('>')) {
+        inImageQuote = false;
+      }
+    }
   }
   return paths;
 }

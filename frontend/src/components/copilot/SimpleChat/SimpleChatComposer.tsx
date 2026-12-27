@@ -28,6 +28,10 @@ import { useRunUsage } from './hooks/useRunUsage';
 import { useConversationUsage } from './hooks/useConversationUsage';
 import { useTokenBudgetState } from './hooks/useTokenBudgetState';
 import { Icon } from '@/components/icons/Icon';
+import { WorkspaceFileIcon } from '@/components/workspace-panels/WorkspaceFileIcon';
+import { dispatchPetriEvent, petriEvents } from '@/lib/events';
+import { shouldOpenWithSystemApp } from './types';
+import linkStyles from './ComposerLinkChips.module.css';
 import { ContextBudgetButton } from '../ContextBudgetBar';
 import { RunStatsBar } from '../RunStatsBar';
 import { ToolActivityDock } from '../ToolActivityDock';
@@ -312,52 +316,86 @@ export function SimpleChatComposer({
           onSendNow={handleSendNowQueued}
           onMove={handleMoveQueued}
         />
-        {/* Attachments preview */}
+        {/* Attachments preview — UI-839：粘贴/外部图片与文件统一收敛为紧凑可点击短链芯片 */}
         {attachmentList.length > 0 && (
-          <div className="sc-attachments">
-            {attachmentList.map((att) => (
-              <div key={att.id} className="sc-attachment">
-                {att.previewUrl ? (
+          <div className={`sc-attachments ${linkStyles.attachmentRow}`}>
+            {attachmentList.map((att) => {
+              const uploadedPath = att.uploadedRef?.path;
+              const canOpenUploaded = Boolean(projectId && uploadedPath);
+              const openUploaded = () => {
+                if (!projectId || !uploadedPath) return;
+                dispatchPetriEvent(petriEvents.projectOpenWorkspaceFile, {
+                  projectId,
+                  relativePath: uploadedPath,
+                  name: att.name,
+                  openWithSystemApp: shouldOpenWithSystemApp(att.name || uploadedPath),
+                  line: 1,
+                  column: 0,
+                });
+              };
+              return (
+                <div key={att.id} className={`sc-attachment ${linkStyles.thumbAttachment}`}>
+                  {att.previewUrl ? (
+                    <>
+                      <button
+                        type="button"
+                        className={`sc-attachment-preview-btn ${linkStyles.thumbAttachmentThumbWrap}`}
+                        onClick={() => openPreview(att)}
+                        title={`预览 ${att.name}`}
+                        aria-label={`预览 ${att.name}`}
+                      >
+                        <img
+                          src={att.previewUrl}
+                          alt={att.name}
+                          className={`sc-attachment-thumb ${linkStyles.thumbMini}`}
+                          data-testid="composer-attachment-thumb"
+                        />
+                        <span className="sc-attachment-overlay">
+                          <Icon name="eye" size={12} />
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className={`${linkStyles.chipLink} ${linkStyles.thumbLabel}`}
+                        data-testid="composer-attachment-link"
+                        title={canOpenUploaded && uploadedPath ? `打开 ${uploadedPath}` : `预览 ${att.name}`}
+                        onClick={() => (canOpenUploaded ? openUploaded() : openPreview(att))}
+                      >
+                        {att.name}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <WorkspaceFileIcon name={att.name} type="file" />
+                      {canOpenUploaded && uploadedPath ? (
+                        <button
+                          type="button"
+                          className={`${linkStyles.chipLink} ${linkStyles.thumbLabel}`}
+                          data-testid="composer-attachment-link"
+                          title={`打开 ${uploadedPath}`}
+                          onClick={openUploaded}
+                        >
+                          {att.name}
+                        </button>
+                      ) : (
+                        <span className={`sc-attachment-name ${linkStyles.thumbLabel}`} title={att.name}>
+                          {att.name}
+                        </span>
+                      )}
+                    </>
+                  )}
                   <button
                     type="button"
-                    className="sc-attachment-preview-btn"
-                    onClick={() => openPreview(att)}
-                    title={`预览 ${att.name}`}
-                    aria-label={`预览 ${att.name}`}
+                    className={`sc-attachment-remove ${linkStyles.thumbRemove}`}
+                    onClick={() => removeAttachment(att.id)}
+                    title="移除"
+                    aria-label="移除"
                   >
-                    <img
-                      src={att.previewUrl}
-                      alt={att.name}
-                      className="sc-attachment-thumb"
-                      data-testid="composer-attachment-thumb"
-                    />
-                    <span className="sc-attachment-overlay">
-                      <Icon name="eye" size={16} />
-                    </span>
+                    <Icon name="x" size={12} />
                   </button>
-                ) : (
-                  <div className="sc-attachment-file">
-                    <Icon name="file" size={20} />
-                  </div>
-                )}
-                {/* UI-477 加映（用户裁决「直接是个缩小的图就行」）：图片附件
-                    不再显示文件名（缩略图即语义）；非图片文件保留文件名。 */}
-                {!att.previewUrl && (
-                  <span className="sc-attachment-name" title={att.name}>
-                    {att.name}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  className="sc-attachment-remove"
-                  onClick={() => removeAttachment(att.id)}
-                  title="移除"
-                  aria-label="移除"
-                >
-                  <Icon name="x" size={12} />
-                </button>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         )}
         {/* BLOCK-52 P1/P2 → BLOCK-245 P2 — composer 上下文引用条
@@ -368,6 +406,14 @@ export function SimpleChatComposer({
           others={composerContext.others}
           onRemove={composerContext.removeItem}
           notice={composerContext.notice}
+          projectId={projectId}
+          onPreviewImage={(ref) => openPreview({
+            id: ref.id,
+            name: ref.name,
+            type: `image/${(ref.name.split('.').pop()?.toLowerCase() || 'png').replace(/^jpg$/, 'jpeg')}`,
+            size: 0,
+            previewUrl: ref.url,
+          })}
         />
         <div className="sc-composer-body">
           <textarea

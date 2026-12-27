@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, renderHook } from '@testing-library/react';
 import type { ComposerContextItem } from '../contextItems';
 import { CONVERSATION_DRAG_MIME, loadConversationDragItem } from '../conversationDrag';
+import { WORKSPACE_TREE_DRAG_MIME } from '../workspaceDrop';
 import { useComposerDrop } from './useComposerDrop';
 
 vi.mock('../conversationDrag', async (importOriginal) => {
@@ -123,5 +124,67 @@ describe('useComposerDrop', () => {
     } as unknown as React.DragEvent;
     act(() => result.current.handleDragOver(event));
     expect(opts.setIsDraggingOver).toHaveBeenCalledWith(true);
+  });
+
+  it('UI-839 — 文件树 MIME 拖入转短链引用，不上传附件', () => {
+    const opts = options({ projectId: 'p1', workspacePath: '/ws/demo' });
+    const { result } = renderHook(() => useComposerDrop(opts));
+    const data = new Map<string, string>([
+      [WORKSPACE_TREE_DRAG_MIME, JSON.stringify({ path: 'docs/README.md', name: 'README.md', type: 'file' })],
+    ]);
+    const dt = {
+      types: [...data.keys()],
+      getData: (type: string) => data.get(type) ?? '',
+      files: [],
+    } as unknown as DataTransfer;
+    act(() => result.current.handleDrop(dropEvent(dt).event));
+    expect(opts.setAttachments).not.toHaveBeenCalled();
+    expect(opts.addItem).toHaveBeenCalledWith(expect.objectContaining({
+      kind: 'file',
+      label: 'README.md',
+      source: 'docs',
+      lines: ['【引用文件】', '> path：docs/README.md'],
+    }));
+  });
+
+  it('UI-839 — OS 拖入工作区内文件与图片转短链/缩略图，外部文件继续走附件分支', () => {
+    const wsDoc = new File(['doc'], 'README.md', { type: 'text/markdown' });
+    const wsImg = new File(['img'], 'shot.png', { type: 'image/png' });
+    const extFile = new File(['ext'], 'outside.txt', { type: 'text/plain' });
+    const pathMap = new Map<File, string>([
+      [wsDoc, '/ws/demo/README.md'],
+      [wsImg, '/ws/demo/assets/shot.png'],
+      [extFile, '/tmp/outside.txt'],
+    ]);
+    const prevPetri = (window as unknown as Record<string, unknown>).petri;
+    Object.defineProperty(window, 'petri', {
+      configurable: true,
+      value: { files: { pathForFile: (file: File) => pathMap.get(file) ?? '' } },
+    });
+    try {
+      const opts = options({ projectId: 'p1', workspacePath: '/ws/demo' });
+      const { result } = renderHook(() => useComposerDrop(opts));
+      const dt = {
+        types: ['Files'],
+        getData: () => '',
+        files: [wsDoc, wsImg, extFile],
+        items: [],
+      } as unknown as DataTransfer;
+      act(() => result.current.handleDrop(dropEvent(dt).event));
+      expect(opts.addItem).toHaveBeenCalledTimes(2);
+      expect(opts.addItem).toHaveBeenNthCalledWith(1, expect.objectContaining({
+        kind: 'file',
+        label: 'README.md',
+      }));
+      expect(opts.addItem).toHaveBeenNthCalledWith(2, expect.objectContaining({
+        kind: 'image',
+        label: 'shot.png',
+      }));
+      expect(opts.setAttachments).toHaveBeenCalledTimes(1);
+      const updater = (opts.setAttachments as ReturnType<typeof vi.fn>).mock.calls[0][0] as (prev: unknown[]) => Array<{ name: string }>;
+      expect(updater([]).map((a) => a.name)).toEqual(['outside.txt']);
+    } finally {
+      Object.defineProperty(window, 'petri', { configurable: true, value: prevPetri });
+    }
   });
 });

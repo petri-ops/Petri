@@ -15,6 +15,7 @@
 import type * as React from 'react';
 import { attachmentCountNotice, attachmentTooLargeNotice } from './contextLimits';
 import { CONVERSATION_DRAG_MIME } from './dragTypes';
+import { WORKSPACE_TREE_DRAG_MIME } from './workspaceDrop';
 
 export interface UploadedAttachmentRef {
   name: string;
@@ -57,7 +58,11 @@ export function onDragOver(
 ): void {
   e.preventDefault();
   e.stopPropagation();
-  if (e.dataTransfer.types.includes('Files') || e.dataTransfer.types.includes(CONVERSATION_DRAG_MIME)) {
+  if (
+    e.dataTransfer.types.includes('Files')
+    || e.dataTransfer.types.includes(CONVERSATION_DRAG_MIME)
+    || e.dataTransfer.types.includes(WORKSPACE_TREE_DRAG_MIME)
+  ) {
     setIsDraggingOver(true);
   }
 }
@@ -88,13 +93,14 @@ export function onDrop(
   e: React.DragEvent,
   setAttachments: React.Dispatch<React.SetStateAction<AttachmentFile[]>>,
   setIsDraggingOver: (value: boolean) => void,
-  existingCount = 0
+  existingCount = 0,
+  filesOverride?: File[],
 ): string | void {
   e.preventDefault();
   e.stopPropagation();
   setIsDraggingOver(false);
 
-  const files = Array.from(e.dataTransfer.files);
+  const files = filesOverride ?? Array.from(e.dataTransfer.files);
   if (files.length === 0) return;
 
   // BLOCK-518 声明面退役 — 图片/视频输入前置门（BLOCK-150 加映 / BLOCK-155 放宽 /

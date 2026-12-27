@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isImagePath, parseInlineAttachments, workspaceFileUrl } from './attachmentInline';
+import { isImagePath, parseInlineAttachments, parseUserMessageChips, workspaceFileUrl } from './attachmentInline';
 
 describe('BLOCK-150 加映 — 用户消息图片附件内联渲染（UI-477）', () => {
   it('isImagePath：png/jpg/webp 等 true；csv/txt false', () => {
@@ -32,5 +32,41 @@ describe('BLOCK-150 加映 — 用户消息图片附件内联渲染（UI-477）'
     const url = workspaceFileUrl('p_1', '.chat-attachments/a b.png');
     expect(url).toContain('/api/workspaces/p_1/file?path=');
     expect(url).toContain(encodeURIComponent('.chat-attachments/a b.png'));
+  });
+
+  it('UI-839 parseUserMessageChips：抽出附件图/文件、工作区引用图与文件块，保留 artifact 引用原文', () => {
+    const text = [
+      '【引用图片 umap.png】',
+      '> 来源：figures/umap.png',
+      '> path: figures/umap.png',
+      '',
+      '【引用图片 rev.png】',
+      '> 来源：Result Studio 结果图 · rev #2',
+      '> artifact: toolJobId=job-2 revisionOrdinal=2',
+      '',
+      '【引用文件】',
+      '> path：docs/README.md',
+      '',
+      '【引用文件夹 src/】',
+      '',
+      '请看这些文件',
+      '',
+      '[附件: .chat-attachments/paste.png（12.0KB）]',
+      '[附件: .chat-attachments/data.csv（2.0KB）]',
+    ].join('\n');
+    const parsed = parseUserMessageChips(text);
+    expect(parsed.images).toEqual([
+      { path: 'figures/umap.png', name: 'umap.png' },
+      { path: '.chat-attachments/paste.png', name: 'paste.png' },
+    ]);
+    expect(parsed.files).toEqual([
+      { path: 'docs/README.md', name: 'README.md', kind: 'file' },
+      { path: 'src', name: 'src/', kind: 'folder' },
+      { path: '.chat-attachments/data.csv', name: 'data.csv', kind: 'file' },
+    ]);
+    expect(parsed.text).toContain('请看这些文件');
+    expect(parsed.text).toContain('> artifact: toolJobId=job-2');
+    expect(parsed.text).not.toContain('docs/README.md');
+    expect(parsed.text).not.toContain('paste.png');
   });
 });

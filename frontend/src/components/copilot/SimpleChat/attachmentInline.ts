@@ -55,3 +55,106 @@ export function workspaceFileUrl(projectId: string, path: string): string {
   const base = import.meta.env.DEV ? 'http://localhost:3001/api' : '/api';
   return `${base}/workspaces/${encodeURIComponent(projectId)}/file?path=${encodeURIComponent(path)}`;
 }
+
+/** UI-839 — 用户消息中可点击的文件/目录短链项。 */
+export interface InlineFileLink {
+  path: string;
+  name: string;
+  kind: 'file' | 'folder';
+}
+
+export interface ParsedUserMessageChips {
+  text: string;
+  images: InlineAttachmentImage[];
+  files: InlineFileLink[];
+}
+
+const IMAGE_QUOTE_HEADER_RE = /^【引用图片 (.+?)】$/;
+const IMAGE_QUOTE_PATH_RE = /^> path[：:]\s*(.+?)$/;
+const FILE_QUOTE_HEADER = '【引用文件】';
+const FILE_QUOTE_PATH_RE = /^> path[：:]\s*(.+?)$/;
+const FOLDER_QUOTE_HEADER_RE = /^【引用文件夹 (.+?)\/?】$/;
+
+function baseNameOf(relPath: string): string {
+  const trimmed = relPath.replace(/\/+$/, '');
+  return trimmed.split('/').pop() || trimmed;
+}
+
+/**
+ * UI-839 — 从用户消息正文抽出可渲染为紧凑芯片的媒体与文件引用：
+ *   - `[附件: path（size）]`：图片归入 images，非图片归入 files；
+ *   - 3 行 `【引用图片 name】\n> 来源：…\n> path: rel`：归入 images（`> artifact:` 保留原文）；
+ *   - 2 行 `【引用文件】\n> path：rel`：归入 files；
+ *   - 单行 `【引用文件夹 rel/】`（仅当后一行不是 `> ` 明细行时）：归入 files。
+ */
+export function parseUserMessageChips(text: string): ParsedUserMessageChips {
+  if (
+    !text
+    || (
+      !text.includes('[附件: ')
+      && !text.includes('【引用图片 ')
+      && !text.includes(FILE_QUOTE_HEADER)
+      && !text.includes('【引用文件夹 ')
+    )
+  ) {
+    return { text, images: [], files: [] };
+  }
+  const images: InlineAttachmentImage[] = [];
+  const files: InlineFileLink[] = [];
+  const keptLines: string[] = [];
+  const lines = text.split('\n');
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const trimmed = lines[i].trim();
+
+    const attMatch = ATTACHMENT_LINE_RE.exec(trimmed);
+    if (attMatch) {
+      const p = attMatch[1];
+      if (isImagePath(p)) {
+        images.push({ path: p, name: baseNameOf(p) });
+      } else {
+        files.push({ path: p, name: baseNameOf(p), kind: 'file' });
+      }
+      continue;
+    }
+
+    const imgHeaderMatch = IMAGE_QUOTE_HEADER_RE.exec(trimmed);
+    if (imgHeaderMatch && i + 2 < lines.length) {
+      const sourceLine = lines[i + 1].trim();
+      const pathMatch = IMAGE_QUOTE_PATH_RE.exec(lines[i + 2].trim());
+      if (sourceLine.startsWith('> 来源：') && pathMatch) {
+        images.push({ path: pathMatch[1], name: imgHeaderMatch[1] });
+        i += 2;
+        continue;
+      }
+    }
+
+    if (trimmed === FILE_QUOTE_HEADER && i + 1 < lines.length) {
+      const pathMatch = FILE_QUOTE_PATH_RE.exec(lines[i + 1].trim());
+      if (pathMatch) {
+        const p = pathMatch[1];
+        files.push({ path: p, name: baseNameOf(p), kind: 'file' });
+        i += 1;
+        continue;
+      }
+    }
+
+    const folderMatch = FOLDER_QUOTE_HEADER_RE.exec(trimmed);
+    if (folderMatch) {
+      const nextTrimmed = i + 1 < lines.length ? lines[i + 1].trim() : '';
+      if (!nextTrimmed.startsWith('> ')) {
+        const p = folderMatch[1].replace(/\/+$/, '');
+        files.push({ path: p, name: `${baseNameOf(p)}/`, kind: 'folder' });
+        continue;
+      }
+    }
+
+    keptLines.push(lines[i]);
+  }
+
+  if (images.length === 0 && files.length === 0) {
+    return { text, images: [], files: [] };
+  }
+  const cleaned = keptLines.join('\n').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\s+$/g, '');
+  return { text: cleaned, images, files };
+}
