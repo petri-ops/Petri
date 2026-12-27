@@ -189,9 +189,6 @@ export function RightPanel({
                     onOpenFiles={ctx.handleOpenRightFiles}
                     onOpenChat={ctx.handleOpenRightChat}
                     onOpenReview={() => ctx.openRightPanel('review')}
-                    onOpenJobs={() => ctx.openRightPanel('jobs')}
-                    onOpenWorkflow={() => ctx.openRightPanel('workflow')}
-                    onOpenModel3D={() => ctx.openRightPanel('model3d')}
                     reviewCount={reviewCount}
                     reviewStat={reviewStat ? { added: reviewStat.tracked.added, removed: reviewStat.tracked.removed } : null}
                   />
@@ -219,9 +216,11 @@ export function RightPanel({
                     key={ctx.projectId || 'no-project'}
                     project={ctx.project}
                     active={ctx.rightTab === 'files'}
+                    conversationId={ctx.activeConvId}
                     openFiles={ctx.openWorkspaceFiles}
                     activeFile={ctx.activeWorkspaceFile}
                     onOpenFile={ctx.handleOpenWorkspaceFile}
+                    onAskAgent={ctx.handleAskAgent}
                     onActivateFile={ctx.handleActivateWorkspaceFile}
                     onCloseFiles={ctx.handleCloseWorkspaceFiles}
                     onReorderFiles={ctx.handleReorderWorkspaceFiles}

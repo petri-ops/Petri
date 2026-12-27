@@ -41,26 +41,18 @@ export function EmptyResult({
   onOpenFiles,
   onOpenChat,
   onOpenReview,
-  onOpenJobs,
-  onOpenWorkflow,
-  onOpenModel3D,
   recentPanel = null,
   reviewCount,
   reviewStat,
 }: {
   // UI-348 — 「后端」卡已删除（BLOCK-72 后端管理面在左栏入口的全局 /backend 页，
   // 右栏不再保留跳转卡；用户裁决：右侧栏中的后端应该删除）
+  // 右栏减负第一批：移除死入口「工作流」及低频「3D 模型」「指挥中心」卡，仅保留四张高频卡。
   onOpenBrowser?: () => void;
   onOpenFiles?: () => void;
   onOpenChat?: () => void;
   /** BLOCK-28.2 — 打开右侧审阅停靠面板（CodeReview）。 */
   onOpenReview?: () => void;
-  /** UI-362 — 打开指挥中心 tab（项目绑定作业俯瞰）。 */
-  onOpenJobs?: () => void;
-  /** NEXT-01 — 打开工作流运行控制面。 */
-  onOpenWorkflow?: () => void;
-  /** NEXT-04A — 打开 SceneSpec/3D 预览面。 */
-  onOpenModel3D?: () => void;
   /** UI-446 v4 — 当前会话有未看工作区改动：审阅磁贴亮计数徽章引导。 */
   /** BLOCK-289 — 最近使用的右栏面板（readLastPanel 结果；匹配卡亮「上次使用」徽章）。 */
   recentPanel?: string | null;
@@ -82,25 +74,11 @@ export function EmptyResult({
           </p>
         </div>
         <div className={styles.emptyResultLaunchpad}>
-          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenBrowser} disabled={!onOpenBrowser}>
-            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="globe" size={16} /></span>
-            <span className={styles.emptyResultLaunchText}>
-              <span className={styles.emptyResultLaunchTitle}>浏览器</span>
-              <span className={styles.emptyResultLaunchDesc}>内嵌浏览器，直接查看与操作网页</span>{recentPanel === "browser" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-browser">上次使用</span> : null}
-            </span>
-          </button>
           <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenFiles} disabled={!onOpenFiles}>
             <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="folder" size={16} /></span>
             <span className={styles.emptyResultLaunchText}>
               <span className={styles.emptyResultLaunchTitle}>文件</span>
               <span className={styles.emptyResultLaunchDesc}>浏览工作区文件与目录</span>{recentPanel === "files" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-files">上次使用</span> : null}
-            </span>
-          </button>
-          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenChat} disabled={!onOpenChat}>
-            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="sidebar" size={16} /></span>
-            <span className={styles.emptyResultLaunchText}>
-              <span className={styles.emptyResultLaunchTitle}>侧边聊天</span>
-              <span className={styles.emptyResultLaunchDesc}>不离开工作区，继续与 Agent 对话</span>{recentPanel === "chat" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-chat">上次使用</span> : null}
             </span>
           </button>
           <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenReview} disabled={!onOpenReview}>
@@ -112,25 +90,18 @@ export function EmptyResult({
             {reviewCount ? <span className={styles.emptyResultLaunchCount} data-testid="review-tile-count">{formatShortstatBadge(reviewCount, reviewStat)}</span> : null}
             {recentPanel === "review" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-review">上次使用</span> : null}
           </button>
-          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenJobs} disabled={!onOpenJobs}>
-            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="command" size={16} /></span>
+          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenBrowser} disabled={!onOpenBrowser}>
+            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="globe" size={16} /></span>
             <span className={styles.emptyResultLaunchText}>
-              <span className={styles.emptyResultLaunchTitle}>指挥中心</span>
-              <span className={styles.emptyResultLaunchDesc}>项目作业与编排俯瞰</span>{recentPanel === "jobs" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-jobs">上次使用</span> : null}
+              <span className={styles.emptyResultLaunchTitle}>浏览器</span>
+              <span className={styles.emptyResultLaunchDesc}>内嵌浏览器，直接查看与操作网页</span>{recentPanel === "browser" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-browser">上次使用</span> : null}
             </span>
           </button>
-          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenWorkflow} disabled={!onOpenWorkflow}>
-            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="layers" size={16} /></span>
+          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenChat} disabled={!onOpenChat}>
+            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="sidebar" size={16} /></span>
             <span className={styles.emptyResultLaunchText}>
-              <span className={styles.emptyResultLaunchTitle}>工作流</span>
-              <span className={styles.emptyResultLaunchDesc}>dryRun、步骤、预算、取消与恢复</span>{recentPanel === "workflow" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-workflow">上次使用</span> : null}
-            </span>
-          </button>
-          <button type="button" className={styles.emptyResultLaunchCard} onClick={onOpenModel3D} disabled={!onOpenModel3D}>
-            <span className={styles.emptyResultLaunchIcon} aria-hidden="true"><Icon name="layers" size={16} /></span>
-            <span className={styles.emptyResultLaunchText}>
-              <span className={styles.emptyResultLaunchTitle}>3D 模型</span>
-              <span className={styles.emptyResultLaunchDesc}>SceneSpec 参数化预览与外部模型</span>{recentPanel === "model3d" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-model3d">上次使用</span> : null}
+              <span className={styles.emptyResultLaunchTitle}>侧边聊天</span>
+              <span className={styles.emptyResultLaunchDesc}>不离开工作区，继续与 Agent 对话</span>{recentPanel === "chat" ? <span className={styles.emptyResultLaunchRecent} data-testid="recent-chat">上次使用</span> : null}
             </span>
           </button>
         </div>

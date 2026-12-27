@@ -1,6 +1,13 @@
 // BLOCK-250 — 标题栏注册 effect 的复位必须只在卸载；effect 重跑不得把标题打回默认。
 import { cleanup, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CORE_WORK_SURFACES } from '@/lib/workSurface/registry';
+
+const mockCatalog = vi.hoisted<{ tools: Array<{ id: string }> }>(() => ({ tools: [] }));
+
+vi.mock('@/lib/tool-catalog', () => ({
+  useToolCatalog: () => ({ tools: mockCatalog.tools, loading: false, error: null, reload: vi.fn() }),
+}));
 
 vi.mock('@/components/copilot/conversationChangesStore', () => ({
   useConversationUnreviewedCount: () => 0,
@@ -11,7 +18,7 @@ import { useWorkspaceTitleBar } from './useWorkspaceTitleBar';
 
 type TitleBarPatch = {
   title?: string;
-  toolMenuItems?: Array<{ id: string; label: string; icon: string; isOpen?: boolean }>;
+  toolMenuItems?: Array<{ id: string; label: string; icon: string; isOpen?: boolean; group?: string }>;
   onSelectToolItem?: ((id: string) => void) | null;
 };
 const updateTitleBar = vi.fn<(patch: TitleBarPatch) => void>();
@@ -54,6 +61,7 @@ function options(overrides: Record<string, unknown> = {}) {
 afterEach(() => {
   cleanup();
   updateTitleBar.mockReset();
+  mockCatalog.tools = [];
 });
 
 describe('useWorkspaceTitleBar (BLOCK-250 loop regression)', () => {
@@ -100,26 +108,63 @@ describe('useWorkspaceTitleBar stale deps (item 99 / Wave 0C)', () => {
   });
 });
 
-describe('useWorkspaceTitleBar host entries (BLOCK-253 E1)', () => {
-  it('lists terminal/side-chat and dispatches via one menu; center result modes retired (BLOCK-334)', () => {
-    const onToggleBottomTerminal = vi.fn();
-    const onToggleSideChat = vi.fn();
+describe('useWorkspaceTitleBar slimmed tool menu (right panel slimming batch 1)', () => {
+  it('removes duplicate host:terminal/host:side-chat and groups all visible core surfaces into 3 contiguous groups', () => {
+    const openRightPanel = vi.fn();
     renderHook((props) => useWorkspaceTitleBar(props), {
-      initialProps: options({ onToggleBottomTerminal, onToggleSideChat }),
+      initialProps: options({
+        surfaces: [...CORE_WORK_SURFACES],
+        openRightPanel,
+      }),
     });
     const patch = updateTitleBar.mock.calls.at(-1)?.[0];
     expect(patch).toBeTruthy();
     if (!patch) return;
-    const ids = (patch.toolMenuItems || []).map((item) => item.id);
-    expect(ids).toEqual(expect.arrayContaining(['host:terminal', 'host:side-chat']));
-    // 结果子态切换只在右栏结果 tab 内，标题栏菜单不再列中央四态项
+
+    const items = patch.toolMenuItems || [];
+    const ids = items.map((item) => item.id);
+    // Removed duplicates & hidden low-frequency/merged surfaces
+    expect(ids).not.toContain('host:terminal');
+    expect(ids).not.toContain('host:side-chat');
+    expect(ids).not.toContain('model3d');
+    expect(ids).not.toContain('agent');
+    expect(ids).not.toContain('generated');
+    expect(ids).not.toContain('analyze');
     expect(ids.some((id) => String(id).startsWith('host:mode:'))).toBe(false);
-    expect(patch.onSelectToolItem).toBeTruthy();
-    const onSelect = patch.onSelectToolItem;
-    if (!onSelect) return;
-    onSelect('host:terminal');
-    expect(onToggleBottomTerminal).toHaveBeenCalledTimes(1);
-    onSelect('host:side-chat');
-    expect(onToggleSideChat).toHaveBeenCalledTimes(1);
+
+    // Core descriptors remain intact for on-demand/legacy open paths
+    const coreIds = CORE_WORK_SURFACES.map((surface) => surface.id);
+    expect(coreIds).toEqual(expect.arrayContaining(['model3d', 'agent', 'generated', 'analyze']));
+
+    // Explicit group membership for chat & overview, 3 groups total (no 环境入口)
+    const groups = items.map((item) => item.group);
+    expect(groups).not.toContain('环境入口');
+    expect(items.find((item) => item.id === 'chat')?.group).toBe('主工作区');
+    expect(items.find((item) => item.id === 'overview')?.group).toBe('主工作区');
+    expect(items.map((item) => [item.group, item.id])).toEqual([
+      ['主工作区', 'files'],
+      ['主工作区', 'browser'],
+      ['主工作区', 'chat'],
+      ['主工作区', 'overview'],
+      ['分析治理', 'review'],
+      ['分析治理', 'jobs'],
+      ['审计证据', 'trace'],
+      ['审计证据', 'io'],
+      ['审计证据', 'plan'],
+    ]);
+
+    patch.onSelectToolItem?.('chat');
+    expect(openRightPanel).toHaveBeenCalledWith('chat');
+  });
+
+  it('includes analyze in 分析治理 only when installed packs provide catalog tools', () => {
+    mockCatalog.tools = [{ id: 'tool-1' }];
+    renderHook((props) => useWorkspaceTitleBar(props), {
+      initialProps: options({ surfaces: [...CORE_WORK_SURFACES] }),
+    });
+    const patch = updateTitleBar.mock.calls.at(-1)?.[0];
+    const analyzeItem = (patch?.toolMenuItems || []).find((item) => item.id === 'analyze');
+    expect(analyzeItem).toBeTruthy();
+    expect(analyzeItem?.group).toBe('分析治理');
   });
 });

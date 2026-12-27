@@ -33,12 +33,13 @@ test('HK-01-2：workflow 能力并入 jobs 分支、results/evidence 独立 tab 
   assert.doesNotMatch(right, /tab === 'results'/);
 });
 
-test('HK-01-3：菜单四组结构不变、组内去掉 workflow/evidence 两项', () => {
+test('HK-01-3：菜单三组结构清晰、组内不含 workflow/evidence 及已移除的「环境入口」', () => {
   const groups = title.slice(title.indexOf('const MENU_GROUPS'), title.indexOf('function menuGroupFor'));
   assert.match(groups, /主工作区/);
   assert.match(groups, /分析治理/);
   assert.match(groups, /审计证据/);
-  assert.match(groups, /环境入口/);
+  // 右栏减负第一批（2026-12-27）：移除重复 host:terminal / host:side-chat 及空组「环境入口」
+  assert.doesNotMatch(groups, /环境入口/);
   assert.doesNotMatch(groups, /'workflow'/);
   assert.doesNotMatch(groups, /'evidence'/);
 });

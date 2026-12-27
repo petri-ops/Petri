@@ -27,4 +27,29 @@ describe('EmptyResult 审阅磁贴计数徽章（UI-446 v4）', () => {
     expect(screen.queryByTestId('files-tile-count')).toBeNull();
     expect(screen.getByText('文件')).toBeTruthy();
   });
+
+  it('空态仅保留 4 张高频卡（文件/审阅/浏览器/侧边聊天）且保留 recentPanel 与 reviewStat 徽章', () => {
+    render(
+      <EmptyResult
+        onOpenFiles={() => {}}
+        onOpenReview={() => {}}
+        onOpenBrowser={() => {}}
+        onOpenChat={() => {}}
+        recentPanel="files"
+        reviewCount={3}
+        reviewStat={{ added: 12, removed: 4 }}
+      />,
+    );
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(4);
+    expect(screen.getByText('文件')).toBeTruthy();
+    expect(screen.getByText('审阅')).toBeTruthy();
+    expect(screen.getByText('浏览器')).toBeTruthy();
+    expect(screen.getByText('侧边聊天')).toBeTruthy();
+    expect(screen.queryByText('工作流')).toBeNull();
+    expect(screen.queryByText('3D 模型')).toBeNull();
+    expect(screen.queryByText('指挥中心')).toBeNull();
+    expect(screen.getByTestId('recent-files').textContent).toBe('上次使用');
+    expect(screen.getByTestId('review-tile-count').textContent).toContain('+12');
+  });
 });

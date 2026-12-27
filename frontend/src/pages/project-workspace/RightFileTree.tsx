@@ -19,15 +19,18 @@ import type { Project } from '@/lib/project-types';
 import { useRightFileTreeData } from './useRightFileTreeData';
 import { useRightFileTreeOps } from './useRightFileTreeOps';
 import { useRightFileTreeTabs } from './useRightFileTreeTabs';
-import { RightFileTreeToolbar } from './RightFileTreeToolbar';
+import { RightFileTreeToolbar, type RightFileScope } from './RightFileTreeToolbar';
 import { RightFileTreeCloseDialog } from './RightFileTreeCloseDialog';
+import { GeneratedFilesSurface } from '@/components/work-surface/GeneratedFilesSurface';
 
 export function RightFileTree({
   project,
   active,
+  conversationId = null,
   openFiles,
   activeFile,
   onOpenFile,
+  onAskAgent,
   onActivateFile,
   onCloseFiles,
   onReorderFiles,
@@ -38,9 +41,11 @@ export function RightFileTree({
 }: {
   project: Project;
   active: boolean;
+  conversationId?: string | null;
   openFiles: ActiveWorkspaceFile[];
   activeFile: ActiveWorkspaceFile | null;
   onOpenFile: (file: ActiveWorkspaceFile) => void;
+  onAskAgent?: (prompt: string) => void;
   onActivateFile: (file: ActiveWorkspaceFile) => void;
   onCloseFiles: (paths: string[]) => void;
   onReorderFiles: (fromPath: string, toIndex: number) => void;
@@ -64,6 +69,8 @@ export function RightFileTree({
   const [showInFolderNotice, setShowInFolderNotice] = useState('');
   const [opening, setOpening] = useState(false);
   const [treeWidth, setTreeWidth] = useState(220);
+  // 右栏减负第一批：合并「生成文件」到「文件」面板顶部筛选（全部 / 本次生成）。
+  const [fileScope, setFileScope] = useState<RightFileScope>('all');
   // UI-399 — 最新活动文件引用：refreshFiles 读 ref 而非闭包捕获，身份保持稳定。
   // 此前 refreshFiles 依赖 activeFile?.path，切换文件 → 身份变 → 初始加载 effect
   // 重跑（setLoading(true) 闪屏 + 整树重拉 + refreshVersion++ 令所有已展开目录
@@ -149,7 +156,7 @@ export function RightFileTree({
     confirmCloseDirty,
   } = useRightFileTreeTabs({
     project,
-    active,
+    active: active && fileScope === 'all',
     activeFile,
     activeFileRef,
     openFiles,
@@ -180,10 +187,26 @@ export function RightFileTree({
     setPreviewVersions({});
     setDirtyPaths({});
     setCloseConfirm(null);
+    setFileScope('all');
+  }
+
+  // 在「本次生成」视图下若有外部事件新打开了文件，自动切回「全部」展示文件预览。
+  const [trackedActivePath, setTrackedActivePath] = useState<string | null>(activeFile?.path ?? null);
+  const currentActivePath = activeFile?.path ?? null;
+  if (trackedActivePath !== currentActivePath) {
+    setTrackedActivePath(currentActivePath);
+    if (currentActivePath && fileScope === 'generated') {
+      setFileScope('all');
+    }
   }
 
   const handleOpenFile = useCallback((file: ActiveWorkspaceFile) => {
     onOpenFile(file);
+  }, [onOpenFile]);
+
+  const handleOpenGeneratedFile = useCallback((file: ActiveWorkspaceFile) => {
+    onOpenFile(file);
+    setFileScope('all');
   }, [onOpenFile]);
 
   const breadcrumbSegments = useMemo(
@@ -262,6 +285,8 @@ export function RightFileTree({
       <RightFileTreeToolbar
         project={project}
         activeFile={activeFile}
+        fileScope={fileScope}
+        onChangeFileScope={setFileScope}
         workspaceRootName={workspaceRootName}
         breadcrumbSegments={breadcrumbSegments}
         onRevealBreadcrumbDirectory={revealBreadcrumbDirectory}
@@ -276,7 +301,17 @@ export function RightFileTree({
         onCloseActive={() => { if (activeFile) requestCloseFiles([activeFile.path]); }}
         showInFolderNotice={showInFolderNotice}
       />
-      <div className={styles.workspaceFilesMain}>
+      {fileScope === 'generated' ? (
+        <div className={styles.workspaceFilesGeneratedPane} data-testid="files-generated-pane">
+          <GeneratedFilesSurface
+            project={project}
+            conversationId={conversationId}
+            onOpenFile={handleOpenGeneratedFile}
+            onAskAgent={onAskAgent}
+          />
+        </div>
+      ) : null}
+      <div className={`${styles.workspaceFilesMain}${fileScope === 'generated' ? ` ${styles.workspaceFilesMainHidden}` : ''}`}>
         <div className={styles.workspaceFilePreviewPane}>
           {/* UI-451 — 多 tab 常驻：tab 条 + keep-alive 预览栈。每个打开文件一个常驻
               实例，非活动实例 visibility:hidden（保草稿/滚动/编辑器状态，模式同右栏

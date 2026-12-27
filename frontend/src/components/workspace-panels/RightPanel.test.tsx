@@ -2,6 +2,8 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RightPanel, type RightPanelContext } from './RightPanel';
 
+const seenFileTreeProps = vi.hoisted<{ latest: Record<string, unknown> | null }>(() => ({ latest: null }));
+
 vi.mock('@/components/copilot/SimpleChat', () => ({ SimpleChat: () => <div>chat</div> }));
 vi.mock('@/pages/project-workspace/EmptyResult', () => ({
   EmptyResult: () => <div>empty</div>,
@@ -9,10 +11,22 @@ vi.mock('@/pages/project-workspace/EmptyResult', () => ({
   writeLastPanel: () => undefined,
 }));
 vi.mock('@/pages/project-workspace/RightFileTree', () => ({
-  RightFileTree: () => <div>files</div>,
+  RightFileTree: (props: Record<string, unknown>) => {
+    seenFileTreeProps.latest = props;
+    return <div>files</div>;
+  },
 }));
 vi.mock('@/pages/project-workspace/BrowserPanel', () => ({
   BrowserPanel: () => <div>browser</div>,
+}));
+vi.mock('@/components/work-surface/Model3DSurface', () => ({
+  Model3DSurface: () => <div data-testid="on-demand-model3d">model3d</div>,
+}));
+vi.mock('@/components/workspace-panels/AgentRunPanel', () => ({
+  AgentRunPanel: ({ runId }: { runId: string }) => <div data-testid="on-demand-agent">{runId}</div>,
+}));
+vi.mock('@/components/work-surface/GeneratedFilesSurface', () => ({
+  GeneratedFilesSurface: () => <div data-testid="legacy-generated">generated</div>,
 }));
 // RightPanel 渲染树内 useWorkspaceLayout 依赖 WorkspacePanelsContext 非 null
 vi.mock('@/components/desktop/WorkspacePanelsContext', () => ({
@@ -71,8 +85,28 @@ describe('item 90 phase 2 RightPanel RS retirement', () => {
     expect(screen.getByText('files')).toBeTruthy();
   });
 
-  it('keeps overview and files panels functioning normally', () => {
-    render(<RightPanel ctx={makeCtx({ rightTab: 'files' })} visible workspaceMode="chat" />);
+  it('keeps overview and files panels functioning normally and forwards conversationId/onAskAgent to RightFileTree', () => {
+    const handleAskAgent = vi.fn();
+    render(<RightPanel ctx={makeCtx({ rightTab: 'files', handleAskAgent })} visible workspaceMode="chat" />);
     expect(screen.getByText('files')).toBeTruthy();
+    expect(seenFileTreeProps.latest?.conversationId).toBe('conversation-1');
+    expect(seenFileTreeProps.latest?.onAskAgent).toBe(handleAskAgent);
+  });
+
+  it('keeps on-demand model3d, agent, and legacy generated tabs mountable', () => {
+    render(
+      <RightPanel
+        ctx={makeCtx({
+          openRightTabs: ['model3d', 'agent', 'generated'],
+          rightTab: 'model3d',
+          agentRunId: 'run-9',
+        })}
+        visible
+        workspaceMode="chat"
+      />,
+    );
+    expect(screen.getByTestId('on-demand-model3d')).toBeTruthy();
+    expect(screen.getByTestId('on-demand-agent').textContent).toBe('run-9');
+    expect(screen.getByTestId('legacy-generated')).toBeTruthy();
   });
 });

@@ -309,6 +309,25 @@
   overflow: hidden;
 }
 
+.workspaceFilesMainHidden {
+  display: none;
+}
+
+.workspaceFilesGeneratedPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--petri-bg-surface);
+}
+
+.workspaceFilesGeneratedPane > * {
+  flex: 1;
+  min-height: 0;
+}
+
 .workspaceFilesToolbar {
   position: relative;
   display: flex;
@@ -319,6 +338,51 @@
   padding: 5px var(--petri-space-3);
   border-bottom: 1px solid var(--petri-divider);
   background: var(--petri-surface);
+}
+
+.workspaceFilesScopeSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+}
+
+.workspaceFilesScopeOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 var(--petri-space-2);
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.workspaceFilesScopeOption:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspaceFilesScopeOptionActive {
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  font-weight: 600;
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.workspaceFilesScopeOptionActive:hover {
+  background: var(--petri-bg-elevated);
 }
 
 .workspaceBreadcrumb {

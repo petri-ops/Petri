@@ -1,0 +1,96 @@
+{
+  "emptyMetrics": {
+    "cardCount": 4,
+    "cardTitles": [
+      "文件",
+      "审阅",
+      "浏览器",
+      "侧边聊天"
+    ],
+    "rects": [
+      {
+        "x": 1549,
+        "y": 752,
+        "w": 255,
+        "h": 64
+      },
+      {
+        "x": 1814,
+        "y": 752,
+        "w": 255,
+        "h": 64
+      },
+      {
+        "x": 1549,
+        "y": 826,
+        "w": 255,
+        "h": 64
+      },
+      {
+        "x": 1814,
+        "y": 826,
+        "w": 255,
+        "h": 64
+      }
+    ]
+  },
+  "menuMetrics": {
+    "groups": [
+      "主工作区",
+      "分析治理",
+      "审计证据"
+    ],
+    "itemCount": 9,
+    "items": [
+      "文件",
+      "浏览器",
+      "侧聊",
+      "项目总览",
+      "审阅",
+      "指挥中心",
+      "轨迹",
+      "模型 I/O",
+      "计划"
+    ],
+    "rect": {
+      "x": 1502,
+      "y": 37,
+      "w": 176,
+      "h": 366
+    }
+  },
+  "filesAllMetrics": {
+    "options": [
+      {
+        "label": "全部",
+        "pressed": null
+      },
+      {
+        "label": "本次生成",
+        "pressed": null
+      }
+    ],
+    "switchRect": {
+      "x": 1473,
+      "y": 43,
+      "w": 113,
+      "h": 30
+    },
+    "toolbarRight": 2154,
+    "overflowsToolbar": false
+  },
+  "filesGenMetrics": {
+    "options": [
+      {
+        "label": "全部",
+        "pressed": null
+      },
+      {
+        "label": "本次生成",
+        "pressed": null
+      }
+    ],
+    "generatedPaneVisible": true,
+    "generatedPaneHeight": 1398
+  }
+}

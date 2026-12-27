@@ -5,8 +5,41 @@ import { petriEvents, dispatchPetriEvent } from '@/lib/events';
 import type { RightPanelMode } from './rightPanelTabs';
 import type { WorkSurfaceDescriptor, WorkSurfaceTab } from '@/lib/workSurface/types';
 import { isTabSurface } from '@/lib/workSurface/registry';
+import { useToolCatalog } from '@/lib/tool-catalog';
 // UI-446 — 审阅 tab 未读圆点数据源（当前会话工作区改动索引）
 import { useConversationUnreviewedCount, useConversationShortstat } from '@/components/copilot/conversationChangesStore';
+
+/**
+ * 右栏减负第一批 — 低频/合并工作面默认从「⋯」菜单隐藏，但保留 CORE_WORK_SURFACES 描述符与按需打开路径：
+ * - generated：并入「文件」面板顶部「全部 / 本次生成」切换；保留描述符兼容既有 URL/tab
+ * - model3d：按需打开（petriEvents.model3dOpen / openRightPanel('model3d')）
+ * - agent：按需打开（会话工具行/活动条点击子智能体详情 → agentOpenInRail）
+ */
+const HIDDEN_MENU_SURFACE_IDS: ReadonlySet<string> = new Set(['generated', 'model3d', 'agent']);
+
+/** 右侧栏工具菜单三组呈现（移除了重复的 host:terminal / host:side-chat 及空组「环境入口」；chat/overview 显式入组） */
+const MENU_GROUPS = [
+  { title: '主工作区', ids: ['files', 'browser', 'chat', 'overview'] },
+  { title: '分析治理', ids: ['review', 'jobs', 'analyze'] },
+  { title: '审计证据', ids: ['trace', 'io', 'plan'] },
+] as const;
+
+function menuGroupFor(id: string): string {
+  return MENU_GROUPS.find((group) => (group.ids as readonly string[]).includes(id))?.title ?? '扩展视图';
+}
+
+function menuGroupRank(id: string): number {
+  const index = MENU_GROUPS.findIndex((group) => (group.ids as readonly string[]).includes(id));
+  return index >= 0 ? index : MENU_GROUPS.length;
+}
+
+function menuItemRank(id: string): number {
+  for (const group of MENU_GROUPS) {
+    const index = (group.ids as readonly string[]).indexOf(id);
+    if (index >= 0) return index;
+  }
+  return Number.MAX_SAFE_INTEGER;
+}
 
 // BLOCK-92 Wave B-1 — TitleBar 注册 effect 簇外迁（原 ProjectWorkspace 内联，纯搬运零行为变化）。
 // TitleBar 注册 —— 8f3d55a5 曾误删整段（右侧工具菜单「+」/ 标签 pills / 结果
@@ -47,12 +80,13 @@ interface UseWorkspaceTitleBarOptions {
   setRightOpen: (open: boolean) => void;
   setRightTab: (tab: RightPanelMode) => void;
   setRightToolMenuOpen: Dispatch<SetStateAction<boolean>>;
-  // BLOCK-253 E1 — 宿主入口统一：终端/侧聊与右轨面同菜单列出。
-  // BLOCK-334 — 中央结果四态项（host:mode:*）随四态退役移除：结果子态切换在右栏结果 tab 内。
-  bottomTerminalOpen: boolean;
-  onToggleBottomTerminal: () => void;
-  /** UI-627 — 侧聊入口：开/聚焦侧聊原生独立窗（唯一保留入口）。 */
-  onToggleSideChat: () => void;
+  // 右栏减负第一批：host:terminal 与 host:side-chat 已从「⋯」菜单移除（终端常驻标题栏钮+快捷键，侧聊由 core chat tab 承载）；
+  // 以下三项保留可选以保持宿主调用面兼容（免触碰受 code-size 指纹锁定的 project-workspace.tsx）。
+  bottomTerminalOpen?: boolean;
+  onToggleBottomTerminal?: () => void;
+  onToggleSideChat?: () => void;
+  /** 可选覆写：存在已安装插件/领域包工具时在「⋯」菜单显示「分析」；缺省取 useToolCatalog()。 */
+  hasCatalogTools?: boolean;
   /** item 102 — chat tab 标签拖拽释放时弹出原生独立窗。 */
   onPopOutChat?: () => void;
 }
@@ -77,11 +111,12 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
     setRightOpen,
     setRightTab,
     setRightToolMenuOpen,
-    bottomTerminalOpen,
-    onToggleBottomTerminal,
-    onToggleSideChat,
+    hasCatalogTools,
     onPopOutChat,
   } = options;
+
+  const { tools: catalogTools } = useToolCatalog();
+  const showAnalyzeInMenu = hasCatalogTools ?? catalogTools.length > 0;
 
   // UI-446 v4 — 审阅 tab 计数徽章：当前会话未审工作区改动文件数（激活审阅 tab 即归零）
   const reviewCount = useConversationUnreviewedCount(activeConvId);
@@ -110,29 +145,16 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
   );
   const toolSurfaceItems = useMemo(
     () =>
-      surfaces.filter((surface) => surface.id !== 'home' && surface.id !== 'results' && isTabSurface(surface)),
-    [surfaces]
+      surfaces.filter(
+        (surface) =>
+          surface.id !== 'home' &&
+          surface.id !== 'results' &&
+          !HIDDEN_MENU_SURFACE_IDS.has(surface.id) &&
+          (surface.id !== 'analyze' || showAnalyzeInMenu) &&
+          isTabSurface(surface),
+      ),
+    [surfaces, showAnalyzeInMenu],
   );
-/** 右侧栏审计（owner msg_26327e7a3def）：工具菜单四组呈现（纯分组、不改面板去留/顺序语义） */
-const MENU_GROUPS = [
-  { title: '主工作区', ids: ['files', 'generated', 'model3d', 'browser'] },
-  { title: '分析治理', ids: ['analyze', 'review', 'jobs'] },
-  { title: '审计证据', ids: ['trace', 'io', 'agent', 'plan'] },
-  { title: '环境入口', ids: ['host:terminal', 'host:side-chat'] },
-] as const;
-function menuGroupFor(id: string): string {
-  return MENU_GROUPS.find((group) => (group.ids as readonly string[]).includes(id))?.title ?? '主工作区';
-}
-function menuGroupRank(id: string): number {
-  return MENU_GROUPS.findIndex((group) => (group.ids as readonly string[]).includes(id));
-}
-
-  // BLOCK-253 E1 — 宿主入口统一：底部终端/侧聊与右轨面同一菜单。
-  const hostToolItems = useMemo(() => [
-    { id: 'host:terminal', label: '终端', icon: 'terminal' as const, isOpen: bottomTerminalOpen },
-    // UI-627 — 侧聊为原生独立窗，主窗无法感知开关态，高亮退场（标签保留）
-    { id: 'host:side-chat', label: '侧聊', icon: 'message-circle' as const },
-  ], [bottomTerminalOpen]);
   // 标题栏是壳层共享状态：复位只放在**卸载**（effect cleanup 每次重跑都会 setState；
   // 与依赖抖动叠加会形成 "Maximum update depth" 环——BLOCK-250 实机抓真）。
   useEffect(() => () => {
@@ -181,27 +203,16 @@ function menuGroupRank(id: string): number {
       onCloseAllTabs: closeAllTabs ? () => closeAllTabs() : null,
       onMoreAction: () => setRightToolMenuOpen((value) => !value),
       toolMenuOpen: rightToolMenuOpen,
-      toolMenuItems: [
-        ...hostToolItems,
-        ...toolSurfaceItems.map((surface) => ({
+      toolMenuItems: toolSurfaceItems
+        .map((surface) => ({
           id: surface.id,
           label: surface.title,
           icon: surface.icon,
           isOpen: tabs.some((tab) => tab.surfaceId === surface.id),
-        })),
-      ].map((item) => ({ ...item, group: menuGroupFor(item.id) }))
-        .sort((a, b) => menuGroupRank(a.id) - menuGroupRank(b.id)),
+        }))
+        .map((item) => ({ ...item, group: menuGroupFor(item.id) }))
+        .sort((a, b) => menuGroupRank(a.id) - menuGroupRank(b.id) || menuItemRank(a.id) - menuItemRank(b.id)),
       onSelectToolItem: (itemId) => {
-        if (itemId === 'host:terminal') {
-          onToggleBottomTerminal();
-          setRightToolMenuOpen(false);
-          return;
-        }
-        if (itemId === 'host:side-chat') {
-          onToggleSideChat();
-          setRightToolMenuOpen(false);
-          return;
-        }
         openRightPanel(itemId as RightPanelMode);
         setRightToolMenuOpen(false);
       },
@@ -231,9 +242,6 @@ function menuGroupRank(id: string): number {
     tabs,
     surfaces,
     toolSurfaceItems,
-    hostToolItems,
-    onToggleBottomTerminal,
-    onToggleSideChat,
     onPopOutChat,
     titleBarTitle,
     rightTab,
