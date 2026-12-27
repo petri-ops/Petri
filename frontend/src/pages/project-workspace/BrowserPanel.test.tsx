@@ -1,8 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
+type InvalidationCallback = (info: { domain: string; payload?: unknown }) => void;
+let invalidationListener: InvalidationCallback | null = null;
+
 vi.mock('@/hooks/useInvalidationStream', () => ({
-  useInvalidationStream: () => ({ phase: 'connected' }),
+  useInvalidationStream: (_enabled: boolean, onEvent?: InvalidationCallback) => {
+    invalidationListener = onEvent ?? null;
+    return { phase: 'connected' };
+  },
 }));
 
 vi.mock('@/components/_ProjectionStreamBanner', () => ({
@@ -12,10 +18,15 @@ vi.mock('@/components/_ProjectionStreamBanner', () => ({
 import { BrowserPanel } from './BrowserPanel';
 
 beforeEach(() => {
+  invalidationListener = null;
   vi.stubGlobal('ResizeObserver', class {
     observe() {}
     disconnect() {}
   });
+  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({
+    ok: true,
+    json: () => Promise.resolve({ ok: true, control: null }),
+  })));
 });
 
 afterEach(() => {
@@ -75,5 +86,108 @@ describe('BrowserPanel（UI-827 单行地址栏与动作契约）', () => {
 
     expect(onUrlChange).toHaveBeenCalledWith('https://github.com/petri-ops/petri');
     expect(input.value).toBe('https://github.com/petri-ops/petri');
+  });
+
+  it('M2 (UI-847): 默认空闲态不渲染接管条；点击接管与完成交还正确切换并响应登录墙/注入告警推送', async () => {
+    const fetchMock = vi.fn((url: string) => {
+      if (String(url).includes('/takeover/start')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            ok: true,
+            control: {
+              owner: 'human',
+              active: true,
+              reason: 'manual',
+              message: '人工接管中',
+              url: 'https://example.com',
+              takenAt: Date.now(),
+              lastActivityAt: Date.now(),
+              idleTimeoutMs: 120_000,
+              remainingMs: 118_000,
+              lastOutcome: null,
+              lastBarrier: null,
+              lastSecurity: null,
+              waitingActions: 0,
+              historyCount: 1,
+            },
+          }),
+        });
+      }
+      if (String(url).includes('/takeover/release')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            ok: true,
+            control: {
+              owner: 'agent',
+              active: false,
+              reason: null,
+              message: '',
+              url: 'https://example.com',
+              takenAt: null,
+              lastActivityAt: null,
+              idleTimeoutMs: 120_000,
+              remainingMs: 0,
+              lastOutcome: 'completed',
+              lastBarrier: null,
+              lastSecurity: null,
+              waitingActions: 0,
+              historyCount: 2,
+            },
+          }),
+        });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: true, control: null }) });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(<BrowserPanel initialUrl="https://example.com" onUrlChange={vi.fn()} />);
+
+    expect(screen.queryByTestId('browser-takeover-banner')).toBeNull();
+    expect(screen.queryByTestId('browser-security-notice')).toBeNull();
+
+    // 主动接管
+    fireEvent.click(screen.getByTestId('browser-takeover-toggle'));
+    const banner = await screen.findByTestId('browser-takeover-banner');
+    expect(banner.textContent).toContain('人工接管中');
+    expect(banner.textContent).toContain('其他任务继续');
+
+    // 点击「完成并交还」
+    fireEvent.click(screen.getByTestId('browser-takeover-release'));
+    await waitFor(() => expect(screen.queryByTestId('browser-takeover-banner')).toBeNull());
+
+    // 后端推送登录墙自动接管 + 网页注入消毒告警
+    invalidationListener?.({
+      domain: 'browser-connector',
+      payload: {
+        kind: 'browser-control',
+        control: {
+          owner: 'human',
+          active: true,
+          reason: 'auth_wall',
+          message: '检测到登录墙',
+          url: 'https://portal.example.org/login',
+          takenAt: Date.now(),
+          lastActivityAt: Date.now(),
+          idleTimeoutMs: 120_000,
+          remainingMs: 115_000,
+          lastOutcome: null,
+          lastBarrier: { detected: true, kind: 'auth_wall', requiresHumanTakeover: true },
+          lastSecurity: { sanitized: true, injectionDetected: true, injectionSignals: ['instruction_override', 'hidden_unicode'] },
+          waitingActions: 1,
+          historyCount: 3,
+        },
+      },
+    });
+
+    const authBanner = await screen.findByTestId('browser-takeover-banner');
+    expect(authBanner.getAttribute('data-reason')).toBe('auth_wall');
+    expect(authBanner.textContent).toContain('登录墙需要你操作');
+
+    const secNotice = await screen.findByTestId('browser-security-notice');
+    expect(secNotice.textContent).toContain('已消毒疑似网页注入指令（2 类信号已隔离）');
+    fireEvent.click(screen.getByRole('button', { name: '关闭安全提示' }));
+    expect(screen.queryByTestId('browser-security-notice')).toBeNull();
   });
 });

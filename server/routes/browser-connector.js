@@ -54,6 +54,33 @@ module.exports = function registerBrowserConnector(app) {
     res.json(await tools.browser_disconnect());
   });
 
+  app.post('/api/browser-connector/takeover/start', json, async (req, res) => {
+    if (!requireUser(req, res)) return;
+    const body = req.body || {};
+    res.json(await tools.browser_takeover_start({
+      reason: typeof body.reason === 'string' ? body.reason : 'manual',
+      message: typeof body.message === 'string' ? body.message : '',
+      url: typeof body.url === 'string' ? body.url : null,
+      idleTimeoutMs: body.idleTimeoutMs,
+      actor: 'user',
+    }));
+  });
+
+  app.post('/api/browser-connector/takeover/release', json, async (req, res) => {
+    if (!requireUser(req, res)) return;
+    const body = req.body || {};
+    res.json(await tools.browser_takeover_release({
+      outcome: typeof body.outcome === 'string' ? body.outcome : 'completed',
+      note: typeof body.note === 'string' ? body.note : '',
+      actor: 'user',
+    }));
+  });
+
+  app.post('/api/browser-connector/takeover/activity', async (req, res) => {
+    if (!requireUser(req, res)) return;
+    res.json(await tools.browser_takeover_activity());
+  });
+
   app.post('/api/browser-connector/action-result', json, (req, res) => {
     if (!requireUser(req, res)) return;
     const { actionId, ok, result, error, message } = req.body || {};

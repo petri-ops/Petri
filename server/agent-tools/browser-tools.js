@@ -14,6 +14,16 @@
 const connector = require('../helpers/browser-connector');
 const eventBus = require('../helpers/event-bus');
 
+// M2-BROWSER-SECURITY — 共享控制权状态变化经 event-bus 实时推送到 BrowserPanel。
+connector.subscribeControlChange((snapshot) => {
+  eventBus.publishInvalidation('browser-connector', {
+    kind: 'browser-control',
+    connected: snapshot.connected,
+    sessionId: snapshot.sessionId,
+    control: snapshot.control,
+  });
+});
+
 /** pending 动作（actionId → resolve）；进程内，重启即清（如实反映）。 */
 const pendingActions = new Map();
 const PERFORM_TIMEOUT_MS = 25_000;
@@ -161,11 +171,37 @@ async function browser_disconnect() {
   return connector.disconnect();
 }
 
+async function browser_takeover_start(args = {}) {
+  return connector.requestTakeover({
+    reason: args.reason || 'manual',
+    message: args.message || '',
+    url: args.url || null,
+    idleTimeoutMs: args.idleTimeoutMs,
+    actor: args.actor || 'user',
+    ensureSession: true,
+  });
+}
+
+async function browser_takeover_release(args = {}) {
+  return connector.releaseTakeover({
+    outcome: args.outcome || 'completed',
+    note: args.note || '',
+    actor: args.actor || 'user',
+  });
+}
+
+async function browser_takeover_activity() {
+  return connector.touchTakeoverActivity();
+}
+
 module.exports = {
   browser_connect,
   browser_act,
   browser_status,
   browser_disconnect,
+  browser_takeover_start,
+  browser_takeover_release,
+  browser_takeover_activity,
   resolveBrowserAction,
   pendingCount,
   PERFORM_TIMEOUT_MS,

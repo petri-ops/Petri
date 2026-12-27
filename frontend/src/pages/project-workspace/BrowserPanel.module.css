@@ -352,3 +352,160 @@
   outline: 2px solid var(--petri-focus-ring);
   outline-offset: 2px;
 }
+
+/* ── UI-847 人机共享控制权接管条与网页注入消毒提示（全 --petri-* token，零裸色/零 accent/零 xs-sm） ── */
+.toolActionTakeover {
+  background: var(--petri-status-warning-bg);
+  border-color: var(--petri-status-warning-border);
+  color: var(--petri-status-warning-fg);
+}
+
+.controlRail {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+}
+
+.takeoverStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--petri-status-warning-bg);
+  color: var(--petri-status-warning-fg);
+}
+
+:global(html[data-theme='dark']) .takeoverStrip,
+:global([data-theme='dark']) .takeoverStrip {
+  background: color-mix(in srgb, var(--petri-status-warning-bg) 72%, var(--petri-bg-surface));
+}
+
+.takeoverText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  font-size: 0.9em;
+  line-height: 1.35;
+}
+
+.takeoverHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.takeoverDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-status-warning);
+  flex-shrink: 0;
+}
+
+.takeoverTitle {
+  font-weight: 600;
+  color: var(--petri-status-warning-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.takeoverMeta {
+  color: var(--petri-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.takeoverRelease {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--petri-status-warning-border);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.takeoverRelease:hover:not(:disabled) {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.takeoverRelease:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+.takeoverRelease:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.securityStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--petri-divider);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+:global(html[data-theme='dark']) .securityStrip,
+:global([data-theme='dark']) .securityStrip {
+  background: var(--petri-bg-subtle);
+}
+
+.securityText {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.securityDismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.securityDismiss:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.securityDismiss:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}

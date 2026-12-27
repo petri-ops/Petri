@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 301,
+    "documentCount": 302,
     "lastUpdated": "2026-12-27",
-    "managedMarkdown": 273
+    "managedMarkdown": 274
   },
   "documents": [
     {
@@ -6519,6 +6519,25 @@
         "G0"
       ],
       "notes": "2026-12-27 实施并正式收口（completed，串行槽位清空）：三层只读审批记忆、CUA 确认隔离、带 traceId 错误恢复卡与时间线改动汇总（UI-844 / 25355edad）及配套设置页瘦身与视觉重构（UI-845 / UI-846）均经 owner 翻 verified，0 新依赖。"
+    },
+    {
+      "id": "M2-BROWSER-SECURITY-2026-12-27",
+      "capability": "milestone-2-browser-security",
+      "path": "docs/milestone-2-browser-security-plan.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "milestone-2-browser-security",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27",
+      "tags": [
+        "browser",
+        "security",
+        "G0"
+      ],
+      "notes": "用户发令「确定，开始干吧」，P1。内置浏览器人机共享控制权无阻塞接管、网页文本防 Prompt Injection 消毒与登录墙/人机校验识别。"
     }
   ],
   "lastUpdated": "2026-12-27"

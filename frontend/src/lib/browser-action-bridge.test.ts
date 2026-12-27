@@ -88,3 +88,24 @@ it('L1-4 负测：navigate 任意 scheme / 回环主机 → url_not_allowed（�
   }
   expect(navigateMock).not.toHaveBeenCalled();
 });
+
+it('M2: read_text 与 navigate 透传登录墙/人机校验 DOM 信号且保持纯文本回退兼容', async () => {
+  const snapshot = {
+    url: 'https://portal.example.org/login',
+    title: '请先登录',
+    text: '请输入账号密码',
+    hasPasswordInput: true,
+    hasLoginForm: true,
+  };
+  const bridge = makeBridge({ executeJavaScript: vi.fn(() => Promise.resolve(snapshot)) });
+  const navRes = await performBrowserAction({ action: 'navigate', url: 'https://portal.example.org/login' }, bridge);
+  expect(navRes.ok).toBe(true);
+  expect((navRes.result as { hasPasswordInput?: boolean }).hasPasswordInput).toBe(true);
+
+  const readRes = await performBrowserAction({ action: 'read_text' }, bridge);
+  expect(readRes.ok).toBe(true);
+  const res = readRes.result as { text: string; hasPasswordInput?: boolean; title?: string };
+  expect(res.text).toBe('请输入账号密码');
+  expect(res.hasPasswordInput).toBe(true);
+  expect(res.title).toBe('请先登录');
+});

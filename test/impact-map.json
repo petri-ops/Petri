@@ -11332,6 +11332,29 @@
         "frontend/src/components/desktop/settings-redesign.carrier.test.ts",
         "frontend/src/styles/theme-token-contract.test.ts"
       ]
+    },
+    {
+      "id": "m2-browser-security",
+      "patterns": [
+        "server/helpers/web/web-content-guard.js",
+        "server/helpers/browser-connector.js",
+        "server/agent-tools/browser-tools.js",
+        "server/routes/browser-connector.js",
+        "frontend/src/lib/browser-control-client.ts",
+        "frontend/src/pages/project-workspace/BrowserTakeoverBar.tsx",
+        "frontend/src/pages/project-workspace/BrowserPanel.tsx",
+        "frontend/src/pages/project-workspace/BrowserPanel.module.css",
+        "acceptance/m2-browser-security-2026-12-27/**"
+      ],
+      "tests": [
+        "test/m2-browser-security.test.mjs",
+        "test/w7-14-input-validation.test.mjs",
+        "test/block247-web-tools.test.mjs",
+        "test/qoder-l1l2-wiring.test.mjs",
+        "frontend/src/lib/browser-action-bridge.test.ts",
+        "frontend/src/pages/project-workspace/BrowserPanel.test.tsx",
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ]
     }
   ]
 }

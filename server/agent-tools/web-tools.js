@@ -27,6 +27,8 @@ const policy = require('../helpers/web-fetch-policy');
 const { searchWeb } = require('../helpers/web/web-search-provider');
 // QODER-L1/L2 — 行为合同输出投影（additive：只补 summary/authority，不改出网/正文/审计）
 const { projectSearchResults, projectFetchMetadata } = require('../domain/web-result-projection');
+// M2-BROWSER-SECURITY — 网页文本防 Prompt Injection 消毒与登录墙/人机校验识别（additive）
+const { sanitizeUntrustedWebText, detectPageBarrier } = require('../helpers/web/web-content-guard');
 
 /** 抓取正文进模型上下文的上限（字符）。超限截断并如实标注。 */
 const FETCH_TEXT_LIMIT = 20000;
@@ -154,12 +156,28 @@ async function tool_web_fetch(args = {}, _ctx = {}, deps = {}) {
   const html = /html|xhtml/i.test(fetched.contentType || '');
   const extracted = html ? policy.stripHtml(fetched.text) : fetched.text;
   const title = html ? policy.extractTitle(fetched.text) : '';
-  const clipped = extracted.length > FETCH_TEXT_LIMIT;
+  const hasPasswordInput = html && /<input\b[^>]*type\s*=\s*['"]?password['"]?/i.test(fetched.text);
+  const hasCaptchaElement = html && /(?:g-recaptcha|h-captcha|cf-turnstile|challenges\.cloudflare\.com)/i.test(fetched.text);
+  const guard = sanitizeUntrustedWebText(extracted, {
+    sourceUrl: fetched.finalUrl || rawUrl,
+    maxChars: FETCH_TEXT_LIMIT,
+    wrapBoundary: true,
+  });
+  const pageBarrier = detectPageBarrier({
+    url: fetched.finalUrl || rawUrl,
+    title,
+    text: guard.text,
+    status: fetched.status,
+    hasPasswordInput,
+    hasCaptchaElement,
+  });
+  const clipped = guard.truncated;
   const text = clipped
-    ? `${extracted.slice(0, FETCH_TEXT_LIMIT)}\n…（正文超出 ${FETCH_TEXT_LIMIT} 字符上限，已截断；完整内容未落盘）`
-    : extracted;
+    ? `${guard.text}\n…（正文超出 ${FETCH_TEXT_LIMIT} 字符上限，已截断；完整内容未落盘）`
+    : guard.text;
 
-  // QODER-L2 — additive 行为合同投影：只补 authority，正文 text 一字不改。
+  // QODER-L2 — additive 行为合同投影：只补 authority，正文 text 保持纯文本契约；
+  // M2-BROWSER-SECURITY — 补 sanitizedText / webSecurity / pageBarrier 供模型与审计消费。
   const metadata = projectFetchMetadata({ ok: true, url: rawUrl, source: fetched.host });
   return withAudit({
     ok: true,
@@ -171,6 +189,16 @@ async function tool_web_fetch(args = {}, _ctx = {}, deps = {}) {
     contentType: fetched.contentType,
     status: fetched.status,
     text,
+    sanitizedText: guard.sanitizedText,
+    webSecurity: {
+      sanitized: true,
+      boundaryWrapped: guard.boundaryWrapped,
+      strippedHiddenChars: guard.strippedHiddenChars,
+      boundaryBreakoutsEscaped: guard.boundaryBreakoutsEscaped,
+      injectionDetected: guard.injectionDetected,
+      injectionSignals: guard.injectionSignals,
+    },
+    ...(pageBarrier.detected ? { pageBarrier } : {}),
     chars: text.length,
     bytes: fetched.bytes,
     // bytes = 网上读到的字节（成本口径）；bytesKept = 真正进入上下文的字节（受上限约束）
@@ -182,7 +210,13 @@ async function tool_web_fetch(args = {}, _ctx = {}, deps = {}) {
     note: clipped || fetched.truncated
       ? '内容有界返回：超时/字节/字符任一上限命中即截断，引用时请以来源链接为准。'
       : undefined,
-  }, { tool: 'web_fetch', url: rawUrl.slice(0, 300), host: fetched.host });
+  }, {
+    tool: 'web_fetch',
+    url: rawUrl.slice(0, 300),
+    host: fetched.host,
+    ...(guard.injectionDetected ? { injectionSignals: guard.injectionSignals } : {}),
+    ...(pageBarrier.detected ? { barrierKind: pageBarrier.kind } : {}),
+  });
 }
 
 module.exports = {

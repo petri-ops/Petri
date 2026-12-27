@@ -1,12 +1,13 @@
 // ============================================================
-// browser-action-bridge.ts — BLOCK-269（C-40 尾项）浏览器连接器前端执行器。
+// browser-action-bridge.ts — BLOCK-269 + M2-BROWSER-SECURITY 浏览器连接器前端执行器。
 //
 // 职责：把 event-bus 下发的 browser-action 落到 BrowserPanel 的 webview 上，
 // 并把结果 POST 回 /api/browser-connector/action-result（resolve 后端 pending）。
 // webview 调用经 WebviewActionBridge 注入（纯逻辑可测；组件只供 bridge）。
 //
 // 红线：executeJavaScript 参数全部 JSON.stringify 注入（零字符串拼接 selector）；
-// read_text 有界（20k，与后端截断对齐）；失败如实回传（不假装操作成功）。
+// read_text 有界（20k，与后端截断对齐）并附带登录墙/人机校验 DOM 信号；
+// 失败如实回传（不假装操作成功）。
 // ============================================================
 import { getApiPrefix, getToken } from '@/lib/authClient';
 import { isNavigableWebUrl } from '@/lib/browser-url';
@@ -33,7 +34,55 @@ export interface ActionResult {
   message?: string;
 }
 
+interface PageBarrierSignals {
+  url?: string;
+  title?: string;
+  text?: string;
+  hasPasswordInput?: boolean;
+  hasCaptchaElement?: boolean;
+  hasLoginForm?: boolean;
+}
+
 export const READ_TEXT_LIMIT = 20_000;
+
+/** 轻量只读页面快照探针（供 read_text 与 navigate 探测登录墙/人机校验 DOM 信号）。 */
+const PAGE_SNAPSHOT_PROBE_JS = `(() => {
+  const text = document.body ? String(document.body.innerText || '') : '';
+  const hasPasswordInput = Boolean(document.querySelector('input[type="password"]'));
+  const hasCaptchaElement = Boolean(
+    document.querySelector(
+      '.g-recaptcha, .h-captcha, .cf-turnstile, iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="challenges.cloudflare.com"]',
+    ),
+  );
+  const forms = Array.from(document.querySelectorAll('form'));
+  const hasLoginForm = hasPasswordInput || forms.some((f) => {
+    const action = String(f.getAttribute('action') || '');
+    const id = String(f.id || '');
+    const cls = String(f.className || '');
+    return /(?:login|signin|sign-in|auth|oauth|sso)/i.test(action + ' ' + id + ' ' + cls);
+  });
+  return {
+    url: String(location.href || ''),
+    title: String(document.title || ''),
+    text,
+    hasPasswordInput,
+    hasCaptchaElement,
+    hasLoginForm,
+  };
+})()`;
+
+function asPageSnapshot(raw: unknown): PageBarrierSignals | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  const snap: PageBarrierSignals = {};
+  if (typeof obj.url === 'string') snap.url = obj.url;
+  if (typeof obj.title === 'string') snap.title = obj.title;
+  if (typeof obj.text === 'string') snap.text = obj.text;
+  if (obj.hasPasswordInput === true) snap.hasPasswordInput = true;
+  if (obj.hasCaptchaElement === true) snap.hasCaptchaElement = true;
+  if (obj.hasLoginForm === true) snap.hasLoginForm = true;
+  return snap;
+}
 
 export async function performBrowserAction(
   params: BrowserActionParams,
@@ -47,15 +96,47 @@ export async function performBrowserAction(
       // assertPublicUrl 之外的渲染层复检，防直连 webview 的任意 scheme 载入）。
       if (!isNavigableWebUrl(params.url)) return { ok: false, error: 'url_not_allowed' };
       await bridge.navigate(params.url);
+      let probe: PageBarrierSignals | null = null;
+      try {
+        const rawProbe = await bridge.executeJavaScript(PAGE_SNAPSHOT_PROBE_JS);
+        probe = asPageSnapshot(rawProbe);
+      } catch {
+        /* 探针不可用不阻断导航主结果 */
+      }
+      if (probe) {
+        const snippet = typeof probe.text === 'string' ? probe.text.slice(0, 4000) : '';
+        return {
+          ok: true,
+          result: {
+            url: probe.url || params.url,
+            ...(probe.title ? { title: probe.title } : {}),
+            ...(snippet ? { text: snippet } : {}),
+            ...(probe.hasPasswordInput ? { hasPasswordInput: true } : {}),
+            ...(probe.hasCaptchaElement ? { hasCaptchaElement: true } : {}),
+            ...(probe.hasLoginForm ? { hasLoginForm: true } : {}),
+          },
+        };
+      }
       return { ok: true, result: { url: params.url } };
     }
     if (action === 'read_text') {
-      const raw = await bridge.executeJavaScript('document.body ? String(document.body.innerText || "") : ""');
-      const text = typeof raw === 'string' ? raw : '';
-      if (text.length > READ_TEXT_LIMIT) {
-        return { ok: true, result: { text: text.slice(0, READ_TEXT_LIMIT), truncated: true } };
-      }
-      return { ok: true, result: { text } };
+      const raw = await bridge.executeJavaScript(PAGE_SNAPSHOT_PROBE_JS);
+      const snap = asPageSnapshot(raw);
+      const rawText = typeof raw === 'string' ? raw : (snap?.text ?? '');
+      const truncated = rawText.length > READ_TEXT_LIMIT;
+      const text = truncated ? rawText.slice(0, READ_TEXT_LIMIT) : rawText;
+      return {
+        ok: true,
+        result: {
+          text,
+          ...(truncated ? { truncated: true } : {}),
+          ...(snap?.url ? { url: snap.url } : {}),
+          ...(snap?.title ? { title: snap.title } : {}),
+          ...(snap?.hasPasswordInput ? { hasPasswordInput: true } : {}),
+          ...(snap?.hasCaptchaElement ? { hasCaptchaElement: true } : {}),
+          ...(snap?.hasLoginForm ? { hasLoginForm: true } : {}),
+        },
+      };
     }
     if (action === 'click') {
       const outcome = await bridge.executeJavaScript(`(() => {

@@ -15,6 +15,15 @@ import {
   type BrowserActionParams,
   type WebviewActionBridge,
 } from '@/lib/browser-action-bridge';
+import {
+  fetchBrowserControlStatus,
+  IDLE_BROWSER_CONTROL_STATE,
+  pingBrowserTakeoverActivity,
+  releaseBrowserTakeover,
+  startBrowserTakeover,
+  type BrowserControlState,
+} from '@/lib/browser-control-client';
+import { BrowserTakeoverBar } from './BrowserTakeoverBar';
 import styles from './BrowserPanel.module.css';
 
 interface WebviewEventLike {
@@ -76,6 +85,69 @@ export function BrowserPanel({
   const [browserError, setBrowserError] = useState('');
   const [copied, setCopied] = useState(false);
   const [navState, setNavState] = useState({ canGoBack: false, canGoForward: false });
+  const [control, setControl] = useState<BrowserControlState>(IDLE_BROWSER_CONTROL_STATE);
+  const [remainingMs, setRemainingMs] = useState(0);
+  const [controlBusy, setControlBusy] = useState(false);
+  const [securityDismissed, setSecurityDismissed] = useState(false);
+  const lastActivityPingRef = useRef(0);
+
+  const applyControlState = useCallback((next: BrowserControlState | null) => {
+    if (!next) return;
+    setControl((prev) => {
+      const prevSig = prev.lastSecurity?.injectionSignals.join(',') ?? '';
+      const nextSig = next.lastSecurity?.injectionSignals.join(',') ?? '';
+      if (next.lastSecurity?.injectionDetected && nextSig !== prevSig) {
+        setSecurityDismissed(false);
+      }
+      return next;
+    });
+    setRemainingMs(next.active ? next.remainingMs : 0);
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    void fetchBrowserControlStatus().then((snap) => {
+      if (alive && snap) applyControlState(snap);
+    });
+    return () => { alive = false; };
+  }, [applyControlState]);
+
+  useEffect(() => {
+    if (!control.active) return undefined;
+    const timer = window.setInterval(() => {
+      setRemainingMs((prev) => Math.max(0, prev - 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [control.active]);
+
+  const notifyHumanActivity = useCallback(() => {
+    if (!control.active) return;
+    const now = Date.now();
+    if (now - lastActivityPingRef.current < 15_000) return;
+    lastActivityPingRef.current = now;
+    void pingBrowserTakeoverActivity().then((snap) => {
+      if (snap) applyControlState(snap);
+    });
+  }, [applyControlState, control.active]);
+
+  const handleToggleTakeover = useCallback(() => {
+    if (controlBusy) return;
+    setControlBusy(true);
+    const req = control.active
+      ? releaseBrowserTakeover({ outcome: 'completed' })
+      : startBrowserTakeover({ reason: 'manual', url: currentUrl });
+    void req
+      .then((snap) => { if (snap) applyControlState(snap); })
+      .finally(() => setControlBusy(false));
+  }, [applyControlState, control.active, controlBusy, currentUrl]);
+
+  const handleReleaseTakeover = useCallback(() => {
+    if (controlBusy) return;
+    setControlBusy(true);
+    void releaseBrowserTakeover({ outcome: 'completed' })
+      .then((snap) => { if (snap) applyControlState(snap); })
+      .finally(() => setControlBusy(false));
+  }, [applyControlState, controlBusy]);
 
   useEffect(() => () => {
     if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
@@ -355,8 +427,18 @@ export function BrowserPanel({
 
   const invalidationPhase = useInvalidationStream(true, (info) => {
     if (info.domain !== 'browser-connector') return;
-    const payload = info.payload as { kind?: string; actionId?: string; params?: BrowserActionParams } | undefined;
-    if (!payload || payload.kind !== 'browser-action' || !payload.actionId || !payload.params) return;
+    const payload = info.payload as {
+      kind?: string;
+      actionId?: string;
+      params?: BrowserActionParams;
+      control?: BrowserControlState;
+    } | undefined;
+    if (!payload) return;
+    if (payload.kind === 'browser-control' && payload.control) {
+      applyControlState(payload.control);
+      return;
+    }
+    if (payload.kind !== 'browser-action' || !payload.actionId || !payload.params) return;
     const bridge = performBridgeRef.current;
     if (!bridge) {
       void postActionResult(payload.actionId, { ok: false, error: 'webview_not_ready' });
@@ -375,7 +457,11 @@ export function BrowserPanel({
   );
 
   return (
-    <div className={`${styles.panel}${obscured ? ` ${styles.panelObscured}` : ''}`}>
+    <div
+      className={`${styles.panel}${obscured ? ` ${styles.panelObscured}` : ''}`}
+      onPointerDownCapture={notifyHumanActivity}
+      onKeyDownCapture={notifyHumanActivity}
+    >
       <ProjectionStreamBanner phase={invalidationPhase} />
       <div className={styles.toolbar} data-testid="browser-toolbar">
         <div className={styles.navGroup}>
@@ -435,6 +521,18 @@ export function BrowserPanel({
         <div className={styles.actionGroup}>
           <button
             type="button"
+            className={`${styles.toolAction}${control.active ? ` ${styles.toolActionTakeover}` : ''}`}
+            data-testid="browser-takeover-toggle"
+            onClick={handleToggleTakeover}
+            disabled={controlBusy}
+            aria-pressed={control.active}
+            title={control.active ? '完成并交还控制权' : '接管浏览器控制权'}
+            aria-label={control.active ? '完成并交还控制权' : '接管浏览器控制权'}
+          >
+            <Icon name="mouse-pointer" size={14} />
+          </button>
+          <button
+            type="button"
             className={`${styles.toolAction}${copied ? ` ${styles.toolActionActive}` : ''}`}
             onClick={handleCopyUrl}
             title={copied ? '已复制链接' : '复制链接'}
@@ -463,6 +561,15 @@ export function BrowserPanel({
           <div className={styles.loadingBarInner} />
         </div>
       </div>
+
+      <BrowserTakeoverBar
+        control={control}
+        remainingMs={remainingMs}
+        busy={controlBusy}
+        securityDismissed={securityDismissed}
+        onRelease={handleReleaseTakeover}
+        onDismissSecurity={() => setSecurityDismissed(true)}
+      />
 
       {frameUrl ? (
         <iframe
