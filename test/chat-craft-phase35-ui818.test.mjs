@@ -120,6 +120,8 @@ test('ChatCraft.module.css polishes center chat typography, code blocks, tables,
   assert.match(stripped, /:global\(\.sc-msg-assistant\s+\.sc-msg-body\)/);
   assert.match(stripped, /:global\(\.cp-md\s+\.cp-h\)/);
   assert.match(stripped, /:global\(\.cp-md\s+\.cp-inline-code\)/);
+  assert.match(stripped, /:global\(\.cp-md\s+\.cp-table td code\.cp-inline-code\)\s*\{[^}]*overflow-wrap:\s*anywhere/s);
+  assert.match(stripped, /:global\(\.cp-md\s+\.cp-table td\)\s*\{[^}]*word-break:\s*normal/s);
   assert.match(stripped, /:global\(\.cp-md\s+\.cp-code-block\)/);
   assert.match(stripped, /:global\(\.cp-md\s+\.cp-code-block\.cp-code-block-plain\)/);
   assert.match(stripped, /:global\(\.cp-md\s+\.cp-table-scroll\)/);
