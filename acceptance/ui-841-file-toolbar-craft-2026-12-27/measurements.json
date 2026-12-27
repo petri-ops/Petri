@@ -1,0 +1,109 @@
+{
+  "openedMenu": {
+    "ok": true
+  },
+  "metrics": {
+    "vw": 2154,
+    "vh": 1476,
+    "scopeLabels": [
+      "工作区",
+      "产物"
+    ],
+    "wrapPressed": "true",
+    "treeOpenPressed": "true",
+    "hasTreeFilter": true,
+    "hasShowHiddenInTree": true,
+    "items": [
+      {
+        "text": "复制内容",
+        "disabled": false,
+        "testid": "file-action-copy-content"
+      },
+      {
+        "text": "下载文件",
+        "disabled": false,
+        "testid": "file-download"
+      },
+      {
+        "text": "复制路径",
+        "disabled": false,
+        "testid": "file-action-copy-path"
+      },
+      {
+        "text": "搜索",
+        "disabled": false,
+        "testid": "file-action-search"
+      },
+      {
+        "text": "在“访达”中显示",
+        "disabled": false,
+        "testid": "file-show-in-folder"
+      }
+    ],
+    "cropRect": {
+      "x": 1234.774658203125,
+      "y": 37.99286651611328,
+      "w": 918.9972534179688,
+      "h": 269.987003326416
+    }
+  },
+  "searchInfo": {
+    "ok": true
+  },
+  "searchMetrics": {
+    "barPresent": true,
+    "countText": "1 / 37"
+  },
+  "cropLight": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      1465,
+      31,
+      2582,
+      383
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-841-file-toolbar-craft-2026-12-27/file-toolbar-menu-light.webp"
+  },
+  "cropDark": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      1465,
+      31,
+      2582,
+      383
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-841-file-toolbar-craft-2026-12-27/file-toolbar-menu-dark.webp"
+  },
+  "cropSearch": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      1465,
+      31,
+      2582,
+      383
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-841-file-toolbar-craft-2026-12-27/file-search-bar-light.webp"
+  },
+  "origThemeRestored": "light"
+}

@@ -48,18 +48,9 @@ import { useWorkspaceFileSave } from './useWorkspaceFileSave';
 import { WorkspaceMarkdownToc } from './WorkspaceMarkdownToc';
 // BLOCK-342 W1 — 受治理 SVG 编辑器（viewerRegistry 的 svg-editor 适配器宿主）
 import { SvgEditorViewer } from '@/components/svg-editor/SvgEditorViewer';
+import { EMPTY_EDITOR_EXTENSIONS, FilePreviewSearchBar, LINE_WRAPPING_EXTENSIONS } from './FilePreviewSearchBar';
 
-export function WorkspaceFilePreview({
-  file,
-  refreshVersion,
-  openError,
-  opening,
-  onOpen,
-  onDownload,
-  onOpenFile,
-  projectId,
-  onDirtyChange,
-}: {
+export function WorkspaceFilePreview({ file, refreshVersion, openError, opening, onOpen, onDownload, onOpenFile, projectId, onDirtyChange, wordWrap = true, searchTrigger = 0, onTextSnapshot }: {
   file: ActiveWorkspaceFile | null;
   refreshVersion: number;
   openError: string;
@@ -69,6 +60,9 @@ export function WorkspaceFilePreview({
   onOpenFile?: (file: ActiveWorkspaceFile) => void;
   projectId?: string;
   onDirtyChange?: (dirty: boolean) => void;
+  wordWrap?: boolean;
+  searchTrigger?: number;
+  onTextSnapshot?: (path: string, text: string | null) => void;
 }): React.ReactElement {
   const { resolvedTheme } = useTheme();
   const [text, setText] = useState('');
@@ -177,12 +171,19 @@ export function WorkspaceFilePreview({
     setStatus(syncStatus ?? 'loading');
   }
   const [prevFilePath, setPrevFilePath] = useState(file?.path);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [prevSearchTrigger, setPrevSearchTrigger] = useState(searchTrigger);
   if (prevFilePath !== file?.path) {
     setPrevFilePath(file?.path);
     setTextSaved('');
     setSpreadsheetReady(false);
     setMdView('preview');
     setTocOverride(null);
+    setSearchOpen(false);
+  }
+  if (prevSearchTrigger !== searchTrigger) {
+    setPrevSearchTrigger(searchTrigger);
+    if (searchTrigger > 0) setSearchOpen(true);
   }
 
   useEffect(() => {
@@ -281,13 +282,12 @@ export function WorkspaceFilePreview({
     return () => window.clearTimeout(timer);
   }, [status, text, textSaved, fallbackKind, handleSaveCurrent]);
 
-  // BLOCK-74 — Ctrl/Cmd+S 立即保存（容器级 keydown：CodeMirror 键盘事件冒泡可达；拦截浏览器默认保存）
+  // BLOCK-74 — Ctrl/Cmd+S 立即保存 + UI-841 Ctrl/Cmd+F 文件内搜索
   const handlePreviewKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-      e.preventDefault();
-      if (text !== textSaved) void handleSaveCurrent();
-    }
-  }, [text, textSaved, handleSaveCurrent]);
+    const key = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && key === 's') { e.preventDefault(); if (text !== textSaved) void handleSaveCurrent(); }
+    else if ((e.ctrlKey || e.metaKey) && key === 'f' && status === 'ready' && (fallbackKind === 'markdown' || fallbackKind === 'text' || fallbackKind === 'json')) { e.preventDefault(); setSearchOpen(true); }
+  }, [text, textSaved, handleSaveCurrent, status, fallbackKind]);
 
   // BLOCK-246 C12 — 选区生产者：CodeMirror 面走 EditorApi（有行号），Markdown
   // 渲染视图走 window.getSelection（无行号，如实留空）。动作结果就地提示。
@@ -324,10 +324,13 @@ export function WorkspaceFilePreview({
     onAnnotate: textAnnotation.beginAnchor,
   });
 
-  // UI-451 — 脏检测外露：宿主 tab 条的未保存圆点与关闭确认消费（脏 = 既有
-  // text !== textSaved，不新增状态源；status==='ready' 门闩挡掉刷新/loading 过渡期
-  // text 暂空的假脏）。经 ref 转发回调（渲染期写 ref 违反 react-hooks/refs，同步走
-  // effect），父组件每渲染换函数不触发脏上报 effect 重跑。
+  const isCopyableText = status === 'ready' && (fallbackKind === 'text' || fallbackKind === 'json' || fallbackKind === 'markdown');
+  const wrapExt = wordWrap ? LINE_WRAPPING_EXTENSIONS : EMPTY_EDITOR_EXTENSIONS;
+  useEffect(() => {
+    if (!file?.path || !onTextSnapshot) return undefined;
+    onTextSnapshot(file.path, isCopyableText ? text : null);
+    return () => onTextSnapshot(file.path, null);
+  }, [file?.path, isCopyableText, onTextSnapshot, text]);
   const dirty = !!file && status === 'ready' && text !== textSaved;
   const onDirtyChangeRef = useRef(onDirtyChange);
   useEffect(() => {
@@ -374,6 +377,7 @@ export function WorkspaceFilePreview({
           </button>
         </div>
       ) : null}
+      <FilePreviewSearchBar open={searchOpen && isCopyableText} text={text} isMarkdownPreview={fallbackKind === 'markdown' && mdView === 'preview'} editorApiRef={editorApiRef} mdPreviewRef={mdPreviewRef} onClose={() => setSearchOpen(false)} />
       <div
         className={`${styles.workspacePreviewBody}${isMarkdown && status === 'ready' && mdView === 'preview' ? ` ${styles.workspacePreviewBodyMd}` : ''}`}
         ref={previewBodyRef}
@@ -598,6 +602,7 @@ export function WorkspaceFilePreview({
             className={styles.workspaceCodeEditor}
             onChange={setText}
             editorRef={editorApiRef}
+            extraExtensions={wrapExt}
           />
         )}
         {((status === 'ready' && (fallbackKind === 'text' || fallbackKind === 'json' || isMarkdown)) || officeAnnotatable || spreadsheetAnnotatable) && (
@@ -622,6 +627,7 @@ export function WorkspaceFilePreview({
             className={styles.workspaceCodeEditor}
             onChange={setText}
             editorRef={editorApiRef}
+            extraExtensions={wrapExt}
           />
         )}
         {status === 'ready' && fallbackKind === 'json' && (
@@ -634,6 +640,7 @@ export function WorkspaceFilePreview({
             className={styles.workspaceCodeEditor}
             onChange={setText}
             editorRef={editorApiRef}
+            extraExtensions={wrapExt}
           />
         )}
       </div>

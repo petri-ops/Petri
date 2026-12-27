@@ -81,6 +81,8 @@ export type IconName =
   | 'restore'
   | 'expand'
   | 'more-horizontal'
+  | 'more-vertical'
+  | 'wrap-text'
   | 'help-circle'
   | 'alert-circle'
   | 'alert-triangle'

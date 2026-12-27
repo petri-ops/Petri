@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Extension } from '@codemirror/state';
 import { WorkspaceFilePreviewBridge } from '@/components/editor';
 import type { EditorApi } from '@/components/editor/CodeMirror/types';
 
@@ -15,6 +16,7 @@ export function TextViewer({
   filePath,
   onChange,
   editorRef,
+  extraExtensions,
   className,
   testId = 'text-viewer',
 }: {
@@ -27,6 +29,8 @@ export function TextViewer({
   onChange?: (next: string) => void;
   /** 宿主持有 EditorApi（选区读取 / 行跳转）。 */
   editorRef?: React.MutableRefObject<EditorApi | null>;
+  /** UI-841 — 可选 CodeMirror 扩展（如自动换行 EditorView.lineWrapping）。 */
+  extraExtensions?: Extension[];
   className?: string;
   testId?: string;
 }): React.ReactElement {
@@ -40,6 +44,7 @@ export function TextViewer({
         className={className}
         onChange={onChange}
         editorRef={editorRef}
+        extraExtensions={extraExtensions}
       />
     </div>
   );

@@ -70,6 +70,9 @@ export function FileTreeContextMenu({
     items.push({ key: 'mkdir', label: '新建文件夹', icon: 'plus' });
   }
 
+  const menuX = typeof window !== 'undefined' ? Math.max(8, Math.min(target.x, window.innerWidth - 180)) : target.x;
+  const menuY = typeof window !== 'undefined' ? Math.max(8, Math.min(target.y, window.innerHeight - 210)) : target.y;
+
   return (
     <div
       className={styles.fileTreeMenuLayer} data-petri-layer="modal"
@@ -86,7 +89,7 @@ export function FileTreeContextMenu({
         className={styles.fileTreeMenu}
         role="menu"
         data-testid="file-tree-menu"
-        style={{ left: target.x, top: target.y }}
+        style={{ left: menuX, top: menuY }}
       >
         {items.map((item) => (
           <button

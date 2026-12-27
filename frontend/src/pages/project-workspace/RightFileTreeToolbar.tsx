@@ -1,14 +1,16 @@
 /**
- * RightFileTreeToolbar.tsx — 文件区顶栏：面包屑 + 刷新/隐藏文件/树开关/下载/定位/关闭。
- * 自 RightFileTree.tsx 抽出（LARGE-FILE-OPT W2C，纯结构抽取零视觉改动）。
+ * RightFileTreeToolbar.tsx — UI-841 文件区顶栏重构：
+ * 左侧「工作区 / 产物」分段切换 + 带文件类型图标的面包屑；
+ * 右侧收敛为 4 个紧凑图标控件（⋮ 更多 5 项菜单 / ↵ 自动换行 / ↻ 刷新 / ≡ 文件树开关）。
  */
-
 import * as React from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import { SshStatusDot } from '@/components/workspace-panels/SshStatusDot';
+import { WorkspaceFileIcon } from '@/components/workspace-panels/WorkspaceFileIcon';
 import type { Project } from '@/lib/project-types';
-import styles from '../project-workspace.module.css';
 import type { ActiveWorkspaceFile } from './types';
+import styles from './RightFileTreeToolbar.module.css';
 
 export type RightFileScope = 'all' | 'generated';
 
@@ -22,14 +24,17 @@ interface ToolbarProps {
   onRevealBreadcrumbDirectory: (index: number) => void;
   onRootClick: () => void;
   onRefresh: () => void;
-  showHidden: boolean;
-  onToggleShowHidden: () => void;
+  wordWrap: boolean;
+  onToggleWordWrap: () => void;
   treeOpen: boolean;
   onToggleTreeOpen: () => void;
+  canCopyContent: boolean;
+  onCopyContent: () => void;
   onDownload: () => void;
+  onCopyPath: () => void;
+  onSearch: () => void;
   onShowInFolder: () => void;
-  onCloseActive: () => void;
-  showInFolderNotice: string;
+  noticeText: string;
 }
 
 export function RightFileTreeToolbar({
@@ -42,20 +47,74 @@ export function RightFileTreeToolbar({
   onRevealBreadcrumbDirectory,
   onRootClick,
   onRefresh,
-  showHidden,
-  onToggleShowHidden,
+  wordWrap,
+  onToggleWordWrap,
   treeOpen,
   onToggleTreeOpen,
+  canCopyContent,
+  onCopyContent,
   onDownload,
+  onCopyPath,
+  onSearch,
   onShowInFolder,
-  onCloseActive,
-  showInFolderNotice,
+  noticeText,
 }: ToolbarProps) {
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const [menuPos, setMenuPos] = React.useState<{ top: number; left: number }>({ top: 44, left: 16 });
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const menuRef = React.useRef<HTMLDivElement | null>(null);
+
+  const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform || navigator.userAgent || '');
+  const showInFolderLabel = isMac ? '在“访达”中显示' : '在文件管理器中显示';
+
+  const closeMenu = React.useCallback(() => setMenuOpen(false), []);
+
+  const toggleMenu = React.useCallback(() => {
+    setMenuOpen((prev) => {
+      if (prev) return false;
+      const rect = triggerRef.current?.getBoundingClientRect();
+      if (rect && typeof window !== 'undefined') {
+        const menuW = 192;
+        const menuH = 196;
+        const left = Math.max(8, Math.min(rect.right - menuW, window.innerWidth - menuW - 8));
+        const top = Math.max(8, Math.min(rect.bottom + 6, window.innerHeight - menuH - 8));
+        setMenuPos({ top, left });
+      }
+      return true;
+    });
+  }, []);
+
+  React.useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    const onMouseDown = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (menuRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
+      setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onMouseDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onMouseDown);
+    };
+  }, [menuOpen]);
+
+  const runMenuAction = (action: () => void) => {
+    closeMenu();
+    action();
+  };
+
   return (
     <>
-      <div className={styles.workspaceFilesToolbar}>
+      <div className={styles.toolbar}>
         <div
-          className={styles.workspaceFilesScopeSwitch}
+          className={styles.scopeSwitch}
           role="tablist"
           aria-label="文件视图范围"
           data-testid="files-scope-switch"
@@ -64,29 +123,30 @@ export function RightFileTreeToolbar({
             type="button"
             role="tab"
             aria-selected={fileScope === 'all'}
-            className={`${styles.workspaceFilesScopeOption}${fileScope === 'all' ? ` ${styles.workspaceFilesScopeOptionActive}` : ''}`}
+            className={`${styles.scopeOption}${fileScope === 'all' ? ` ${styles.scopeOptionActive}` : ''}`}
             onClick={() => onChangeFileScope('all')}
             data-testid="files-scope-all"
           >
-            全部
+            工作区
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={fileScope === 'generated'}
-            className={`${styles.workspaceFilesScopeOption}${fileScope === 'generated' ? ` ${styles.workspaceFilesScopeOptionActive}` : ''}`}
+            className={`${styles.scopeOption}${fileScope === 'generated' ? ` ${styles.scopeOptionActive}` : ''}`}
             onClick={() => onChangeFileScope('generated')}
             data-testid="files-scope-generated"
           >
-            本次生成
+            产物
           </button>
         </div>
         {fileScope === 'all' ? (
           <>
-            <div className={styles.workspaceBreadcrumb} title={activeFile?.path || project.workspacePath || project.name}>
+            <span className={styles.divider} aria-hidden="true" />
+            <div className={styles.breadcrumb} title={activeFile?.path || project.workspacePath || project.name}>
               <button
                 type="button"
-                className={styles.workspaceBreadcrumbSegment}
+                className={styles.breadcrumbSegment}
                 onClick={onRootClick}
               >
                 {workspaceRootName}
@@ -95,13 +155,20 @@ export function RightFileTreeToolbar({
                 const isFile = index === breadcrumbSegments.length - 1;
                 return (
                   <React.Fragment key={`${segment}-${index}`}>
-                    <Icon name="chevron-right" size={12} className={styles.workspaceBreadcrumbSeparator} />
+                    <Icon name="chevron-right" size={12} className={styles.breadcrumbSep} />
                     {isFile ? (
-                      <span className={styles.workspaceBreadcrumbFile}>{segment}</span>
+                      <span className={styles.breadcrumbFile}>
+                        {activeFile ? (
+                          <span className={styles.breadcrumbFileIcon}>
+                            <WorkspaceFileIcon name={activeFile.name} type="file" />
+                          </span>
+                        ) : null}
+                        <span className={styles.breadcrumbFileName}>{segment}</span>
+                      </span>
                     ) : (
                       <button
                         type="button"
-                        className={styles.workspaceBreadcrumbSegment}
+                        className={styles.breadcrumbSegment}
                         onClick={() => onRevealBreadcrumbDirectory(index)}
                       >
                         {segment}
@@ -110,90 +177,134 @@ export function RightFileTreeToolbar({
                   </React.Fragment>
                 );
               })}
-              {!activeFile && <span className={styles.workspaceBreadcrumbEmpty}>选择文件预览</span>}
+              {!activeFile && <span className={styles.breadcrumbEmpty}>选择文件预览</span>}
             </div>
-            {/* UI-397 — 远程连接呼吸灯（仅 SSH 项目）：绿=在线 黄=连接中 红=断联，点击手动重试 */}
             {project.workspaceKind === 'ssh' && <SshStatusDot projectId={project.id} withLabel />}
-            {/* UI-327 加映 — 手动刷新（ssh 项目取消轮询后，外部变更靠此按钮 / agent 写档事件刷新） */}
-            <button
-              type="button"
-              className={styles.workspaceTreeToggle}
-              onClick={onRefresh}
-              title="刷新文件树"
-              aria-label="刷新文件树"
-              data-testid="file-tree-refresh"
-            >
-              <Icon name="repeat" size={13} />
-            </button>
-            {/* BLOCK-73 / UI-322 — 「显示隐藏文件」开关（方案 A）：默认关；ssh 项目禁用（node-agent 过滤在 BLOCK-67 面内） */}
-            <button
-              type="button"
-              className={styles.workspaceTreeToggle}
-              onClick={onToggleShowHidden}
-              aria-pressed={showHidden}
-              data-testid="file-tree-show-hidden"
-              disabled={project.workspaceKind === 'ssh'}
-              title={
-                project.workspaceKind === 'ssh'
-                  ? '远程项目暂不支持显示隐藏文件（待 BLOCK-67 后续协调）'
-                  : showHidden
-                    ? '隐藏文件当前可见（点击隐藏）'
-                    : '显示隐藏文件'
-              }
-            >
-              <Icon name={showHidden ? 'eye' : 'eye-off'} size={13} />
-            </button>
-            <button
-              className={styles.workspaceTreeToggle}
-              onClick={onToggleTreeOpen}
-              title={treeOpen ? '收起文件树' : '展开文件树'}
-            >
-              <Icon name={treeOpen ? 'chevron-down' : 'chevron-right'} size={13} />
-              <Icon name="folder" size={14} />
-            </button>
-            {activeFile && (
+            <div className={styles.actions}>
+              {activeFile && (
+                <button
+                  ref={triggerRef}
+                  type="button"
+                  className={`${styles.iconAction}${menuOpen ? ` ${styles.iconActionActive}` : ''}`}
+                  onClick={toggleMenu}
+                  title="更多操作"
+                  aria-label="更多操作"
+                  aria-haspopup="menu"
+                  aria-expanded={menuOpen}
+                  data-testid="file-more-actions-trigger"
+                >
+                  <Icon name="more-vertical" size={15} />
+                </button>
+              )}
+              {activeFile && (
+                <button
+                  type="button"
+                  className={`${styles.iconAction}${wordWrap ? ` ${styles.iconActionActive}` : ''}`}
+                  onClick={onToggleWordWrap}
+                  aria-pressed={wordWrap}
+                  title={wordWrap ? '关闭自动换行' : '开启自动换行'}
+                  aria-label={wordWrap ? '关闭自动换行' : '开启自动换行'}
+                  data-testid="file-wrap-toggle"
+                >
+                  <Icon name="wrap-text" size={14} />
+                </button>
+              )}
               <button
                 type="button"
-                className={styles.workspaceTreeToggle}
-                onClick={onDownload}
-                title="下载到本地"
-                aria-label="下载到本地"
-                data-testid="file-download"
+                className={styles.iconAction}
+                onClick={onRefresh}
+                title="刷新文件树"
+                aria-label="刷新文件树"
+                data-testid="file-tree-refresh"
               >
-                <Icon name="download" size={13} />
+                <Icon name="refresh" size={14} />
               </button>
-            )}
-            {activeFile && (
               <button
                 type="button"
-                className={styles.workspaceTreeToggle}
-                onClick={onShowInFolder}
-                title="在文件管理器中显示"
-                aria-label="在文件管理器中显示"
-                data-testid="file-show-in-folder"
+                className={`${styles.iconAction}${treeOpen ? ` ${styles.iconActionActive}` : ''}`}
+                onClick={onToggleTreeOpen}
+                aria-pressed={treeOpen}
+                title={treeOpen ? '收起文件树' : '展开文件树'}
+                aria-label={treeOpen ? '收起文件树' : '展开文件树'}
+                data-testid="file-tree-toggle"
               >
-                <Icon name="folder" size={13} />
+                <Icon name="list-details" size={14} />
               </button>
-            )}
-            {activeFile && (
-              <button
-                type="button"
-                className={styles.workspaceTreeToggle}
-                onClick={onCloseActive}
-                title="关闭当前文件"
-                aria-label="关闭当前文件"
-              >
-                <Icon name="x" size={13} />
-              </button>
-            )}
+            </div>
           </>
         ) : null}
       </div>
-      {fileScope === 'all' && showInFolderNotice ? (
-        <div className={styles.workspaceTreeNotice} role="status" data-testid="file-show-in-folder-status">
-          {showInFolderNotice}
+      {fileScope === 'all' && noticeText ? (
+        <div className={styles.noticeBar} role="status" data-testid="file-show-in-folder-status">
+          {noticeText}
         </div>
       ) : null}
+      {menuOpen && activeFile && typeof document !== 'undefined'
+        ? createPortal(
+            <div
+              ref={menuRef}
+              className={styles.moreMenu}
+              role="menu"
+              aria-label="文件操作"
+              data-testid="file-more-actions-menu"
+              style={{ top: menuPos.top, left: menuPos.left }}
+            >
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.moreItem}
+                disabled={!canCopyContent}
+                onClick={() => runMenuAction(onCopyContent)}
+                data-testid="file-action-copy-content"
+                title={canCopyContent ? '复制文件内容' : '当前文件不支持直接复制文本内容'}
+              >
+                <span className={styles.moreItemIcon}><Icon name="copy" size={14} /></span>
+                复制内容
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.moreItem}
+                onClick={() => runMenuAction(onDownload)}
+                data-testid="file-download"
+              >
+                <span className={styles.moreItemIcon}><Icon name="download" size={14} /></span>
+                下载文件
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.moreItem}
+                onClick={() => runMenuAction(onCopyPath)}
+                data-testid="file-action-copy-path"
+              >
+                <span className={styles.moreItemIcon}><Icon name="copy" size={14} /></span>
+                复制路径
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.moreItem}
+                onClick={() => runMenuAction(onSearch)}
+                data-testid="file-action-search"
+              >
+                <span className={styles.moreItemIcon}><Icon name="search" size={14} /></span>
+                搜索
+              </button>
+              <button
+                type="button"
+                role="menuitem"
+                className={styles.moreItem}
+                onClick={() => runMenuAction(onShowInFolder)}
+                data-testid="file-show-in-folder"
+              >
+                <span className={styles.moreItemIcon}><Icon name="folder" size={14} /></span>
+                {showInFolderLabel}
+              </button>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }

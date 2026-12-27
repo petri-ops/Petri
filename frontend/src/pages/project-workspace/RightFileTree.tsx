@@ -20,6 +20,7 @@ import { useRightFileTreeData } from './useRightFileTreeData';
 import { useRightFileTreeOps } from './useRightFileTreeOps';
 import { useRightFileTreeTabs } from './useRightFileTreeTabs';
 import { RightFileTreeToolbar, type RightFileScope } from './RightFileTreeToolbar';
+import toolbarStyles from './RightFileTreeToolbar.module.css';
 import { RightFileTreeCloseDialog } from './RightFileTreeCloseDialog';
 import { GeneratedFilesSurface } from '@/components/work-surface/GeneratedFilesSurface';
 
@@ -67,9 +68,23 @@ export function RightFileTree({
   const [dirtyPaths, setDirtyPaths] = useState<Record<string, boolean>>({});
   const [openError, setOpenError] = useState('');
   const [showInFolderNotice, setShowInFolderNotice] = useState('');
+  const [copyNotice, setCopyNotice] = useState('');
   const [opening, setOpening] = useState(false);
-  const [treeWidth, setTreeWidth] = useState(220);
-  // 右栏减负第一批：合并「生成文件」到「文件」面板顶部筛选（全部 / 本次生成）。
+  const [treeWidth, setTreeWidth] = useState<number>(() => {
+    try {
+      const saved = Number(window.localStorage.getItem('petri.fileTree.width'));
+      if (Number.isFinite(saved) && saved >= 96) return saved;
+    } catch { /* ignore */ }
+    return 220;
+  });
+  const [wordWrap, setWordWrap] = useState<boolean>(() => {
+    try { return window.localStorage.getItem('petri.filePreview.wordWrap') !== '0'; } catch { return true; }
+  });
+  const [treeFilter, setTreeFilter] = useState('');
+  const treeFilterInputRef = useRef<HTMLInputElement | null>(null);
+  const [searchTriggerByPath, setSearchTriggerByPath] = useState<Map<string, number>>(() => new Map());
+  const [textSnapshots, setTextSnapshots] = useState<Map<string, string>>(() => new Map());
+  // 右栏减负第一批：合并「生成文件」到「文件」面板顶部筛选（工作区 / 产物）。
   const [fileScope, setFileScope] = useState<RightFileScope>('all');
   // UI-399 — 最新活动文件引用：refreshFiles 读 ref 而非闭包捕获，身份保持稳定。
   // 此前 refreshFiles 依赖 activeFile?.path，切换文件 → 身份变 → 初始加载 effect
@@ -235,6 +250,75 @@ export function RightFileTree({
     try { window.localStorage.setItem('petri.fileTree.showHidden', next ? '1' : '0'); } catch { /* ignore */ }
   }, [showHidden]);
 
+  const toggleWordWrap = useCallback(() => {
+    setWordWrap((prev) => {
+      const next = !prev;
+      try { window.localStorage.setItem('petri.filePreview.wordWrap', next ? '1' : '0'); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
+
+  const flashNotice = useCallback((message: string) => {
+    setCopyNotice(message);
+    window.setTimeout(() => {
+      setCopyNotice((cur) => (cur === message ? '' : cur));
+    }, 2200);
+  }, []);
+
+  const handleTextSnapshot = useCallback((path: string, content: string | null) => {
+    setTextSnapshots((prev) => {
+      if (content === null) {
+        if (!prev.has(path)) return prev;
+        const next = new Map(prev);
+        next.delete(path);
+        return next;
+      }
+      if (prev.get(path) === content) return prev;
+      const next = new Map(prev);
+      next.set(path, content);
+      return next;
+    });
+  }, []);
+
+  const canCopyActiveContent = Boolean(activeFile?.path && textSnapshots.has(activeFile.path));
+
+  const copyActiveContent = useCallback(() => {
+    if (!activeFile?.path) return;
+    const content = textSnapshots.get(activeFile.path);
+    if (typeof content !== 'string') return;
+    navigator.clipboard?.writeText(content)
+      .then(() => flashNotice('已复制文件内容'))
+      .catch(() => flashNotice('复制内容失败'));
+  }, [activeFile, flashNotice, textSnapshots]);
+
+  const copyActivePath = useCallback(() => {
+    if (!activeFile?.path) return;
+    const full = project.workspacePath ? `${project.workspacePath.replace(/[\\/]+$/, '')}/${activeFile.path}` : activeFile.path;
+    navigator.clipboard?.writeText(full)
+      .then(() => flashNotice('已复制路径'))
+      .catch(() => flashNotice('复制路径失败'));
+  }, [activeFile, flashNotice, project.workspacePath]);
+
+  const handleToolbarSearch = useCallback(() => {
+    if (activeFile?.path && textSnapshots.has(activeFile.path)) {
+      const targetPath = activeFile.path;
+      setSearchTriggerByPath((prev) => {
+        const next = new Map(prev);
+        next.set(targetPath, (prev.get(targetPath) ?? 0) + 1);
+        return next;
+      });
+      return;
+    }
+    setTreeOpen(true);
+    window.setTimeout(() => treeFilterInputRef.current?.focus(), 0);
+  }, [activeFile, setTreeOpen, textSnapshots]);
+
+  const filteredTree = useMemo(() => {
+    const q = treeFilter.trim().toLowerCase();
+    if (!q) return tree;
+    return tree.filter((entry) => entry.name.toLowerCase().includes(q));
+  }, [tree, treeFilter]);
+
   const showActiveFileInFolder = useCallback(() => {
     if (!activeFile) return;
     if (!project.workspacePath) {
@@ -263,12 +347,14 @@ export function RightFileTree({
     event.preventDefault();
     const startX = event.clientX;
     const startWidth = treeWidth;
+    let latestWidth = startWidth;
     const onMove = (moveEvent: MouseEvent) => {
       // UI-400-4 — 放开 320px 上限：只保留 96px 最小值，上限交给容器 maxWidth:65%
-      // （用户反馈：文件树宽度有最大限制，能否不限制）
-      setTreeWidth(Math.max(96, startWidth - (moveEvent.clientX - startX)));
+      latestWidth = Math.max(96, startWidth - (moveEvent.clientX - startX));
+      setTreeWidth(latestWidth);
     };
     const onUp = () => {
+      try { window.localStorage.setItem('petri.fileTree.width', String(Math.round(latestWidth))); } catch { /* ignore */ }
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onUp);
       document.body.style.cursor = '';
@@ -292,14 +378,17 @@ export function RightFileTree({
         onRevealBreadcrumbDirectory={revealBreadcrumbDirectory}
         onRootClick={() => setTreeOpen(true)}
         onRefresh={() => void refreshFiles(true)}
-        showHidden={showHidden}
-        onToggleShowHidden={toggleShowHidden}
+        wordWrap={wordWrap}
+        onToggleWordWrap={toggleWordWrap}
         treeOpen={treeOpen}
         onToggleTreeOpen={() => setTreeOpen((value) => !value)}
+        canCopyContent={canCopyActiveContent}
+        onCopyContent={copyActiveContent}
         onDownload={() => void downloadActiveFile()}
+        onCopyPath={copyActivePath}
+        onSearch={handleToolbarSearch}
         onShowInFolder={showActiveFileInFolder}
-        onCloseActive={() => { if (activeFile) requestCloseFiles([activeFile.path]); }}
-        showInFolderNotice={showInFolderNotice}
+        noticeText={copyNotice || showInFolderNotice}
       />
       {fileScope === 'generated' ? (
         <div className={styles.workspaceFilesGeneratedPane} data-testid="files-generated-pane">
@@ -368,6 +457,9 @@ export function RightFileTree({
                       onOpenFile={handleOpenFile}
                       projectId={project.id}
                       onDirtyChange={(dirty) => handleDirtyChange(file.path, dirty)}
+                      wordWrap={wordWrap}
+                      searchTrigger={searchTriggerByPath.get(file.path) ?? 0}
+                      onTextSnapshot={handleTextSnapshot}
                     />
                   </div>
                 );
@@ -388,6 +480,68 @@ export function RightFileTree({
                 title="拖拽调整文件树宽度"
               />
             )}
+            <div className={toolbarStyles.treeColumn}>
+            <div className={toolbarStyles.treeHeader}>
+              <div className={toolbarStyles.treeFilterBox}>
+                <Icon name="search" size={12} />
+                <input
+                  ref={treeFilterInputRef}
+                  type="text"
+                  className={toolbarStyles.treeFilterInput}
+                  placeholder="筛选文件…"
+                  aria-label="筛选文件"
+                  data-testid="file-tree-filter"
+                  value={treeFilter}
+                  onChange={(event) => setTreeFilter(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape' && treeFilter) {
+                      event.preventDefault();
+                      setTreeFilter('');
+                    }
+                  }}
+                />
+                {treeFilter ? (
+                  <button
+                    type="button"
+                    className={toolbarStyles.treeFilterClear}
+                    onClick={() => setTreeFilter('')}
+                    aria-label="清除筛选"
+                    title="清除筛选"
+                  >
+                    <Icon name="x" size={11} />
+                  </button>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                className={`${toolbarStyles.treeHeaderAction}${showHidden ? ` ${toolbarStyles.treeHeaderActionActive}` : ''}`}
+                onClick={toggleShowHidden}
+                aria-pressed={showHidden}
+                data-testid="file-tree-show-hidden"
+                disabled={project.workspaceKind === 'ssh'}
+                title={
+                  project.workspaceKind === 'ssh'
+                    ? '远程项目暂不支持显示隐藏文件'
+                    : showHidden
+                      ? '隐藏文件当前可见（点击隐藏）'
+                      : '显示隐藏文件'
+                }
+              >
+                <Icon name={showHidden ? 'eye' : 'eye-off'} size={13} />
+              </button>
+              {expandedDirs.size > 0 ? (
+                <button
+                  type="button"
+                  className={toolbarStyles.treeHeaderAction}
+                  onClick={() => setExpandedDirs(new Set())}
+                  title="全部折叠"
+                  aria-label="全部折叠"
+                  data-testid="file-tree-collapse-all"
+                >
+                  <Icon name="minus" size={13} />
+                </button>
+              ) : null}
+            </div>
             <div
               className={`${styles.workspaceFileTreePane} ${rootDropActive ? styles.workspaceFileTreeRootDropActive : ''}`}
               onDragEnter={handleRootDragEnter}
@@ -397,11 +551,11 @@ export function RightFileTree({
             >
               {loading ? (
                 <p className={styles.panelEmpty}>加载文件树…</p>
-              ) : tree.length === 0 ? (
-                <p className={styles.panelEmpty}>当前工作区暂无文件</p>
+              ) : filteredTree.length === 0 ? (
+                <p className={styles.panelEmpty}>{treeFilter.trim() ? '无匹配文件' : '当前工作区暂无文件'}</p>
               ) : (
                 <FileTreeList
-                  entries={tree}
+                  entries={filteredTree}
                   prefix=""
                   expandedDirs={expandedDirs}
                   onToggleDir={toggleDir}
@@ -431,6 +585,7 @@ export function RightFileTree({
                   {rootLoadingMore ? '加载中…' : `加载更多（剩余 ${rootMore.total - rootMore.done} 项）`}
                 </button>
               )}
+            </div>
             </div>
           </aside>
         )}
