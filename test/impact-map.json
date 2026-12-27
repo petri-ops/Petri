@@ -9928,7 +9928,6 @@
         "server/compat/skill-registry.js",
         "server/compat/skill-prefs.js",
         "server/compat/skill-runtime.js",
-        "server/compat/skill-schema.js",
         "server/compat/skill-preflight.js",
         "server/compat/skills-sdk.js",
         "vendor/host-executors",

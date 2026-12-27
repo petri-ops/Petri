@@ -38,11 +38,12 @@ test('Petri 侧 adapter 为薄壳（零实现副本），宿主注入面由 skil
   assert.match(config, /resolveUserStateDir/);
   assert.match(config, /prefsSchema/);
   assert.match(config, /kernel-adapters\/lib\/logger\.js/);
-  for (const rel of ['skill-registry.js', 'skill-prefs.js', 'skill-runtime.js', 'skill-schema.js', 'skill-preflight.js', 'skills-sdk.js']) {
+  for (const rel of ['skill-registry.js', 'skill-prefs.js', 'skill-runtime.js', 'skill-preflight.js', 'skills-sdk.js']) {
     const src = fs.readFileSync(path.join(ROOT, 'server/compat', rel), 'utf8');
     assert.ok(src.length < 1800, `${rel} 应为薄 adapter 而非实现副本`);
     assert.match(src, /require\('\.\/skill-kit-config'\)/, `${rel} 必须经 skill-kit-config 注入`);
   }
+  assert.equal(fs.existsSync(path.join(ROOT, 'server/compat/skill-schema.js')), false, '零引用薄壳 skill-schema.js 已清理');
 });
 
 test('宿主注入生效：内置技能发现 / PETRI_USER_DATA_DIR 口径 / 偏好落点与形状表单源', () => {
