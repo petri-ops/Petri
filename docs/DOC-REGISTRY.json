@@ -10,11 +10,29 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 298,
+    "documentCount": 299,
     "lastUpdated": "2026-12-27",
-    "managedMarkdown": 270
+    "managedMarkdown": 271
   },
   "documents": [
+    {
+      "id": "INDUSTRIAL-AGENT-DESKTOP-BENCHMARK-2026-12-27",
+      "path": "docs/industrial-agent-desktop-benchmark-2026-12-27.md",
+      "kind": "reference",
+      "status": "reference",
+      "canonical": false,
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "tags": [
+        "reference",
+        "architecture",
+        "ui-design",
+        "optimization",
+        "advisory"
+      ],
+      "notes": "洁净室提炼 Codex/ChatGPT 与 Antigravity 桌面端的架构性能、编排功能、安全确认与 UI/UX 借鉴要点及不照搬红线，用于 Windows 与 macOS 跨机同步参考；零产品代码、不占工作包槽位。"
+    },
     {
       "id": "NEXT-PHASE-PROMPT-2026-12-18",
       "path": "docs/next-phase-e2e-prompt-2026-12-18.md",
