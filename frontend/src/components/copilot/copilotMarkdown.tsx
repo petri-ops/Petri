@@ -32,6 +32,11 @@ function shortenFileRefLabel(label: string): string {
   return `${base}${hashPart}`;
 }
 
+function shortenMiddle(name: string, maxLen = 28): string {
+  if (name.length <= maxLen) return name;
+  return `${name.slice(0, 14)}…${name.slice(-10)}`;
+}
+
 function shortenTablePathLabel(raw: string): { full: string; short: string } | null {
   const full = raw.trim();
   if (full.length < 36) return null;
@@ -43,7 +48,7 @@ function shortenTablePathLabel(raw: string): { full: string; short: string } | n
   if (parts.length < 3) return null;
   const base = parts.at(-1);
   if (!base || base.length >= full.length - 6) return null;
-  return { full, short: base };
+  return { full, short: shortenMiddle(base) };
 }
 
 function enhanceTableLongPaths(root: HTMLElement | null): void {

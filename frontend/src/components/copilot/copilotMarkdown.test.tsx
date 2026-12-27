@@ -470,4 +470,18 @@ describe('CopilotMarkdown table long-path capsule (UI-833)', () => {
     expect(capsule.getAttribute('aria-expanded')).toBe('false');
     expect(capsule.textContent).toBe('image-1795771344592-1.png');
   });
+
+  it('middle-truncates very long filenames to keep extension visible and rebalance table columns', () => {
+    const longVideoPath = '/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/data/generated/generate-video/video-cgt-20261127172309-f8cax-1795771490094.mp4';
+    render(
+      <CopilotMarkdown
+        text={`| 产物 | 路径 |\n| --- | --- |\n| 视频 | \`${longVideoPath}\` |`}
+      />,
+    );
+    const capsule = screen.getByRole('button', { name: /video-cgt-2026…490094\.mp4/ });
+    expect(capsule.textContent).toBe('video-cgt-2026…490094.mp4');
+    expect(capsule.getAttribute('title')).toContain(longVideoPath);
+    fireEvent.click(capsule);
+    expect(capsule.textContent).toBe(longVideoPath);
+  });
 });

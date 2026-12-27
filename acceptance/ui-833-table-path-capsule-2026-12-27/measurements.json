@@ -1,28 +1,52 @@
 {
-  "at": "2026-12-27T02:59:33.592Z",
+  "at": "2026-12-27T03:03:09.474Z",
   "allPass": true,
   "collapsedLight": {
     "overflow": false,
     "scrollClientW": 822,
     "scrollW": 822,
-    "rowHeights": [
-      72,
-      92,
-      51,
-      51,
-      51,
-      51,
-      51,
-      51
+    "rows": [
+      {
+        "label": "赛博朋克雨天街道",
+        "h": 52
+      },
+      {
+        "label": "橙色招财猫（本地近似）",
+        "h": 51
+      },
+      {
+        "label": "└ 前视图",
+        "h": 32
+      },
+      {
+        "label": "└ 顶视图",
+        "h": 32
+      },
+      {
+        "label": "└ 侧视图",
+        "h": 32
+      },
+      {
+        "label": "└ 轴测图",
+        "h": 32
+      },
+      {
+        "label": "└ 构建清单",
+        "h": 32
+      },
+      {
+        "label": "冰天雪地视频",
+        "h": 33
+      }
     ],
     "ths": [
       {
         "text": "产物",
-        "w": 66
+        "w": 113
       },
       {
         "text": "完整落盘路径",
-        "w": 381
+        "w": 216
       },
       {
         "text": "格式",
@@ -34,7 +58,7 @@
       },
       {
         "text": "ai_usage 记账",
-        "w": 236
+        "w": 353
       }
     ],
     "capsules": [
@@ -46,10 +70,10 @@
         "h": 23
       },
       {
-        "text": "video-cgt-20261127172309-f8cax-1795771490094.mp4",
+        "text": "video-cgt-2026…490094.mp4",
         "expanded": "false",
         "fullLen": 146,
-        "w": 260,
+        "w": 198,
         "h": 23
       }
     ]
@@ -58,24 +82,48 @@
     "overflow": false,
     "scrollClientW": 822,
     "scrollW": 822,
-    "rowHeights": [
-      92,
-      132,
-      51,
-      51,
-      51,
-      51,
-      72,
-      71
+    "rows": [
+      {
+        "label": "赛博朋克雨天街道",
+        "h": 89
+      },
+      {
+        "label": "橙色招财猫（本地近似）",
+        "h": 92
+      },
+      {
+        "label": "└ 前视图",
+        "h": 51
+      },
+      {
+        "label": "└ 顶视图",
+        "h": 51
+      },
+      {
+        "label": "└ 侧视图",
+        "h": 51
+      },
+      {
+        "label": "└ 轴测图",
+        "h": 51
+      },
+      {
+        "label": "└ 构建清单",
+        "h": 51
+      },
+      {
+        "label": "冰天雪地视频",
+        "h": 51
+      }
     ],
     "ths": [
       {
         "text": "产物",
-        "w": 54
+        "w": 71
       },
       {
         "text": "完整落盘路径",
-        "w": 421
+        "w": 364
       },
       {
         "text": "格式",
@@ -87,7 +135,7 @@
       },
       {
         "text": "ai_usage 记账",
-        "w": 207
+        "w": 248
       }
     ],
     "capsules": [
@@ -95,14 +143,14 @@
         "text": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/data/generated/generate-image/image-1795771344592-1.png",
         "expanded": "true",
         "fullLen": 123,
-        "w": 403,
-        "h": 61
+        "w": 346,
+        "h": 78
       },
       {
-        "text": "video-cgt-20261127172309-f8cax-1795771490094.mp4",
+        "text": "video-cgt-2026…490094.mp4",
         "expanded": "false",
         "fullLen": 146,
-        "w": 260,
+        "w": 198,
         "h": 23
       }
     ]
@@ -111,24 +159,48 @@
     "overflow": false,
     "scrollClientW": 822,
     "scrollW": 822,
-    "rowHeights": [
-      72,
-      92,
-      51,
-      51,
-      51,
-      51,
-      51,
-      51
+    "rows": [
+      {
+        "label": "赛博朋克雨天街道",
+        "h": 52
+      },
+      {
+        "label": "橙色招财猫（本地近似）",
+        "h": 51
+      },
+      {
+        "label": "└ 前视图",
+        "h": 32
+      },
+      {
+        "label": "└ 顶视图",
+        "h": 32
+      },
+      {
+        "label": "└ 侧视图",
+        "h": 32
+      },
+      {
+        "label": "└ 轴测图",
+        "h": 32
+      },
+      {
+        "label": "└ 构建清单",
+        "h": 32
+      },
+      {
+        "label": "冰天雪地视频",
+        "h": 33
+      }
     ],
     "ths": [
       {
         "text": "产物",
-        "w": 66
+        "w": 113
       },
       {
         "text": "完整落盘路径",
-        "w": 381
+        "w": 216
       },
       {
         "text": "格式",
@@ -140,7 +212,7 @@
       },
       {
         "text": "ai_usage 记账",
-        "w": 236
+        "w": 353
       }
     ],
     "capsules": [
@@ -152,10 +224,10 @@
         "h": 23
       },
       {
-        "text": "video-cgt-20261127172309-f8cax-1795771490094.mp4",
+        "text": "video-cgt-2026…490094.mp4",
         "expanded": "false",
         "fullLen": 146,
-        "w": 260,
+        "w": 198,
         "h": 23
       }
     ]
