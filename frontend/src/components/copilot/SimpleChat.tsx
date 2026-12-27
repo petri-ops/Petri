@@ -44,7 +44,6 @@ import { useSummaryRetry } from './SimpleChat/hooks/useSummaryRetry';
 import { useModelAccessMenus } from './SimpleChat/hooks/useModelAccessMenus';
 import { useConversationResume } from './SimpleChat/hooks/useConversationResume';
 import { useAutoFileReferenceRefresh } from './SimpleChat/hooks/useAutoFileReferenceRefresh';
-import { useKnowledgeSpaceToggle } from './SimpleChat/hooks/useKnowledgeSpace';
 import { useApprovalFlow } from './SimpleChat/hooks/useApprovalFlow';
 import { useComposerFocus } from './SimpleChat/hooks/useComposerFocus';
 import { useForkConversation } from './SimpleChat/hooks/useForkConversation';
@@ -209,9 +208,6 @@ export function SimpleChat({
     hasImages: composerContext.imageCount > 0,
     fallbackId: activeModelId,
   }), [activeModelId, composerContext.imageCount, modelCatalog, modelPresets, roleBindings]);
-
-  // BLOCK-69 / UI-318 — 知识空间大脑开关（启用真相在 DB；无 key 禁用不假启用）
-  const knowledgeSpace = useKnowledgeSpaceToggle();
 
   // UI-305 P0.3 — 模型菜单 + 访问档位菜单状态簇（原 322-330 useState/派生 +
   // 1322-1371 分组与 selectModel）整簇抽入 useModelAccessMenus，簇内 hook 相对
@@ -607,7 +603,6 @@ export function SimpleChat({
             sendApi={sendApi}
             removeQueuedById={removeQueuedById}
             modelAccess={modelAccess}
-            knowledgeSpace={knowledgeSpace}
             thinking={thinking}
             reasoningSupported={reasoningSupported}
             effectiveThinkingLevel={effectiveThinkingLevel}

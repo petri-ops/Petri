@@ -21,9 +21,9 @@
       "path": "frontend/src/components/copilot/SimpleChat.tsx",
       "wave": "A",
       "module": "W-03",
-      "lines": 656,
-      "bytes": 32321,
-      "sha256": "7adbba24a05e02829a5c04c6575c3b570a5ac3215769717edcd7c6af675f1198"
+      "lines": 651,
+      "bytes": 32039,
+      "sha256": "6367fcdcb4e3294fa4fce70bac1f3b70471f01b79af919d94e3f17c3c2cad2fc"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
@@ -274,7 +274,7 @@
       "sha256": "1dadf103aa505d8ed595169d3f2771e6c2f655bb0835c648a7ce27202920d5e4"
     }
   ],
-  "total": 24111,
+  "total": 24106,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

@@ -2,7 +2,7 @@
 // selectionActions.ts — BLOCK-246 C12 划词动作（纯函数层）
 //
 // 背景：`selectionQuote` 一直是「有消费无生产」的半截管线（composer 订阅了它，
-// 但没有任何地方派发）。本模块把「选区 → 动作清单 / 事件载荷 / 速记载荷」的
+// 但没有任何地方派发）。本模块把「选区 → 动作清单 / 事件载荷」的
 // 判定收成纯函数，生产者（WorkspaceFilePreview）只负责测量选区与渲染动作条。
 //
 // 纪律：
@@ -17,7 +17,7 @@ import type { SelectionQuoteDetail } from '@/lib/events';
 import { MAX_ANCHOR_QUOTE_CHARS, type TextAnchor } from '@/lib/annotations';
 import { MAX_SELECTION_REFERENCE_CHARS } from './selectionReferences';
 
-export type SelectionActionId = 'copy' | 'quote' | 'scratchpad' | 'side-chat' | 'annotate';
+export type SelectionActionId = 'copy' | 'quote' | 'side-chat' | 'annotate';
 
 export interface SelectionActionSpec {
   id: SelectionActionId;
@@ -104,12 +104,6 @@ export function buildSelectionActions(input: {
       disabled: empty,
     },
     {
-      id: 'scratchpad',
-      label: '加入速记',
-      hint: empty ? '没有选中文字' : '存进速记板，随时引用回对话',
-      disabled: empty,
-    },
-    {
       id: 'side-chat',
       label: '侧聊提问',
       hint: empty ? '没有选中文字' : '复制选中文字并打开侧边会话（粘贴即问）',
@@ -151,24 +145,5 @@ export function selectionQuoteDetail(text: string, source: SelectionSourceInfo):
     endLine: source.endLine,
     text: clamped.text,
     ...(source.language ? { language: source.language } : {}),
-  };
-}
-
-/** 选区 → 速记载荷（来源固定 selection，带上文件位置便于回溯）。 */
-export function selectionScratchpadInput(text: string, source: SelectionSourceInfo) {
-  const trimmed = text.trim();
-  if (!trimmed) return null;
-  const clamped = clampSelectionText(trimmed);
-  const position = source.startLine
-    ? `${source.path}:L${source.startLine}${source.endLine && source.endLine !== source.startLine ? `-L${source.endLine}` : ''}`
-    : source.path;
-  const firstLine = trimmed.split('\n').find((line) => line.trim())?.trim() ?? '';
-  return {
-    kind: 'text' as const,
-    title: firstLine.slice(0, 40) || source.name || source.path,
-    body: clamped.text,
-    sourceKind: 'selection' as const,
-    sourceRef: position,
-    projectId: source.projectId ?? null,
   };
 }

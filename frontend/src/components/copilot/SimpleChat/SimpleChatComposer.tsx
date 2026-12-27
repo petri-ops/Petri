@@ -4,8 +4,8 @@
 // UPG-P0-04 SimpleChat 拆分（S1 纯搬运）：自 SimpleChat.tsx 原样平移
 // `.sc-input-area` 整块 JSX（SlashCommandPanel / ContextMentionMenu /
 // ApprovalSurfaces / GuardAckCard / QueuedMessagesPanel / attachments /
-// ComposerContextChips / PromptEnhanceControls / access 菜单 / knowledge /
-// model+thinking 菜单 / ToolActivityDock / ScratchpadDock / ComposerMicButton /
+// ComposerContextChips / PromptEnhanceControls / access 菜单 /
+// model+thinking 菜单 / ToolActivityDock / ComposerMicButton /
 // stop+send / RunStatsBar）。状态/回调仍由宿主 hooks 持有；本组件仅消费与渲染。
 // ============================================================
 import { useState, type ChangeEvent, type Dispatch, type KeyboardEvent, type ReactElement, type RefObject, type SetStateAction } from 'react';
@@ -20,7 +20,6 @@ import type { ComposerSendApi } from './hooks/useComposerSend';
 import type { ComposerContextApi } from './hooks/useComposerContext';
 import type { ApprovalSurfacesState } from './hooks/useApprovalSurfaces';
 import type { ModelAccessMenusController } from './hooks/useModelAccessMenus';
-import type { KnowledgeSpaceToggle } from './hooks/useKnowledgeSpace';
 import type { useThinkingLevel } from './hooks/useThinkingLevel';
 import type { useGuardAck } from './hooks/useGuardAck';
 import type { useContextMention } from './hooks/useContextMention';
@@ -41,7 +40,6 @@ import { ModelChip } from './ModelChip';
 import { ModelMenu } from './ModelMenu';
 import { PromptEnhanceControls } from './PromptEnhanceControls';
 import { QueuedMessagesPanel } from './QueuedMessagesPanel';
-import { ScratchpadDock } from './ScratchpadDock';
 import { SlashCommandPanel } from './SlashCommandPanel';
 import { composerPlaceholder } from './ComposerYield';
 import { QUEUE_CAP } from './hooks/useChatStream';
@@ -73,7 +71,6 @@ export interface SimpleChatComposerProps {
   sendApi: ComposerSendApi;
   removeQueuedById: (id: string) => void;
   modelAccess: ModelAccessMenusController;
-  knowledgeSpace: KnowledgeSpaceToggle;
   thinking: ReturnType<typeof useThinkingLevel>;
   reasoningSupported: boolean;
   effectiveThinkingLevel: ThinkingLevel;
@@ -117,7 +114,6 @@ export function SimpleChatComposer({
   sendApi,
   removeQueuedById,
   modelAccess,
-  knowledgeSpace,
   thinking,
   reasoningSupported,
   effectiveThinkingLevel,
@@ -441,23 +437,6 @@ export function SimpleChatComposer({
                 </>
               )}
             </div>
-            {/* BLOCK-69 / UI-318 — 知识空间大脑开关（独立 icon 开关，不挂已移除的 ⋯ 菜单） */}
-            <button
-              type="button"
-              className={`sc-knowledge-toggle${knowledgeSpace.enabled ? ' sc-knowledge-toggle-on' : ''}`}
-              onClick={() => void knowledgeSpace.toggle()}
-              disabled={knowledgeSpace.busy || !knowledgeSpace.embeddingAvailable}
-              title={
-                !knowledgeSpace.embeddingAvailable
-                  ? '知识空间不可用：请先在知识空间页绑定向量模型'
-                  : knowledgeSpace.enabled
-                    ? '知识空间已启用：对话自动检索知识库（点击关闭）'
-                    : '启用知识空间：对话自动检索知识库'
-              }
-              data-testid="knowledge-composer-toggle"
-            >
-              <Icon name="brain" size={14} />
-            </button>
           </div>
           <div className="sc-composer-right">
             {/* BLOCK-68 / UI-317 —— ⋯ 工具菜单整体移除：刷新文件链接改自动化
@@ -558,9 +537,7 @@ export function SimpleChatComposer({
                 />
               )}
             </div>
-            {/* BLOCK-246 C13 — 速记板入口（引用结果入同一条 ContextItem 通道） */}
-            <ScratchpadDock onQuote={composerContext.addItem} projectId={projectId} />
-            {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— mic 与速记板位置对换；转写追加输入框不自动发送 */}
+            {/* BLOCK-519 阶段二 + 试用反馈⑨（msg_91d38f2e2664）— UI-829 已移除速记板；转写追加输入框不自动发送 */}
             <ComposerMicButton
               onTranscript={(text) => handleInsertComposerText(input ? `${input}${text}` : text)}
               onErrorChange={setMicError}

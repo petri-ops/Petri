@@ -34,11 +34,6 @@
       "count": 1
     }
   },
-  "frontend/src/components/copilot/SimpleChat/hooks/useKnowledgeSpace.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
   "frontend/src/components/copilot/SimpleChat/hooks/useScrollGuard.ts": {
     "react-hooks/set-state-in-effect": {
       "count": 1

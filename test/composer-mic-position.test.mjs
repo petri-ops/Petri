@@ -22,14 +22,11 @@ test('HK-01-2：录音中仍为 square 停止图标（状态语义不变）', ()
   assert.match(mic, /mic\.recording \? 'square'/);
 });
 
-test('HK-01-3：速记板（ScratchpadDock）在 JSX 中位于麦克风之前（位置对换）', () => {
-  const scratch = chat.indexOf('<ScratchpadDock');
-  const micBtn = chat.indexOf('<ComposerMicButton');
-  assert.ok(scratch > -1 && micBtn > -1, '两个按钮都应挂载');
-  assert.ok(scratch < micBtn, `速记板(${scratch}) 应在麦克风(${micBtn}) 之前`);
+test('HK-01-3：UI-829 已移除速记板与输入框左侧知识空间开关', () => {
+  assert.equal(chat.includes('<ScratchpadDock'), false, 'ScratchpadDock 不应再挂载');
+  assert.equal(chat.includes('knowledge-composer-toggle'), false, 'knowledge-composer-toggle 不应再挂载');
 });
 
-test('HK-01-4：两套按钮的语义（onTranscript/onQuote）保持、未误删', () => {
+test('HK-01-4：麦克风按钮仍保留 onTranscript 语义', () => {
   assert.match(chat, /<ComposerMicButton[\s\S]{0,200}onTranscript/);
-  assert.match(chat, /<ScratchpadDock onQuote=/);
 });

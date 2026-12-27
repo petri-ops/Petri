@@ -1,0 +1,21 @@
+{
+  "url": "http://localhost:3000/project/p_mwu3vhgj_e6me",
+  "scratchpadToggle": false,
+  "knowledgeToggle": false,
+  "accessTrigger": true,
+  "micPresent": true,
+  "composerRect": {
+    "x": 614,
+    "y": 1269,
+    "w": 720,
+    "h": 100
+  },
+  "leftButtons": [
+    "access-mode-trigger"
+  ],
+  "rightButtons": [
+    "model-chip-model",
+    "composer-mic-toggle",
+    "chat-send"
+  ]
+}

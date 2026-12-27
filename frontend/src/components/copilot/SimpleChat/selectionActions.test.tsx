@@ -8,7 +8,6 @@ import {
   clampSelectionText,
   selectionAnchor,
   selectionQuoteDetail,
-  selectionScratchpadInput,
 } from './selectionActions';
 import { MAX_ANCHOR_QUOTE_CHARS } from '@/lib/annotations';
 import { MAX_SELECTION_REFERENCE_CHARS } from './selectionReferences';
@@ -17,13 +16,13 @@ import { SelectionActionBar } from './SelectionActionBar';
 afterEach(cleanup);
 
 describe('buildSelectionActions', () => {
-  it('offers five actions and keeps annotate visible-but-disabled with a reason', () => {
+  it('offers four actions and keeps annotate visible-but-disabled with a reason', () => {
     const actions = buildSelectionActions({ charCount: 12 });
-    expect(actions.map((action) => action.id)).toEqual(['copy', 'quote', 'scratchpad', 'side-chat', 'annotate']);
+    expect(actions.map((action) => action.id)).toEqual(['copy', 'quote', 'side-chat', 'annotate']);
     const annotate = actions.find((action) => action.id === 'annotate')!;
     expect(annotate.disabled).toBe(true);
     expect(annotate.hint).toBe(TEXT_ANNOTATION_UNAVAILABLE_REASON);
-    expect(actions.filter((action) => !action.disabled).length).toBe(4);
+    expect(actions.filter((action) => !action.disabled).length).toBe(3);
   });
 
   it('disables every action for an empty selection', () => {
@@ -110,29 +109,6 @@ describe('selectionQuoteDetail', () => {
   it('returns null for blank text or missing path instead of emitting a hollow quote', () => {
     expect(selectionQuoteDetail('   ', { path: 'a.py' })).toBeNull();
     expect(selectionQuoteDetail('x', { path: '' })).toBeNull();
-  });
-});
-
-describe('selectionScratchpadInput', () => {
-  it('records a selection-kind entry with a file position label', () => {
-    const input = selectionScratchpadInput('第一行\n第二行', {
-      path: 'analysis/qc.py',
-      projectId: 'proj_1',
-      startLine: 4,
-      endLine: 6,
-    });
-    expect(input).toMatchObject({
-      kind: 'text',
-      sourceKind: 'selection',
-      sourceRef: 'analysis/qc.py:L4-L6',
-      projectId: 'proj_1',
-      title: '第一行',
-    });
-  });
-
-  it('omits the line range when the surface has no line numbers', () => {
-    const input = selectionScratchpadInput('md 里选的一段', { path: 'docs/a.md' });
-    expect(input?.sourceRef).toBe('docs/a.md');
   });
 });
 

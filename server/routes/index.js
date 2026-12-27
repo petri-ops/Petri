@@ -211,8 +211,6 @@ module.exports = async function registerRoutes(app) {
     // BLOCK-342 W1 — SVG 编辑器读写面（与 agent 的 svg_inspect/svg_edit 同一套实现）
     ['SVG editor', () => require('./svg')(app)],
     ['Feedback', () => require('./feedback')(app)],
-    // BLOCK-246 C13：速记板（用户资产旁路表；上限/清洗单源在 server/domain/scratchpad-store）
-    ['Scratchpad', () => require('./scratchpad')(app)],
     // BLOCK-256 Q7：目标 + 定时任务（goal 状态机/预算；schedule runner 复用 POST /api/ai/agent）
     ['Automation', () => require('./automation')(app)],
     // BLOCK-246 C4：逐条回复的赞/踩（模型质量信号；与 feedback 意见箱分表）

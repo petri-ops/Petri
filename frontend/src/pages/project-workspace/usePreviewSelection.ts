@@ -1,8 +1,8 @@
 // ============================================================
 // usePreviewSelection.ts — BLOCK-246 C12 文件预览的选区生产者
 //
-// 职责：把「用户在预览里划了一段字」变成四个动作（复制 / 加入对话 / 加入速记 /
-// 侧聊提问 + 批注不可用）。它是 `selectionQuote` 事件**第一个生产者**——此前
+// 职责：把「用户在预览里划了一段字」变成四个动作（复制 / 加入对话 /
+// 侧聊提问 + 批注）。它是 `selectionQuote` 事件**第一个生产者**——此前
 // 该事件只有消费方（composer），管线是半截的。
 //
 // 测量口径：
@@ -14,12 +14,10 @@ import { useCallback, useMemo, useState, type RefObject } from 'react';
 import { dispatchPetriEvent, petriEvents } from '@/lib/events';
 // UI-627（BLOCK-321）— 侧聊入口改开原生独立窗
 import { openSideChatWindow } from '@/lib/sideChatWindow';
-import { createScratchpad } from '@/lib/scratchpadClient';
 import {
   buildSelectionActions,
   selectionAnchor,
   selectionQuoteDetail,
-  selectionScratchpadInput,
   type SelectionActionId,
 } from '@/components/copilot/SimpleChat/selectionActions';
 import type { TextAnchor } from '@/lib/annotations';
@@ -145,17 +143,6 @@ export function usePreviewSelection(options: PreviewSelectionOptions): PreviewSe
         }
         dispatchPetriEvent(petriEvents.selectionQuote, detail);
         onNotice?.('已加入对话输入框，可随时移除');
-        setSelection(null);
-        return;
-      }
-      if (id === 'scratchpad') {
-        const input = selectionScratchpadInput(text, source);
-        if (!input) {
-          onNotice?.('这段选区无法存为速记：内容为空');
-          return;
-        }
-        await createScratchpad(input);
-        onNotice?.('已存入速记板');
         setSelection(null);
         return;
       }

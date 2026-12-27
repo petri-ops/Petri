@@ -151,7 +151,7 @@ test('空/载/错/恢复态单源：Status 四件套导出 + 主路径组件接�
     'frontend/src/pages/home.tsx': 'RecoveryNotice',
     'frontend/src/components/copilot/SimpleChat/GuardAckCard.tsx': 'ErrorNotice',
     'frontend/src/components/copilot/LlmTranscriptViewer.tsx': 'EmptyState',
-    'frontend/src/components/copilot/SimpleChat/ScratchpadPanel.tsx': 'ErrorNotice',
+    // UI-829 已彻底移除 ScratchpadPanel
     'frontend/src/components/workspace-panels/ResultsLibrary.tsx': 'EmptyState',
     'frontend/src/components/workspace-panels/ResultArtifactShell.tsx': 'EmptyState',
   };
