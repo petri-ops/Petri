@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 297,
-    "lastUpdated": "2026-12-25",
-    "managedMarkdown": 269
+    "documentCount": 298,
+    "lastUpdated": "2026-12-27",
+    "managedMarkdown": 270
   },
   "documents": [
     {
@@ -6443,7 +6443,27 @@
         "draft"
       ],
       "notes": "实时语音第 1 步设计草案（免按键 + 回声消除 + 开口即停播）：记录本机实测 SenseVoice worker 耗时（753ms/626ms）、sherpa-onnx-node 2.0.3 内置 Vad/CircularBuffer/Denoiser/OfflineTts 盘点、两层上下文+前缀缓存省 Token 方案与蓝牙/回声/降级边界；零产品代码变更，未做物理外放/蓝牙延迟实测，等 owner 发令后开代码包 A。"
+    },
+    {
+      "id": "C57-FINESSE-UI-CRAFT-INTAKE-2026-12-27",
+      "capability": "c57-finesse-ui-craft-intake",
+      "path": "docs/c57-finesse-ui-craft-intake-plan.md",
+      "kind": "work-package",
+      "status": "planned",
+      "canonical": true,
+      "truthDomain": "c57-finesse-ui-craft-intake",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27",
+      "tags": [
+        "capability-intake",
+        "ui-craft",
+        "skills",
+        "G0"
+      ],
+      "notes": "2026-12-27 capability-intake 登记（pending_user_ruling，零产品代码改动）：3 个 MIT 参考仓克隆至 ../Petri-reference/ 并追加 provenance.jsonl；拟按洁净室原创重写双轨内化（轨道 A Petri 自身克制微动效与审校 / 轨道 B 通用 Agent 产品 Skill + skill_get 分段读取），显式排除 Apple 媒体与 GSAP；启动待用户发令。"
     }
   ],
-  "lastUpdated": "2026-12-25"
+  "lastUpdated": "2026-12-27"
 }
