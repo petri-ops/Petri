@@ -11,7 +11,7 @@ import { WebAccessPanel } from './WebAccessPanel';
 
 export function NetworkSection(): React.ReactElement {
   return (
-    <section className="petri-settings-section">
+    <section className="petri-settings-section petri-settings-section--soft">
       <div className="petri-settings-section__heading">
         <h3>联网与代理</h3>
         <p>出网代理、自签证书与联网检索授权（默认关闭，开启前请确认范围）。</p>

@@ -305,12 +305,17 @@ export function AgentRulesPanel(): React.ReactElement {
         <p className="petri-field__hint">暂无规则——Agent 工具调用按默认审批档位执行。</p>
       )}
 
-      {/* BLOCK-323 放权坡道 — 复盘区：待复盘观察 + 近期自动放行 + 授权变更留痕 */}
-      <div data-testid="agent-rule-observations" style={{ marginTop: 14, borderTop: '1px solid var(--petri-border, rgba(128,128,128,0.25))', paddingTop: 10 }}>
-        <strong style={{ fontSize: 'var(--petri-font-size-sm)' }}>放权坡道 · 待复盘</strong>
-        <p className="petri-field__hint">
-          「观察」档命中的调用记录——它们本可自动执行但被观察档拦下证据。复盘后可升级为放行（不再询问）、
-          收权为需确认，或仅标记已复盘。
+      {/* BLOCK-323 放权坡道 — 复盘区：默认折叠，仅在有待复盘观察时自动展开 */}
+      <details
+        className="petri-settings-advanced-details"
+        data-testid="agent-rule-observations"
+        open={unreviewed.length > 0 ? true : undefined}
+      >
+        <summary>
+          放权坡道与观察审计（{unreviewed.length > 0 ? `${unreviewed.length} 条待复盘` : '暂无待复盘'}）
+        </summary>
+        <p className="petri-field__hint" style={{ marginTop: 8 }}>
+          「观察」档命中的调用记录；复盘后可升级为放行、收权为需确认，或标记已复盘。
         </p>
         {unreviewed.length > 0 ? (
           <div style={{ display: 'grid', gap: 6 }}>
@@ -386,7 +391,7 @@ export function AgentRulesPanel(): React.ReactElement {
             </div>
           </div>
         ) : null}
-      </div>
+      </details>
     </div>
   );
 }

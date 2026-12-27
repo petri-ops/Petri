@@ -169,9 +169,9 @@ export function UsageCostPanel(): React.ReactElement {
             </div>
           </div>
           {Array.isArray(data.models) && data.models.length > 0 && (
-            <div style={{ marginTop: 10 }}>
-              <small style={{ color: 'var(--petri-text-tertiary)' }}>按模型（TOP 20）</small>
-              <div className="petri-metric-grid" style={{ marginTop: 4 }}>
+            <details className="petri-settings-advanced-details" data-testid="usage-models-fold">
+              <summary>按模型明细（{data.models.length} 项）</summary>
+              <div className="petri-metric-grid">
                 {data.models.map((row) => (
                   <div key={row.model}>
                     <small>{row.model} · {row.calls} 次</small>
@@ -180,11 +180,11 @@ export function UsageCostPanel(): React.ReactElement {
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           )}
           {Array.isArray(data.tasks) && data.tasks.length > 0 && (
-            <div data-testid="usage-task-ledger">
-              <small>任务级成本账本（最近 {data.tasks.length} 个任务）</small>
+            <details className="petri-settings-advanced-details" data-testid="usage-task-ledger">
+              <summary>任务级成本账本（最近 {data.tasks.length} 个任务）</summary>
               <div className="petri-metric-grid">
                 {data.tasks.map((row) => (
                   <div key={row.taskId} title={row.taskId}>
@@ -194,7 +194,7 @@ export function UsageCostPanel(): React.ReactElement {
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           )}
           {/* BLOCK-176 CP-18 — 任务级成本硬熔断（用量节输入；每任务累计，超限诚实收尾停机） */}
           <div style={{ marginTop: 12, borderTop: '1px solid var(--petri-border)', paddingTop: 10 }} data-testid="cost-cap">
@@ -202,6 +202,7 @@ export function UsageCostPanel(): React.ReactElement {
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 4 }}>
               <input
                 type="number"
+                className="petri-input"
                 step="0.5"
                 min="0"
                 value={capInput}
@@ -212,6 +213,7 @@ export function UsageCostPanel(): React.ReactElement {
               />
               <button
                 type="button"
+                className="petri-btn petri-btn--ghost petri-btn--sm"
                 disabled={capBusy}
                 onClick={() => void saveCap()}
                 data-testid="cost-cap-save"

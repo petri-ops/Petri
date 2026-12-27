@@ -226,10 +226,22 @@ export function RuntimePolicyPanel(): React.ReactElement {
           ))}
         </div>
       )}
-      <ComputerUsePanel />
-      <ModelAccessPanel />
-      <AgentAuditPanel />
-      <MemoryPolicyPanel />
+      <details className="petri-settings-advanced-details" data-testid="computer-use-fold">
+        <summary>电脑控制（sidecar）</summary>
+        <ComputerUsePanel />
+      </details>
+      <details className="petri-settings-advanced-details" data-testid="model-access-fold">
+        <summary>模型允许清单与原因码</summary>
+        <ModelAccessPanel />
+      </details>
+      <details className="petri-settings-advanced-details" data-testid="agent-audit-fold">
+        <summary>Agent 操作审计与撤销</summary>
+        <AgentAuditPanel />
+      </details>
+      <details className="petri-settings-advanced-details" data-testid="memory-policy-fold">
+        <summary>记忆压缩策略（高级）</summary>
+        <MemoryPolicyPanel />
+      </details>
     </div>
   );
 }

@@ -43,16 +43,16 @@ export function DeveloperSection({
         </div>
       </section>
       <NetworkSection />
-      <section className="petri-settings-section petri-settings-section--soft">
-        <div className="petri-settings-section__heading">
-          <h3>本机资源与环境</h3>
-          <p>机器容量快照、工具环境包与运行时槽状态。</p>
-        </div>
-        <UsageResourcePanel />
-        <HarnessEnvironment />
-      </section>
-      <RuntimeEvolutionPanel />
       <section className="petri-settings-section">
+        <details className="petri-settings-advanced-details" data-testid="developer-env-fold">
+          <summary>本机资源与环境</summary>
+          <UsageResourcePanel />
+          <HarnessEnvironment />
+        </details>
+        <details className="petri-settings-advanced-details" data-testid="runtime-evolution-fold">
+          <summary>运行时槽与自进化控制</summary>
+          <RuntimeEvolutionPanel />
+        </details>
         <DiagnosticsFold open={diagnosticsOpen} onToggle={onToggleDiagnostics}>
           <TerminalPanel backendStatus={backendStatus} active={diagnosticsOpen} />
           <SettingsField icon="download" label="诊断日志" trailing hint="导出本地诊断信息用于排查问题">

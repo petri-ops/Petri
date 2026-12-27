@@ -290,30 +290,34 @@ export function WebAccessPanel(): React.ReactElement {
         </div>
       )}
       {trustOverview && (
-        <div className={styles.field} data-testid="trust-boundary-panel">
-          <label>出网记录、凭据与权限边界（本机只读）</label>
-          <span className={styles.hint} data-testid="trust-outbound-summary">
-            出网记录：{trustOverview.outbound?.webCount ?? 0} 条联网访问 · {trustOverview.outbound?.memoryCount ?? 0} 条记忆/模型调用
-            （只记元信息，不落正文）
-          </span>
-          {(trustOverview.outbound?.web || []).slice(0, 5).map((row, index) => (
-            <span key={`out-${index}`} className={styles.hint} data-testid="trust-outbound-row">
-              {String(row.at || '').slice(0, 19).replace('T', ' ')} · {row.tool || 'web'} · {row.source || row.query || '—'} · {row.ok ? 'ok' : (row.code || `status ${row.status ?? '—'}`)}
+        <details className="petri-settings-advanced-details" data-testid="trust-boundary-panel">
+          <summary>
+            出网记录、凭据与权限边界（{trustOverview.outbound?.webCount ?? 0} 条联网 · 本机只读）
+          </summary>
+          <div className={styles.field}>
+            <span className={styles.hint} data-testid="trust-outbound-summary">
+              出网记录：{trustOverview.outbound?.webCount ?? 0} 条联网访问 · {trustOverview.outbound?.memoryCount ?? 0} 条记忆/模型调用
+              （只记元信息，不落正文）
             </span>
-          ))}
-          <span className={styles.hint} data-testid="trust-credentials-summary">
-            凭据：已配置 {trustOverview.credentials?.profilesConfigured ?? 0}/{trustOverview.credentials?.profilesTotal ?? 0} 个模型渠道
-            （{(trustOverview.credentials?.configuredProviders || []).join('、') || '无'}）；仅展示配置状态，密钥不返回、不进入导出/证据包。
-          </span>
-          <span className={styles.hint} data-testid="trust-permissions-summary">
-            权限分级：只读自动 {trustOverview.permissions?.tiers?.readAuto ?? 0} · 写入审批 {trustOverview.permissions?.tiers?.writeApproval ?? 0} · 破坏确认 {trustOverview.permissions?.tiers?.destructiveConfirm ?? 0} 个工具
-          </span>
-          {trustOverview.sandbox?.workspaceBoundary && (
-            <span className={styles.hint} data-testid="trust-sandbox-summary">
-              沙箱与边界：{trustOverview.sandbox.workspaceBoundary}；{trustOverview.sandbox.networkBoundary || ''}
+            {(trustOverview.outbound?.web || []).slice(0, 5).map((row, index) => (
+              <span key={`out-${index}`} className={styles.hint} data-testid="trust-outbound-row">
+                {String(row.at || '').slice(0, 19).replace('T', ' ')} · {row.tool || 'web'} · {row.source || row.query || '—'} · {row.ok ? 'ok' : (row.code || `status ${row.status ?? '—'}`)}
+              </span>
+            ))}
+            <span className={styles.hint} data-testid="trust-credentials-summary">
+              凭据：已配置 {trustOverview.credentials?.profilesConfigured ?? 0}/{trustOverview.credentials?.profilesTotal ?? 0} 个模型渠道
+              （{(trustOverview.credentials?.configuredProviders || []).join('、') || '无'}）；仅展示配置状态，密钥不返回、不进入导出/证据包。
             </span>
-          )}
-        </div>
+            <span className={styles.hint} data-testid="trust-permissions-summary">
+              权限分级：只读自动 {trustOverview.permissions?.tiers?.readAuto ?? 0} · 写入审批 {trustOverview.permissions?.tiers?.writeApproval ?? 0} · 破坏确认 {trustOverview.permissions?.tiers?.destructiveConfirm ?? 0} 个工具
+            </span>
+            {trustOverview.sandbox?.workspaceBoundary && (
+              <span className={styles.hint} data-testid="trust-sandbox-summary">
+                沙箱与边界：{trustOverview.sandbox.workspaceBoundary}；{trustOverview.sandbox.networkBoundary || ''}
+              </span>
+            )}
+          </div>
+        </details>
       )}
     </div>
   );

@@ -11310,6 +11310,16 @@
         "test/m1-approval-recovery.test.mjs",
         "frontend/src/components/copilot/SimpleChat/milestoneOne.test.tsx"
       ]
+    },
+    {
+      "id": "ui-845-settings-slimming",
+      "patterns": [
+        "acceptance/ui-845-settings-slimming-2026-12-27/**",
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/SettingsSlimming.test.tsx"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/DesktopSettingsPanel/sections/SettingsSlimming.test.tsx"
+      ]
     }
   ]
 }

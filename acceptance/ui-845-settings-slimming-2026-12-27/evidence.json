@@ -1,0 +1,130 @@
+{
+  "source": "dev Electron 9223 (?test=1 offscreen instance, Vite :3000 HMR)",
+  "at": "2026-12-27T11:38:47.490Z",
+  "tabs": {
+    "agentMemoryLight": {
+      "theme": "light",
+      "overflow": false,
+      "bodyScrollHeight": 1834,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 10,
+      "detailsOpen": 0,
+      "summaries": [
+        "放权坡道与观察审计（暂无待复盘）",
+        "已知事实（199 条）",
+        "记忆变更审计（最近 20 条）",
+        "跨会话对话摘要（已归档）",
+        "逐工具覆盖（已自定义 0 / 共 122 项）",
+        "电脑控制（sidecar）",
+        "模型允许清单与原因码",
+        "Agent 操作审计与撤销",
+        "记忆压缩策略（高级）",
+        "审批记录"
+      ]
+    },
+    "agentMemoryDark": {
+      "theme": "dark",
+      "overflow": false,
+      "bodyScrollHeight": 1834,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 10,
+      "detailsOpen": 0,
+      "summaries": [
+        "放权坡道与观察审计（暂无待复盘）",
+        "已知事实（199 条）",
+        "记忆变更审计（最近 20 条）",
+        "跨会话对话摘要（已归档）",
+        "逐工具覆盖（已自定义 0 / 共 122 项）",
+        "电脑控制（sidecar）",
+        "模型允许清单与原因码",
+        "Agent 操作审计与撤销",
+        "记忆压缩策略（高级）",
+        "审批记录"
+      ]
+    },
+    "usageLight": {
+      "theme": "light",
+      "overflow": false,
+      "bodyScrollHeight": 1311,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 4,
+      "detailsOpen": 0,
+      "summaries": [
+        "任务级成本账本（最近 10 个任务）",
+        "占用明细（8 项）",
+        "从其他 Agent 导入",
+        "回收站"
+      ]
+    },
+    "usageDark": {
+      "theme": "dark",
+      "overflow": false,
+      "bodyScrollHeight": 1311,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 4,
+      "detailsOpen": 0,
+      "summaries": [
+        "任务级成本账本（最近 10 个任务）",
+        "占用明细（8 项）",
+        "从其他 Agent 导入",
+        "回收站"
+      ]
+    },
+    "developerLight": {
+      "theme": "light",
+      "overflow": false,
+      "bodyScrollHeight": 1129,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 8,
+      "detailsOpen": 0,
+      "summaries": [
+        "企业代理与证书（按需展开，保存后需重启后端生效）",
+        "访问边界（高级）：条数、超时、字节与域名黑白名单",
+        "出网记录、凭据与权限边界（5 条联网 · 本机只读）",
+        "本机资源与环境",
+        "运行时槽与自进化控制",
+        "本地服务诊断与日志（按需展开）",
+        "实验特性",
+        "Harness 自进化证据（只读）"
+      ]
+    },
+    "developerDark": {
+      "theme": "dark",
+      "overflow": false,
+      "bodyScrollHeight": 1129,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 8,
+      "detailsOpen": 0,
+      "summaries": [
+        "企业代理与证书（按需展开，保存后需重启后端生效）",
+        "访问边界（高级）：条数、超时、字节与域名黑白名单",
+        "出网记录、凭据与权限边界（5 条联网 · 本机只读）",
+        "本机资源与环境",
+        "运行时槽与自进化控制",
+        "本地服务诊断与日志（按需展开）",
+        "实验特性",
+        "Harness 自进化证据（只读）"
+      ]
+    },
+    "agentMemoryNarrow": {
+      "theme": "dark",
+      "overflow": false,
+      "bodyScrollHeight": 1863,
+      "bodyClientHeight": 1087,
+      "detailsTotal": 10,
+      "detailsOpen": 0,
+      "summaries": [
+        "放权坡道与观察审计（暂无待复盘）",
+        "已知事实（199 条）",
+        "记忆变更审计（最近 20 条）",
+        "跨会话对话摘要（已归档）",
+        "逐工具覆盖（已自定义 0 / 共 122 项）",
+        "电脑控制（sidecar）",
+        "模型允许清单与原因码",
+        "Agent 操作审计与撤销",
+        "记忆压缩策略（高级）",
+        "审批记录"
+      ]
+    }
+  }
+}

@@ -148,8 +148,7 @@ export function MemoryPanel(): React.ReactElement {
         <div>
           <strong>Agent 记忆治理</strong>
           <p>
-            跨会话注入的三层记忆：事实（自动抽取）、对话摘要（归档）、语义向量记忆。
-            单条遗忘/清除后，后续注入不再包含（不可恢复，删除前请确认）。
+            跨会话注入的事实、对话摘要与向量记忆；单条遗忘或清除后不可恢复。
           </p>
         </div>
       </div>
@@ -162,88 +161,90 @@ export function MemoryPanel(): React.ReactElement {
         </p>
       )}
 
-      <div className="petri-resource-heading">
-        <div><strong>已知事实（自动抽取）</strong></div>
-      </div>
-      {facts === null ? (
-        <p className="petri-field__hint">加载中…</p>
-      ) : facts.length === 0 ? (
-        <p className="petri-field__hint">暂无事实——随着对话积累自动抽取。</p>
-      ) : (
-        <div style={{ display: 'grid', gap: 6 }}>
-          {facts.map((fact) => {
-            const status = fact.status || 'active';
-            const retired = status !== 'active';
-            return (
-              <div
-                key={String(fact.id)}
-                data-testid={`memory-fact-${fact.id}`}
-                style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', border: '1px solid var(--petri-border, rgba(128,128,128,0.25))', borderRadius: 6, opacity: retired ? 0.55 : 1 }}
-              >
-                <code style={{ flex: 1, fontSize: 'var(--petri-font-size-sm)' }}>
-                  {fact.category ? `[${fact.category}] ` : ''}{fact.content}
-                  {retired && (
-                    <span style={{ marginLeft: 6, color: 'var(--petri-text-secondary)' }}>
-                      （{status === 'superseded' ? '已替代' : '已衰减'}{fact.superseded_by ? ` → ${fact.superseded_by}` : ''}）
-                    </span>
+      <details className="petri-settings-advanced-details" data-testid="memory-facts-fold">
+        <summary>已知事实（{facts === null ? '加载中…' : `${facts.length} 条`}）</summary>
+        {facts === null ? (
+          <p className="petri-field__hint">加载中…</p>
+        ) : facts.length === 0 ? (
+          <p className="petri-field__hint">暂无事实——随着对话积累自动抽取。</p>
+        ) : (
+          <div style={{ display: 'grid', gap: 6, marginTop: 8 }}>
+            {facts.map((fact) => {
+              const status = fact.status || 'active';
+              const retired = status !== 'active';
+              return (
+                <div
+                  key={String(fact.id)}
+                  data-testid={`memory-fact-${fact.id}`}
+                  style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', border: '1px solid var(--petri-border, rgba(128,128,128,0.25))', borderRadius: 6, opacity: retired ? 0.55 : 1 }}
+                >
+                  <code style={{ flex: 1, fontSize: 'var(--petri-font-size-sm)' }}>
+                    {fact.category ? `[${fact.category}] ` : ''}{fact.content}
+                    {retired && (
+                      <span style={{ marginLeft: 6, color: 'var(--petri-text-secondary)' }}>
+                        （{status === 'superseded' ? '已替代' : '已衰减'}{fact.superseded_by ? ` → ${fact.superseded_by}` : ''}）
+                      </span>
+                    )}
+                  </code>
+                  {!retired && (
+                    <button
+                      type="button"
+                      className="petri-btn petri-btn--ghost petri-btn--sm"
+                      title="纠正：旧条目标记已替代，修正版立即生效（免费直生效）"
+                      onClick={() => void correctFact(fact.id, fact.content)}
+                    >
+                      纠错
+                    </button>
                   )}
-                </code>
-                {!retired && (
                   <button
                     type="button"
-                    className="petri-btn petri-btn--ghost petri-btn--sm"
-                    title="纠正：旧条目标记已替代，修正版立即生效（免费直生效）"
-                    onClick={() => void correctFact(fact.id, fact.content)}
+                    className="petri-btn petri-btn--danger-ghost petri-btn--sm"
+                    title="单条遗忘：后续注入不再包含此事实"
+                    onClick={() => void deleteFact(fact.id)}
                   >
-                    纠错
+                    遗忘
                   </button>
-                )}
-                <button
-                  type="button"
-                  className="petri-btn petri-btn--danger-ghost petri-btn--sm"
-                  title="单条遗忘：后续注入不再包含此事实"
-                  onClick={() => void deleteFact(fact.id)}
-                >
-                  遗忘
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </details>
 
-      <div className="petri-resource-heading" style={{ marginTop: 12 }}>
-        <div><strong>记忆变更审计（最近 20 条）</strong></div>
-      </div>
-      {audit === null ? (
-        <p className="petri-field__hint">加载中…</p>
-      ) : audit.length === 0 ? (
-        <p className="petri-field__hint">暂无审计记录。</p>
-      ) : (
-        <div style={{ display: 'grid', gap: 2 }}>
-          {audit.map((ev, idx) => (
-            <p key={idx} style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)', margin: 0 }}>
-              [{ev.createdAt ? String(ev.createdAt).slice(0, 19).replace('T', ' ') : '—'}] {ev.actor} · {ev.action}{ev.factId ? ` · ${ev.factId}` : ''}
-            </p>
-          ))}
-        </div>
-      )}
+      <details className="petri-settings-advanced-details" data-testid="memory-audit-fold">
+        <summary>记忆变更审计（{audit === null ? '加载中…' : `最近 ${audit.length} 条`}）</summary>
+        {audit === null ? (
+          <p className="petri-field__hint">加载中…</p>
+        ) : audit.length === 0 ? (
+          <p className="petri-field__hint">暂无审计记录。</p>
+        ) : (
+          <div style={{ display: 'grid', gap: 2, marginTop: 8 }}>
+            {audit.map((ev, idx) => (
+              <p key={idx} style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)', margin: 0 }}>
+                [{ev.createdAt ? String(ev.createdAt).slice(0, 19).replace('T', ' ') : '—'}] {ev.actor} · {ev.action}{ev.factId ? ` · ${ev.factId}` : ''}
+              </p>
+            ))}
+          </div>
+        )}
+      </details>
 
-      <div className="petri-resource-heading" style={{ marginTop: 12 }}>
-        <div><strong>跨会话对话摘要（归档）</strong></div>
-        {summary ? (
-          <button type="button" className="petri-btn petri-btn--danger-ghost petri-btn--sm" onClick={() => void clearSummary()}>
-            清除摘要
-          </button>
-        ) : null}
-      </div>
-      {summary ? (
-        <p style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)', whiteSpace: 'pre-wrap', maxHeight: 120, overflow: 'auto' }}>
-          {summary}
-        </p>
-      ) : (
-        <p className="petri-field__hint">暂无归档摘要。</p>
-      )}
+      <details className="petri-settings-advanced-details" data-testid="memory-summary-fold">
+        <summary>跨会话对话摘要（{summary ? '已归档' : '暂无'}）</summary>
+        <div className="petri-settings-content">
+          {summary ? (
+            <>
+              <button type="button" className="petri-btn petri-btn--danger-ghost petri-btn--sm" onClick={() => void clearSummary()}>
+                清除摘要
+              </button>
+              <p style={{ fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)', whiteSpace: 'pre-wrap', maxHeight: 160, overflow: 'auto', margin: 0 }}>
+                {summary}
+              </p>
+            </>
+          ) : (
+            <p className="petri-field__hint">暂无归档摘要。</p>
+          )}
+        </div>
+      </details>
     </div>
   );
 }

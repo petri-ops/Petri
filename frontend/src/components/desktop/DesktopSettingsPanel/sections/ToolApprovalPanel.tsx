@@ -125,87 +125,101 @@ export function ToolApprovalPanel(): React.ReactElement {
     }
   };
 
+  const customizedCount = useMemo(
+    () => Object.values(modes).filter((mode) => mode && mode !== 'allow').length,
+    [modes],
+  );
+
   return (
     <div className="petri-usage-resource" data-testid="tool-approval-panel">
       <div className="petri-resource-heading">
         <div>
           <strong>工具审批策略</strong>
           <p>
-            逐工具设置 allow / ask / deny。allow 保持默认；ask 要求确认，已记住的相同读取除外；
-            deny 直接拦截。保存后立即生效；MCP 服务级 trust 与逐工具 enabled 仍在扩展页治理。
+            逐工具覆盖 allow / ask / deny（ask 要求确认，已记住的相同读取除外）；保存后立即生效。
           </p>
         </div>
-      </div>
-
-      <button type="button" className="petri-btn" disabled={saving || loading} onClick={() => void revokeReads()}>
-        撤销全部读取规则
-      </button>
-      {error && <p className="petri-field__result petri-field__result--err">{error}</p>}
-      {notice && <p className="petri-field__result petri-field__result--ok" data-testid="tool-approval-notice">{notice}</p>}
-
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-        <input
-          type="text"
-          className="petri-input"
-          style={{ flex: 1, minWidth: 200 }}
-          placeholder="搜索工具名或描述"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          aria-label="搜索工具"
-          data-testid="tool-approval-search"
-        />
         <button
           type="button"
-          className="petri-btn petri-btn--primary petri-btn--sm"
+          className="petri-btn petri-btn--ghost petri-btn--sm"
           disabled={saving || loading}
-          onClick={() => void save()}
-          data-testid="tool-approval-save"
+          onClick={() => void revokeReads()}
         >
-          {saving ? '保存中…' : '保存策略'}
+          撤销全部读取规则
         </button>
       </div>
 
-      {loading ? (
-        <p className="petri-field__hint">工具清单加载中…</p>
-      ) : filtered.length === 0 ? (
-        <p className="petri-field__hint">没有匹配的工具。</p>
-      ) : (
-        <div style={{ display: 'grid', gap: 6, maxHeight: 360, overflow: 'auto' }}>
-          {filtered.map((tool) => (
-            <div
-              key={tool.name}
-              data-testid={`tool-approval-row-${tool.name}`}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '6px 8px',
-                border: '1px solid var(--petri-border, rgba(128,128,128,0.25))',
-                borderRadius: 6,
-                minWidth: 0,
-              }}
-            >
-              <code style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }} title={tool.description || tool.name}>
-                {tool.name}
-                {tool.sideEffect && tool.sideEffect !== 'none' ? ` · ${tool.sideEffect}` : ''}
-                {tool.riskTier ? ` · ${tool.riskTier}` : ''}
-              </code>
-              <select
-                className="petri-input"
-                style={{ width: 96 }}
-                value={modes[tool.name] || 'allow'}
-                onChange={(event) => updateMode(tool.name, event.target.value as ToolMode)}
-                aria-label={`${tool.name} 审批模式`}
-                data-testid={`tool-approval-mode-${tool.name}`}
-              >
-                <option value="allow">allow</option>
-                <option value="ask">ask</option>
-                <option value="deny">deny</option>
-              </select>
-            </div>
-          ))}
+      {error && <p className="petri-field__result petri-field__result--err">{error}</p>}
+      {notice && <p className="petri-field__result petri-field__result--ok" data-testid="tool-approval-notice">{notice}</p>}
+
+      <details className="petri-settings-advanced-details" data-testid="tool-approval-list-fold">
+        <summary>
+          逐工具覆盖（{loading ? '加载中…' : `已自定义 ${customizedCount} / 共 ${tools.length} 项`}）
+        </summary>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8, marginBottom: 8 }}>
+          <input
+            type="text"
+            className="petri-input"
+            style={{ flex: 1, minWidth: 200 }}
+            placeholder="搜索工具名或描述"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-label="搜索工具"
+            data-testid="tool-approval-search"
+          />
+          <button
+            type="button"
+            className="petri-btn petri-btn--primary petri-btn--sm"
+            disabled={saving || loading}
+            onClick={() => void save()}
+            data-testid="tool-approval-save"
+          >
+            {saving ? '保存中…' : '保存策略'}
+          </button>
         </div>
-      )}
+
+        {loading ? (
+          <p className="petri-field__hint">工具清单加载中…</p>
+        ) : filtered.length === 0 ? (
+          <p className="petri-field__hint">没有匹配的工具。</p>
+        ) : (
+          <div style={{ display: 'grid', gap: 6, maxHeight: 360, overflow: 'auto' }}>
+            {filtered.map((tool) => (
+              <div
+                key={tool.name}
+                data-testid={`tool-approval-row-${tool.name}`}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '6px 8px',
+                  border: '1px solid var(--petri-border, rgba(128,128,128,0.25))',
+                  borderRadius: 6,
+                  minWidth: 0,
+                }}
+              >
+                <code style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }} title={tool.description || tool.name}>
+                  {tool.name}
+                  {tool.sideEffect && tool.sideEffect !== 'none' ? ` · ${tool.sideEffect}` : ''}
+                  {tool.riskTier ? ` · ${tool.riskTier}` : ''}
+                </code>
+                <select
+                  className="petri-input"
+                  style={{ width: 96 }}
+                  value={modes[tool.name] || 'allow'}
+                  onChange={(event) => updateMode(tool.name, event.target.value as ToolMode)}
+                  aria-label={`${tool.name} 审批模式`}
+                  data-testid={`tool-approval-mode-${tool.name}`}
+                >
+                  <option value="allow">allow</option>
+                  <option value="ask">ask</option>
+                  <option value="deny">deny</option>
+                </select>
+              </div>
+            ))}
+          </div>
+        )}
+      </details>
     </div>
   );
 }
