@@ -1,0 +1,324 @@
+/* UI-827 — 右侧内置浏览器单行胶囊地址栏、加载细条与卡片式错误态（全量 --petri-* token；零裸色、零 accent、零 xs/sm、零 *Btn）。 */
+
+.panel {
+  position: relative;
+  z-index: var(--petri-z-base);
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--petri-bg-surface);
+}
+
+.panelObscured .host,
+.panelObscured .frame {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+  flex-shrink: 0;
+}
+
+.navGroup,
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.toolAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.toolAction:hover:not(:disabled) {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.toolAction:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.toolAction:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+.toolActionActive {
+  color: var(--petri-status-success-fg);
+}
+
+.addressForm {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 3px 0 10px;
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 82%, var(--petri-bg-surface));
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(html[data-theme='dark']) .addressForm,
+:global([data-theme='dark']) .addressForm {
+  background: color-mix(in srgb, var(--petri-bg-canvas) 62%, var(--petri-bg-subtle));
+  border-color: var(--petri-divider);
+}
+
+.addressForm:focus-within {
+  border-color: var(--petri-border-input);
+  background: var(--petri-bg-surface);
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.addressLead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--petri-text-tertiary);
+  flex-shrink: 0;
+}
+
+.addressInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--petri-text);
+  font: inherit;
+  font-size: 0.9em;
+  outline: none;
+}
+
+.addressInput::placeholder {
+  color: var(--petri-text-muted);
+}
+
+.addressSubmit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-pill);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.addressSubmit:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.addressSubmit:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
+.loadingBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.loadingBarActive {
+  opacity: 1;
+}
+
+.loadingBarInner {
+  width: 38%;
+  height: 100%;
+  background: var(--petri-code-function);
+  border-radius: var(--petri-radius-pill);
+  animation: browserProgressSlide 1.2s var(--petri-ease-standard) infinite;
+}
+
+@keyframes browserProgressSlide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(370%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingBarInner {
+    width: 100%;
+    animation: none;
+    opacity: 0.72;
+  }
+}
+
+.host {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--petri-bg-surface);
+}
+
+.host :global(webview) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--petri-bg-surface);
+}
+
+.errorOverlay {
+  position: absolute;
+  inset: 40px 0 0;
+  z-index: var(--petri-z-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--petri-bg-surface);
+}
+
+.errorCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--petri-space-3);
+  max-width: 340px;
+  width: 100%;
+  padding: 24px 20px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  text-align: center;
+  box-shadow: var(--petri-shadow-sm);
+}
+
+:global(html[data-theme='dark']) .errorCard,
+:global([data-theme='dark']) .errorCard {
+  background: color-mix(in srgb, var(--petri-bg-subtle) 82%, var(--petri-bg-surface));
+}
+
+.errorBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--petri-radius-pill);
+  border: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text-tertiary);
+}
+
+.errorTitle {
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+}
+
+.errorDetail {
+  font-size: 0.9em;
+  line-height: 1.5;
+  color: var(--petri-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.errorActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--petri-space-2);
+  margin-top: 2px;
+}
+
+.errorAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.errorAction:hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.errorAction:focus-visible {
+  outline: 2px solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}

@@ -11053,6 +11053,28 @@
       ]
     },
     {
+      "id": "ui-827-budget-browser-polish",
+      "classifiesScripts": false,
+      "note": "UI-827：精修输入框上下文用量浮窗（去裸色/全 token CSS Module）与右侧内置浏览器单行胶囊地址栏。",
+      "patterns": [
+        "frontend/src/components/copilot/ContextBudgetBar.tsx",
+        "frontend/src/components/copilot/ContextBudgetBar.module.css",
+        "frontend/src/components/copilot/ContextBudgetBar.test.tsx",
+        "frontend/src/pages/project-workspace/BrowserPanel.tsx",
+        "frontend/src/pages/project-workspace/BrowserPanel.module.css",
+        "frontend/src/pages/project-workspace/BrowserPanel.test.tsx",
+        "acceptance/ui-827-budget-browser-polish-2026-12-27/**"
+      ],
+      "tests": [
+        "test/w11-02-composer-focus-ring-contract.test.mjs",
+        "test/b1-inline-var-syntax.test.mjs"
+      ],
+      "commands": [
+        "docs-check",
+        "ui-audit"
+      ]
+    },
+    {
       "id": "phase4-voice-and-domain-tools-coverage",
       "classifiesScripts": false,
       "note": "Phase 4：补齐既有语音实时链路与领域工具按需展开测试在 impact-map 中的覆盖登记。",

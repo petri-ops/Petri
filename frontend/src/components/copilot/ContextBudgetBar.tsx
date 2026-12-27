@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 // UI-523 — 数字格式单一源（与 composer 计量条共用；K/M/B 阶梯与既有输出逐字一致）
 import { formatTokens } from './formatCount';
+import styles from './ContextBudgetBar.module.css';
 
 /** UI-622 — 请求载荷的真实构成分类（全部可由后端逐项对账）。 */
 interface TokenBreakdown {
@@ -34,10 +35,106 @@ interface ContextBudgetButtonProps {
   activeContextWindow?: number;
 }
 
-function barColor(pct: number): string {
-  if (pct < 60) return '#22c55e';
-  if (pct < 80) return '#f59e0b';
-  return '#ef4444';
+type BudgetTone = 'idle' | 'ok' | 'warn' | 'danger';
+type BreakdownKey =
+  | 'systemPrompt'
+  | 'toolDefinitions'
+  | 'messages'
+  | 'toolResults'
+  | 'otherSystem'
+  | 'outputReserve';
+
+function resolveTone(active: boolean, pct: number): BudgetTone {
+  if (!active) return 'idle';
+  if (pct < 60) return 'ok';
+  if (pct < 80) return 'warn';
+  return 'danger';
+}
+
+function ringStrokeToken(tone: BudgetTone): string {
+  switch (tone) {
+    case 'ok':
+      return 'var(--petri-status-online)';
+    case 'warn':
+      return 'var(--petri-status-loading)';
+    case 'danger':
+      return 'var(--petri-status-error)';
+    default:
+      return 'var(--petri-text-muted)';
+  }
+}
+
+function pctToneClass(tone: BudgetTone): string {
+  switch (tone) {
+    case 'ok':
+      return styles.pctOk;
+    case 'warn':
+      return styles.pctWarn;
+    case 'danger':
+      return styles.pctDanger;
+    default:
+      return styles.pctIdle;
+  }
+}
+
+function fillToneClass(tone: BudgetTone): string {
+  switch (tone) {
+    case 'ok':
+      return styles.fillOk;
+    case 'warn':
+      return styles.fillWarn;
+    case 'danger':
+      return styles.fillDanger;
+    default:
+      return styles.fillIdle;
+  }
+}
+
+function droppedToneClass(tone: BudgetTone): string {
+  switch (tone) {
+    case 'ok':
+      return styles.rowDroppedOk;
+    case 'warn':
+      return styles.rowDroppedWarn;
+    case 'danger':
+      return styles.rowDroppedDanger;
+    default:
+      return '';
+  }
+}
+
+function categoryClassFor(key: BreakdownKey): string {
+  switch (key) {
+    case 'systemPrompt':
+      return styles.catSystemPrompt;
+    case 'toolDefinitions':
+      return styles.catToolDefinitions;
+    case 'messages':
+      return styles.catMessages;
+    case 'toolResults':
+      return styles.catToolResults;
+    case 'otherSystem':
+      return styles.catOtherSystem;
+    case 'outputReserve':
+      return styles.catOutputReserve;
+  }
+}
+
+function breakdownValueFor(breakdown: TokenBreakdown, key: BreakdownKey): number {
+  switch (key) {
+    case 'systemPrompt':
+      return breakdown.systemPrompt ?? 0;
+    case 'toolDefinitions':
+      return breakdown.toolDefinitions ?? 0;
+    case 'messages':
+      return breakdown.messages ?? 0;
+    case 'toolResults':
+      return breakdown.toolResults ?? 0;
+    case 'otherSystem':
+      return breakdown.otherSystem ?? 0;
+    case 'outputReserve':
+      return breakdown.outputReserve ?? 0;
+  }
 }
 
 const RING_SIZE = 18;
@@ -45,38 +142,40 @@ const RING_STROKE = 2;
 const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
-const BREAKDOWN_ROWS = [
-  { key: 'systemPrompt', label: '系统提示词', color: '#8b5cf6' },
-  { key: 'toolDefinitions', label: '工具定义', color: '#0ea5e9' },
-  { key: 'messages', label: '对话消息', color: '#3b82f6' },
-  { key: 'toolResults', label: '工具结果', color: '#22c55e' },
-  { key: 'otherSystem', label: '其他系统内容', color: '#f59e0b' },
-  { key: 'outputReserve', label: '输出预留', color: '#94a3b8' },
-] as const;
+const BREAKDOWN_ROWS: ReadonlyArray<{ key: BreakdownKey; label: string }> = [
+  { key: 'systemPrompt', label: '系统提示词' },
+  { key: 'toolDefinitions', label: '工具定义' },
+  { key: 'messages', label: '对话消息' },
+  { key: 'toolResults', label: '工具结果' },
+  { key: 'otherSystem', label: '其他系统内容' },
+  { key: 'outputReserve', label: '输出预留' },
+];
 
-/** SVG ring — `pct` is 0–100, `color` is the stroke. */
-function Ring({ pct, color }: { pct: number; color: string }) {
+/** SVG ring — `pct` is 0–100, `stroke` is a semantic CSS custom property. */
+function Ring({ pct, stroke }: { pct: number; stroke: string }) {
   const dashoffset = CIRCUMFERENCE * (1 - pct / 100);
   return (
-    <svg width={RING_SIZE} height={RING_SIZE} style={{ display: 'block', flexShrink: 0 }}>
-      {/* Track */}
+    <svg width={RING_SIZE} height={RING_SIZE} className={styles.ringSvg} aria-hidden="true">
       <circle
-        cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={RING_RADIUS}
+        cx={RING_SIZE / 2}
+        cy={RING_SIZE / 2}
+        r={RING_RADIUS}
         fill="none"
-        stroke="#e5e7eb"
+        stroke="var(--petri-border)"
         strokeWidth={RING_STROKE}
       />
-      {/* Progress */}
       <circle
-        cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={RING_RADIUS}
+        cx={RING_SIZE / 2}
+        cy={RING_SIZE / 2}
+        r={RING_RADIUS}
         fill="none"
-        stroke={color}
+        stroke={stroke}
         strokeWidth={RING_STROKE}
         strokeLinecap="round"
         strokeDasharray={CIRCUMFERENCE}
         strokeDashoffset={dashoffset}
         transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
-        style={{ transition: 'stroke-dashoffset 0.35s ease' }}
+        className={styles.ringProgress}
       />
     </svg>
   );
@@ -93,22 +192,27 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
   }
 
   useEffect(() => {
-    if (!open) return;
-    const handler = (e: MouseEvent) => {
+    if (!open) return undefined;
+    const onMouseDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onMouseDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [open]);
 
-  // 优先显示实时 budget，待机时使用缓存的 lastBudget
   const displayBudget = budget ?? lastBudget;
-  const hasData = !!displayBudget;
-  const isIdle = !budget; // 待机状态
+  const hasData = Boolean(displayBudget);
+  const isIdle = !budget;
 
-  const active = hasData;
   const pct = displayBudget?.pct ?? 0;
-  const color = active ? barColor(pct) : '#9ca3af';
+  const tone = resolveTone(hasData, pct);
   const contextWindow = displayBudget?.contextWindow ?? activeContextWindow ?? 0;
   const breakdown = displayBudget?.breakdown;
   const knowledgeTokens = breakdown?.knowledge ?? displayBudget?.knowledgeTokens ?? 0;
@@ -117,183 +221,137 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
   const denominator = contextWindow > 0 ? contextWindow : usedTokens;
   const pctOf = (value: number): number => (denominator > 0 ? Math.min(100, (value / denominator) * 100) : 0);
 
-  // Content: ring only (no label)
-  // UI-400-5 — 初始/待机也渲染 0% 空环，不再显示「—」占位（用户裁决：哪怕初始状态也该有 0%）
-  const buttonContent = hasData ? (
-    <Ring pct={pct} color={color} />
-  ) : (
-    <Ring pct={0} color="#9ca3af" />
-  );
-
   return (
-    <div ref={ref} style={{ position: 'relative', flexShrink: 0 }}>
+    <div ref={ref} className={styles.root}>
       <button
         type="button"
-        className="sc-context-budget-btn"
+        className={`sc-context-budget-btn ${styles.trigger}`}
         onClick={() => setOpen((v) => !v)}
         title="上下文用量（点击查看详情）"
-        style={{
-          width: '24px',
-          height: '24px',
-          borderRadius: '999px',
-          border: 'none',
-          background: 'transparent',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 0,
-          transition: 'background 0.15s ease',
-          /* UI-215 补充：纯图标圆钮收敛 UA 默认字号到 token */
-          fontSize: 'var(--petri-font-size-sm)',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.background = 'var(--petri-bg-subtle, rgba(0,0,0,0.04))';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.background = 'transparent';
-        }}
+        aria-label="上下文用量"
+        aria-haspopup="dialog"
+        aria-expanded={open}
       >
-        {buttonContent}
+        <Ring pct={hasData ? pct : 0} stroke={ringStrokeToken(tone)} />
       </button>
 
       {open && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '100%',
-            right: 0,
-            marginBottom: '6px',
-            background: 'var(--petri-bg-elevated)',
-            border: '1px solid var(--petri-border)',
-            borderRadius: '10px',
-            padding: '10px 12px',
-            fontSize: 'var(--petri-font-size-sm)',
-            color: 'var(--petri-text)',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.10)',
-            whiteSpace: 'nowrap',
-            zIndex: 'var(--petri-z-dropdown)',
-            minWidth: '260px',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <span style={{ fontWeight: 600, fontSize: 'var(--petri-font-size-sm)' }}>上下文用量</span>
-            <span style={{ fontSize: 'var(--petri-font-size-sm)', color, fontWeight: 600 }}>
+        <div className={styles.popover} role="dialog" aria-label="上下文用量">
+          <div className={styles.header}>
+            <span className={styles.title}>上下文用量</span>
+            <span className={`${styles.pctReadout} ${pctToneClass(tone)}`}>
               {hasData ? `${pct}%` : '待机'}
-              {isIdle && lastBudget && <span style={{ fontSize: 'var(--petri-font-size-xs)', color: 'var(--petri-text-tertiary)', fontWeight: 400 }}> · 上次</span>}
+              {isIdle && lastBudget && <span className={styles.idleTag}> · 上次</span>}
             </span>
           </div>
 
-          <div style={{ height: '4px', background: '#e5e7eb', borderRadius: '2px', overflow: 'hidden', marginBottom: '8px' }}>
-            <div style={{
-              width: hasData ? `${Math.min(pct, 100)}%` : '0%',
-              height: '100%',
-              background: color,
-              borderRadius: '2px',
-              transition: 'width 0.3s ease',
-            }} />
+          <div className={styles.meterTrack}>
+            <div
+              className={`${styles.meterFill} ${fillToneClass(tone)}`}
+              style={{ width: hasData ? `${Math.min(pct, 100)}%` : '0%' }}
+            />
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: 'var(--petri-font-size-sm)', color: 'var(--petri-text-secondary)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          <div className={styles.rows}>
+            <div className={styles.row}>
               <span>已用 / 窗口</span>
-              <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>
+              <span className={styles.rowMono}>
                 {hasData ? `${formatTokens(usedTokens)} / ${contextWindow > 0 ? formatTokens(contextWindow) : '—'}` : '—'}
                 {freeTokens !== null ? ` · 剩余 ${formatTokens(freeTokens)}` : ''}
               </span>
             </div>
             {!breakdown && (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className={styles.row}>
                 <span>消息 tokens</span>
-                <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>
-                  {hasData ? formatTokens(displayBudget.messagesTokensUsed) : '—'}
+                <span className={styles.rowMono}>
+                  {hasData && displayBudget ? formatTokens(displayBudget.messagesTokensUsed) : '—'}
                 </span>
               </div>
             )}
             {!breakdown && knowledgeTokens > 0 && (
-              <div style={{ display: 'flex', justifyContent: 'space-between', color: '#8b5cf6' }}>
+              <div className={`${styles.row} ${styles.rowKnowledge}`}>
                 <span>知识空间</span>
-                <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>{formatTokens(knowledgeTokens)}</span>
+                <span className={styles.rowMono}>{formatTokens(knowledgeTokens)}</span>
               </div>
             )}
-            {hasData ? (
+            {hasData && displayBudget ? (
               <>
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <div className={styles.row}>
                   <span>保留消息</span>
-                  <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>
-                    {displayBudget.messagesKept} 条
-                  </span>
+                  <span className={styles.rowMono}>{displayBudget.messagesKept} 条</span>
                 </div>
                 {displayBudget.messagesDropped > 0 && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color }}>
+                  <div className={`${styles.row} ${droppedToneClass(tone)}`}>
                     <span>已压缩</span>
-                    <span style={{ fontFamily: 'monospace' }}>{displayBudget.messagesDropped} 条</span>
+                    <span className={styles.rowMono}>{displayBudget.messagesDropped} 条</span>
                   </div>
                 )}
               </>
             ) : (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <div className={styles.row}>
                 <span>状态</span>
-                <span style={{ fontFamily: 'monospace', color: 'var(--petri-text)' }}>待机</span>
+                <span className={styles.rowMono}>待机</span>
               </div>
             )}
           </div>
 
           {breakdown && (
-            <div style={{ marginTop: '8px', borderTop: '1px solid var(--petri-border)', paddingTop: '8px' }}>
-              <div style={{ fontWeight: 600, fontSize: 'var(--petri-font-size-sm)', marginBottom: '6px', color: 'var(--petri-text-secondary)' }}>
-                构成（估算）
-              </div>
-              {/* 堆叠条：六类 + 剩余（有窗口时） */}
-              <div style={{ display: 'flex', height: '6px', borderRadius: '3px', overflow: 'hidden', background: '#e5e7eb', marginBottom: '8px' }}>
-                {BREAKDOWN_ROWS.map(({ key, label, color: rowColor }) => {
-                  const value = breakdown[key] ?? 0;
+            <div className={styles.sectionDivider}>
+              <div className={styles.sectionTitle}>构成（估算）</div>
+              <div className={styles.stackTrack}>
+                {BREAKDOWN_ROWS.map(({ key, label }) => {
+                  const value = breakdownValueFor(breakdown, key);
                   const width = pctOf(value);
                   return value > 0 ? (
-                    <div key={key} title={`${label} ${formatTokens(value)}`} style={{ width: `${width}%`, background: rowColor, height: '100%' }} />
+                    <div
+                      key={key}
+                      title={`${label} ${formatTokens(value)}`}
+                      className={`${styles.stackSegment} ${categoryClassFor(key)}`}
+                      style={{ width: `${width}%` }}
+                    />
                   ) : null;
                 })}
                 {freeTokens !== null && freeTokens > 0 && (
-                  <div title={`剩余 ${formatTokens(freeTokens)}`} style={{ width: `${pctOf(freeTokens)}%`, background: 'transparent', height: '100%' }} />
+                  <div
+                    title={`剩余 ${formatTokens(freeTokens)}`}
+                    className={styles.stackFree}
+                    style={{ width: `${pctOf(freeTokens)}%` }}
+                  />
                 )}
               </div>
-              {BREAKDOWN_ROWS.map(({ key, label, color: rowColor }) => {
-                const value = breakdown[key] ?? 0;
-                return (
-                  <div key={key} style={{ marginBottom: '4px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ width: '8px', height: '8px', borderRadius: '2px', background: rowColor, flexShrink: 0 }} />
-                      <span style={{ flex: 1, fontSize: 'var(--petri-font-size-xs)', color: 'var(--petri-text-secondary)' }}>{label}</span>
-                      <span style={{ fontSize: 'var(--petri-font-size-xs)', fontFamily: 'monospace', color: 'var(--petri-text)' }}>
-                        {formatTokens(value)}
-                      </span>
-                      {contextWindow > 0 && (
-                        <span style={{ width: '38px', fontSize: 'var(--petri-font-size-xs)', fontFamily: 'monospace', textAlign: 'right', color: 'var(--petri-text-tertiary)' }}>
-                          {pctOf(value).toFixed(1)}%
-                        </span>
+              <div className={styles.breakdownList}>
+                {BREAKDOWN_ROWS.map(({ key, label }) => {
+                  const value = breakdownValueFor(breakdown, key);
+                  return (
+                    <div key={key} className={styles.breakdownItem}>
+                      <div className={styles.breakdownMain}>
+                        <span className={`${styles.legendDot} ${categoryClassFor(key)}`} />
+                        <span className={styles.breakdownLabel}>{label}</span>
+                        <span className={styles.breakdownValue}>{formatTokens(value)}</span>
+                        {contextWindow > 0 && (
+                          <span className={styles.breakdownPct}>{pctOf(value).toFixed(1)}%</span>
+                        )}
+                      </div>
+                      {key === 'systemPrompt' && knowledgeTokens > 0 && (
+                        <div className={styles.knowledgeSub}>
+                          其中知识空间 {formatTokens(knowledgeTokens)}
+                        </div>
                       )}
                     </div>
-                    {key === 'systemPrompt' && knowledgeTokens > 0 && (
-                      <div style={{ marginLeft: '14px', marginTop: '1px', fontSize: 'var(--petri-font-size-xs)', color: '#8b5cf6' }}>
-                        其中知识空间 {formatTokens(knowledgeTokens)}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
               {freeTokens !== null && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '2px', fontSize: 'var(--petri-font-size-xs)', color: 'var(--petri-text-tertiary)' }}>
+                <div className={styles.freeRow}>
                   <span>剩余可用</span>
-                  <span style={{ fontFamily: 'monospace' }}>{formatTokens(freeTokens)}</span>
+                  <span className={styles.rowMono}>{formatTokens(freeTokens)}</span>
                 </div>
               )}
             </div>
           )}
 
           {contextWindow === 0 && (
-            <div style={{ fontSize: 'var(--petri-font-size-xs)', color: 'var(--petri-text-tertiary)', marginTop: '4px' }}>
-              模型上下文窗口未知，可在模型菜单点齿轮配置
-            </div>
+            <div className={styles.hint}>模型上下文窗口未知，可在模型菜单点齿轮配置</div>
           )}
         </div>
       )}

@@ -111,4 +111,27 @@ describe('ContextBudgetButton（UI-622 真实构成）', () => {
     openPanel();
     expect(without.container.textContent).not.toContain('知识空间');
   });
+
+  it('保留 sc-context-budget-btn 契约类，维护 aria-expanded 并支持 Escape 关闭（UI-827）', () => {
+    render(<ContextBudgetButton budget={budget()} />);
+    const trigger = screen.getByTitle(/上下文用量/);
+    expect(trigger.classList.contains('sc-context-budget-btn')).toBe(true);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(trigger);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('dialog', { name: '上下文用量' })).toBeTruthy();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('dialog', { name: '上下文用量' })).toBeNull();
+  });
+
+  it('环轨与浮窗不残留裸色字面量（全走 --petri-* token，UI-827）', () => {
+    const { container } = render(<ContextBudgetButton budget={budget()} />);
+    openPanel();
+    const html = container.innerHTML;
+    expect(html).not.toMatch(/#[0-9a-fA-F]{6}\b/);
+    expect(html).not.toMatch(/rgba?\(\s*\d{1,3}/);
+    const track = container.querySelector('svg circle');
+    expect(track?.getAttribute('stroke')).toBe('var(--petri-border)');
+  });
 });

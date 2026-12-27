@@ -665,7 +665,6 @@ describe('theme token contract', () => {
     const RATCHET: Record<string, number> = {
       'App.tsx': 1,
       'components/copilot/ChatArtifactCard.tsx': 9,
-      'components/copilot/ContextBudgetBar.tsx': 18,
       'components/copilot/SimpleChat/SlashCommandPanel.tsx': 1,
       'components/desktop/DesktopSettingsPanel/sections/AgentRulesPanel.tsx': 2,
       'components/desktop/DesktopSettingsPanel/sections/MemoryPanel.tsx': 1,

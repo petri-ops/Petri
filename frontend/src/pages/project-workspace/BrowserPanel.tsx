@@ -1,6 +1,7 @@
 // ============================================================
-// BrowserPanel — UI-305 P1 从 project-workspace.tsx 尾部整簇平移（原 3124-3387 行），
-// 零行为变化；主文件按既有惯例再导出保持 '@/pages/project-workspace' 导入路径兼容。
+// BrowserPanel — UI-305 P1 从 project-workspace.tsx 尾部整簇平移，UI-827 升级单行胶囊地址栏、
+// 对称导航图标、复制/系统浏览器打开、细加载条与卡片式错误态。
+// 主文件按既有惯例再导出保持 '@/pages/project-workspace' 导入路径兼容。
 // ============================================================
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Icon } from '@/components/icons/Icon';
@@ -14,14 +15,8 @@ import {
   type BrowserActionParams,
   type WebviewActionBridge,
 } from '@/lib/browser-action-bridge';
-import styles from '../project-workspace.module.css';
+import styles from './BrowserPanel.module.css';
 
-// ============================================================
-// BLOCK-105 §7 Batch-7 — Electron <webview> 最小形状（本组件实际使用的成员；
-// 官方 webview TS 类型未入仓，此前 useRef<any> 是 no-unsafe-* 病根）。
-// 事件对象按字段结构化定型；运行时防御（?. / typeof 守卫 / try-catch）保持原样。
-// BLOCK-269 — 增 executeJavaScript/capturePage（连接器动作执行面）。
-// ============================================================
 interface WebviewEventLike {
   preventDefault?: () => void;
   title?: string;
@@ -47,6 +42,13 @@ interface WebviewLike extends HTMLElement {
   removeEventListener(type: string, listener: (event: WebviewEventLike) => void): void;
 }
 
+function formatBrowserError(code: string): string {
+  if (code === 'blocked_scheme_or_host') {
+    return '仅支持打开 http/https 外部网页或本机报告';
+  }
+  return code;
+}
+
 export function BrowserPanel({
   initialUrl,
   onUrlChange,
@@ -59,8 +61,10 @@ export function BrowserPanel({
   obscured?: boolean;
 }): React.ReactElement {
   const startUrlRef = useRef(normalizeBrowserUrl(initialUrl));
+  const copyTimerRef = useRef<number | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const webviewRef = useRef<WebviewLike | null>(null);
+  const [currentUrl, setCurrentUrl] = useState(() => normalizeBrowserUrl(initialUrl));
   const [inputUrl, setInputUrl] = useState(() => normalizeBrowserUrl(initialUrl));
   const [frameUrl, setFrameUrl] = useState(() => {
     const normalized = normalizeBrowserUrl(initialUrl);
@@ -70,6 +74,17 @@ export function BrowserPanel({
   const [title, setTitle] = useState('浏览器');
   const [loading, setLoading] = useState(true);
   const [browserError, setBrowserError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [navState, setNavState] = useState({ canGoBack: false, canGoForward: false });
+
+  useEffect(() => () => {
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+  }, []);
+
+  const reportNavState = useCallback((next: { canGoBack: boolean; canGoForward: boolean }) => {
+    setNavState(next);
+    onNavigationStateChange?.(next);
+  }, [onNavigationStateChange]);
 
   const syncWebviewViewport = useCallback(() => {
     const host = hostRef.current;
@@ -99,20 +114,23 @@ export function BrowserPanel({
         setFrameUrl('');
         setBrowserError('blocked_scheme_or_host');
         setLoading(false);
-        onNavigationStateChange?.({ canGoBack: false, canGoForward: false });
+        reportNavState({ canGoBack: false, canGoForward: false });
         return;
       }
       startUrlRef.current = nextUrl;
+      setCurrentUrl(nextUrl);
       setInputUrl(nextUrl);
       onUrlChange(nextUrl);
       if (isPetriLocalBrowserUrl(nextUrl)) {
         setFrameUrl(nextUrl);
         setBrowserError('');
         setLoading(true);
-        onNavigationStateChange?.({ canGoBack: false, canGoForward: false });
+        reportNavState({ canGoBack: false, canGoForward: false });
         return;
       }
       setFrameUrl('');
+      setBrowserError('');
+      setLoading(true);
       if (webviewRef.current) {
         try {
           webviewRef.current.loadURL(nextUrl);
@@ -121,7 +139,7 @@ export function BrowserPanel({
         }
       }
     },
-    [onNavigationStateChange, onUrlChange]
+    [onUrlChange, reportNavState],
   );
 
   useEffect(() => {
@@ -130,19 +148,16 @@ export function BrowserPanel({
   }, [initialUrl, navigate]);
 
   useEffect(() => {
-    if (frameUrl) return;
+    if (frameUrl) return undefined;
     const host = hostRef.current;
-    if (!host) return;
+    if (!host) return undefined;
     host.innerHTML = '';
 
     const webview = document.createElement('webview') as WebviewLike;
     webview.style.border = '0';
     webview.style.display = 'flex';
     webview.setAttribute('partition', 'persist:petri-browser');
-    // SEC-HARDEN — 撤掉 allowpopups（Electron 官方安全清单 #11：`<webview>` 不应允许
-    // 自建窗口；默认立场就是不允许）。guest 的 window.open 因此不再生效；主进程
-    // src/main/security-hardening.js 另在「每个 webContents」上装了 setWindowOpenHandler
-    // 作为纵深防御（一律 deny，http(s) 交系统浏览器）。
+    // SEC-HARDEN — 撤掉 allowpopups；主进程 src/main/security-hardening.js 另装 setWindowOpenHandler
     webview.src = startUrlRef.current;
 
     const syncState = () => {
@@ -150,13 +165,14 @@ export function BrowserPanel({
         const current = typeof webview.getURL === 'function' ? webview.getURL() : webview.src;
         if (current) {
           startUrlRef.current = current;
+          setCurrentUrl(current);
           setInputUrl(current);
           onUrlChange(current);
         }
         if (typeof webview.getTitle === 'function') {
           setTitle(webview.getTitle() || '浏览器');
         }
-        onNavigationStateChange?.({
+        reportNavState({
           canGoBack: Boolean(webview.canGoBack?.()),
           canGoForward: Boolean(webview.canGoForward?.()),
         });
@@ -183,7 +199,7 @@ export function BrowserPanel({
       setLoading(false);
       setBrowserError(String(event?.errorDescription || '网页加载失败'));
       webview.style.visibility = 'hidden';
-      onNavigationStateChange?.({ canGoBack: false, canGoForward: false });
+      reportNavState({ canGoBack: false, canGoForward: false });
     };
     const onNewWindow = (event: WebviewEventLike) => {
       event.preventDefault?.();
@@ -223,9 +239,9 @@ export function BrowserPanel({
       window.removeEventListener('resize', syncWebviewViewport);
       host.innerHTML = '';
       webviewRef.current = null;
-      onNavigationStateChange?.({ canGoBack: false, canGoForward: false });
+      reportNavState({ canGoBack: false, canGoForward: false });
     };
-  }, [frameUrl, navigate, onNavigationStateChange, onUrlChange, startUrlRef, syncWebviewViewport]);
+  }, [frameUrl, navigate, obscured, onUrlChange, reportNavState, startUrlRef, syncWebviewViewport]);
 
   const goBack = useCallback(() => {
     try {
@@ -247,10 +263,32 @@ export function BrowserPanel({
       setFrameKey((value) => value + 1);
       return;
     }
+    if (browserError === 'blocked_scheme_or_host') {
+      navigate(currentUrl);
+      return;
+    }
     try {
       webviewRef.current?.reload?.();
     } catch (e) { console.warn('[BrowserPanel] reload failed', e); }
-  }, [frameUrl]);
+  }, [browserError, currentUrl, frameUrl, navigate]);
+
+  const handleCopyUrl = useCallback(() => {
+    const target = currentUrl || inputUrl.trim();
+    if (!target || !navigator.clipboard?.writeText) return;
+    void navigator.clipboard.writeText(target).then(() => {
+      setCopied(true);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1600);
+    }).catch(() => {
+      /* clipboard may be unavailable */
+    });
+  }, [currentUrl, inputUrl]);
+
+  const canOpenExternal = isNavigableWebUrl(currentUrl);
+  const handleOpenExternal = useCallback(() => {
+    if (!isNavigableWebUrl(currentUrl)) return;
+    window.open(currentUrl, '_blank', 'noopener,noreferrer');
+  }, [currentUrl]);
 
   useEffect(() => {
     const offBack = subscribePetriEvent(petriEvents.browserBack, () => goBack());
@@ -261,11 +299,6 @@ export function BrowserPanel({
     };
   }, [goBack, goForward]);
 
-  // ============================================================
-  // BLOCK-269 — 连接器动作事件桥：event-bus 下发 browser-action → webview 执行 →
-  // 结果 POST 回传（resolve 后端 pending）。面板未挂载/离线时收不到下发，
-  // 后端 25s 超时如实报 transport_timeout（不假装操作成功）。
-  // ============================================================
   const performBridgeRef = useRef<WebviewActionBridge | null>(null);
 
   useEffect(() => {
@@ -284,7 +317,7 @@ export function BrowserPanel({
             resolve();
           };
           const onFail = (event: WebviewEventLike) => {
-            if (Number(event?.errorCode) === -3) return; // 中断态不算失败
+            if (Number(event?.errorCode) === -3) return;
             if (settled) return;
             settled = true;
             webview.removeEventListener('did-navigate', done);
@@ -300,7 +333,7 @@ export function BrowserPanel({
           } catch {
             webview.src = url;
           }
-          setTimeout(done, 12_000); // 慢站点兜底（loadURL 已发起即视为已投递）
+          setTimeout(done, 12_000);
         });
       },
       async executeJavaScript(code) {
@@ -338,47 +371,104 @@ export function BrowserPanel({
       event.preventDefault();
       navigate(inputUrl);
     },
-    [inputUrl, navigate]
+    [inputUrl, navigate],
   );
 
   return (
-    <div className={`${styles.browserPanel} ${obscured ? styles.browserPanelObscured : ''}`}>
+    <div className={`${styles.panel}${obscured ? ` ${styles.panelObscured}` : ''}`}>
       <ProjectionStreamBanner phase={invalidationPhase} />
-      <div className={styles.browserPanelHead}>
-        <div className={styles.browserPanelControls}>
-          <button type="button" className={styles.browserControlBtn} onClick={goBack} title="后退">
+      <div className={styles.toolbar} data-testid="browser-toolbar">
+        <div className={styles.navGroup}>
+          <button
+            type="button"
+            className={styles.toolAction}
+            onClick={goBack}
+            disabled={!navState.canGoBack}
+            title="后退"
+            aria-label="后退"
+          >
             <Icon name="arrow-left" size={14} />
           </button>
-          <button type="button" className={styles.browserControlBtn} onClick={goForward} title="前进">
-            <Icon name="chevron-right" size={14} />
+          <button
+            type="button"
+            className={styles.toolAction}
+            onClick={goForward}
+            disabled={!navState.canGoForward}
+            title="前进"
+            aria-label="前进"
+          >
+            <Icon name="arrow-right" size={14} />
           </button>
-          <button type="button" className={styles.browserControlBtn} onClick={reload} title="刷新">
+          <button
+            type="button"
+            className={styles.toolAction}
+            onClick={reload}
+            title="刷新"
+            aria-label="刷新"
+          >
             <Icon name="refresh" size={14} />
           </button>
         </div>
-        <form className={styles.browserUrlBar} onSubmit={submitUrl}>
+
+        <form className={styles.addressForm} onSubmit={submitUrl}>
+          <span className={styles.addressLead} title={title} aria-hidden="true">
+            <Icon name="globe" size={13} />
+          </span>
           <input
+            className={styles.addressInput}
             value={inputUrl}
             onChange={(event) => setInputUrl(event.target.value)}
             placeholder="输入网址或搜索词"
+            title={title}
             spellCheck={false}
           />
-          <button type="submit" className={styles.browserGoBtn}>
-            打开
+          <button
+            type="submit"
+            className={styles.addressSubmit}
+            title="前往网址"
+            aria-label="打开"
+          >
+            <Icon name="arrow-right" size={13} />
           </button>
         </form>
+
+        <div className={styles.actionGroup}>
+          <button
+            type="button"
+            className={`${styles.toolAction}${copied ? ` ${styles.toolActionActive}` : ''}`}
+            onClick={handleCopyUrl}
+            title={copied ? '已复制链接' : '复制链接'}
+            aria-label={copied ? '已复制链接' : '复制链接'}
+          >
+            <Icon name={copied ? 'check' : 'copy'} size={14} />
+          </button>
+          <button
+            type="button"
+            className={styles.toolAction}
+            onClick={handleOpenExternal}
+            disabled={!canOpenExternal}
+            title="在系统浏览器打开"
+            aria-label="在系统浏览器打开"
+          >
+            <Icon name="arrow-up-right" size={14} />
+          </button>
+        </div>
+
+        <div
+          className={`${styles.loadingBar}${loading ? ` ${styles.loadingBarActive}` : ''}`}
+          data-testid="browser-loading-bar"
+          data-loading={loading ? 'true' : 'false'}
+          aria-hidden="true"
+        >
+          <div className={styles.loadingBarInner} />
+        </div>
       </div>
-      <div className={styles.browserMetaRow}>
-        <span>{title}</span>
-        {loading && <span>加载中…</span>}
-      </div>
+
       {frameUrl ? (
         <iframe
           key={frameKey}
-          className={styles.browserFrame}
+          className={styles.frame}
           src={frameUrl}
-          // L1-4（蓝图 L-53）：本地报告 iframe 补 sandbox（不给 allow-same-origin——
-          // 同源沙箱可自逃逸；观感归 E 类走查，报告页需存储/同源时另立裁决）
           sandbox="allow-scripts allow-forms allow-popups allow-modals"
           title="Petri HTML 报告"
           onLoad={() => {
@@ -387,14 +477,35 @@ export function BrowserPanel({
           }}
         />
       ) : (
-        <div className={styles.browserHost} ref={hostRef} />
+        <div className={styles.host} ref={hostRef} />
       )}
+
       {browserError && (
-        <div className={styles.browserError}>
-          <Icon name="globe" size={22} />
-          <strong>无法打开网页</strong>
-          <span>{browserError}</span>
-          <button className="petri-btn petri-btn--ghost petri-btn--sm" type="button" onClick={reload}>重新加载</button>
+        <div
+          className={styles.errorOverlay}
+          data-testid="browser-error"
+          data-error-code={browserError}
+          role="alert"
+        >
+          <div className={styles.errorCard}>
+            <span className={styles.errorBadge} aria-hidden="true">
+              <Icon name="globe" size={18} />
+            </span>
+            <strong className={styles.errorTitle}>无法打开网页</strong>
+            <span className={styles.errorDetail}>{formatBrowserError(browserError)}</span>
+            <div className={styles.errorActions}>
+              <button className={styles.errorAction} type="button" onClick={reload}>
+                <Icon name="refresh" size={13} />
+                <span>重新加载</span>
+              </button>
+              {canOpenExternal && browserError !== 'blocked_scheme_or_host' && (
+                <button className={styles.errorAction} type="button" onClick={handleOpenExternal}>
+                  <Icon name="arrow-up-right" size={13} />
+                  <span>在系统浏览器打开</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>

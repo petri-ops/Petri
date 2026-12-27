@@ -1,0 +1,297 @@
+/* UI-827 — 输入框上下文用量圆钮与磨砂明细浮窗（全量 --petri-* 语义 token；零裸色、零 accent、零 xs/sm、零 *Btn）。 */
+
+.root {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.trigger {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--petri-radius-pill);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: var(--petri-font-size-body);
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.trigger:hover {
+  background: var(--petri-hover);
+}
+
+.ringSvg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ringProgress {
+  transition:
+    stroke-dashoffset var(--petri-duration-slow) var(--petri-ease-standard),
+    stroke var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  z-index: var(--petri-z-dropdown);
+  min-width: 280px;
+  padding: 12px 14px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 95%, transparent);
+  backdrop-filter: blur(14px);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  box-shadow: var(--petri-shadow-menu);
+  white-space: nowrap;
+}
+
+:global(html[data-theme='dark']) .popover,
+:global([data-theme='dark']) .popover {
+  background: color-mix(in srgb, var(--petri-bg-elevated) 94%, transparent);
+  border-color: var(--petri-border-card);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--petri-space-3);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 0.92em;
+  color: var(--petri-text);
+}
+
+.pctReadout {
+  font-size: 0.92em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pctIdle {
+  color: var(--petri-text-muted);
+}
+
+.pctOk {
+  color: var(--petri-status-success-fg);
+}
+
+.pctWarn {
+  color: var(--petri-status-warning-fg);
+}
+
+.pctDanger {
+  color: var(--petri-status-error-fg);
+}
+
+.idleTag {
+  font-size: 0.88em;
+  color: var(--petri-text-tertiary);
+  font-weight: 400;
+}
+
+.meterTrack {
+  height: 5px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-divider);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: var(--petri-radius-pill);
+  transition:
+    width var(--petri-duration-slow) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.fillIdle {
+  background: var(--petri-text-muted);
+}
+
+.fillOk {
+  background: var(--petri-status-online);
+}
+
+.fillWarn {
+  background: var(--petri-status-loading);
+}
+
+.fillDanger {
+  background: var(--petri-status-error);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.88em;
+  color: var(--petri-text-secondary);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--petri-space-4);
+}
+
+.rowMono {
+  font-family: var(--petri-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--petri-text);
+}
+
+.rowKnowledge {
+  color: var(--petri-code-keyword);
+}
+
+.rowDroppedOk {
+  color: var(--petri-status-success-fg);
+}
+
+.rowDroppedWarn {
+  color: var(--petri-status-warning-fg);
+}
+
+.rowDroppedDanger {
+  color: var(--petri-status-error-fg);
+}
+
+.sectionDivider {
+  margin-top: 10px;
+  border-top: 1px solid var(--petri-divider);
+  padding-top: 10px;
+}
+
+.sectionTitle {
+  font-weight: 600;
+  font-size: 0.88em;
+  margin-bottom: 7px;
+  color: var(--petri-text-secondary);
+}
+
+.stackTrack {
+  display: flex;
+  height: 6px;
+  border-radius: var(--petri-radius-pill);
+  overflow: hidden;
+  background: var(--petri-divider);
+  margin-bottom: 10px;
+}
+
+.stackSegment {
+  height: 100%;
+}
+
+.stackFree {
+  height: 100%;
+  background: transparent;
+}
+
+.breakdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.breakdownItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.breakdownMain {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.breakdownLabel {
+  flex: 1;
+  font-size: 0.85em;
+  color: var(--petri-text-secondary);
+}
+
+.breakdownValue {
+  font-size: 0.85em;
+  font-family: var(--petri-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--petri-text);
+}
+
+.breakdownPct {
+  width: 42px;
+  font-size: 0.85em;
+  font-family: var(--petri-font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--petri-text-tertiary);
+}
+
+.knowledgeSub {
+  margin-left: 15px;
+  margin-top: 2px;
+  font-size: 0.83em;
+  color: var(--petri-code-keyword);
+}
+
+.freeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--petri-divider);
+  font-size: 0.85em;
+  color: var(--petri-text-tertiary);
+}
+
+.hint {
+  font-size: 0.83em;
+  color: var(--petri-text-tertiary);
+  margin-top: 8px;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.catSystemPrompt {
+  background: var(--petri-code-keyword);
+}
+
+.catToolDefinitions {
+  background: var(--petri-code-number);
+}
+
+.catMessages {
+  background: var(--petri-status-info);
+}
+
+.catToolResults {
+  background: var(--petri-status-success-fg);
+}
+
+.catOtherSystem {
+  background: var(--petri-status-loading);
+}
+
+.catOutputReserve {
+  background: var(--petri-text-muted);
+}
