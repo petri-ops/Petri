@@ -11,24 +11,27 @@ interface WorkspaceMarkdownTocProps {
   items: Array<{ level: 1 | 2 | 3; text: string }>;
   onToggle: () => void;
   onJump: (index: number) => void;
+  hideToggle?: boolean;
 }
 
-export function WorkspaceMarkdownToc({ open, items, onToggle, onJump }: WorkspaceMarkdownTocProps) {
+export function WorkspaceMarkdownToc({ open, items, onToggle, onJump, hideToggle = false }: WorkspaceMarkdownTocProps) {
   return (
     <>
-      <button
-        type="button"
-        className={styles.workspaceMdTocToggle}
-        onClick={onToggle}
-        aria-pressed={open}
-        aria-label="文档目录"
-        title={open ? '隐藏目录' : '展开目录'}
-        data-testid="md-toc-toggle"
-      >
-        <Icon name="panel-left" size={14} />
-      </button>
+      {!hideToggle && (
+        <button
+          type="button"
+          className={styles.workspaceMdTocToggle}
+          onClick={onToggle}
+          aria-pressed={open}
+          aria-label="文档目录"
+          title={open ? '隐藏目录' : '展开目录'}
+          data-testid="md-toc-toggle"
+        >
+          <Icon name="panel-left" size={14} />
+        </button>
+      )}
       {open && (
-        <nav className={styles.workspaceMdTocPanel} aria-label="文档目录">
+        <nav className={`${styles.workspaceMdTocPanel}${hideToggle ? ` ${styles.workspaceMdTocPanelHosted}` : ''}`} aria-label="文档目录">
           {items.map((item, index) => (
             <button
               key={`${item.text}-${index}`}

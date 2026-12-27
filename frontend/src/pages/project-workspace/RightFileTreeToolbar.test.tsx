@@ -27,7 +27,6 @@ function renderToolbar(overrides: Partial<Parameters<typeof RightFileTreeToolbar
     onChangeFileScope: vi.fn(),
     onRevealBreadcrumbDirectory: vi.fn(),
     onRootClick: vi.fn(),
-    onRefresh: vi.fn(),
     onToggleWordWrap: vi.fn(),
     onToggleTreeOpen: vi.fn(),
     onCopyContent: vi.fn(),
@@ -35,6 +34,8 @@ function renderToolbar(overrides: Partial<Parameters<typeof RightFileTreeToolbar
     onCopyPath: vi.fn(),
     onSearch: vi.fn(),
     onShowInFolder: vi.fn(),
+    onToggleMdToc: vi.fn(),
+    onToggleMdView: vi.fn(),
   };
   render(
     <RightFileTreeToolbar
@@ -54,15 +55,66 @@ function renderToolbar(overrides: Partial<Parameters<typeof RightFileTreeToolbar
   return callbacks;
 }
 
-describe('RightFileTreeToolbar（UI-841）', () => {
-  it('切换文案为 工作区 / 产物，保留全部既有用例 testid 与 4 枚图标控件', () => {
+describe('RightFileTreeToolbar（UI-841 / UI-842）', () => {
+  it('面包屑仅展示根目录与父目录不重复文件名，且顶栏不再渲染刷新钮', () => {
     renderToolbar();
     expect(screen.getByTestId('files-scope-all').textContent).toBe('工作区');
     expect(screen.getByTestId('files-scope-generated').textContent).toBe('产物');
+    expect(screen.getByText('Petri')).toBeTruthy();
+    expect(screen.getByText('docs')).toBeTruthy();
+    expect(screen.queryByText('README.md')).toBeNull();
     expect(screen.getByTestId('file-more-actions-trigger')).toBeTruthy();
     expect(screen.getByTestId('file-wrap-toggle').getAttribute('aria-pressed')).toBe('true');
-    expect(screen.getByTestId('file-tree-refresh')).toBeTruthy();
+    expect(screen.queryByTestId('file-tree-refresh')).toBeNull();
     expect(screen.getByTestId('file-tree-toggle').getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('UI-842 Markdown 预览态托管目录与编辑钮并隐藏软换行，编辑态恢复软换行', () => {
+    const cbs = renderToolbar({
+      previewControls: {
+        supportsWordWrap: false,
+        isMarkdownReady: true,
+        mdView: 'preview',
+        hasMdToc: true,
+        mdTocOpen: true,
+      },
+    });
+    expect(screen.getByTestId('md-toc-toggle').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByTestId('md-view-toggle').getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByTestId('file-wrap-toggle')).toBeNull();
+    fireEvent.click(screen.getByTestId('md-toc-toggle'));
+    fireEvent.click(screen.getByTestId('md-view-toggle'));
+    expect(cbs.onToggleMdToc).toHaveBeenCalledTimes(1);
+    expect(cbs.onToggleMdView).toHaveBeenCalledTimes(1);
+
+    cleanup();
+    renderToolbar({
+      previewControls: {
+        supportsWordWrap: true,
+        isMarkdownReady: true,
+        mdView: 'edit',
+        hasMdToc: false,
+        mdTocOpen: false,
+      },
+    });
+    expect(screen.queryByTestId('md-toc-toggle')).toBeNull();
+    expect(screen.getByTestId('md-view-toggle').getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByTestId('file-wrap-toggle')).toBeTruthy();
+  });
+
+  it('UI-842 代码态仅显示软换行，不显示目录与编辑钮', () => {
+    renderToolbar({
+      previewControls: {
+        supportsWordWrap: true,
+        isMarkdownReady: false,
+        mdView: 'preview',
+        hasMdToc: false,
+        mdTocOpen: false,
+      },
+    });
+    expect(screen.queryByTestId('md-toc-toggle')).toBeNull();
+    expect(screen.queryByTestId('md-view-toggle')).toBeNull();
+    expect(screen.getByTestId('file-wrap-toggle')).toBeTruthy();
   });
 
   it('⋮ 菜单包含 5 项动作且可依次触发并自动关闭', () => {

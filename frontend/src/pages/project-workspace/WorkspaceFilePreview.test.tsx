@@ -299,6 +299,90 @@ describe('UI-400-6 补：MD 目录点击跳转与正文避让', () => {
     fireEvent.click(screen.getByTestId('md-view-toggle'));
     expect(document.querySelector('[class*="workspacePreviewBodyMd"]')).toBeTruthy();
   });
+
+  it('UI-842 hostedToolbar 模式卸载悬浮双钮与 44px 安全带，并通过信号切换编辑与目录', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response('# 标题一\n\n正文\n', { status: 200 }))),
+    );
+    const file = mdFile();
+    const onPreviewControlsChange = vi.fn();
+    const view = render(
+      <ThemeProvider>
+        <WorkspaceFilePreview
+          file={file}
+          refreshVersion={0}
+          openError=""
+          opening={false}
+          onOpen={vi.fn()}
+          onDownload={vi.fn()}
+          projectId="p_x"
+          hostedToolbar
+          mdViewToggleSignal={0}
+          mdTocToggleSignal={0}
+          onPreviewControlsChange={onPreviewControlsChange}
+        />
+      </ThemeProvider>,
+    );
+    await waitFor(() => expect(screen.getByTitle('标题一')).toBeTruthy());
+    expect(screen.queryByTestId('md-toc-toggle')).toBeNull();
+    expect(screen.queryByTestId('md-view-toggle')).toBeNull();
+    expect(document.querySelector('[class*="workspacePreviewBodyMdHosted"]')).toBeTruthy();
+    expect(document.querySelector('[class*="workspacePreviewBodyMd_"]')).toBeNull();
+    expect(onPreviewControlsChange).toHaveBeenLastCalledWith(file.path, {
+      supportsWordWrap: false,
+      isMarkdownReady: true,
+      mdView: 'preview',
+      hasMdToc: true,
+      mdTocOpen: true,
+    });
+
+    // 信号切换目录收起
+    view.rerender(
+      <ThemeProvider>
+        <WorkspaceFilePreview
+          file={file}
+          refreshVersion={0}
+          openError=""
+          opening={false}
+          onOpen={vi.fn()}
+          onDownload={vi.fn()}
+          projectId="p_x"
+          hostedToolbar
+          mdViewToggleSignal={0}
+          mdTocToggleSignal={1}
+          onPreviewControlsChange={onPreviewControlsChange}
+        />
+      </ThemeProvider>,
+    );
+    await waitFor(() => expect(screen.queryByTitle('标题一')).toBeNull());
+
+    // 信号切换进入编辑态
+    view.rerender(
+      <ThemeProvider>
+        <WorkspaceFilePreview
+          file={file}
+          refreshVersion={0}
+          openError=""
+          opening={false}
+          onOpen={vi.fn()}
+          onDownload={vi.fn()}
+          projectId="p_x"
+          hostedToolbar
+          mdViewToggleSignal={1}
+          mdTocToggleSignal={1}
+          onPreviewControlsChange={onPreviewControlsChange}
+        />
+      </ThemeProvider>,
+    );
+    await waitFor(() => expect(onPreviewControlsChange).toHaveBeenLastCalledWith(file.path, {
+      supportsWordWrap: true,
+      isMarkdownReady: true,
+      mdView: 'edit',
+      hasMdToc: false,
+      mdTocOpen: false,
+    }));
+  });
 });
 
 describe('item96 Markdown 相对路径图片与链接安全解析', () => {

@@ -1,0 +1,124 @@
+{
+  "expandedOne": {
+    "clicked": ".github"
+  },
+  "mdPreview": {
+    "vw": 2154,
+    "vh": 1476,
+    "toolbarText": "工作区产物Petri",
+    "toolbarHasFilename": false,
+    "toolbarHasTocToggle": true,
+    "toolbarHasViewToggle": true,
+    "toolbarHasWrapToggle": false,
+    "toolbarHasMoreTrigger": true,
+    "toolbarHasRefresh": false,
+    "toolbarHasTreeToggle": true,
+    "previewHasTocToggle": false,
+    "previewHasViewToggle": false,
+    "treeHasFilter": true,
+    "treeHasShowHidden": true,
+    "treeHasRefresh": true,
+    "treeHasCollapseAll": true,
+    "previewBodyHostedClass": true,
+    "previewBodyPaddingTop": "0px",
+    "mdPreviewPaddingTop": "16px",
+    "tabStripBottom": 108.72606658935547,
+    "treeHeaderBottom": 108.79123306274414,
+    "hairlineDelta": 0.06516647338867188,
+    "previewBodyTop": 108.72606658935547,
+    "mdPreviewTop": 108.72606658935547,
+    "tocPanelTop": "10px",
+    "tocPanelRectTop": 118.72282409667969,
+    "cropRect": {
+      "x": 1167.7821044921875,
+      "y": 37.99286651611328,
+      "w": 985.9898071289062,
+      "h": 266.80681228637695
+    }
+  },
+  "mdEdit": {
+    "toolbarHasTocToggle": false,
+    "toolbarHasViewToggle": true,
+    "toolbarHasWrapToggle": true,
+    "viewPressed": "true"
+  },
+  "codeFile": {
+    "toolbarText": "工作区产物Petri",
+    "toolbarHasFilename": false,
+    "toolbarHasTocToggle": false,
+    "toolbarHasViewToggle": false,
+    "toolbarHasWrapToggle": true,
+    "wrapPressed": "true"
+  },
+  "crops": {
+    "mdLight": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        1385,
+        31,
+        2582,
+        379
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-842-file-header-unify-2026-12-27/md-preview-light.webp"
+    },
+    "mdDark": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        1385,
+        31,
+        2582,
+        379
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-842-file-header-unify-2026-12-27/md-preview-dark.webp"
+    },
+    "mdEdit": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        1385,
+        31,
+        2582,
+        379
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-842-file-header-unify-2026-12-27/md-edit-light.webp"
+    },
+    "code": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        1385,
+        31,
+        2582,
+        379
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-842-file-header-unify-2026-12-27/code-file-light.webp"
+    }
+  },
+  "origThemeRestored": "light"
+}

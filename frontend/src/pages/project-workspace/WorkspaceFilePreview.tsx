@@ -49,21 +49,14 @@ import { WorkspaceMarkdownToc } from './WorkspaceMarkdownToc';
 // BLOCK-342 W1 — 受治理 SVG 编辑器（viewerRegistry 的 svg-editor 适配器宿主）
 import { SvgEditorViewer } from '@/components/svg-editor/SvgEditorViewer';
 import { EMPTY_EDITOR_EXTENSIONS, FilePreviewSearchBar, LINE_WRAPPING_EXTENSIONS } from './FilePreviewSearchBar';
+import type { PreviewToolbarControls } from './RightFileTreeToolbar';
 
-export function WorkspaceFilePreview({ file, refreshVersion, openError, opening, onOpen, onDownload, onOpenFile, projectId, onDirtyChange, wordWrap = true, searchTrigger = 0, onTextSnapshot }: {
-  file: ActiveWorkspaceFile | null;
-  refreshVersion: number;
-  openError: string;
-  opening: boolean;
-  onOpen: () => void | Promise<void>;
-  onDownload: () => void;
-  onOpenFile?: (file: ActiveWorkspaceFile) => void;
-  projectId?: string;
-  onDirtyChange?: (dirty: boolean) => void;
-  wordWrap?: boolean;
-  searchTrigger?: number;
-  onTextSnapshot?: (path: string, text: string | null) => void;
-}): React.ReactElement {
+interface WorkspaceFilePreviewProps {
+  file: ActiveWorkspaceFile | null; refreshVersion: number; openError: string; opening: boolean; onOpen: () => void | Promise<void>; onDownload: () => void;
+  onOpenFile?: (file: ActiveWorkspaceFile) => void; projectId?: string; onDirtyChange?: (dirty: boolean) => void; wordWrap?: boolean; searchTrigger?: number;
+  onTextSnapshot?: (path: string, text: string | null) => void; hostedToolbar?: boolean; mdViewToggleSignal?: number; mdTocToggleSignal?: number; onPreviewControlsChange?: (path: string, controls: PreviewToolbarControls | null) => void;
+}
+export function WorkspaceFilePreview({ file, refreshVersion, openError, opening, onOpen, onDownload, onOpenFile, projectId, onDirtyChange, wordWrap = true, searchTrigger = 0, onTextSnapshot, hostedToolbar = false, mdViewToggleSignal = 0, mdTocToggleSignal = 0, onPreviewControlsChange }: WorkspaceFilePreviewProps): React.ReactElement {
   const { resolvedTheme } = useTheme();
   const [text, setText] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'unsupported' | 'error'>('idle');
@@ -173,18 +166,12 @@ export function WorkspaceFilePreview({ file, refreshVersion, openError, opening,
   const [prevFilePath, setPrevFilePath] = useState(file?.path);
   const [searchOpen, setSearchOpen] = useState(false);
   const [prevSearchTrigger, setPrevSearchTrigger] = useState(searchTrigger);
-  if (prevFilePath !== file?.path) {
-    setPrevFilePath(file?.path);
-    setTextSaved('');
-    setSpreadsheetReady(false);
-    setMdView('preview');
-    setTocOverride(null);
-    setSearchOpen(false);
-  }
-  if (prevSearchTrigger !== searchTrigger) {
-    setPrevSearchTrigger(searchTrigger);
-    if (searchTrigger > 0) setSearchOpen(true);
-  }
+  const [prevMdViewSignal, setPrevMdViewSignal] = useState(mdViewToggleSignal);
+  const [prevMdTocSignal, setPrevMdTocSignal] = useState(mdTocToggleSignal);
+  if (prevFilePath !== file?.path) { setPrevFilePath(file?.path); setTextSaved(''); setSpreadsheetReady(false); setMdView('preview'); setTocOverride(null); setSearchOpen(false); }
+  if (prevSearchTrigger !== searchTrigger) { setPrevSearchTrigger(searchTrigger); if (searchTrigger > 0) setSearchOpen(true); }
+  if (prevMdViewSignal !== mdViewToggleSignal) { setPrevMdViewSignal(mdViewToggleSignal); if (mdViewToggleSignal > 0 && isMarkdown && status === 'ready') setMdView((v) => (v === 'edit' ? 'preview' : 'edit')); }
+  if (prevMdTocSignal !== mdTocToggleSignal) { setPrevMdTocSignal(mdTocToggleSignal); if (mdTocToggleSignal > 0 && isMarkdown && status === 'ready' && mdView === 'preview') setTocOverride(!mdTocOpen); }
 
   useEffect(() => {
     if (!file || syncStatus !== null) return undefined;
@@ -325,12 +312,19 @@ export function WorkspaceFilePreview({ file, refreshVersion, openError, opening,
   });
 
   const isCopyableText = status === 'ready' && (fallbackKind === 'text' || fallbackKind === 'json' || fallbackKind === 'markdown');
+  const supportsWordWrap = status === 'ready' && (fallbackKind === 'text' || fallbackKind === 'json' || (fallbackKind === 'markdown' && mdView === 'edit'));
+  const hasMdToc = isMarkdown && status === 'ready' && mdView === 'preview' && mdTocItems.length > 0;
   const wrapExt = wordWrap ? LINE_WRAPPING_EXTENSIONS : EMPTY_EDITOR_EXTENSIONS;
   useEffect(() => {
     if (!file?.path || !onTextSnapshot) return undefined;
     onTextSnapshot(file.path, isCopyableText ? text : null);
     return () => onTextSnapshot(file.path, null);
   }, [file?.path, isCopyableText, onTextSnapshot, text]);
+  useEffect(() => {
+    if (!file?.path || !onPreviewControlsChange) return undefined;
+    onPreviewControlsChange(file.path, { supportsWordWrap, isMarkdownReady: isMarkdown && status === 'ready', mdView, hasMdToc, mdTocOpen });
+    return () => onPreviewControlsChange(file.path, null);
+  }, [file?.path, hasMdToc, isMarkdown, mdTocOpen, mdView, onPreviewControlsChange, status, supportsWordWrap]);
   const dirty = !!file && status === 'ready' && text !== textSaved;
   const onDirtyChangeRef = useRef(onDirtyChange);
   useEffect(() => {
@@ -379,7 +373,7 @@ export function WorkspaceFilePreview({ file, refreshVersion, openError, opening,
       ) : null}
       <FilePreviewSearchBar open={searchOpen && isCopyableText} text={text} isMarkdownPreview={fallbackKind === 'markdown' && mdView === 'preview'} editorApiRef={editorApiRef} mdPreviewRef={mdPreviewRef} onClose={() => setSearchOpen(false)} />
       <div
-        className={`${styles.workspacePreviewBody}${isMarkdown && status === 'ready' && mdView === 'preview' ? ` ${styles.workspacePreviewBodyMd}` : ''}`}
+        className={`${styles.workspacePreviewBody}${isMarkdown && status === 'ready' && mdView === 'preview' ? ` ${hostedToolbar ? styles.workspacePreviewBodyMdHosted : styles.workspacePreviewBodyMd}` : ''}`}
         ref={previewBodyRef}
         onKeyDown={handlePreviewKeyDown}
         onMouseUp={previewSelection.capture}
@@ -646,33 +640,14 @@ export function WorkspaceFilePreview({ file, refreshVersion, openError, opening,
       </div>
       {/* UI-323 加映（用户裁决 2026-09-10）：编辑/预览切换收为右上角悬浮图标，工具条行整体退役——
           预览态铅笔进编辑，编辑态眼睛回渲染；保存失败红字条悬浮顶部（仅出错时出现，不再占常驻行） */}
-      {isMarkdown && status === 'ready' && (
-        <button
-          type="button"
-          className={styles.workspaceMdViewToggle}
-          onClick={() => setMdView(mdView === 'edit' ? 'preview' : 'edit')}
-          aria-pressed={mdView === 'edit'}
-          aria-label={mdView === 'edit' ? '预览' : '编辑'}
-          title={mdView === 'edit' ? '预览' : '编辑'}
-          data-testid="md-view-toggle"
-        >
-          <Icon name={mdView === 'edit' ? 'eye' : 'pencil'} size={14} />
-        </button>
+      {!hostedToolbar && isMarkdown && status === 'ready' && (
+        <button type="button" className={styles.workspaceMdViewToggle} onClick={() => setMdView(mdView === 'edit' ? 'preview' : 'edit')} aria-pressed={mdView === 'edit'} aria-label={mdView === 'edit' ? '预览' : '编辑'} title={mdView === 'edit' ? '预览' : '编辑'} data-testid="md-view-toggle"><Icon name={mdView === 'edit' ? 'eye' : 'pencil'} size={14} /></button>
       )}
-      {saveError && (isMarkdown || fallbackKind === 'text' || fallbackKind === 'json') && (
-        <div className={styles.workspaceSaveErrorStrip} role="alert" data-testid="ssh-save-error">
-          {saveError}
-        </div>
-      )}
+      {saveError && (isMarkdown || fallbackKind === 'text' || fallbackKind === 'json') && <div className={styles.workspaceSaveErrorStrip} role="alert" data-testid="ssh-save-error">{saveError}</div>}
       {/* UI-400-6 补——目录开关贴左上角与所控面板同列（用户裁决）；正文经 TocGutter 预留左侧
           空间 + 顶部 46px 安全带，浮层与钮带均不遮挡正文 */}
       {isMarkdown && status === 'ready' && mdView === 'preview' && mdTocItems.length > 0 && (
-        <WorkspaceMarkdownToc
-          open={mdTocOpen}
-          items={mdTocItems}
-          onToggle={() => setTocOverride(!mdTocOpen)}
-          onJump={jumpToMdHeading}
-        />
+        <WorkspaceMarkdownToc open={mdTocOpen} items={mdTocItems} onToggle={() => setTocOverride(!mdTocOpen)} onJump={jumpToMdHeading} hideToggle={hostedToolbar} />
       )}
       {previewSelection.selection && (
         <SelectionActionBar

@@ -1,18 +1,25 @@
 /**
- * RightFileTreeToolbar.tsx — UI-841 文件区顶栏重构：
- * 左侧「工作区 / 产物」分段切换 + 带文件类型图标的面包屑；
- * 右侧收敛为 4 个紧凑图标控件（⋮ 更多 5 项菜单 / ↵ 自动换行 / ↻ 刷新 / ≡ 文件树开关）。
+ * RightFileTreeToolbar.tsx — UI-841 / UI-842 文件区顶栏：
+ * 左侧无外框柔和凹槽「工作区 / 产物」分段切换 + 去重父目录面包屑；
+ * 右侧托管 Markdown 目录/编辑按钮、按模式显隐自动换行、⋮ 五项菜单与文件树开关。
  */
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
 import { SshStatusDot } from '@/components/workspace-panels/SshStatusDot';
-import { WorkspaceFileIcon } from '@/components/workspace-panels/WorkspaceFileIcon';
 import type { Project } from '@/lib/project-types';
 import type { ActiveWorkspaceFile } from './types';
 import styles from './RightFileTreeToolbar.module.css';
 
 export type RightFileScope = 'all' | 'generated';
+
+export interface PreviewToolbarControls {
+  supportsWordWrap: boolean;
+  isMarkdownReady: boolean;
+  mdView: 'preview' | 'edit';
+  hasMdToc: boolean;
+  mdTocOpen: boolean;
+}
 
 interface ToolbarProps {
   project: Project;
@@ -23,7 +30,6 @@ interface ToolbarProps {
   breadcrumbSegments: string[];
   onRevealBreadcrumbDirectory: (index: number) => void;
   onRootClick: () => void;
-  onRefresh: () => void;
   wordWrap: boolean;
   onToggleWordWrap: () => void;
   treeOpen: boolean;
@@ -35,6 +41,9 @@ interface ToolbarProps {
   onSearch: () => void;
   onShowInFolder: () => void;
   noticeText: string;
+  previewControls?: PreviewToolbarControls | null;
+  onToggleMdToc?: () => void;
+  onToggleMdView?: () => void;
 }
 
 export function RightFileTreeToolbar({
@@ -46,7 +55,6 @@ export function RightFileTreeToolbar({
   breadcrumbSegments,
   onRevealBreadcrumbDirectory,
   onRootClick,
-  onRefresh,
   wordWrap,
   onToggleWordWrap,
   treeOpen,
@@ -58,6 +66,9 @@ export function RightFileTreeToolbar({
   onSearch,
   onShowInFolder,
   noticeText,
+  previewControls = null,
+  onToggleMdToc,
+  onToggleMdView,
 }: ToolbarProps) {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [menuPos, setMenuPos] = React.useState<{ top: number; left: number }>({ top: 44, left: 16 });
@@ -151,36 +162,61 @@ export function RightFileTreeToolbar({
               >
                 {workspaceRootName}
               </button>
-              {breadcrumbSegments.map((segment, index) => {
-                const isFile = index === breadcrumbSegments.length - 1;
-                return (
-                  <React.Fragment key={`${segment}-${index}`}>
-                    <Icon name="chevron-right" size={12} className={styles.breadcrumbSep} />
-                    {isFile ? (
-                      <span className={styles.breadcrumbFile}>
-                        {activeFile ? (
-                          <span className={styles.breadcrumbFileIcon}>
-                            <WorkspaceFileIcon name={activeFile.name} type="file" />
-                          </span>
-                        ) : null}
-                        <span className={styles.breadcrumbFileName}>{segment}</span>
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        className={styles.breadcrumbSegment}
-                        onClick={() => onRevealBreadcrumbDirectory(index)}
-                      >
-                        {segment}
-                      </button>
-                    )}
-                  </React.Fragment>
-                );
-              })}
+              {(activeFile ? breadcrumbSegments.slice(0, -1) : breadcrumbSegments).map((segment, index) => (
+                <React.Fragment key={`${segment}-${index}`}>
+                  <Icon name="chevron-right" size={12} className={styles.breadcrumbSep} />
+                  <button
+                    type="button"
+                    className={styles.breadcrumbSegment}
+                    onClick={() => onRevealBreadcrumbDirectory(index)}
+                  >
+                    {segment}
+                  </button>
+                </React.Fragment>
+              ))}
               {!activeFile && <span className={styles.breadcrumbEmpty}>选择文件预览</span>}
             </div>
             {project.workspaceKind === 'ssh' && <SshStatusDot projectId={project.id} withLabel />}
             <div className={styles.actions}>
+              {activeFile && previewControls?.hasMdToc && (
+                <button
+                  type="button"
+                  className={`${styles.iconAction}${previewControls.mdTocOpen ? ` ${styles.iconActionActive}` : ''}`}
+                  onClick={onToggleMdToc}
+                  aria-pressed={previewControls.mdTocOpen}
+                  aria-label="文档目录"
+                  title={previewControls.mdTocOpen ? '隐藏目录' : '展开目录'}
+                  data-testid="md-toc-toggle"
+                >
+                  <Icon name="panel-left" size={14} />
+                </button>
+              )}
+              {activeFile && previewControls?.isMarkdownReady && (
+                <button
+                  type="button"
+                  className={`${styles.iconAction}${previewControls.mdView === 'edit' ? ` ${styles.iconActionActive}` : ''}`}
+                  onClick={onToggleMdView}
+                  aria-pressed={previewControls.mdView === 'edit'}
+                  aria-label={previewControls.mdView === 'edit' ? '预览' : '编辑'}
+                  title={previewControls.mdView === 'edit' ? '切回预览' : '编辑源码'}
+                  data-testid="md-view-toggle"
+                >
+                  <Icon name={previewControls.mdView === 'edit' ? 'eye' : 'pencil'} size={14} />
+                </button>
+              )}
+              {activeFile && (previewControls ? previewControls.supportsWordWrap : true) && (
+                <button
+                  type="button"
+                  className={`${styles.iconAction}${wordWrap ? ` ${styles.iconActionActive}` : ''}`}
+                  onClick={onToggleWordWrap}
+                  aria-pressed={wordWrap}
+                  title={wordWrap ? '关闭自动换行' : '开启自动换行'}
+                  aria-label={wordWrap ? '关闭自动换行' : '开启自动换行'}
+                  data-testid="file-wrap-toggle"
+                >
+                  <Icon name="wrap-text" size={14} />
+                </button>
+              )}
               {activeFile && (
                 <button
                   ref={triggerRef}
@@ -196,29 +232,7 @@ export function RightFileTreeToolbar({
                   <Icon name="more-vertical" size={15} />
                 </button>
               )}
-              {activeFile && (
-                <button
-                  type="button"
-                  className={`${styles.iconAction}${wordWrap ? ` ${styles.iconActionActive}` : ''}`}
-                  onClick={onToggleWordWrap}
-                  aria-pressed={wordWrap}
-                  title={wordWrap ? '关闭自动换行' : '开启自动换行'}
-                  aria-label={wordWrap ? '关闭自动换行' : '开启自动换行'}
-                  data-testid="file-wrap-toggle"
-                >
-                  <Icon name="wrap-text" size={14} />
-                </button>
-              )}
-              <button
-                type="button"
-                className={styles.iconAction}
-                onClick={onRefresh}
-                title="刷新文件树"
-                aria-label="刷新文件树"
-                data-testid="file-tree-refresh"
-              >
-                <Icon name="refresh" size={14} />
-              </button>
+              {activeFile && <span className={styles.actionsDivider} aria-hidden="true" />}
               <button
                 type="button"
                 className={`${styles.iconAction}${treeOpen ? ` ${styles.iconActionActive}` : ''}`}

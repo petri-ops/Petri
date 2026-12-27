@@ -64,6 +64,9 @@
   box-shadow: var(--petri-shadow-menu);
   transform-origin: top left;
 }
+.workspaceMdTocPanelHosted {
+  top: 10px;
+}
 @keyframes tocPanelIn {
   from {
     opacity: 0;

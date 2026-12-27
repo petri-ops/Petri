@@ -5,10 +5,10 @@
   display: flex;
   align-items: center;
   gap: var(--petri-space-2);
-  min-height: 40px;
+  min-height: 36px;
   min-width: 0;
   flex-shrink: 0;
-  padding: var(--petri-space-1) var(--petri-space-3);
+  padding: var(--petri-space-1) var(--petri-space-2) var(--petri-space-1) var(--petri-space-3);
   border-bottom: 1px solid var(--petri-divider);
   background: var(--petri-bg-surface);
 }
@@ -19,9 +19,9 @@
   flex: 0 0 auto;
   gap: 2px;
   padding: 2px;
-  border: 1px solid var(--petri-border-card);
+  border: 0;
   border-radius: var(--petri-radius-md);
-  background: var(--petri-bg-subtle);
+  background: color-mix(in srgb, var(--petri-text) 6%, transparent);
 }
 
 .scopeOption {
@@ -112,28 +112,6 @@
   color: var(--petri-text-muted);
 }
 
-.breadcrumbFile {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--petri-space-1);
-  min-width: 0;
-  color: var(--petri-text);
-  font-weight: 500;
-}
-
-.breadcrumbFileIcon {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-}
-
-.breadcrumbFileName {
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .breadcrumbEmpty {
   color: var(--petri-text-tertiary);
   white-space: nowrap;
@@ -146,6 +124,14 @@
   align-items: center;
   flex: 0 0 auto;
   gap: 2px;
+}
+
+.actionsDivider {
+  width: 1px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0 2px;
+  background: var(--petri-divider);
 }
 
 .iconAction {
@@ -285,7 +271,9 @@
   align-items: center;
   gap: var(--petri-space-1);
   min-width: 0;
-  padding: var(--petri-space-2) var(--petri-space-2) var(--petri-space-1);
+  min-height: 34px;
+  box-sizing: border-box;
+  padding: 0 var(--petri-space-2);
   border-bottom: 1px solid var(--petri-divider);
   flex-shrink: 0;
 }

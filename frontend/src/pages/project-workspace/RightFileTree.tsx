@@ -19,7 +19,7 @@ import type { Project } from '@/lib/project-types';
 import { useRightFileTreeData } from './useRightFileTreeData';
 import { useRightFileTreeOps } from './useRightFileTreeOps';
 import { useRightFileTreeTabs } from './useRightFileTreeTabs';
-import { RightFileTreeToolbar, type RightFileScope } from './RightFileTreeToolbar';
+import { RightFileTreeToolbar, type PreviewToolbarControls, type RightFileScope } from './RightFileTreeToolbar';
 import toolbarStyles from './RightFileTreeToolbar.module.css';
 import { RightFileTreeCloseDialog } from './RightFileTreeCloseDialog';
 import { GeneratedFilesSurface } from '@/components/work-surface/GeneratedFilesSurface';
@@ -84,6 +84,8 @@ export function RightFileTree({
   const treeFilterInputRef = useRef<HTMLInputElement | null>(null);
   const [searchTriggerByPath, setSearchTriggerByPath] = useState<Map<string, number>>(() => new Map());
   const [textSnapshots, setTextSnapshots] = useState<Map<string, string>>(() => new Map());
+  const [previewControlsByPath, setPreviewControlsByPath] = useState<Map<string, PreviewToolbarControls>>(() => new Map());
+  const [mdSignalsByPath, setMdSignalsByPath] = useState<Map<string, { view: number; toc: number }>>(() => new Map());
   // 右栏减负第一批：合并「生成文件」到「文件」面板顶部筛选（工作区 / 产物）。
   const [fileScope, setFileScope] = useState<RightFileScope>('all');
   // UI-399 — 最新活动文件引用：refreshFiles 读 ref 而非闭包捕获，身份保持稳定。
@@ -280,6 +282,44 @@ export function RightFileTree({
     });
   }, []);
 
+  const handlePreviewControlsChange = useCallback((path: string, controls: PreviewToolbarControls | null) => {
+    setPreviewControlsByPath((prev) => {
+      if (controls === null) {
+        if (!prev.has(path)) return prev;
+        const next = new Map(prev);
+        next.delete(path);
+        return next;
+      }
+      const cur = prev.get(path);
+      if (
+        cur
+        && cur.supportsWordWrap === controls.supportsWordWrap
+        && cur.isMarkdownReady === controls.isMarkdownReady
+        && cur.mdView === controls.mdView
+        && cur.hasMdToc === controls.hasMdToc
+        && cur.mdTocOpen === controls.mdTocOpen
+      ) {
+        return prev;
+      }
+      const next = new Map(prev);
+      next.set(path, controls);
+      return next;
+    });
+  }, []);
+
+  const activePreviewControls = activeFile?.path ? (previewControlsByPath.get(activeFile.path) ?? null) : null;
+
+  const bumpActiveMdSignal = useCallback((kind: 'view' | 'toc') => {
+    const targetPath = activeFile?.path;
+    if (!targetPath) return;
+    setMdSignalsByPath((prev) => {
+      const cur = prev.get(targetPath) ?? { view: 0, toc: 0 };
+      const next = new Map(prev);
+      next.set(targetPath, kind === 'view' ? { ...cur, view: cur.view + 1 } : { ...cur, toc: cur.toc + 1 });
+      return next;
+    });
+  }, [activeFile]);
+
   const canCopyActiveContent = Boolean(activeFile?.path && textSnapshots.has(activeFile.path));
 
   const copyActiveContent = useCallback(() => {
@@ -377,7 +417,6 @@ export function RightFileTree({
         breadcrumbSegments={breadcrumbSegments}
         onRevealBreadcrumbDirectory={revealBreadcrumbDirectory}
         onRootClick={() => setTreeOpen(true)}
-        onRefresh={() => void refreshFiles(true)}
         wordWrap={wordWrap}
         onToggleWordWrap={toggleWordWrap}
         treeOpen={treeOpen}
@@ -389,6 +428,9 @@ export function RightFileTree({
         onSearch={handleToolbarSearch}
         onShowInFolder={showActiveFileInFolder}
         noticeText={copyNotice || showInFolderNotice}
+        previewControls={activePreviewControls}
+        onToggleMdToc={() => bumpActiveMdSignal('toc')}
+        onToggleMdView={() => bumpActiveMdSignal('view')}
       />
       {fileScope === 'generated' ? (
         <div className={styles.workspaceFilesGeneratedPane} data-testid="files-generated-pane">
@@ -460,6 +502,10 @@ export function RightFileTree({
                       wordWrap={wordWrap}
                       searchTrigger={searchTriggerByPath.get(file.path) ?? 0}
                       onTextSnapshot={handleTextSnapshot}
+                      hostedToolbar
+                      mdViewToggleSignal={mdSignalsByPath.get(file.path)?.view ?? 0}
+                      mdTocToggleSignal={mdSignalsByPath.get(file.path)?.toc ?? 0}
+                      onPreviewControlsChange={handlePreviewControlsChange}
                     />
                   </div>
                 );
@@ -481,6 +527,7 @@ export function RightFileTree({
               />
             )}
             <div className={toolbarStyles.treeColumn}>
+            {fileScope === 'all' && (
             <div className={toolbarStyles.treeHeader}>
               <div className={toolbarStyles.treeFilterBox}>
                 <Icon name="search" size={12} />
@@ -529,6 +576,16 @@ export function RightFileTree({
               >
                 <Icon name={showHidden ? 'eye' : 'eye-off'} size={13} />
               </button>
+              <button
+                type="button"
+                className={toolbarStyles.treeHeaderAction}
+                onClick={() => void refreshFiles(true)}
+                title="刷新文件树"
+                aria-label="刷新文件树"
+                data-testid="file-tree-refresh"
+              >
+                <Icon name="refresh" size={13} />
+              </button>
               {expandedDirs.size > 0 ? (
                 <button
                   type="button"
@@ -538,10 +595,11 @@ export function RightFileTree({
                   aria-label="全部折叠"
                   data-testid="file-tree-collapse-all"
                 >
-                  <Icon name="minus" size={13} />
+                  <Icon name="chevrons-up" size={13} />
                 </button>
               ) : null}
             </div>
+            )}
             <div
               className={`${styles.workspaceFileTreePane} ${rootDropActive ? styles.workspaceFileTreeRootDropActive : ''}`}
               onDragEnter={handleRootDragEnter}

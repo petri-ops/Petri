@@ -68,6 +68,7 @@ export type IconName =
   | 'panel-bottom'
   | 'chevron-down'
   | 'chevron-up'
+  | 'chevrons-up'
   | 'chevron-right'
   | 'wrench'
   | 'layout-grid'

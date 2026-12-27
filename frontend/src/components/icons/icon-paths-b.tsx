@@ -127,6 +127,12 @@ export const ICON_PATHS_B: Partial<Record<IconName, React.ReactNode>> = {
   // Chevron down — collapse (Lucide chevron-down)
   'chevron-down': <polyline points="6 9 12 15 18 9" />,
   'chevron-up': <polyline points="18 15 12 9 6 15" />,
+  'chevrons-up': (
+    <>
+      <path d="m17 11-5-5-5 5" />
+      <path d="m17 18-5-5-5 5" />
+    </>
+  ),
   // Chevron right — expand (Lucide chevron-right)
   'chevron-right': <polyline points="9 18 15 12 9 6" />,
   // Wrench — tool / toolbox (Lucide wrench)

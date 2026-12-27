@@ -118,6 +118,17 @@
   padding-top: 44px;
 }
 
+/* UI-842 — 宿主顶栏托管目录/编辑按钮后，撤掉 44px 空白安全带，正文直接顶格呼吸 */
+.workspacePreviewBodyMdHosted {
+  background: var(--petri-bg-surface);
+  overflow: hidden;
+  padding-top: 0;
+}
+
+.workspacePreviewBodyMdHosted .workspaceMarkdownPreview {
+  padding-top: 16px;
+}
+
 /* BLOCK-246 C12 — 划词动作的结果提示（复制成功/已加入对话/存速记失败等） */
 .workspaceSelectionNotice {
   flex-shrink: 0;
