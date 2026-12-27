@@ -101,6 +101,7 @@ export interface SimpleMessage {
    * downstream consumers surface a stable error category without re-running
    * the classifier on every render.
    */
+  traceId?: string;
   errorCode?: string;
   /**
    * UI-AGENTWB-004: A4 bridge — typed list of ResultNodes parsed from
@@ -308,6 +309,8 @@ export interface SimpleChatProps {
 export type PendingApproval = ConversationPendingApproval;
 
 export interface ErrorBannerProps {
+  traceId?: string;
+  onRetry?: () => void;
   message: string;
   severity: 'error' | 'warning' | 'info';
   showDetails: boolean;

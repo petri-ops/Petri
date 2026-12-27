@@ -60,6 +60,7 @@ export interface ConversationRunSnapshot {
    *  assistant error (UNKNOWN / TOOL_ERROR / INTERNAL_ERROR / etc). Lets
    *  the UI show a stable category without re-classifying on every render.
    */
+  traceId?: string;
   errorCode?: string;
   progressUpdates: Array<{ iteration: number; content: string }>;
   resultEditProgress: ResultEditProgressEvent[];

@@ -100,6 +100,7 @@ if (
 }
 
 const {
+  createTraceId,
   getToolDefs,
   DOMAIN_TOOL_DEFS,
   MAX_AGENT_TOOL_CALLS,
@@ -529,9 +530,10 @@ async function runAgentLoop({
     baseCallChatProvider, providerName, apiKey, profileId, baseUrl, modelName, emit: _emit,
   });
 
+  const traceId = createTraceId();
   let _loopOut; try { _loopOut = await _reportGuardApply(await runLoop({
     messages: fullMessages,
-    toolCtx,
+    traceId, toolCtx,
     shouldAbort,
     emitToolResult: (evt) => {
       _emit(evt);
@@ -655,7 +657,7 @@ async function runAgentLoop({
     } else {
       agentTaskStore.markAgentTaskFailed(taskId, terminal.error, taskFilesChanged);
     }
-    _emit({ event: 'run_terminal', taskId, status: terminal.status, error: terminal.error || null, filesChangedCount: Array.isArray(taskFilesChanged) ? taskFilesChanged.length : 0, at: new Date().toISOString() });
+    _emit({ event: 'run_terminal', taskId, traceId, status: terminal.status, error: terminal.error || null, filesChangedCount: Array.isArray(taskFilesChanged) ? taskFilesChanged.length : 0, at: new Date().toISOString() });
     if (terminal.status !== 'cancelled' && terminal.status !== 'completed') {
       try { const { maybeLaunchTaskLevelFallback } = require('./helpers/agent-fallback'); maybeLaunchTaskLevelFallback({ taskId, error: terminal.error, modelFallbackOccurred: modelFallbackOccurred === true, previousProfileId: profileId || null, kind, _activeConv, emit: (evt) => _emit(evt) }); } catch { /* A1 A 类：可选降级续跑失败保持诚实失败终态 */ }
     }

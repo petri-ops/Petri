@@ -6,8 +6,8 @@
       "wave": "A",
       "module": "W-03",
       "lines": 659,
-      "bytes": 26695,
-      "sha256": "af11e5be8d235854ff5bf508cd8f68c369f490ebba4eef57824425ecfdadf59e"
+      "bytes": 26713,
+      "sha256": "f004bcbe4afd74bd1de9f71d9bcacfcc6a8e614ead0f81c87a88b27035a5b66c"
     },
     {
       "path": "frontend/src/components/copilot/copilotClient.ts",
@@ -134,8 +134,8 @@
       "wave": "C",
       "module": "P-01",
       "lines": 639,
-      "bytes": 23367,
-      "sha256": "b01987ddc3c581562fd687bbdb8fa7ee580d09e432d8e2a0bdbdb1fd2b7ff3e3"
+      "bytes": 23415,
+      "sha256": "0d8a833a7efc62a51cc1085e5474989d288989a34c906362ee35eb6d30a4a970"
     },
     {
       "path": "server/domain/result-repository.js",
@@ -270,8 +270,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 725,
-      "bytes": 37449,
-      "sha256": "1dadf103aa505d8ed595169d3f2771e6c2f655bb0835c648a7ce27202920d5e4"
+      "bytes": 37507,
+      "sha256": "790b97382cdfd5c911241ebcea77409b608e521f089d59273860149aa8ff23f1"
     }
   ],
   "total": 24120,

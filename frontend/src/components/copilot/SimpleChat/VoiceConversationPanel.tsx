@@ -5,6 +5,7 @@
  * 仅展示独立语音会话的问答（不混入主聊天历史滚屏与主输入框），底层经
  * origin='voice-panel' 会话与单源 streamChat 关联当前项目。零新依赖。
  */
+import type { GuardScope } from './GuardAckCard';
 import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from '@/components/icons/Icon';
@@ -34,7 +35,7 @@ export interface VoiceConversationPanelProps {
   guardAckBusy?: boolean;
   guardAckNotice?: string | null;
   ackedGuardKeys?: string[];
-  onGuardAck?: (mode: 'once' | 'task' | 'always', updatedInput?: unknown) => void;
+  onGuardAck?: (mode: GuardScope, updatedInput?: unknown) => void;
   onGuardDismiss?: () => void;
   ttsSpeed?: number;
   onTtsSpeedChange?: (speed: number) => void;

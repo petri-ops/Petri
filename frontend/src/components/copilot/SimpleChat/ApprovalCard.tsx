@@ -28,6 +28,7 @@ export function ApprovalCard({
   onReject: () => void;
   busy: boolean;
 }): React.ReactElement {
+  const control = approval.toolId?.startsWith('computer_');
   const repairItems = repairState.status === 'ready' ? repairState.repair.repairs || [] : [];
   const warningItems = repairState.status === 'ready' ? repairState.repair.warnings || [] : [];
   const diagnostics = repairState.status === 'ready' ? repairState.diagnostics : null;
@@ -39,25 +40,25 @@ export function ApprovalCard({
           <Icon name="shield" size={16} />
         </div>
         <div className="sc-approval-title-wrap">
-          <div className="sc-approval-title">Harness 自动校正</div>
+          <div className="sc-approval-title">{control ? '确认桌面操作' : 'Harness 自动校正'}</div>
           <div className="sc-approval-sub">
             {approval.toolId || 'analysis'}{approval.toolJobId ? ` · ${approval.toolJobId}` : ''}
           </div>
         </div>
       </div>
       <div className="sc-approval-message">
-        {approval.message && !/确认参数|请确认|confirm/i.test(approval.message)
+        {control ? unknownText(approval.params?.summary || approval.toolId) : approval.message && !/确认参数|请确认|confirm/i.test(approval.message)
           ? approval.message
           : 'Harness 已接管参数校正，系统将自动启动该分析。'}
       </div>
-      <ApprovalRepairHint
+      {!control && <ApprovalRepairHint
         state={repairState}
         repairItems={repairItems}
         warningItems={warningItems}
         nextActions={nextActions}
-      />
+      />}
       <div className="sc-approval-risk">
-        正式分析会写入项目任务记录，并生成可复现的参数、输入和结果产物。
+        {control ? '请核对目标窗口和操作，仅本次有效。' : '正式分析会写入项目任务记录，并生成可复现的参数、输入和结果产物。'}
       </div>
       <div className="sc-approval-actions">
         <button
@@ -67,7 +68,7 @@ export function ApprovalCard({
           disabled={busy}
         >
           <Icon name="check" size={13} />
-          开始
+          {control ? '确认执行' : '开始'}
         </button>
         <button
           type="button"

@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 300,
+    "documentCount": 301,
     "lastUpdated": "2026-12-27",
-    "managedMarkdown": 272
+    "managedMarkdown": 273
   },
   "documents": [
     {
@@ -6501,6 +6501,24 @@
         "G0"
       ],
       "notes": "2026-12-27 双轨实施完成并正式收口（completed，串行槽位清空）：UI-828 与 UI-830 均经 owner 实机翻 verified，ui-craft 等 15/15 内置技能摘要一致，0 新依赖，既有 6 条本包前存量红测如实归属未代修。"
+    },
+    {
+      "id": "M1-APPROVAL-RECOVERY-2026-12-27",
+      "capability": "milestone-1-approval-recovery",
+      "path": "docs/milestone-1-approval-recovery-plan.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "milestone-1-approval-recovery",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27",
+      "tags": [
+        "approval",
+        "G0"
+      ],
+      "notes": "用户发令，P0-LAUNCH。三层审批、CUA 确认、错误恢复与时间线统计。"
     }
   ],
   "lastUpdated": "2026-12-27"

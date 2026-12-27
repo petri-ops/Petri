@@ -74,6 +74,7 @@ function shouldTryWs(): boolean {
  * 保持原样；本接口只锁定期望形状供编译期检查，不改变任何运行时行为。
  */
 interface AgentSseEvent {
+  traceId?: string;
   /** task 模式信封判别字段 */
   event?: unknown;
   seq?: unknown;
@@ -211,7 +212,7 @@ function subscribeAgentTaskOnceWs(
     ws.onmessage = (event) => {
       let msg: {
         t?: string; taskId?: string; seq?: number; eventType?: string; payload?: AgentSseEvent;
-        status?: string; error?: string; resumable?: boolean; interruptedAt?: string | null;
+        traceId?: string; status?: string; error?: string; resumable?: boolean; interruptedAt?: string | null;
         fallbackTaskId?: string | null; fallbackLabel?: string | null; fallbackCategory?: string | null;
         filesChanged?: unknown; message?: string;
       };
@@ -231,6 +232,7 @@ function subscribeAgentTaskOnceWs(
           _handleSseEvent({
             event: 'error',
             error: msg.error,
+            traceId: msg.traceId,
             resumable: msg.resumable === true,
             interruptedAt: msg.interruptedAt ?? null,
             fallbackTaskId: msg.fallbackTaskId ?? null,
@@ -461,6 +463,7 @@ function _dispatchSseEvent(obj: AgentSseEvent, opts: StreamChatOptions): void {
     // BLOCK-38 P2: 后端 error 事件携带 resumable/interruptedAt（服务中断清扫标记）
     // BLOCK-56 P1: 任务级降级时后端已自动新建续跑 task，error 附带 fallbackTaskId
     onError?.(new Error(obj.error as string), {
+      ...(typeof obj.traceId === 'string' ? { traceId: obj.traceId } : {}),
       resumable: obj.resumable === true,
       interruptedAt: typeof obj.interruptedAt === 'string' ? obj.interruptedAt : null,
       fallbackTaskId: typeof obj.fallbackTaskId === 'string' ? obj.fallbackTaskId : null,

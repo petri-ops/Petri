@@ -77,5 +77,23 @@ export function TimelineRows({ items, projectId }: { items: ToolActivityItem[]; 
     }
     start = end;
   }
-  return <>{rows}</>;
+  const seen = new Set<string>();
+  let added = 0;
+  let removed = 0;
+  for (const item of items) {
+    if (item.status !== 'success' || !item.changeDiff) continue;
+    const id = item.callId || item.key;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    added += item.changeDiff.added;
+    removed += item.changeDiff.removed;
+  }
+  return <>
+    {added + removed > 0 && (
+      <span className={styles.diff} aria-label={`累计改动，新增 ${added} 行，删除 ${removed} 行`} title="本组成功操作累计，非工作树净改动">
+        改动 <span className="sc-changes-add">+{added}</span> <span className="sc-changes-del">−{removed}</span>
+      </span>
+    )}
+    {rows}
+  </>;
 }

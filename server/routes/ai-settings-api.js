@@ -297,6 +297,12 @@ function registerAiSettingsRoutes(app) {
   // W2-01（审查 8.4）：清单与响应统一用规范名（generate.image 而非 provider 投影名
   // generate_image）——此前按投影名列出并落盘，执行侧按规范名查，错配即回落 allow
   // （逐工具审批静默失效，category/sideEffect/riskTier 也因查不到合同而为 null）。
+  app.post('/api/ai/tool-approval-policy/revoke-reads', (req, res) => {
+    if (!req.user?.id) return res.status(401).json({ error: 'unauthorized' });
+    const count = require('../helpers/approval/remembered-reads').revokeAll(req.user.id);
+    return res.json({ ok: true, count });
+  });
+
   app.get('/api/ai/tool-approval-policy', (req, res) => {
     try {
       const helper = require('../helpers/approval/tool-approval-policy');

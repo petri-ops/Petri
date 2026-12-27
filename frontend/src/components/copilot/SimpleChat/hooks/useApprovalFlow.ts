@@ -63,6 +63,10 @@ export function useApprovalFlow(options: UseApprovalFlowOptions): {
       autoApproveRef.current = null;
       return;
     }
+    if (pendingApproval.toolId?.startsWith('computer_')) {
+      setApprovalRepair({ status: 'skipped', message: '桌面操作需逐次确认。' });
+      return;
+    }
     if (!pendingApproval.toolId) {
       setApprovalRepair({ status: 'skipped', message: '缺少 toolId，暂时保留 agent 给出的原始参数。' });
       return;
@@ -164,6 +168,10 @@ export function useApprovalFlow(options: UseApprovalFlowOptions): {
     });
     if (!acknowledged) return;
     if (conversationId) clearConversationPendingApproval(conversationId);
+    if (toolId?.startsWith('computer_')) {
+      void send(`用户仅同意上一次 ${toolId} 操作。请保持原参数并附加 confirm=true、ackToken="${ackToken}" 重调原工具一次。`);
+      return;
+    }
     void send(
       `用户已确认开始（ackToken=${ackToken}）。请重调 run_tool(op=run, toolId="${toolId ?? ''}", params=${JSON.stringify(mergedParams)}, ackToken="${ackToken}") 续跑该重操作。`
     );
@@ -189,6 +197,7 @@ export function useApprovalFlow(options: UseApprovalFlowOptions): {
     // target for "where does read-only mode gate UI actions".
     if (
       !pendingApproval
+      || pendingApproval.toolId?.startsWith('computer_')
       || streaming
       || !isToolCallAllowed('run_tool', { ...copilotCtxRef.current, accessMode })
     ) return;

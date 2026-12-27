@@ -126,6 +126,7 @@ const { initHarnessRun, makeHarnessDecisionVerifier, executeToolWithHarness, app
  *
  * @param {object} opts
  * @param {Array} opts.messages - Full messages array (with system prompt at index 0)
+ * @param {string} [opts.traceId] - Optional run trace identifier
  * @param {object} opts.toolCtx - Tool context
  * @param {function} opts.shouldAbort - Abort check function
  * @param {function} opts.emitToolResult - Callback for tool result events
@@ -137,7 +138,7 @@ const { initHarnessRun, makeHarnessDecisionVerifier, executeToolWithHarness, app
  * @returns {Promise<{assistantText: string, loopRunId: string|null, loopState: string|null}>}
  */
 async function runLoop({
-  messages,
+  messages, traceId = createTraceId(),
   toolCtx,
   shouldAbort,
   // 契约名恢复（test/agent-runner-loop-orchestrator.test.mjs 源码扫描钉住 9 回调签名）；
@@ -284,7 +285,6 @@ async function runLoop({
   // ---------- Pre-loop setup ----------
   const aborted = () => (typeof shouldAbort === 'function' ? shouldAbort() : false);
   const resultEditProgress = createResultEditProgressRecorder();
-  const traceId = createTraceId();
   // BLOCK-244 Q1-REM — 审批资源在位时（交互运行），同参重复交给 loop_guard 审批层，
   // 不再由 repeated_tool_call 硬停抢先静默拒绝；无审批通道保持原硬停。
   const toolCallController = createAgentToolCallController({

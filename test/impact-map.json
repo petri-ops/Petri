@@ -11298,6 +11298,18 @@
       "tests": [
         "frontend/src/pages/project-workspace/WorkspaceFilePreview.test.tsx"
       ]
+    },
+    {
+      "id": "m1-approval-recovery",
+      "patterns": [
+        "acceptance/m1-approval-recovery-2026-12-27/**",
+        "server/helpers/approval/remembered-reads.js",
+        "server/packs/computer/control-risk.js"
+      ],
+      "tests": [
+        "test/m1-approval-recovery.test.mjs",
+        "frontend/src/components/copilot/SimpleChat/milestoneOne.test.tsx"
+      ]
     }
   ]
 }

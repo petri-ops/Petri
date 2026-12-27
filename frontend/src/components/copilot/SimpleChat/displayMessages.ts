@@ -80,6 +80,7 @@ export function buildBaseDisplayMessages(options: {
       // ErrorBanner "查看详情" disclosure becomes reachable. Without
       // these the user only ever sees the humanised "发生未知错误".
       technicalDetails: activeRun.technicalDetails,
+      traceId: activeRun.traceId,
       errorCode: activeRun.errorCode,
       // BLOCK-38 P2 / UI-275 — 服务中断可续跑：转发标记 + taskId 供「继续执行」入口
       resumable: activeRun.resumable,

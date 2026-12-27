@@ -157,3 +157,15 @@
 :global(html:not([data-motion='reduced'])) .details {
   animation: timelineDetailsReveal var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
+
+.diff {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--petri-space-1);
+  padding: var(--petri-space-1) var(--petri-space-2);
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-variant-numeric: tabular-nums;
+}

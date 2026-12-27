@@ -234,7 +234,7 @@ export function startConversationRun(options: StartConversationRunOptions): bool
       resumable?: boolean;
       interruptedAt?: string | null;
       fallbackTaskId?: string | null;
-      fallbackLabel?: string | null;
+      fallbackLabel?: string | null; traceId?: string;
     }
   ) => {
     deltaBatch.flush(); // W9-01 — finish 前提交末尾 delta，保证终态快照含完整文本

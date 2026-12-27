@@ -7,6 +7,7 @@
  *   streamChat（POST /api/ai/agent）收发（绝不向主 conversationId 或主消息流写记录）；
  * - 仍关联当前项目上下文、沿用同一后端执行器与审批边界，零第二套运行时、零新依赖。
  */
+import type { GuardScope } from './GuardAckCard';
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { cancelAgentTask, streamChat, type ChatMessage } from '../copilotClient';
@@ -60,7 +61,7 @@ export function useComposerVoice({
   handsFreeControlRef: MutableRefObject<{ stop: () => void } | null>;
   setHandsFreeUi: (state: HandsFreeUiState) => void;
   toggleAccessMode: () => void;
-  handleGuardAck: (mode: 'once' | 'task' | 'always', updatedInput?: unknown) => void;
+  handleGuardAck: (mode: GuardScope, updatedInput?: unknown) => void;
   handleGuardDismiss: () => void;
   handleHandsFreeChange: (listening: boolean) => void;
   handleHandsFreeTranscript: (text: string) => void;
@@ -492,7 +493,7 @@ export function useComposerVoice({
     }
   }, [abortActiveStream, clearPendingSubmit, modelName, modelPresetId, stopWaitFiller, thinkingLevel]);
 
-  const handleGuardAck = useCallback((mode: 'once' | 'task' | 'always', updatedInput?: unknown): void => {
+  const handleGuardAck = useCallback((mode: GuardScope, updatedInput?: unknown): void => {
     const taskId = activeTaskIdRef.current || lastTaskIdRef.current;
     if (!pendingGuardAck || !taskId) return;
     setGuardAckBusy(true);
@@ -516,6 +517,8 @@ export function useComposerVoice({
           setAckedGuardKeys((current) => [...current, pendingGuardAck.guardKey]);
           if (updatedInput !== undefined) {
             setGuardAckNotice('已按你编辑的参数批准；模型重试该调用时将执行生效参数。');
+          } else if (mode === 'session' || mode === 'project' || mode === 'global') {
+            setGuardAckNotice('已记住相同读取，可在工具审批策略中撤销。');
           } else if (mode === 'always') {
             setGuardAckNotice('已将该 MCP 服务的信任位改为 allow。');
           }

@@ -10,6 +10,7 @@
  *
  * 依赖注入：activeRun 由 SimpleChat 的 useConversationRun 传入（hook 顺序保持原位）。
  */
+import type { GuardScope } from '../GuardAckCard';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getPlatformApiPrefix, getToken } from '@/lib/authClient';
 import { getConversationRunSnapshot, type ConversationRunSnapshot } from '@/components/copilot/conversationRunStore';
@@ -123,7 +124,7 @@ export function useGuardAck(
   guardExplainBusy: boolean;
   modelExplanation: string | null;
   explainNotice: string | null;
-  handleGuardAck: (mode: 'once' | 'task' | 'always', updatedInput?: unknown) => void;
+  handleGuardAck: (mode: GuardScope, updatedInput?: unknown) => void;
   handleGuardDismiss: () => void;
   handleGuardExplain: () => void;
 } {
@@ -155,7 +156,7 @@ export function useGuardAck(
     return () => window.clearTimeout(timer);
   }, [pendingKey]);
 
-  const handleGuardAck = useCallback((mode: 'once' | 'task' | 'always', updatedInput?: unknown) => {
+  const handleGuardAck = useCallback((mode: GuardScope, updatedInput?: unknown) => {
     if (!pendingGuardAck || !conversationId) return;
     const runTaskId = getConversationRunSnapshot(conversationId)?.taskId;
     if (!runTaskId) return;
@@ -180,6 +181,8 @@ export function useGuardAck(
           setAckedGuardKeys((current) => [...current, pendingGuardAck.guardKey]);
           if (updatedInput !== undefined) {
             setGuardAckNotice('已按你编辑的参数批准；模型重试该调用时将执行生效参数。');
+          } else if (mode === 'session' || mode === 'project' || mode === 'global') {
+            setGuardAckNotice('已记住相同读取，可在工具审批策略中撤销。');
           } else if (mode === 'always') {
             setGuardAckNotice('已将该 MCP 服务的信任位改为 allow。');
           }

@@ -213,6 +213,7 @@ export interface StreamChatOptions {
       interruptedAt?: string | null;
       fallbackTaskId?: string | null;
       fallbackLabel?: string | null;
+      traceId?: string;
     }
   ) => void;
   /** BLOCK-49 加映 — proactive：子 agent 终态通知（child_finished 事件）。 */

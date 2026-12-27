@@ -30,7 +30,8 @@ const { analyzeCommandRiskSpans } = require('../../vendor/kernel/policy/command-
 
 const DEFAULT_TTL_MS = 10 * 60 * 1000;
 const MAX_PREVIEW_CHARS = 4000;
-const VALID_SCOPES = new Set(['once', 'task', 'always']);
+const reads = require('./approval/remembered-reads');
+const VALID_SCOPES = new Set([...reads.scopes, 'once', 'task', 'always']);
 
 const { loadAll, saveState, deleteState } = require('./approval/approval-persistence');
 
@@ -54,7 +55,11 @@ function writeThrough(store) {
     callHistory: store.callHistory,
   });
 }
-const stores = new Map([...loadAll('approval')].map(([taskId, m]) => [taskId, restoreStore(taskId, m.get('state'))]).filter(([, v]) => v));
+const stores = new Map();
+for (const [taskId, m] of loadAll('approval')) {
+  const restored = restoreStore(taskId, m.get('state'));
+  if (restored) stores.set(taskId, restored);
+}
 
 function callFingerprint(toolName, args) {
   const canonical = (() => {
@@ -87,6 +92,7 @@ function normalizeCtxSnapshot(ctx) {
   if (typeof ctx.accessMode === 'string') snapshot.accessMode = ctx.accessMode;
   if (typeof ctx.planMode === 'boolean') snapshot.planMode = ctx.planMode;
   if (typeof ctx.allowExecution === 'boolean') snapshot.allowExecution = ctx.allowExecution;
+  if (ctx.conversationId) snapshot.conversationId = String(ctx.conversationId);
   if (ctx.projectId != null && String(ctx.projectId).trim() !== '') snapshot.projectId = String(ctx.projectId);
   if (ctx.userId != null && String(ctx.userId).trim() !== '') snapshot.userId = String(ctx.userId);
   return Object.keys(snapshot).length > 0 ? snapshot : null;
@@ -295,6 +301,7 @@ function decideApprovalRequest({
   updatedInput,
   reason,
   ackGuardKey,
+  actorId,
   applyAlways,
 }) {
   const store = getStore(taskId);
@@ -330,7 +337,10 @@ function decideApprovalRequest({
   let consumeOnUse = false;
   let override = false;
   if (decision === 'approve') {
-    if (effectiveScope === 'task') {
+    if (reads.scopes.includes(effectiveScope)) {
+      const saved = reads.remember(request, effectiveScope, actorId);
+      if (!saved.ok) return saved;
+    } else if (effectiveScope === 'task') {
       if (typeof ackGuardKey === 'function' && request.guardKey) {
         const acked = ackGuardKey(request.guardKey);
         if (acked && acked.ok === false) return { ok: false, error: acked.error || 'guard_ack_failed' };
@@ -372,6 +382,7 @@ function decideApprovalRequest({
     request.effectiveInputTruncated = preview.truncated;
     request.effectiveFingerprint = callFingerprint(request.toolName, updatedInput);
   }
+  writeThrough(store);
   return { ok: true, request, fingerprint, consumeOnUse, scope: effectiveScope, override };
 }
 

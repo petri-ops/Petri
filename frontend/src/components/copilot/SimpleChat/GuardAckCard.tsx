@@ -23,7 +23,11 @@ interface CommandRiskSpan {
   kind: string;
 }
 
+export type GuardScope = 'once' | 'task' | 'always' | 'session' | 'project' | 'global';
+const readScopes = { session: '当前会话', project: '当前项目', global: '所有项目' };
+
 export interface GuardAckCardProps {
+  hasProject?: boolean;
   toolName: string;
   guardKey: string;
   message: string;
@@ -47,7 +51,7 @@ export interface GuardAckCardProps {
   modelExplanation?: string | null;
   explainNotice?: string | null;
   onExplain?: () => void;
-  onAck: (mode: 'once' | 'task' | 'always', updatedInput?: unknown) => void;
+  onAck: (mode: GuardScope, updatedInput?: unknown) => void;
   onDismiss: () => void;
 }
 
@@ -91,6 +95,7 @@ export function GuardAckCard({
   toolName,
   guardKey,
   message,
+  hasProject = false,
   busy = false,
   requestId,
   command,
@@ -114,12 +119,14 @@ export function GuardAckCard({
   onDismiss,
 }: GuardAckCardProps): React.ReactElement {
   const meta = VARIANT_META[variant] || VARIANT_META.danger;
-  const [armScope, setArmScope] = useState<'task' | 'always' | null>(null);
+  const [armScope, setArmScope] = useState<Exclude<GuardScope, 'once'> | null>(null);
   const [commandExpanded, setCommandExpanded] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const [editError, setEditError] = useState<string | null>(null);
 
+  const canRemember = requestId && inputEditable && source === 'main' && !mcpServerId &&
+    guardKey === 'tool:' + toolName && ['workspace_read', 'workspace_list'].includes(toolName);
   const prettyPreview = useMemo(() => (argsPreview ? prettyJson(argsPreview) : ''), [argsPreview]);
   const foldable = Boolean(command && (command.length > 240 || command.split('\n').length > 4));
 
@@ -164,7 +171,7 @@ export function GuardAckCard({
     else onAck('once', parsed);
   }, [argsPreview, draft, editing, onAck]);
 
-  const requestArm = useCallback((scope: 'task' | 'always') => {
+  const requestArm = useCallback((scope: Exclude<GuardScope, 'once'>) => {
     setEditing(false);
     setArmScope(scope);
   }, []);
@@ -295,6 +302,7 @@ export function GuardAckCard({
               将 MCP 服务{ mcpServerId ? `「${mcpServerId}」` : ''}的信任位改为 allow（自动批准其 destructive 工具），可在扩展页随时改回。确认？
             </span>
           ) : (
+            armScope !== 'task' ? <span>在{readScopes[armScope]}记住相同参数的读取。可在工具审批策略中撤销。</span> :
             <span>武装后本任务内「{guardKey}」维度不再询问（任务结束自动失效）。确认武装？</span>
           )}
           <button
@@ -340,6 +348,18 @@ export function GuardAckCard({
               >
                 本任务总是放行
               </button>
+              {canRemember && (
+                <select className="sc-guard-card__btn" aria-label="记住相同读取" disabled={busy} value=""
+                  onChange={event => {
+                    const value = event.target.value;
+                    if (value === 'session' || value === 'project' || value === 'global') requestArm(value);
+                  }}>
+                  <option value="" disabled>记住相同读取</option>
+                  <option value="session">当前会话</option>
+                  {hasProject && <option value="project">当前项目</option>}
+                  <option value="global">所有项目</option>
+                </select>
+              )}
               {canAlways ? (
                 <button
                   type="button"
@@ -374,7 +394,7 @@ interface GuardAckRecord {
   always: boolean;
   at: string;
   eventType?: string;
-  scope?: 'once' | 'task' | 'always';
+  scope?: GuardScope;
   requestId?: string;
   decision?: string;
   updatedInput?: boolean;
@@ -386,6 +406,7 @@ interface GuardAckRecord {
 }
 
 function scopeLabel(record: GuardAckRecord): string {
+  if (record.scope === 'session' || record.scope === 'project' || record.scope === 'global') return readScopes[record.scope];
   if (record.scope === 'always') return '始终';
   if (record.scope === 'task' || record.always) return '本任务';
   return '仅本次';

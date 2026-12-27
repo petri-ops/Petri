@@ -39,6 +39,7 @@ export interface StartConversationRunOptions {
 }
 
 export interface RunErrorInfo {
+  traceId?: string;
   resumable?: boolean;
   interruptedAt?: string | null;
   fallbackTaskId?: string | null;
@@ -219,6 +220,7 @@ export function buildFinishedSnapshot(
     assistantError: status === 'error',
     statusMessage: undefined,
     technicalDetails: status === 'error' ? rawStack : undefined,
+    traceId: status === 'error' ? errorInfo?.traceId || current.toolActivities?.find(item => item.traceId)?.traceId : undefined,
     errorCode: status === 'error' ? errorCode : undefined,
     // BLOCK-38 P2 — 仅服务中断（resumable 标记 + 已知 taskId）允许续跑
     resumable: status === 'error' && errorInfo?.resumable === true && Boolean(current.taskId),

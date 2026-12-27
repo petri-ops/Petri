@@ -69,6 +69,22 @@ export function ToolApprovalPanel(): React.ReactElement {
     };
   }, []);
 
+  async function revokeReads() {
+    setSaving(true);
+    setError('');
+    setNotice('');
+    try {
+      const response = await fetch(`${getPlatformApiPrefix()}/ai/tool-approval-policy/revoke-reads`, {
+        method: 'POST', headers: authHeaders(),
+      });
+      const data = await response.json() as { ok?: boolean; count?: number };
+      if (!response.ok || !data.ok) throw new Error('撤销失败');
+      setNotice(`已撤销 ${data.count ?? 0} 条读取规则`);
+    } catch {
+      setError('未能撤销读取规则，请检查连接。');
+    } finally { setSaving(false); }
+  }
+
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return tools;
@@ -115,12 +131,15 @@ export function ToolApprovalPanel(): React.ReactElement {
         <div>
           <strong>工具审批策略</strong>
           <p>
-            逐工具设置 allow / ask / deny。allow 保持默认；ask 每次调用弹审批卡（仅本次/本任务，复用统一审批通道）；
+            逐工具设置 allow / ask / deny。allow 保持默认；ask 要求确认，已记住的相同读取除外；
             deny 直接拦截。保存后立即生效；MCP 服务级 trust 与逐工具 enabled 仍在扩展页治理。
           </p>
         </div>
       </div>
 
+      <button type="button" className="petri-btn" disabled={saving || loading} onClick={() => void revokeReads()}>
+        撤销全部读取规则
+      </button>
       {error && <p className="petri-field__result petri-field__result--err">{error}</p>}
       {notice && <p className="petri-field__result petri-field__result--ok" data-testid="tool-approval-notice">{notice}</p>}
 

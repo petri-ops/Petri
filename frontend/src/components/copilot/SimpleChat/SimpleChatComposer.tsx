@@ -276,6 +276,7 @@ export function SimpleChatComposer({
         {pendingGuardAck && (
           <GuardAckCard
             key={pendingGuardAck.requestId || pendingGuardAck.guardKey}
+            hasProject={Boolean(projectId)}
             toolName={pendingGuardAck.toolName}
             guardKey={pendingGuardAck.guardKey}
             message={pendingGuardAck.message}

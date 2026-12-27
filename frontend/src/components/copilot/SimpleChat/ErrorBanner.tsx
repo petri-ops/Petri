@@ -7,7 +7,7 @@ import React, { useState } from 'react';
 import { Icon, type IconName } from '@/components/icons/Icon';
 import type { ErrorBannerProps } from './types';
 
-export function ErrorBanner({ message, severity, showDetails, technicalDetails }: ErrorBannerProps): React.ReactElement {
+export function ErrorBanner({ message, severity, showDetails, technicalDetails, traceId, onRetry }: ErrorBannerProps): React.ReactElement {
   const [detailsExpanded, setDetailsExpanded] = useState(false);
 
   const severityClass = `sc-error-${severity}`;
@@ -19,6 +19,10 @@ export function ErrorBanner({ message, severity, showDetails, technicalDetails }
         <Icon name={iconName} size={16} />
         <span className="sc-error-message">{message}</span>
       </div>
+      {onRetry && <button type="button" className="sc-error-toggle" onClick={onRetry}>重试</button>}
+      {traceId && (
+        <div className="sc-error-toggle" title="traceId">追踪编号 <code>{traceId}</code></div>
+      )}
       {showDetails && technicalDetails && (
         <button
           type="button"

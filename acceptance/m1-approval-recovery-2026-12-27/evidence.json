@@ -1,0 +1,65 @@
+{
+  "source": "dev Electron 9223 (?test=1 offscreen instance, Vite :3000 HMR); no real high-risk actions executed",
+  "at": "2026-12-27T11:13:14.151Z",
+  "note": "Backend :3001 belongs to pre-existing user main Electron (started before M1 backend edits), so backend approval/CUA/revoke behavior is verified by isolated SQLite tests (test/m1-approval-recovery.test.mjs 3/3) and component tests (milestoneOne.test.tsx 4/4).",
+  "checks": [
+    {
+      "name": "settings tab opened",
+      "pass": true,
+      "detail": "Agent 与记忆"
+    },
+    {
+      "name": "revoke-reads button mounted (light)",
+      "pass": true,
+      "detail": {
+        "x": 693,
+        "y": 564,
+        "w": 140,
+        "h": 35
+      }
+    },
+    {
+      "name": "remembered-reads copy updated",
+      "pass": true
+    },
+    {
+      "name": "no horizontal overflow (light 1440px)",
+      "pass": true
+    },
+    {
+      "name": "no horizontal overflow (dark 1440px)",
+      "pass": true
+    },
+    {
+      "name": "dark theme token active",
+      "pass": true,
+      "detail": "#101926"
+    },
+    {
+      "name": "--petri-radius-pill active",
+      "pass": true,
+      "detail": "999px"
+    },
+    {
+      "name": "no horizontal overflow (dark 820px)",
+      "pass": true
+    }
+  ],
+  "lightCheck": {
+    "hasRevokeBtn": true,
+    "hasRememberedCopy": true,
+    "btnRect": {
+      "x": 693,
+      "y": 564,
+      "w": 140,
+      "h": 35
+    },
+    "overflow": false,
+    "url": "http://localhost:3000/settings"
+  },
+  "darkCheck": {
+    "overflow": false,
+    "bg": "#101926",
+    "radiusPill": "999px"
+  }
+}

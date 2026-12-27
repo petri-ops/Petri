@@ -366,7 +366,10 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
             const techDetails = m.technicalDetails || getTechnicalDetails(m.content);
             return (
               <ErrorBanner
-                message={formatted.userMessage}
+                message={m.errorCode ? m.content : formatted.userMessage}
+                traceId={m.traceId || m.toolActivities?.find(item => item.traceId)?.traceId}
+                onRetry={activeRun && !m.resumable && !streaming && !loopInFlight && actions.some(action => action.id === 'regenerate')
+                  ? () => void onRegenerate() : undefined}
                 severity={formatted.severity}
                 showDetails={formatted.showDetails}
                 technicalDetails={techDetails}

@@ -248,7 +248,7 @@ module.exports = [
     "type": "function",
     "function": {
       "name": "computer_close",
-      "description": "【Windows】关闭目标应用窗口（WM_CLOSE 温和关闭；需先 snapshot 定目标）。【macOS】当前未实现，调用返回 unsupported_verb 诚实错误——不假装支持。",
+      "description": "【Windows】关闭目标应用窗口（WM_CLOSE 温和关闭；先 snapshot 定目标，确认后携 confirm 和 ackToken 重调）。【macOS】当前未实现，调用返回 unsupported_verb 诚实错误——不假装支持。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -256,6 +256,8 @@ module.exports = [
             "type": "string",
             "description": "目标应用（默认前台；须与 snapshot 同一应用）"
           },
+          "confirm": { "type": "boolean" },
+          "ackToken": { "type": "string" },
           "hwnd": {
             "type": "integer",
             "description": "Windows 直投：目标顶层窗口句柄"

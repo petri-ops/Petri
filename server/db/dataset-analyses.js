@@ -291,6 +291,12 @@ function ackToolJob(ackToken, approve, scope = {}) {
   return getToolJob(row.id);
 }
 
+function consumeControlApproval(id, token, at) {
+  return db.prepare(`UPDATE tool_jobs SET status='running', ack_status='consumed'
+    WHERE id=? AND ack_token=? AND ack_status='approved' AND status='pending' AND ack_expires_at>?`)
+    .run(id, token, at).changes === 1;
+}
+
 function getToolJobByAckToken(ackToken, scope = {}) {
   const row = db.prepare('SELECT * FROM tool_jobs WHERE ack_token=?').get(ackToken);
   return row && toolJobMatchesScope(row, scope) ? parseToolJobRow(row) : null;
@@ -428,6 +434,7 @@ function getDatasetStats(datasetId) {
     prepareToolJobForRun,
     setToolJobApproval,
     ackToolJob,
+    consumeControlApproval,
     getToolJobByAckToken,
     listStalledAnalyses,
     markStalledToolJobsRecovery,

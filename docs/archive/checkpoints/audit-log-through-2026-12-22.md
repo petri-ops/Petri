@@ -26,3 +26,6 @@
 
 <!-- audit-log-compact.mjs 追加 @ 2026-12-27T02:35:03.806Z -->
 最后更新：2026-12-22（✅ **LARGE-FILE-OPT W2C-1（大文件拆分 wave-2c · SvgEditorViewer 1727→642）**：`SvgEditorViewer.tsx` 1727→642，抽出 10 模块（helpers 224 / useSvgEditorDocument 220 / useSvgEditorRevisions 69 / useSvgEditorGradient 106 / useSvgEditorExport 75 / useSvgEditorSelectionActions 333 / SvgEditorStageBars 102 / SvgEditorToolbar 170 / SvgEditorLayersPanel 163 / SvgEditorInspectorPanel 389）；台账 128 基线 / 25 拆分 / 5 余 wave-2（B 类 1 + C 类 4）/ 57 新模块；HK-01 5/5 + 前端 vitest svg-editor 72/72 + theme-token 21/21 + checkjs 1650/1663 + lint ledger + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）
+
+<!-- audit-log-compact.mjs 追加 @ 2026-12-27T11:13:48.521Z -->
+最后更新：2026-12-22（✅ **LARGE-FILE-OPT W2C-2（大文件拆分 wave-2c · RightFileTree 1079→444）**：`RightFileTree.tsx` 1079→444，抽出 5 模块（useRightFileTreeData 247 / useRightFileTreeOps 284 / useRightFileTreeTabs 221 / RightFileTreeToolbar 162 / RightFileTreeCloseDialog 61）；台账 128 基线 / 26 拆分 / 4 余 wave-2（C 类 4）/ 62 新模块；HK-01 5/5 + 前端 vitest project-workspace 27 文件 150/150 + checkjs 1650/1663 + lint ledger + closeout 全绿；证据 `acceptance/large-file-opt-2026-12-22/`。G0 永久 maintained · G1 进行中（六序按令推进）。）

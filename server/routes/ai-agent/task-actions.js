@@ -145,8 +145,12 @@ module.exports = {
     const reason = body.reason === undefined ? null : String(body.reason).trim().slice(0, 500);
     const hasUpdatedInput = body.updatedInput !== undefined && body.updatedInput !== null;
     if (!guardKey && !requestId) return res.status(400).json({ ok: false, error: 'invalid_arguments', message: 'guardKey 或 requestId 必须提供一个' });
-    if (!['once', 'task', 'always'].includes(scope)) {
-      return res.status(400).json({ ok: false, error: 'invalid_arguments', message: 'scope 必须是 once/task/always 之一' });
+    const remembered = require('../../helpers/approval/remembered-reads').scopes.includes(scope);
+    if (remembered && (!requestId || decision !== 'approve' || task.user_id !== userId)) {
+      return res.status(400).json({ ok: false, error: 'scope_unavailable' });
+    }
+    if (!remembered && !['once', 'task', 'always'].includes(scope)) {
+      return res.status(400).json({ ok: false, error: 'invalid_arguments', message: '审批范围无效' });
     }
     if (hasUpdatedInput && decision !== 'approve') {
       return res.status(400).json({ ok: false, error: 'updated_input_with_deny', message: '拒绝决策不能携带编辑参数' });
@@ -175,6 +179,7 @@ module.exports = {
       }
       requestOutcome = decideApprovalRequest({
         taskId: taskKey,
+        actorId: userId,
         requestId,
         decision,
         scope,
@@ -190,7 +195,7 @@ module.exports = {
         return res.status(status).json({ ok: false, ...requestOutcome });
       }
     }
-    const effectiveGuardKey = guardKey || (requestOutcome && requestOutcome.request && requestOutcome.request.guardKey) || '';
+    const effectiveGuardKey = requestOutcome?.request?.guardKey || guardKey || '';
     if (!requestId && effectiveGuardKey && decision === 'approve') {
       // 旧形态无 requestId：保持键级放行（once 语义=本任务内该维度，非指纹）
       const keyAcked = ackGuard(taskKey, effectiveGuardKey);

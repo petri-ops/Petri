@@ -154,6 +154,7 @@ function attachApprovalRequest(ctx, { name, args, decision, entry }) {
       accessMode: ctx.accessMode,
       planMode: ctx.planMode,
       allowExecution: ctx.allowExecution,
+      conversationId: ctx.conversationId,
       projectId: ctx.projectId,
       userId: ctx.userId,
     };
@@ -362,7 +363,10 @@ function createAgentToolInterceptor(options = {}) {
     const args = override
       ? bindResultStudioContextToken(name, override.args, ctx)
       : boundOriginalArgs;
-    const decisionCtx = override ? withOverrideAcks(ctx, override.guardKey) : ctx;
+    const readScope = !override && ctx.toolApprovalMode === 'ask' && entry.contract.riskTier === 'R0'
+      ? require('../helpers/approval/remembered-reads').lookup(ctx, name, originalFingerprint) : null;
+    const decisionCtx = readScope ? withOverrideAcks(ctx, 'tool:' + name)
+      : override ? withOverrideAcks(ctx, override.guardKey) : ctx;
 
     const argumentErrors = validateToolArguments(args, entry.definition.function.parameters);
     if (argumentErrors.length) {
@@ -440,6 +444,7 @@ function createAgentToolInterceptor(options = {}) {
     // BLOCK-323 放权坡道 — 观察/自动放行留痕：只在最终 allow 决策上落账
     //（被拦调用"本不会执行"，无坡道证据意义）。
     if (decision.observation) recordPolicyObservation(ctx, decision.observation, { name, args });
+    if (readScope) recordAutoAllow(ctx, { ruleId: 'read:' + readScope, guardKey: 'tool:' + name, fingerprint: originalFingerprint }, { name, args });
     if (decision.autoAllowed) recordAutoAllow(ctx, decision.autoAllowed, { name, args });
     if (override) {
       // 生效参数已通过 schema/preflight/policy；一次性替换在执行前消费。

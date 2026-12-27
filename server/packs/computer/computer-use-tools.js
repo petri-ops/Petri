@@ -22,6 +22,7 @@
 const crypto = require('crypto');
 const path = require('path');
 const dbMod = require('../../db');
+const { reviewControl, beginSnapshot } = require('./control-risk');
 const { getComputerUseHost } = require('./computer-use-host');
 
 const APPROVAL_TIMEOUT_MS = 5 * 60 * 1000;
@@ -30,6 +31,7 @@ const CONTROL_TOOLS = new Set([
   'computer_type',
   'computer_press',
   'computer_scroll',
+  'computer_close',
 ]);
 
 function hostErrorToResult(e) {
@@ -65,7 +67,7 @@ function trustedUserId(ctx) {
  *   { denial }       → 确认无效/被拒
  *   { jobId }        → 确认通过，放行执行
  */
-function ensureControlConfirmation(args, ctx, { toolId, summary }) {
+function ensureControlConfirmation(args, ctx, { toolId, summary, risk = undefined, fingerprint = undefined }) {
   const ackToken = args && args.ackToken;
   if (args && args.confirm === true && ackToken) {
     const job = dbMod.getToolJobByAckToken(ackToken, {
@@ -88,12 +90,15 @@ function ensureControlConfirmation(args, ctx, { toolId, summary }) {
         },
       };
     }
+    if (job.params?.fingerprint !== fingerprint || !dbMod.consumeControlApproval(job.id, ackToken, Date.now())) {
+      return { denial: { ok: false, error: 'approval_invalid', message: '操作已变化、过期或执行过，请重新确认。' } };
+    }
     return { jobId: job.id };
   }
   const job = dbMod.createToolJob({
     toolId,
     userId: trustedUserId(ctx),
-    params: { summary },
+    params: { summary, risk, fingerprint },
     status: 'pending',
     name: `${toolId} 待确认`,
     projectId: (ctx && ctx.projectId) || null,
@@ -104,7 +109,7 @@ function ensureControlConfirmation(args, ctx, { toolId, summary }) {
       denial: { ok: false, error: 'tool_job_create_failed', message: '无法建立可审计的确认任务。' },
     };
   }
-  const token = `ack_${crypto.randomBytes(6).toString('hex')}`;
+  const token = `ack_${crypto.randomBytes(16).toString('hex')}`;
   dbMod.setToolJobApproval(job.id, token, Date.now() + APPROVAL_TIMEOUT_MS);
   return {
     needApproval: {
@@ -112,6 +117,7 @@ function ensureControlConfirmation(args, ctx, { toolId, summary }) {
       needApproval: true,
       ackToken: token,
       toolJobId: job.id,
+      params: { summary, risk },
       toolId,
       message:
         `${toolId}（${summary}）需要用户确认：前端确认卡点「开始」后，`
@@ -123,17 +129,22 @@ function ensureControlConfirmation(args, ctx, { toolId, summary }) {
 
 /** 控制类工具统一入口：确认门 → sidecar。执行后回写审计 job 终态。 */
 async function runControlTool(toolId, args, ctx, verb, extra = {}) {
-  const summary = String(args && args.summary) || `${toolId}`;
-  const gate = ensureControlConfirmation(args, ctx, { toolId, summary });
+  const params = { target: buildTarget(args), ...extra };
+  const review = reviewControl(verb, params, args, ctx);
+  if (review.error) return { ok: false, ...review };
+  const gate = ensureControlConfirmation(args, ctx, {
+    toolId,
+    summary: review.summary || toolId,
+    risk: review.risk,
+    fingerprint: review.fingerprint,
+  });
   if (gate.denial) return gate.denial;
   if (gate.needApproval) return gate.needApproval;
 
   let result;
   try {
-    result = await getComputerUseHost().requestWithRecovery(verb, {
-      target: buildTarget(args),
-      ...extra,
-    });
+    // 注入动作超时不能自动重放，结果未知也需重新确认。
+    result = await getComputerUseHost().request(verb, params);
   } catch (e) {
     result = hostErrorToResult(e);
   }
@@ -173,12 +184,10 @@ async function tool_computer_snapshot(args = {}, _ctx = {}) {
   if (Number.isFinite(args.maxElements)) extra.maxElements = args.maxElements;
   if (args.axManual === true) extra.axManual = true;
   try {
-    return okWrap(
-      await getComputerUseHost().requestWithRecovery('snapshot', {
-        target: buildTarget(args),
-        ...extra,
-      }),
-    );
+    const remember = beginSnapshot(_ctx);
+    const result = await getComputerUseHost().requestWithRecovery('snapshot', { target: buildTarget(args), ...extra });
+    remember(result);
+    return okWrap(result);
   } catch (e) {
     return hostErrorToResult(e);
   }
@@ -216,15 +225,7 @@ async function tool_computer_scroll(args = {}, ctx = {}) {
 async function tool_computer_close(args = {}, _ctx = {}) {
   const resolved = resolveScreenshotOutPath(args, _ctx); // 复用项目白名单定位（close 也需项目上下文）
   if (resolved.denial) return resolved.denial;
-  try {
-    return okWrap(
-      await getComputerUseHost().requestWithRecovery('close', {
-        target: buildTarget(args),
-      }),
-    );
-  } catch (e) {
-    return hostErrorToResult(e);
-  }
+  return runControlTool('computer_close', args, _ctx, 'close');
 }
 
 async function tool_computer_screenshot(args = {}, ctx = {}) {

@@ -64,8 +64,24 @@ function deleteState(taskId, kind, stateKey) {
 function clearTask(taskId) {
   try {
     ensureTable();
-    db.prepare('DELETE FROM approval_persistence WHERE task_id=?').run(String(taskId));
+    db.prepare('DELETE FROM approval_persistence WHERE task_id=? AND kind IN (\'approval\', \'guard-ack\')').run(String(taskId));
   } catch { /* 清理失败不阻塞业务 */ }
 }
 
-module.exports = { loadAll, saveState, deleteState, clearTask };
+// 授权写入必须可确认，不能使用审批快照的 best-effort 写穿。
+function putReadRule(userId, id, requestId) {
+  ensureTable();
+  db.prepare(`INSERT OR REPLACE INTO approval_persistence (task_id,kind,state_key,value_json,updated_at)
+    VALUES (?, 'read-rule', ?, ?, ?)`).run(userId, id, JSON.stringify({ requestId }), new Date().toISOString());
+}
+function hasReadRule(userId, id) {
+  ensureTable();
+  const row = db.prepare("SELECT value_json FROM approval_persistence WHERE task_id=? AND kind='read-rule' AND state_key=?").get(userId, id);
+  return row && /^apr_[a-f0-9]+$/.test(JSON.parse(row.value_json).requestId);
+}
+function revokeReadRules(userId) {
+  ensureTable();
+  return db.prepare("DELETE FROM approval_persistence WHERE task_id=? AND kind='read-rule'").run(userId).changes;
+}
+
+module.exports = { putReadRule, hasReadRule, revokeReadRules, loadAll, saveState, deleteState, clearTask };
