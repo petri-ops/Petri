@@ -18,15 +18,15 @@
 'use strict';
 
 const express = require('express');
-const settings = require('../helpers/mcp-settings');
+const settings = require('../helpers/mcp/mcp-settings');
 // BLOCK-511 S3.1b — MCP 变更路由统一挂本机桌面 Origin 门
-const { requireTrustedDesktopOrigin } = require('../helpers/local-request-boundary');
+const { requireTrustedDesktopOrigin } = require('../../libs/libcore/local-request-boundary');
 // BLOCK-511 S3.4 — async 路由抛错兜底
 const { asyncHandler } = require('../helpers/runtime/async-handler');
 const manager = require('../mcp/client-manager');
-const toolPolicy = require('../helpers/mcp-tool-policy');
-const serverPolicy = require('../helpers/mcp-server-policy');
-const oauthStore = require('../helpers/mcp-oauth-store');
+const toolPolicy = require('../helpers/mcp/mcp-tool-policy');
+const serverPolicy = require('../helpers/mcp/mcp-server-policy');
+const oauthStore = require('../helpers/mcp/mcp-oauth-store');
 const projection = require('../agent-tools/mcp-projection');
 
 function escapeHtml(value) {
@@ -198,7 +198,7 @@ function registerMcpClientRoutes(app) {
     }
     const args = req.body && req.body.args ? req.body.args : {};
     if (!toolName) return res.status(400).json({ status: 'error', error: 'tool_name_required' });
-    const { policyFor } = require('../helpers/mcp-tool-policy');
+    const { policyFor } = require('../helpers/mcp/mcp-tool-policy');
     const projectedName = projection.projectedToolName(id, toolName);
     const projectedPolicy = policyFor(projectedName);
     const rawPolicy = policyFor(toolName);

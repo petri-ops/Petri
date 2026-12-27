@@ -11,7 +11,7 @@ const express = require('express');
 const logger = require('./logger');
 const { v4: uuidv4 } = require('uuid');
 const { LOCAL_USER, setupAuthRoutes } = require('./auth');
-const { corsOrigin, isTrustedDesktopOrigin, timingSafeTokenEqual } = require('./helpers/local-request-boundary');
+const { corsOrigin, isTrustedDesktopOrigin, timingSafeTokenEqual } = require('../libs/libcore/local-request-boundary');
 
 function requestIdMiddleware(req, res, next) {
   const rid = req.headers['x-request-id'] || uuidv4().slice(0, 12);

@@ -58,7 +58,7 @@ const {
   renderCloseoutLedgerDraft,
 } = require(path.join(ROOT, 'server', 'governance', 'closeout-ledger.js'));
 const { createCloseoutHost } = require(
-  path.join(ROOT, 'server', 'helpers', 'closeout-host.js')
+  path.join(ROOT, 'server', 'helpers', 'automation', 'closeout-host.js')
 );
 const runnerMod = require(path.join(ROOT, 'server', 'helpers', 'automation', 'workflow-runner.js'));
 

@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
 test('W7-08 docs-index：不保留私网/本机候选 URL，网络出口走 guardedFetch', () => {
-  const src = read('server/helpers/docs-index.js');
+  const src = read('server/helpers/knowledge/docs-index.js');
   assert.match(src, /guardedFetch/);
   assert.doesNotMatch(src, /172\.17\.0\.1|localhost/);
   assert.doesNotMatch(src, /require\(['"]https?['"]\)/);

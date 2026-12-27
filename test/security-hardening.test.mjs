@@ -135,7 +135,7 @@ test('P0-1 mcp-server-policy：损坏 JSON 必须 fail-closed（policy_corrupt�
   try {
     process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
     fs.writeFileSync(path.join(tmpDir, 'mcp-server-policy.json'), '{not valid json', 'utf8');
-    const pol = require(path.join(ROOT, 'server/helpers/mcp-server-policy.js'));
+    const pol = require(path.join(ROOT, 'server/helpers/mcp/mcp-server-policy.js'));
     const store = pol.readStore();
     assert.equal(store.corrupt, true);
     const verdict = pol.evaluateTool('demo', 'write_file', store);

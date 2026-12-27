@@ -17,7 +17,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const logger = require('../logger');
-const serverPolicy = require('../helpers/mcp-server-policy');
+const serverPolicy = require('../helpers/mcp/mcp-server-policy');
 const memoryOutbound = require('../helpers/memory/memory-outbound');
 
 const MAX_SAMPLING_TOKENS = 4096;

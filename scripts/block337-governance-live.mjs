@@ -36,7 +36,7 @@ const AUTH = { Authorization: 'Bearer desktop-local' };
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const { startWorkflowRun } = require(path.join(ROOT, 'server/helpers/automation/workflow-runner.js'));
-const { createCloseoutHost } = require(path.join(ROOT, 'server/helpers/closeout-host.js'));
+const { createCloseoutHost } = require(path.join(ROOT, 'server/helpers/automation/closeout-host.js'));
 const { ledgerEntriesFromRows } = require(path.join(ROOT, 'server/governance/observation-bridge.js'));
 const { createRuleLedger } = require(path.join(ROOT, 'server/governance/rule-lifecycle.js'));
 const { renderGovernanceRuntimeSection } = require(path.join(ROOT, 'server/governance/workspace-rules.js'));

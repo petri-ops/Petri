@@ -32,7 +32,7 @@ module.exports = createToolsExecutorModule({
   createSshDirectCluster: require('./tools-executor/ssh-direct-cluster').createSshDirectCluster,
   createJobSupport: require('./tools-executor/job-support').createJobSupport,
   getExecutor: (lang) => require('../compat/executors').getExecutor(lang),
-  loadToolDependencies: () => require('./tool-dependencies'),
+  loadToolDependencies: () => require('./tools/tool-dependencies'),
   loadFederationPeers: () => require('../domain/federation-peers'),
   validateDomainUploads: require('./approval/upload-domain-validation').validateDomainUploads,
 });

@@ -24,8 +24,8 @@
 'use strict';
 
 const manager = require('../mcp/client-manager');
-const toolPolicy = require('../helpers/mcp-tool-policy');
-const serverPolicy = require('../helpers/mcp-server-policy');
+const toolPolicy = require('../helpers/mcp/mcp-tool-policy');
+const serverPolicy = require('../helpers/mcp/mcp-server-policy');
 const logger = require('../logger');
 
 let _lastTruncWarnKey = '';

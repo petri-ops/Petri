@@ -15,10 +15,10 @@
 
 const fs = require('fs');
 const path = require('path');
-const schema = require('../../vendor/shared-config/config-schema.js');
-const dataPaths = require('../../libs/libcore/data-paths.js');
+const schema = require('../../../vendor/shared-config/config-schema.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 // BLOCK-160 W2 P4（CAP-2）— env 落盘加密（磁盘密文/内存明文；存量明文迁移）
-const envCrypto = require('./approval/mcp-env-crypto');
+const envCrypto = require('../approval/mcp-env-crypto');
 
 /**
  * BLOCK-203 W4b P1 — 目录改由 `server/libcore/data-paths` 统一解析。
@@ -239,7 +239,7 @@ function saveMcpServers(servers) {
   }));
   const payload = { version: 1, savedAt: new Date().toISOString(), servers: persisted };
   // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-  require('../../vendor/std/atomic-file').atomicWriteJson(settingsFile(), payload, { trailingNewline: true });
+  require('../../../vendor/std/atomic-file').atomicWriteJson(settingsFile(), payload, { trailingNewline: true });
   return { servers: normalized };
 }
 

@@ -64,7 +64,7 @@ test('handler 拒绝：stdio / 未配置服务 / 非法 redirectBase 不触发 b
 });
 
 test('红线：凭据存储/OAuth handler 未改', () => {
-  const store = read(path.join(ROOT, 'server/helpers/mcp-oauth-store.js'));
+  const store = read(path.join(ROOT, 'server/helpers/mcp/mcp-oauth-store.js'));
   const route = read(path.join(ROOT, 'server/routes/mcp-client.js'));
   assert.match(store, /encryptTokens/);
   assert.match(route, /beginAuthorization/);

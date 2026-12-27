@@ -31,7 +31,7 @@ const {
 const { revalidateUpdatedInput } = require('../../agent-tools/approval-input-revalidation');
 // QODER-A2 P2 — 按需模型解释（零新依赖，fail-soft 不阻断审批）。
 const { resolveModelExplanation } = require('../../helpers/approval/approval-explanation');
-const mcpServerPolicy = require('../../helpers/mcp-server-policy');
+const mcpServerPolicy = require('../../helpers/mcp/mcp-server-policy');
 // BLOCK-244 Q1-REM — 结构化提问回答（暂停资源的用户裁定落点）
 const { answerUserQuestion } = require('../../helpers/agent/user-question-store');
 const db = require('../../db').getAsyncDatabase();

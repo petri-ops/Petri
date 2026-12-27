@@ -18,7 +18,7 @@ await runMigrations(dbPath, path.resolve('src/migrations'));
 const dbMod = require('../server/db');
 const sqlite = dbMod.getDatabase();
 const caps = require('../server/mcp/client-capabilities');
-const serverPolicy = require('../server/helpers/mcp-server-policy');
+const serverPolicy = require('../server/helpers/mcp/mcp-server-policy');
 const memoryOutbound = require('../server/helpers/memory/memory-outbound');
 
 test.afterEach(() => {

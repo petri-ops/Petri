@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../vendor/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * helpers/mcp-tool-policy.js — MCP 逐工具策略落点（BLOCK-204 / runlist W5）。
@@ -23,8 +23,8 @@ const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const schema = require('../../vendor/shared-config/config-schema.js');
-const dataPaths = require('../../libs/libcore/data-paths.js');
+const schema = require('../../../vendor/shared-config/config-schema.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const FAMILY = 'mcp-tool-policy';
 const FILENAME = 'mcp-tool-policy.json';

@@ -8,7 +8,7 @@
  *
  * 复用通道层，不建第二套目标真相；错误如实分类（transport.* / not_found / not_a_dir）。
  */
-const { requireTrustedDesktopOrigin } = require('../helpers/local-request-boundary');
+const { requireTrustedDesktopOrigin } = require('../../libs/libcore/local-request-boundary');
 const workspaceGateway = require('../helpers/workspace-gateway');
 const sshTransport = require('../helpers/remote-execution/ssh-transport');
 const { createTargetRegistry } = require('../helpers/remote-execution/target-registry');

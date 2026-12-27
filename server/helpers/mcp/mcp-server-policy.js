@@ -1,6 +1,6 @@
 'use strict';
 
-const { isPlainObject } = require('../../vendor/std/is-plain-object');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
 
 /**
  * helpers/mcp-server-policy.js — 服务级 MCP 治理策略（BLOCK-221 / Q8 垂直切片）。
@@ -24,7 +24,7 @@ const { isPlainObject } = require('../../vendor/std/is-plain-object');
 
 const fs = require('node:fs');
 const path = require('node:path');
-const dataPaths = require('../../libs/libcore/data-paths.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const FILENAME = 'mcp-server-policy.json';
 const VERSION = 1;

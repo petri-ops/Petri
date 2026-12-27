@@ -16,7 +16,7 @@ const { dashscopeEmbed, saveMemoryVector, cosineSim } = require('./helpers/memor
 const { buildSiteSnapshot } = require('./helpers/web/site-snapshot');
 
 // DOCS_INDEX_v1
-const { fetchDocsIndex, getCachedDocsIndex } = require('./helpers/docs-index');
+const { fetchDocsIndex, getCachedDocsIndex } = require('./helpers/knowledge/docs-index');
 
 // ACT_TOOL_v1
 const { undoAgentAct } = require('./helpers/agent/act-tool');

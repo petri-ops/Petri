@@ -13,7 +13,7 @@
  */
 
 const crypto = require('node:crypto');
-const store = require('../helpers/mcp-oauth-store');
+const store = require('../helpers/mcp/mcp-oauth-store');
 
 let _getBackendPort = null;
 function backendPort() {

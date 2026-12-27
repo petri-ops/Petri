@@ -112,7 +112,7 @@ function resolveMcpApprovalContext(entry) {
     ...(typeof meta.destructive === 'boolean' ? { destructive: meta.destructive } : {}),
   };
   try {
-    const { policyForServer } = require('../helpers/mcp-server-policy');
+    const { policyForServer } = require('../helpers/mcp/mcp-server-policy');
     return { ...base, trust: policyForServer(base.serverId).trust };
   } catch {
     return { ...base, trust: 'ask' };

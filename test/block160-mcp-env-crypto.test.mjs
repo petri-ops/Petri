@@ -22,7 +22,7 @@ process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
 
 const crypto = require(path.join(ROOT, 'server/helpers/approval/mcp-env-crypto.js'));
 // settings 模块顶层固化 SETTINGS_DIR → 动态 require 前先设 env（每用例独立 tmp 用模块重置不可行，单 tmp 即可）
-const settings = require(path.join(ROOT, 'server/helpers/mcp-settings.js'));
+const settings = require(path.join(ROOT, 'server/helpers/mcp/mcp-settings.js'));
 
 const SECRET = 'sk-super-secret-token-9f2c';
 

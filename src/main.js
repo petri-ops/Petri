@@ -383,14 +383,14 @@ function setupSkillsIpc() {
     if (result.canceled || !result.filePaths.length) {
       return { ok: false, canceled: true };
     }
-    const { importMcpConfigFile } = require(resolveCore("server", "helpers", "mcp-config-import.js"));
+    const { importMcpConfigFile } = require(resolveCore("server", "helpers", "mcp", "mcp-config-import.js"));
     return importMcpConfigFile(result.filePaths[0]);
   });
 
   ipcMain.handle(CHANNELS.mcpConfig.importPath, async (event, filePath) => {
     if (!_resolveSkillsIpcWindow(() => mainWindow, event)) return { ok: false, error: "unauthorized" };
     if (!filePath || typeof filePath !== "string") return { ok: false, error: "file_path_required" };
-    const { importMcpConfigFile } = require(resolveCore("server", "helpers", "mcp-config-import.js"));
+    const { importMcpConfigFile } = require(resolveCore("server", "helpers", "mcp", "mcp-config-import.js"));
     return importMcpConfigFile(filePath);
   });
 
