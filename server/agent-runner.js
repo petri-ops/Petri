@@ -665,6 +665,11 @@ async function runAgentLoop({
       kind, taskId, terminal, assistantText, reportGuardMeta,
       agentTaskStore, AGENT_TASK_EVENTS_ALL_LIMIT, computeReconciliationNotice, emit: _emit,
     });
+    try {
+      const { dispatchPluginLifecycleHooks } = require('./domain/plugin-lifecycle-hooks');
+      const hookEvent = terminal.status === 'cancelled' ? 'Interrupt' : 'TurnEnded';
+      void dispatchPluginLifecycleHooks(hookEvent, { taskId, traceId, status: terminal.status, error: terminal.error || null, filesChangedCount: Array.isArray(taskFilesChanged) ? taskFilesChanged.length : 0, kind });
+    } catch { /* A1 A 类：生命周期钩子派发失败不影响主终态 */ }
   } catch { /* A1 A 类：终态对账/投递增强失败不影响主终态与并发释放 */ }
 
   try {

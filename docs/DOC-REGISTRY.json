@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 303,
+    "documentCount": 304,
     "lastUpdated": "2026-12-27",
-    "managedMarkdown": 275
+    "managedMarkdown": 276
   },
   "documents": [
     {
@@ -6558,6 +6558,27 @@
         "G0"
       ],
       "notes": "2026-12-27 完成并收口（completed，串行槽位清空）：SQLite 读写双 Worker（最大滞后 89.22→1.32ms / 12.79→0.26ms）、Git 工作树扫描 Worker 与 single-flight（110.31→1.36ms）、终端 MessagePort 微合并（2000→2 消息，-99.9%），0 新依赖、0 棘轮放宽。"
+    },
+    {
+      "id": "M4-ECOSYSTEM-CLOSEOUT-2026-12-27",
+      "capability": "milestone-4-ecosystem-closeout",
+      "path": "docs/milestone-4-ecosystem-closeout-plan.md",
+      "kind": "work-package",
+      "status": "active",
+      "canonical": true,
+      "truthDomain": "milestone-4-ecosystem-closeout",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27",
+      "tags": [
+        "ecosystem",
+        "plugins",
+        "skills",
+        "automation",
+        "G0"
+      ],
+      "notes": "用户发令「开工。」，P2。补齐插件生命周期 Hook（TurnEnded/Interrupt）、.skill 拖放安全安装、设置独立弹出窗（/window/settings，UI-848）与自动化 heartbeat/failed_runs_only；跳过已有 MCP App 沙箱域，0 新依赖。"
     }
   ],
   "lastUpdated": "2026-12-27"

@@ -341,6 +341,14 @@ function checkPluginPackages(pluginId) {
 /**
  * 从磁盘重新加载所有插件（plugin-manager 安装新插件后调用）。
  */
+function _syncLifecycleHooksSafe() {
+  try {
+    require('./domain/plugin-lifecycle-hooks').syncDeclarativePluginHooks(getAllPlugins());
+  } catch {
+    // 插件声明式钩子同步失败不阻断插件装载
+  }
+}
+
 function reloadAllPlugins() {
   // plugin-manager.js 已经注册到 globalThis._petriPlugins
   // 这里只做验证 + 日志
@@ -352,6 +360,7 @@ function reloadAllPlugins() {
       logger.warn(`[plugin-loader] ${p.id}: missing packages: ${check.missing.join(', ')}`);
     }
   }
+  _syncLifecycleHooksSafe();
 }
 
 /**
@@ -447,6 +456,7 @@ function loadPluginsFromDisk(pluginsDir) {
   if (count > 0) {
     logger.info(`[plugin-loader] loaded ${count} plugin(s) from disk`);
   }
+  _syncLifecycleHooksSafe();
 }
 
 /**

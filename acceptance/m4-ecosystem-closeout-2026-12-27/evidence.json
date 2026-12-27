@@ -1,0 +1,54 @@
+{
+  "source": "dev Electron 9223 (?test=1 offscreen instance, Vite :3000 HMR + isolated M4 backend :3012)",
+  "at": "2026-12-27T13:19:13.482Z",
+  "states": {
+    "extensionsLight": {
+      "theme": "light",
+      "pathname": "/extensions?tab=general-skills&test=1",
+      "overflow": false,
+      "hasSkillDropZone": true,
+      "dropZoneHeight": 36,
+      "dropZoneText": "拖放 .skill 技能包或含 skill.json 的目录到此处安装",
+      "hasPopoutButton": false,
+      "popoutButtonText": "",
+      "popoutHeight": 0,
+      "hasSettingsWindowHost": false
+    },
+    "extensionsDark": {
+      "theme": "dark",
+      "pathname": "/extensions?tab=general-skills&test=1",
+      "overflow": false,
+      "hasSkillDropZone": true,
+      "dropZoneHeight": 36,
+      "dropZoneText": "拖放 .skill 技能包或含 skill.json 的目录到此处安装",
+      "hasPopoutButton": false,
+      "popoutButtonText": "",
+      "popoutHeight": 0,
+      "hasSettingsWindowHost": false
+    },
+    "settingsPopoutLight": {
+      "theme": "light",
+      "pathname": "/settings?section=appearance&test=1",
+      "overflow": false,
+      "hasSkillDropZone": false,
+      "dropZoneHeight": 0,
+      "dropZoneText": "",
+      "hasPopoutButton": true,
+      "popoutButtonText": "在独立窗口打开",
+      "popoutHeight": 28,
+      "hasSettingsWindowHost": false
+    },
+    "windowSettingsDark": {
+      "theme": "dark",
+      "pathname": "/window/settings?section=appearance&test=1",
+      "overflow": false,
+      "hasSkillDropZone": false,
+      "dropZoneHeight": 0,
+      "dropZoneText": "",
+      "hasPopoutButton": false,
+      "popoutButtonText": "",
+      "popoutHeight": 0,
+      "hasSettingsWindowHost": true
+    }
+  }
+}

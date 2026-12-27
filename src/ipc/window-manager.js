@@ -28,10 +28,8 @@ const {
 } = require("../main/_window-manager");
 const { windowTitle } = require("../main/brand");
 
-// UI-627（BLOCK-321）— popOut 跨窗初始状态白名单：只允许这两个键经 URL query
-// 传入弹窗页（localStorage 跨进程写入/读取无 happens-before，实机抓真竞态——
-// 主窗写 ctx 后立刻 loadURL，弹窗渲染进程概率性读到空）。值复用内容键安全模式。
-const POP_OUT_QUERY_KEYS = ["projectId", "convId"];
+// UI-627（BLOCK-321）+ UI-848（M4 设置独立窗 section 透传）— popOut 跨窗初始状态白名单。
+const POP_OUT_QUERY_KEYS = ["projectId", "convId", "section"];
 
 /** 只保留白名单键且值过 KEY_PATTERN 的 query；其余静默丢弃（fail-closed）。 */
 function sanitizePopOutQuery(query) {

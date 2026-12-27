@@ -101,6 +101,24 @@ function goalGate(schedule) {
   return { ok: true, goal: result.goal };
 }
 
+function shouldNotifyScheduleRun(schedule, runStatus) {
+  const policy = (schedule && (schedule.notify_policy || schedule.notifyPolicy)) || 'all';
+  if (policy === 'silent') return false;
+  if (policy === 'failed_runs_only') return runStatus === 'failed';
+  return runStatus === 'completed' || runStatus === 'failed' || runStatus === 'reminder';
+}
+
+function maybeEmitFailureReminder(schedule, message, dueAtIso) {
+  if (!schedule || !shouldNotifyScheduleRun(schedule, 'failed')) return false;
+  store.createReminder({
+    scheduleId: schedule.id,
+    projectId: schedule.project_id,
+    message: `[自动化失败] ${schedule.title}：${message}`.slice(0, 500),
+    dueAt: dueAtIso || new Date().toISOString(),
+  });
+  return true;
+}
+
 async function executeSchedule(schedule, deps = {}) {
   const fetchImpl = deps.fetchImpl || fetch;
   const baseUrl = deps.baseUrl || defaultBaseUrl();
@@ -117,12 +135,14 @@ async function executeSchedule(schedule, deps = {}) {
   activeSchedules.add(schedule.id);
   try {
     if (schedule.kind === 'reminder') {
-      store.createReminder({
-        scheduleId: schedule.id,
-        projectId: schedule.project_id,
-        message: schedule.reminder_text || schedule.title,
-        dueAt: now.toISOString(),
-      });
+      if (shouldNotifyScheduleRun(schedule, 'reminder')) {
+        store.createReminder({
+          scheduleId: schedule.id,
+          projectId: schedule.project_id,
+          message: schedule.reminder_text || schedule.title,
+          dueAt: now.toISOString(),
+        });
+      }
       store.createRun({ scheduleId: schedule.id, status: 'reminder', startedAt: now.toISOString() });
       store.advanceSchedule(schedule.id, now.getTime());
       return { scheduleId: schedule.id, status: 'reminder' };
@@ -160,6 +180,7 @@ async function executeSchedule(schedule, deps = {}) {
           error: message,
           startedAt: now.toISOString(),
         });
+        maybeEmitFailureReminder(schedule, message, now.toISOString());
         store.advanceSchedule(schedule.id, now.getTime());
         return { scheduleId: schedule.id, status: 'failed', error: message };
       }
@@ -187,6 +208,7 @@ async function executeSchedule(schedule, deps = {}) {
         error: message,
         startedAt: now.toISOString(),
       });
+      maybeEmitFailureReminder(schedule, message, now.toISOString());
       store.advanceSchedule(schedule.id, now.getTime());
       return { scheduleId: schedule.id, status: 'failed', error: message };
     }
@@ -215,10 +237,13 @@ async function reconcileOpenRuns({ getTask, getWorkflowRun, fetchImpl = fetch, b
         const status = String((detail && detail.status) || '');
         if (status === 'completed') {
           store.updateRun(run.id, { status: 'completed' });
-          results.push({ runId: run.id, status: 'completed' });
+          const sched = store.getSchedule(run.schedule_id);
+          results.push({ runId: run.id, status: 'completed', notified: shouldNotifyScheduleRun(sched, 'completed') });
         } else if (status === 'failed' || status === 'cancelled') {
-          store.updateRun(run.id, { status: 'failed', error: (detail && detail.error) || status });
-          results.push({ runId: run.id, status: 'failed' });
+          const errMsg = (detail && detail.error) || status;
+          store.updateRun(run.id, { status: 'failed', error: errMsg });
+          const sched = store.getSchedule(run.schedule_id);
+          results.push({ runId: run.id, status: 'failed', notified: maybeEmitFailureReminder(sched, errMsg) });
         } else if (status === 'running') {
           store.updateRun(run.id, { status: 'running' });
         }
@@ -231,10 +256,13 @@ async function reconcileOpenRuns({ getTask, getWorkflowRun, fetchImpl = fetch, b
     const status = String(task.status || '');
     if (status === 'completed' || status === 'done') {
       store.updateRun(run.id, { status: 'completed' });
-      results.push({ runId: run.id, status: 'completed' });
+      const sched = store.getSchedule(run.schedule_id);
+      results.push({ runId: run.id, status: 'completed', notified: shouldNotifyScheduleRun(sched, 'completed') });
     } else if (status === 'failed' || status === 'cancelled' || status === 'stopped') {
-      store.updateRun(run.id, { status: 'failed', error: task.error || status });
-      results.push({ runId: run.id, status: 'failed' });
+      const errMsg = task.error || status;
+      store.updateRun(run.id, { status: 'failed', error: errMsg });
+      const sched = store.getSchedule(run.schedule_id);
+      results.push({ runId: run.id, status: 'failed', notified: maybeEmitFailureReminder(sched, errMsg) });
     } else if (status === 'running') {
       store.updateRun(run.id, { status: 'running' });
     }
@@ -288,5 +316,6 @@ module.exports = {
   reconcileOpenRuns,
   startScheduleRunner,
   executeSchedule,
+  shouldNotifyScheduleRun,
   DEFAULT_INTERVAL_MS,
 };

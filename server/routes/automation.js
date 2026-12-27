@@ -44,6 +44,8 @@ module.exports = function registerAutomationRoutes(app) {
       tzOffsetMinutes: req.body && req.body.tzOffsetMinutes,
       retryBackoff: req.body && req.body.retryBackoff,
       overlapPolicy: req.body && req.body.overlapPolicy,
+      scheduleMode: req.body && req.body.scheduleMode,
+      notifyPolicy: req.body && req.body.notifyPolicy,
       autoMode: req.body && req.body.autoMode,
       autoToolAllowlist: req.body && req.body.autoToolAllowlist,
     });
@@ -65,6 +67,16 @@ module.exports = function registerAutomationRoutes(app) {
       autoToolAllowlist: req.body && req.body.autoToolAllowlist,
     });
     if (!result.ok) return fail(res, result, 400);
+    res.json(result);
+  });
+
+  app.post('/api/schedules/:id/notify-policy', express.json({ limit: '4kb' }), async (req, res) => {
+    const result = store.setScheduleNotifyPolicy({
+      id: req.params.id,
+      userId: userIdOf(req),
+      notifyPolicy: req.body && req.body.notifyPolicy,
+    });
+    if (!result.ok) return fail(res, result, result.error === 'schedule_not_found' ? 404 : 400);
     res.json(result);
   });
 

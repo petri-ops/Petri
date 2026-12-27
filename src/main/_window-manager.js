@@ -66,6 +66,15 @@ const CONTENT_TYPES = {
     defaultBounds: { width: 380, height: 520 },
     minBounds: { width: 280, height: 320 }, // 通用窗下限 480/360 对侧聊过宽
   },
+  // UI-848（M4-ECOSYSTEM-CLOSEOUT）— 设置独立弹出窗：支持多屏对照调整配置。
+  settings: {
+    routePrefix: "/window/settings",
+    closeBehavior: "close", // stateless singleton: × = real close
+    singleton: true,
+    title: "设置",
+    defaultBounds: { width: 1040, height: 740 },
+    minBounds: { width: 760, height: 520 },
+  },
   rail: {
     internal: true, // rail container: no route, no ×, adapter-only
     closeBehavior: "none",

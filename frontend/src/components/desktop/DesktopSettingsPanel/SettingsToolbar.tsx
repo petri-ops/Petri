@@ -1,7 +1,10 @@
+import { Icon } from '@/components/icons/Icon';
+import { getBridge, isDesktop } from '@/lib/desktopBridge';
 import styles from './sections/SettingsQuickwins.module.css';
 
 /**
  * SettingsToolbar — 设置面板顶部的搜索与「按区重置」条（BLOCK-201 W2 / P0-3）。
+ * UI-848（M4）— 在桌面主窗内增加「独立窗口」轻按钮弹出 /window/settings。
  *
  * 两条诚实边界：
  *  · 搜索是**分区级过滤**（匹配分区名/描述/同义词），不做字段级跳转；
@@ -27,6 +30,19 @@ export function SettingsToolbar({
   onReset,
   busy = false,
 }: Props): React.ReactElement {
+  const canPopOut = typeof window !== 'undefined'
+    && isDesktop()
+    && !window.location.pathname.startsWith('/window/');
+
+  const handlePopOut = (): void => {
+    const section = new URLSearchParams(window.location.search).get('section') || '';
+    void getBridge('windowManager')?.popOut(
+      'settings',
+      undefined,
+      section ? { section } : undefined,
+    );
+  };
+
   return (
     <div className={styles.toolbar} data-testid="settings-toolbar">
       <input
@@ -50,6 +66,31 @@ export function SettingsToolbar({
           onClick={onReset}
         >
           {busy ? '恢复中…' : resetLabel}
+        </button>
+      )}
+      {canPopOut && (
+        <button
+          type="button"
+          className="petri-btn petri-btn--ghost petri-btn--sm"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '5px',
+            width: '100%',
+            height: '28px',
+            fontSize: '0.88em',
+            color: 'var(--petri-text-secondary)',
+            borderColor: 'var(--petri-divider)',
+            borderRadius: 'var(--petri-radius-md)',
+          }}
+          data-testid="settings-popout-window"
+          title="在独立窗口打开设置"
+          aria-label="在独立窗口打开设置"
+          onClick={handlePopOut}
+        >
+          <Icon name="arrow-up-right" size={13} />
+          <span>在独立窗口打开</span>
         </button>
       )}
     </div>

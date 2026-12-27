@@ -238,8 +238,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 1037,
-      "bytes": 54025,
-      "sha256": "5cc6857420d537394ebb39697cbe8aaa349c1fd50f4dc74c0b707db1588134aa"
+      "bytes": 54049,
+      "sha256": "34c6481d59663c99a0982e7ab20960d4a74a27b703ace287030bf34b2c357684"
     },
     {
       "path": "frontend/src/components/desktop/TitleBar.module.css",

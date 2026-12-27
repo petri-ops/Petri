@@ -3,6 +3,28 @@
   "description": "Fail-closed mapping from changed workspace paths to the smallest sufficient test and governance scope.",
   "rules": [
     {
+      "id": "m4-ecosystem-closeout",
+      "note": "M4-ECOSYSTEM-CLOSEOUT-2026-12-27：插件生命周期 Hook（TurnEnded/Interrupt）、.skill 拖放安全安装、设置独立窗（/window/settings，UI-848）、自动化 heartbeat/failed_runs_only。",
+      "patterns": [
+        "server/domain/plugin-lifecycle-hooks.js",
+        "server/helpers/skills/skill-archive-install.js",
+        "frontend/src/pages/extensions/SkillDropZone.tsx",
+        "frontend/src/pages/extensions/SkillDropZone.module.css",
+        "frontend/src/pages/extensions/SkillDropZone.test.tsx",
+        "frontend/src/pages/window/SettingsWindowPage.tsx",
+        "frontend/src/pages/window/SettingsWindowPage.test.tsx",
+        "test/m4-ecosystem-closeout.test.mjs",
+        "docs/milestone-4-ecosystem-closeout-plan.md",
+        "acceptance/m4-ecosystem-closeout-2026-12-27/**"
+      ],
+      "tests": [
+        "test/m4-ecosystem-closeout.test.mjs",
+        "test/block256-automation.test.mjs",
+        "test/block514-cron-schedule.test.mjs",
+        "test/plugin-loader-refresh.test.mjs"
+      ]
+    },
+    {
       "id": "m3-perf-isolation",
       "note": "M3-PERF-ISOLATION-2026-12-27：SQLite 读写双 Worker 隔离、Git 工作树扫描 Worker 与 single-flight 合并、高频终端流 MessagePort 直连微合并通道。",
       "patterns": [

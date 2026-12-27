@@ -23,6 +23,7 @@ import {
 import { SkillCard } from './SkillCard';
 import { SkillDetail } from './SkillDetail';
 import { McpShelfPane } from './McpShelfPane';
+import { SkillDropZone } from './SkillDropZone';
 import globalStyles from '../global-page.module.css';
 import styles from './extensions.module.css';
 import skillStyles from './styles.module.css';
@@ -211,22 +212,29 @@ function SkillShelfPane({ shelfId }: { shelfId: 'domain-skills' | 'general-skill
   return (
     <div className={styles.shelfPane} data-testid={`skill-shelf-${shelfId}`}>
       {shelfId === 'general-skills' && (
-        <div className={styles.mcpHeaderRow}>
-          <span className={styles.mcpIntro}>
-            <Icon name="download" size={14} />
-            <span>{importNotice ?? '通用技能不绑领域；从本地目录导入含 skill.json 的技能'}</span>
-          </span>
-          <button
-            type="button"
-            className={styles.mcpAddBtn}
+        <>
+          <div className={styles.mcpHeaderRow}>
+            <span className={styles.mcpIntro}>
+              <Icon name="download" size={14} />
+              <span>{importNotice ?? '通用技能不绑领域；从本地目录导入含 skill.json 的技能'}</span>
+            </span>
+            <button
+              type="button"
+              className={styles.mcpAddBtn}
+              disabled={importing}
+              onClick={() => void handleImport()}
+              data-testid="skill-import-directory"
+            >
+              <Icon name="plus" size={14} />
+              <span>{importing ? '导入中…' : '导入本地技能目录'}</span>
+            </button>
+          </div>
+          <SkillDropZone
             disabled={importing}
-            onClick={() => void handleImport()}
-            data-testid="skill-import-directory"
-          >
-            <Icon name="plus" size={14} />
-            <span>{importing ? '导入中…' : '导入本地技能目录'}</span>
-          </button>
-        </div>
+            onInstalled={() => discover()}
+            onNotice={setImportNotice}
+          />
+        </>
       )}
       <div className={skillStyles.searchRow}>
         <div className={skillStyles.searchInputWrapper}>

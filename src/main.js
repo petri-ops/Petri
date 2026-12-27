@@ -363,12 +363,12 @@ function setupSkillsIpc() {
     return installSkillFromDir(result.filePaths[0]);
   });
 
-  // 直路径安装（测试/探针通道；与 importDirectory 共用同一安装函数）
+  // 直路径安装（支持含 skill.json 目录与 .skill 归档；测试/拖放/探针共用）
   ipcMain.handle(CHANNELS.skills.importPath, async (event, dir) => {
     if (!_resolveSkillsIpcWindow(() => mainWindow, event)) return { ok: false, error: "unauthorized" };
     if (!dir || typeof dir !== "string") return { ok: false, error: "dir_required" };
-    const { installSkillFromDir } = require(resolveCore("server", "compat/skill-registry.js"));
-    return installSkillFromDir(dir);
+    const { installSkillFromPath } = require(resolveCore("server", "helpers/skills/skill-archive-install.js"));
+    return installSkillFromPath(dir);
   });
 
   // BLOCK-160 W2 P5（DIST-2）— MCP 配置文件导入（对话框/直路径；逐条 upsert 经

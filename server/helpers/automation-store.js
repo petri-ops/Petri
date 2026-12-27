@@ -92,6 +92,9 @@ function ensureSchema() {
   try { sqlite.exec('ALTER TABLE agent_schedules ADD COLUMN auto_mode TEXT'); } catch { /* exists */ }
   try { sqlite.exec('ALTER TABLE agent_schedules ADD COLUMN auto_tool_allowlist TEXT'); } catch { /* exists */ }
   try { sqlite.exec('ALTER TABLE agent_schedules ADD COLUMN auto_budget_checked INTEGER'); } catch { /* exists */ }
+  // M4-ECOSYSTEM-CLOSEOUT — heartbeat 固定心跳模式与低打扰通知策略（additive，旧数据零迁移）
+  try { sqlite.exec('ALTER TABLE agent_schedules ADD COLUMN schedule_mode TEXT'); } catch { /* exists */ }
+  try { sqlite.exec('ALTER TABLE agent_schedules ADD COLUMN notify_policy TEXT'); } catch { /* exists */ }
   try { sqlite.exec('ALTER TABLE agent_schedule_runs ADD COLUMN workflow_run_id TEXT'); } catch { /* exists */ }
 }
 
@@ -105,6 +108,8 @@ const GOAL_TRANSITIONS = Object.freeze({
   completed: new Set(['active']),
 });
 const SCHEDULE_KINDS = new Set(['task', 'reminder', 'workflow']);
+const SCHEDULE_MODES = new Set(['interval', 'cron', 'heartbeat']);
+const NOTIFY_POLICIES = new Set(['all', 'failed_runs_only', 'silent']);
 const RUN_STATUSES = new Set(['queued', 'running', 'completed', 'failed', 'reminder', 'skipped_budget', 'skipped_goal']);
 
 function nowIso() { return new Date().toISOString(); }
@@ -240,6 +245,8 @@ function scheduleView(row, { includeRuns = false } = {}) {
   const { workflow_script: workflowScript, workflow_args_json: workflowArgsJson, ...publicRow } = row;
   const view = {
     ...parseRow(publicRow),
+    scheduleMode: row.schedule_mode || (row.cron_expr ? 'cron' : 'interval'),
+    notifyPolicy: row.notify_policy || 'all',
     hasWorkflowScript: Boolean(workflowScript),
     hasWorkflowArgs: Boolean(workflowArgsJson),
     enabled: Boolean(row.enabled),
@@ -268,6 +275,8 @@ function createSchedule({
   tzOffsetMinutes = 0,
   retryBackoff = 'none',
   overlapPolicy = 'skip',
+  scheduleMode = null,
+  notifyPolicy = null,
   autoMode: autoModeParam = 'guided',
   autoToolAllowlist = null,
 } = {}) {
@@ -275,10 +284,26 @@ function createSchedule({
   if (!pid) return { ok: false, error: 'missing_projectId', message: '定时任务必须绑定项目（projectId）。' };
   const scheduleKind = String(kind || 'task');
   if (!SCHEDULE_KINDS.has(scheduleKind)) return { ok: false, error: 'invalid_kind', message: 'kind 必须是 task、reminder 或 workflow。' };
+  const hasCronInput = cronExpr !== null && cronExpr !== undefined && String(cronExpr).trim() !== '';
+  const resolvedMode = scheduleMode === null || scheduleMode === undefined || String(scheduleMode).trim() === ''
+    ? (hasCronInput ? 'cron' : 'interval')
+    : String(scheduleMode).trim();
+  if (!SCHEDULE_MODES.has(resolvedMode)) {
+    return { ok: false, error: 'invalid_schedule_mode', message: 'scheduleMode 必须是 interval、cron 或 heartbeat。' };
+  }
+  if (resolvedMode === 'heartbeat' && hasCronInput) {
+    return { ok: false, error: 'heartbeat_cron_conflict', message: 'heartbeat 模式使用固定间隔，不能同时指定 cronExpr。' };
+  }
+  const resolvedNotifyPolicy = notifyPolicy === null || notifyPolicy === undefined || String(notifyPolicy).trim() === ''
+    ? (resolvedMode === 'heartbeat' ? 'failed_runs_only' : 'all')
+    : String(notifyPolicy).trim();
+  if (!NOTIFY_POLICIES.has(resolvedNotifyPolicy)) {
+    return { ok: false, error: 'invalid_notify_policy', message: 'notifyPolicy 必须是 all、failed_runs_only 或 silent。' };
+  }
   // BLOCK-514 — cron 表达式（提供时二选一优先生效；interval 仍保留作退避基值）
   let cleanCronExpr = null;
   let tzMinutes = 0;
-  if (cronExpr !== null && cronExpr !== undefined && String(cronExpr).trim() !== '') {
+  if (hasCronInput) {
     const parsed = cronSchedule.parseCron(String(cronExpr));
     if (!parsed.ok) return { ok: false, error: parsed.code, message: parsed.message };
     cleanCronExpr = String(cronExpr).trim().replace(/\s+/g, ' ');
@@ -286,7 +311,7 @@ function createSchedule({
     if (!Number.isInteger(tzMinutes) || tzMinutes < -840 || tzMinutes > 840) {
       return { ok: false, error: 'invalid_timezone', message: 'tzOffsetMinutes 必须是 -840–840 的整数分钟。' };
     }
-  } else if (intervalMinutes === undefined || intervalMinutes === null) {
+  } else if (resolvedMode !== 'heartbeat' && (intervalMinutes === undefined || intervalMinutes === null)) {
     // 无 cron 且未显式给 interval → 拒绝（二选一），不再静默回默认 60
     return { ok: false, error: 'missing_schedule', message: 'intervalMinutes 与 cronExpr 至少提供一个。' };
   }
@@ -314,7 +339,8 @@ function createSchedule({
   }
   const backoff = retryBackoff === 'exponential' ? 'exponential' : 'none';
   const overlap = overlapPolicy === 'queue' ? 'queue' : 'skip';
-  const minutes = Number(intervalMinutes === undefined || intervalMinutes === null ? 60 : intervalMinutes);
+  const defaultInterval = resolvedMode === 'heartbeat' ? 15 : 60;
+  const minutes = Number(intervalMinutes === undefined || intervalMinutes === null ? defaultInterval : intervalMinutes);
   if (!Number.isFinite(minutes) || minutes < MIN_INTERVAL_MINUTES || minutes > MAX_INTERVAL_MINUTES) {
     return { ok: false, error: 'invalid_interval', message: `间隔必须在 ${MIN_INTERVAL_MINUTES}–${MAX_INTERVAL_MINUTES} 分钟。` };
   }
@@ -347,12 +373,12 @@ function createSchedule({
     || (scheduleKind === 'reminder' ? cleanReminder : scheduleKind === 'workflow' ? '工作流' : cleanPrompt).slice(0, 80)
     || '定时任务';
   db().prepare(`INSERT INTO agent_schedules
-    (id,user_id,project_id,goal_id,title,prompt,kind,interval_minutes,reminder_text,workflow_script,workflow_args_json,enabled,next_run_at,last_run_at,created_at,updated_at,cron_expr,tz_offset_minutes,retry_backoff,overlap_policy,auto_mode,auto_tool_allowlist,auto_budget_checked)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?,?,?,?,?,?,?,?,?)`)
+    (id,user_id,project_id,goal_id,title,prompt,kind,interval_minutes,reminder_text,workflow_script,workflow_args_json,enabled,next_run_at,last_run_at,created_at,updated_at,cron_expr,tz_offset_minutes,retry_backoff,overlap_policy,schedule_mode,notify_policy,auto_mode,auto_tool_allowlist,auto_budget_checked)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,NULL,?,?,?,?,?,?,?,?,?,?,?)`)
     .run(id, userId || null, pid, goal ? goal.id : null, titleClean, cleanPrompt, scheduleKind,
       Math.round(minutes), cleanReminder || null, cleanWorkflowScript || null, workflowArgsJson,
       enabled ? 1 : 0, enabled ? next : next, now.toISOString(), now.toISOString(),
-      cleanCronExpr, cleanCronExpr ? tzMinutes : null, backoff, overlap,
+      cleanCronExpr, cleanCronExpr ? tzMinutes : null, backoff, overlap, resolvedMode, resolvedNotifyPolicy,
       autoMode, cleanAutoAllowlist, autoBudgetChecked);
   return { ok: true, schedule: scheduleView(getScheduleRow(id)) };
 }
@@ -428,6 +454,19 @@ function setScheduleAuto({ id, autoMode, autoToolAllowlist = null, userId = null
   return { ok: true, schedule: scheduleView(getScheduleRow(row.id)) };
 }
 
+function setScheduleNotifyPolicy({ id = '', notifyPolicy = '', userId = null } = {}) {
+  const row = getScheduleRow(id);
+  if (!row) return { ok: false, error: 'schedule_not_found', message: '定时计划不存在。' };
+  if (userId && row.user_id && row.user_id !== userId) return { ok: false, error: 'schedule_not_found', message: '定时计划不存在。' };
+  const policy = String(notifyPolicy || '').trim();
+  if (!NOTIFY_POLICIES.has(policy)) {
+    return { ok: false, error: 'invalid_notify_policy', message: 'notifyPolicy 必须是 all、failed_runs_only 或 silent。' };
+  }
+  db().prepare('UPDATE agent_schedules SET notify_policy=?, updated_at=? WHERE id=?')
+    .run(policy, nowIso(), row.id);
+  return { ok: true, schedule: scheduleView(getScheduleRow(row.id)) };
+}
+
 function deleteSchedule({ id, userId = null } = {}) {
   const row = getScheduleRow(id);
   if (!row) return { ok: false, error: 'schedule_not_found', message: '定时计划不存在。' };
@@ -448,9 +487,13 @@ function advanceSchedule(id, runAt = Date.now()) {
   // BLOCK-514 — 失败退避自 runs 推导（最近 runs 前导 failed 段 >0 即视为失败推进），
   // 无需调用方传旗标；成功 run 落库后 streak 清零自然回 interval。
   const inferredFailed = consecutiveFailures(row.id) > 0;
-  const backoffActive = inferredFailed && row.retry_backoff === 'exponential';
+  const isHeartbeat = row.schedule_mode === 'heartbeat';
+  const backoffActive = !isHeartbeat && inferredFailed && row.retry_backoff === 'exponential';
   let nextMs;
-  if (row.cron_expr) {
+  if (isHeartbeat) {
+    // M4 heartbeat 固定间隔心跳推进，不叠加指数退避漂移
+    nextMs = runAt + row.interval_minutes * 60_000;
+  } else if (row.cron_expr) {
     // BLOCK-514 — cron 调度：按固定偏移钟面求下一次触发
     nextMs = cronSchedule.nextFireMs({
       cron: row.cron_expr,
@@ -624,6 +667,7 @@ module.exports = {
   getSchedule,
   setScheduleEnabled,
   setScheduleAuto,
+  setScheduleNotifyPolicy,
   builtinToolNames,
   runScheduleNow,
   deleteSchedule,
@@ -644,6 +688,8 @@ module.exports = {
   GOAL_STATUSES,
   GOAL_TRANSITIONS,
   SCHEDULE_KINDS,
+  SCHEDULE_MODES,
+  NOTIFY_POLICIES,
   RUN_STATUSES,
   MIN_INTERVAL_MINUTES,
   MAX_INTERVAL_MINUTES,

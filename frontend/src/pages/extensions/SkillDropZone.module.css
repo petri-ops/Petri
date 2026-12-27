@@ -1,0 +1,46 @@
+/* SkillDropZone.module.css — UI-848 `.skill` 拖放安装条（全 --petri-* token，零裸色/零 accent/零 xs-sm）。 */
+.dropZone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px dashed var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font-size: 0.9em;
+  line-height: 1.4;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.dropZone[data-drag-over='true'] {
+  border-color: var(--petri-border-strong);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+}
+
+.dropZone[data-disabled='true'] {
+  opacity: 0.6;
+}
+
+:global(html[data-theme='dark']) .dropZone,
+:global([data-theme='dark']) .dropZone {
+  border-color: var(--petri-divider);
+}
+
+:global(html[data-theme='dark']) .dropZone[data-drag-over='true'],
+:global([data-theme='dark']) .dropZone[data-drag-over='true'] {
+  border-color: var(--petri-border-strong);
+  background: var(--petri-bg-subtle);
+}
+
+.dropText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

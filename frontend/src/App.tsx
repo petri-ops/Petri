@@ -65,6 +65,7 @@ const RailPage = lazy(() => import('@/components/window/RailPage').then((m) => (
 const CommandCenterPage = lazy(() => import('@/pages/window/CommandCenterPage').then((m) => ({ default: m.CommandCenterPage })));
 // UI-627（BLOCK-321）— 侧聊独立窗（frameless 单例窗，页内悬浮面退役）
 const SideChatWindowPage = lazy(() => import('@/pages/window/SideChatWindowPage').then((m) => ({ default: m.SideChatWindowPage })));
+const SettingsWindowPage = lazy(() => import('@/pages/window/SettingsWindowPage').then((m) => ({ default: m.SettingsWindowPage })));
 // BLOCK-59 P4 — agent 详情窗（BLOCK-49 spawn 链路只读投影）
 import '@/components/desktop/desktop.css';
 // BLOCK-423 / UI-846 — 设置页视觉语言（两平面骨架 + 内嵌发丝分组列表纯 CSS 承载）
@@ -290,6 +291,7 @@ export default function App(): React.ReactElement {
         <Route path="/window/terminal/:sessionId" element={<TerminalWindowPage />} />
         <Route path="/window/command-center" element={<CommandCenterPage />} />
         <Route path="/window/side-chat" element={<SideChatWindowPage />} />
+        <Route path="/window/settings" element={<SettingsWindowPage />} />
         <Route path="/window/rail" element={<RailPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
