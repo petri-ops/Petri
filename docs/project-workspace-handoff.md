@@ -1,3 +1,5 @@
+最后更新：2026-12-27（✅ **C-57 收口 + UI-830 签收 verified**）：用户确认「翻了 / 我说行」→ `UI-827~830` 全部 `verified`（dev Electron 边界内），[C-57](./c57-finesse-ui-craft-intake-plan.md) 正式收口 `completed`、层 1 单包串行槽位空出，0 新依赖；既有 6 条跨包存量红测如实归属未代修；下一候选（代码审阅视图 `ReviewMode` 精修及 `UI-827` 发现的两处小瑕疵）待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 最后更新：2026-12-27（[C-57 双轨实施](./c57-finesse-ui-craft-intake-plan.md)）。UI-828 键盘与微动效、原创 ui-craft 五章、按需分段及离线比较图已实现。UI 观感 `in_progress`，完整收口受仓库既有门禁限制。
 
 最后更新：2026-12-27（**UI-822 会话过程布局**）。UI-821 已统一编辑器、审阅和 Markdown 语法配色。UI-822 聚合连续成功读取，保留失败提示、原始记录和键盘看图。主会话与子任务共用时间线，无项目路径时保留文本。定向 98 项、前端联动 161 项通过。仓库 closeout 在第 5 项 test:changed 停止（14 失败，含 1 个移动网关文件单跑 11/11 通过），另跑前端扩展测试 922/924 通过，余项为队列按钮配色与跨项目切换断言。[布局实测](../acceptance/ui-822-timeline-2026-12-26/final-interaction.json) 覆盖 280–916px。G0 永久 maintained · G1 进行中（六序按令推进）。

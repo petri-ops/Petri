@@ -1,6 +1,6 @@
 ---
 capability: c57-finesse-ui-craft-intake
-status: active
+status: completed
 goal: 基于本地归档的 Finesse 系列方法论，独立实现双轨 UI 工艺：轨道 A 强化 Petri 自身开发与克制微动效规范；轨道 B 为 Petri 通用 Agent 内置原创零依赖产品 Skill 并打通技能手册分层渐进披露。
 acceptance:
   - 用户已授权双轨实施，定向回归、离屏实机、完整性与收口门禁留证。
@@ -103,7 +103,7 @@ reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP
 - P1 注册表保留单入口。内置技能在 `prompts.refs` 声明章节名，Agent 与 MCP 共用只读投影，仅接受本技能 prompts 下的普通 Markdown 文件。章节与主手册正文上限均含截断标记。索引在 2200 字符内先保留名称，均分摘要空间。
 - P2 `ui-craft` 随内置清单交付，五章按需读取。设计说明分流宿主和用户项目，`visualize` 改用正文文件契约。比较图按表格实值绘制，缺测不补零，无外部请求。
 - 原创范围为新增手册、示例及本次交互逻辑。参考仓仅供归纳原理。未引入媒体、库、字体、上游模板或任何运行依赖。
-- [离屏证据](../acceptance/c57-ui-craft/) 含键盘、动效和模板。UI-828 为 `in_progress`。未进行读屏软件实测与人眼签收。
+- [离屏证据](../acceptance/c57-ui-craft/) 含键盘、动效和模板。UI-828 原记为 `in_progress`，已于 2026-12-27 经 owner 实机确认翻 `verified`（提交 `fb32bb032` / 签收 `b534f6e64`）；后续全工作台微动效补强 UI-830（提交 `b534f6e64`）亦已翻 `verified`。未进行读屏软件实测。
 
 ## §8 验收边界（2026-12-27）
 
@@ -118,3 +118,7 @@ reopen: 若需引入外部动效/渲染运行时库（如 Remotion/Three.js/GSAP
 | 仓库门禁 | 技能、完整性、卫生、文档及 UI 台账通过。最终 closeout 在 test:changed 停止，Node 694 通过、4 跳过、6 失败。四项跳过涉及打包产物、领域插件及 live 样例。 |
 
 六项失败均在本包前的 `03967b883` 独立检出复现。涉及 helpers 与 agent-tools 既有双向依赖、kernel 消费文件计数、性能基线源码指纹、主循环尺寸锚、已删除设置组件的测试映射以及旧测试文件命名。另查到存量 console、MCP 采样与内联色值负测、历史证据体积问题。仅记录，不以跨机采样重写性能基线，不为过门修改无关代码。
+
+### 正式收口结论（2026-12-27）
+
+用户确认「翻了 / 我说行」，工作包由 `active` 翻 `completed`，层 1 单包串行槽位清空。`UI-828` 与后续 `UI-830` 均已翻 `verified`（dev Electron 边界内）。专项契约测 `test/ui-craft.test.mjs`（8/8）与 `test/ui-830-motion-craft.test.mjs`（3/3）、`skills:check`（15/15 内置 Skill）、`post-s7-skill-integrity.mjs --check`、`docs:reconcile`（零候选）、`docs:check`、`ui:audit:check`、`hygiene:check` 均 PASS，0 新依赖；`npm run closeout` 的 `[1/37]–[4/37]`（`audit:compact --dry-run` / `hygiene:check` / `docs:check` / `ui:audit:check`）PASS，在 `[5/37] test:changed`（93/96）遇 3 条本轮前既有红阻断（`block404` `rules` 550 vs 551、`tracked-consistency` `impact-map.json` 5 条已删文件残留、`S-07` 命名棘轮 336 vs 332），`[6/37]–[37/37]` 未运行；上述既有红测与 6 条本包前存量红测均如实归属、不改无关代码。G0 永久 maintained · G1 进行中（六序按令推进）。
