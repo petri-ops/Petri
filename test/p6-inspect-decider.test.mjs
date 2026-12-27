@@ -12,15 +12,16 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { readPackBioJson, packBioStaleReason, PACK_BIO_SKIP_REASON } from './helpers/petri-pack-bio.mjs';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRIVER = path.join(ROOT, 'scripts', 'g0-rs-p6-electron-pressure-driver.cjs');
-const DECISION = path.join(ROOT, 'acceptance', 'p6-inspect-decider', 'DECISION.md');
+const DECISION_REL = 'acceptance/p6-inspect-decider/DECISION.md';
 const src = () => fs.readFileSync(DRIVER, 'utf8');
 
 test('裁决材料在案：方向 B（原生 viewer）+ 保住 10万行语义理由 + pack #bioTable 200行证据', () => {
-  assert.ok(fs.existsSync(DECISION), '须落裁决材料 acceptance/p6-inspect-decider/DECISION.md');
-  const d = fs.readFileSync(DECISION, 'utf8');
+  assert.ok(hasEvidence(DECISION_REL), '须落裁决材料 acceptance/p6-inspect-decider/DECISION.md');
+  const d = readEvidenceText(DECISION_REL);
   assert.match(d, /原生 viewer|原生表格/, '须记录方向 B（原生 viewer）');
   assert.match(d, /10\s*万行|100,?000|10万行/, '须说明保住 10万行虚拟表格性能语义');
   assert.match(d, /200\s*行|slice\(0,\s*200\)|MAX_TABLE_ROWS/, '须记录 pack #bioTable 200 行截断证据');

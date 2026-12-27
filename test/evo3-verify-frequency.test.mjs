@@ -200,7 +200,7 @@ describe('EVO-3 · 证据导出（可审计产物，零外发）', () => {
       assert.equal(evidence.frequency.before, 3);
       assert.equal(evidence.frequency.after, 0);
       assert.equal(evidence.frequency.verdict, 'keep');
-      const outPath = path.join(ROOT, 'acceptance/evo-3/evidence-export.json');
+      const outPath = path.join(tempDir, 'evidence-export.json');
       fs.writeFileSync(outPath, JSON.stringify(evidence, null, 2) + '\n');
       assert.ok(fs.existsSync(outPath));
     } finally {

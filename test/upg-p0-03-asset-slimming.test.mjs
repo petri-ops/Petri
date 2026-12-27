@@ -9,18 +9,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import {
   LIMITS,
   MANIFEST_REL,
   PROTECTED_RAW_PNG_PREFIX,
   ROOT,
+  clearEvidenceCache,
   collectRepoFiles,
   collectRepoEvidence,
   evaluateLargeObjects,
   evaluateWeight,
+  hasEvidence,
+  listEvidenceFiles,
   planRetention,
+  readEvidenceText,
   resolveArchiveRoot,
+  resolveEvidencePath,
   verifyManifest,
 } from '../scripts/asset-archive.mjs';
 
@@ -77,7 +83,10 @@ test('资产减重 manifest：转换/压缩项 sha256+bytes 一致；冷存在�
   const result = verifyManifest(manifest, { requireArchive });
   assert.equal(result.ok, true, result.issues.slice(0, 10).join(' / '));
   assert.equal(result.checks.converted, manifest.conversion.entries.length);
-  if (requireArchive) assert.equal(result.checks.archived, manifest.archive.entries.length);
+  const expectedArchived = manifest.archive.entries.length
+    + manifest.conversion.entries.filter((e) => e.archived).length
+    + manifest.compressed.entries.filter((e) => e.archived).length;
+  if (requireArchive) assert.equal(result.checks.archived, expectedArchived);
 });
 
 test('资产减重门禁接线：npm 脚本可用、closeout 含 gate:asset-weight、CLI --gate PASS', () => {
@@ -140,6 +149,51 @@ test('保留策略归档规划：最近收口/进行中/强依赖保留，旧收
     plan.convertWebp.map((e) => e.path).sort(),
     ['acceptance/ui-821-pinned/sample.png', 'acceptance/ui-833-latest/big.png'],
   );
+
+  const pruned = planRetention({
+    files,
+    manifest,
+    keepLatest: 'acceptance/ui-833-latest',
+    inProgressDirs: ['acceptance/ui-823-wip'],
+    pruneHistorical: true,
+    exactPinnedFiles: [`${PROTECTED_RAW_PNG_PREFIX}raw.png`],
+    keepDirs: ['acceptance/test-pinned'],
+  });
+  assert.deepEqual(
+    pruned.archive.map((e) => e.path).sort(),
+    ['acceptance/knip-dir/helper.cjs', 'acceptance/old-comp/report.json.gz', 'acceptance/old-conv/a.webp', 'acceptance/ui-820-closed/old.png', 'acceptance/ui-821-pinned/sample.png'],
+  );
+});
+
+test('冷存对账助手与已归档 conversion/compressed 校验（tempdir 隔离）', (t) => {
+  const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'petri-arch-helper-'));
+  const fakeArch = path.join(tmp, 'cold');
+  t.after(() => { clearEvidenceCache(); fs.rmSync(tmp, { recursive: true, force: true }); });
+  const convRel = 'acceptance/old/a.webp';
+  const archRel = 'acceptance/old/note.txt';
+  fs.mkdirSync(path.join(fakeArch, 'acceptance/old'), { recursive: true });
+  fs.mkdirSync(path.join(tmp, path.dirname(MANIFEST_REL)), { recursive: true });
+  const convBytes = Buffer.from('RIFFtestWEBP');
+  const noteBytes = Buffer.from('archived-note');
+  fs.writeFileSync(path.join(fakeArch, convRel), convBytes);
+  fs.writeFileSync(path.join(fakeArch, archRel), noteBytes);
+  const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+  const manifest = {
+    kind: 'upg-p0-03-asset-manifest',
+    conversion: { entries: [{ from: 'acceptance/old/a.png', to: convRel, sha256: sha(convBytes), bytes: convBytes.length, archived: true, archivePath: convRel }] },
+    compressed: { entries: [] },
+    archive: { root: 'cold', entries: [{ path: archRel, archivePath: archRel, sha256: sha(noteBytes), bytes: noteBytes.length }] },
+  };
+  fs.writeFileSync(path.join(tmp, MANIFEST_REL), JSON.stringify(manifest));
+  clearEvidenceCache();
+  const res = verifyManifest(manifest, { root: tmp, requireArchive: true });
+  assert.equal(res.ok, true, res.issues.join(' / '));
+  assert.equal(res.checks.converted, 1);
+  assert.equal(res.checks.archived, 2);
+  assert.equal(hasEvidence(archRel, tmp), true);
+  assert.equal(readEvidenceText(archRel, tmp), 'archived-note');
+  assert.equal(resolveEvidencePath('acceptance/old/a.png', tmp), path.join(fakeArch, convRel));
+  assert.deepEqual(listEvidenceFiles('acceptance/old', tmp), [convRel, archRel]);
 });
 
 test('docs 减重：README 月滚索引在库、DOC-REGISTRY 登记、active canonical ≤100', () => {

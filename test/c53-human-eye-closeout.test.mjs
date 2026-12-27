@@ -12,6 +12,7 @@ import {
   READING_IDS,
   CLOSEOUT_FLOOR,
 } from '../scripts/c53-human-eye-closeout.mjs';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 // BLOCK-476 / C-53 S6 P7 — HK-01 红绿先行 + 篡改负测。
 // 人眼收口非观感准备契约必须从真源机械派生并被本测试锚定：
@@ -20,7 +21,7 @@ import {
 // ⑧观感留槽零代签 ⑨manifest sha256 ⑩篡改负测 fail-closed ⑪P0–P6 零回归。
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SNAPSHOT = path.join(ROOT, 'acceptance/block476-c53-p7-human-eye-closeout/human-eye-closeout-snapshot.json');
+const SNAPSHOT_REL = 'acceptance/block476-c53-p7-human-eye-closeout/human-eye-closeout-snapshot.json';
 const CONTRACT = path.join(ROOT, 'resources/design-context/human-eye-closeout.json');
 const MANIFEST = path.join(ROOT, 'resources/design-context/manifest.json');
 
@@ -29,9 +30,9 @@ const ownGet = (obj, key) => Object.entries(obj ?? {}).find(([k]) => k === key)?
 
 describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => {
   it('快照与契约在场且结构完整（六组读数带 value/source/command/capturedAt）', () => {
-    assert.equal(fs.existsSync(SNAPSHOT), true, 'human-eye-closeout-snapshot.json 必须在场');
+    assert.equal(hasEvidence(SNAPSHOT_REL), true, 'human-eye-closeout-snapshot.json 必须在场');
     assert.equal(fs.existsSync(CONTRACT), true, 'human-eye-closeout.json 必须在场');
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     assert.equal(snap.kind, 'c53-human-eye-closeout');
     assert.deepEqual(Object.keys(snap.readings).sort(), [...READING_IDS].sort());
     const check = validateCloseoutIntegrity(snap.readings);
@@ -39,7 +40,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('逐读数现读一致（collectHumanEyeCloseout 重算与落盘 value 深等）', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const fresh = collectHumanEyeCloseout(ROOT);
     for (const id of READING_IDS) {
       assert.deepEqual(
@@ -51,7 +52,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('UI 台账四槽：UI-706/707/709/710 记录态在场（2026-11-19 乙1–乙4 用户口令翻 verified）', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const c = ownGet(snap.readings, 'uiLedgerSlots').value;
     for (const id of CLOSEOUT_FLOOR.uiLedgerIds) {
       const slot = ownGet(c.slots, id);
@@ -62,7 +63,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('E 类分层：22 条 = 11 verified / 2 cancelled / 9 in_progress（3 可过目）+ triage 现读登记', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const c = ownGet(snap.readings, 'eClassTiers').value;
     assert.equal(c.verified, 11, 'guide 分层 verified=11');
     assert.equal(c.cancelled, 2, 'guide 分层 cancelled=2');
@@ -76,7 +77,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('签字槽：§3 11 行在场；部分已签（YI-REST-WB + E-01 委托审定），E-03 保持 cancelled 零代填', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const c = ownGet(snap.readings, 'signatureSlots').value;
     assert.equal(c.total, 11, '签字槽应为 11 行（E-01/02/03 + H-01~H-08）');
     // W3-02（2026-12-07）：已签 10 → 11——E-01 于 2026-11-23 经用户裁决「按用户委托 Agent
@@ -91,7 +92,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('本批新 UI 面：P4 人眼格 + P5/P6 观感槽 in_progress 未签 + P2/P3 无观感面', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const c = ownGet(snap.readings, 'batchNewUiFaces').value;
     assert.equal(c.p4.humanEyeCells, 12, 'P4 八态人眼格=12');
     assert.equal(c.p5.humanEyeSigned, false, 'P5 观感槽未签');
@@ -105,7 +106,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('证据索引：每条清单项的 acceptance/真源路径在场（可核）', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const c = ownGet(snap.readings, 'evidenceIndex').value;
     assert.ok(c.entries.length >= CLOSEOUT_FLOOR.evidenceIndexMin, '证据索引条目不得空');
     for (const e of c.entries) {
@@ -115,7 +116,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
   });
 
   it('观感留槽：humanEyeSigned=true / status=signed-partial（用户批量口令+Agent 审定·委托；pending 项留槽）', () => {
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const h = ownGet(snap.readings, 'humanEyeSlots').value;
     assert.equal(h.humanEyeSigned, true, '签署成立（用户口令在案，非 Agent 代签）');
     assert.equal(h.status, 'signed-partial', '部分已签态（E-01/E-03/H-06 部分文件 pending）');
@@ -144,7 +145,7 @@ describe('C-53 P7 人眼收口非观感准备契约可复算（HK-01）', () => 
     assert.ok(forgedSig.filled >= 1, '签字槽填入须被识别');
 
     // 观感槽注入代签 → 契约 collect 阶段 fail-closed 由完整性/测试守护，这里验证结构破坏
-    const snap = JSON.parse(fs.readFileSync(SNAPSHOT, 'utf8'));
+    const snap = JSON.parse(readEvidenceText(SNAPSHOT_REL));
     const broken = structuredClone(snap.readings);
     delete broken.humanEyeSlots;
     assert.equal(validateCloseoutIntegrity(broken).ok, false, '缺读数必红');

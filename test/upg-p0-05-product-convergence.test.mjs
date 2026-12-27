@@ -12,11 +12,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const readJson = (rel) => JSON.parse(read(rel));
-const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+const exists = (rel) => (rel.startsWith('acceptance/') ? hasEvidence(rel) : fs.existsSync(path.join(ROOT, rel)));
 
 test('Golden Path：allPass + 8 阶段 + TTFR < 5 分钟 + 截图/探针在盘', () => {
   const ev = readJson('acceptance/upgrade-2026-12-14/UPG-P0-05-GOLDEN-PATH.json');

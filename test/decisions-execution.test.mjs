@@ -13,11 +13,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const EVIDENCE = path.join(ROOT, 'acceptance/decisions-execution-2026-12-18');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const EVIDENCE_REL = 'acceptance/decisions-execution-2026-12-18';
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const regDoc = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
 
 test('工作包登记：DECISIONS-EXECUTION-2026-12-18 与 29 项裁决表在场', () => {
@@ -69,10 +70,10 @@ test('裁决落点：外部项销号与工程遗留不做均有文字落点', ()
 });
 
 test('证据契约：C1 失效实证 + REPORT 落盘', () => {
-  const base = fs.readFileSync(path.join(EVIDENCE, 'p0-baseline.txt'), 'utf8');
+  const base = readEvidenceText(`${EVIDENCE_REL}/p0-baseline.txt`);
   assert.match(base, /GONE tmp-block342-live/);
   assert.match(base, /GONE petri-logo-concepts_assets/);
-  const report = fs.readFileSync(path.join(EVIDENCE, 'REPORT.md'), 'utf8');
+  const report = readEvidenceText(`${EVIDENCE_REL}/REPORT.md`);
   assert.match(report, /29 项需裁决事项全部按推荐默认裁定并落档/);
   assert.match(report, /W1 · v0.0.7 本地发布候选冻结/);
   assert.match(report, /W2 · 旧蓝图二批清理/);

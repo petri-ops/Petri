@@ -12,10 +12,11 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const releaseNotes = require('../src/release-notes.js');
 const history = require('../src/update-history.js');
 const { parseLatestMacYaml, createMacOssUpdater } = require('../src/macos-oss-updater');

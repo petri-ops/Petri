@@ -12,11 +12,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const EVIDENCE = path.join(ROOT, 'acceptance/feature-slimming-s2-2026-12-18');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const EVIDENCE_REL = 'acceptance/feature-slimming-s2-2026-12-18';
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const regDoc = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
 
 test('工作包登记：FEATURE-SLIMMING-S2-2026-12-18 与 plan 范围在场', () => {
@@ -48,7 +49,7 @@ test('knip 保留面 250 键冻结未变 + S0 0 真死候选', () => {
 });
 
 test('S2 结论：0 候选 / 0 删除 / 基线不下调（证据 REPORT 在场）', () => {
-  const report = fs.readFileSync(path.join(EVIDENCE, 'REPORT.md'), 'utf8');
+  const report = read(`${EVIDENCE_REL}/REPORT.md`);
   assert.match(report, /0 真死候选|0 候选/);
   assert.match(report, /零删除|0 文件删除/);
   assert.match(report, /不下调/);
@@ -56,10 +57,10 @@ test('S2 结论：0 候选 / 0 删除 / 基线不下调（证据 REPORT 在场�
 });
 
 test('证据契约：红绿日志与定向/收口证据在场', () => {
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-red.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-green.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'p0-baseline.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'targeted-tests.txt')));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/hk01-red.txt`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/hk01-green.txt`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/p0-baseline.txt`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/targeted-tests.txt`));
   const map = JSON.parse(read('test/impact-map.json'));
   assert.ok(map.rules.find((r) => r.id === 'feature-slimming-s2'), 'impact-map 规则在场');
 });

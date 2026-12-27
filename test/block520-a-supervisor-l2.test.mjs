@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -68,6 +69,6 @@ test('A-L2 HK-01：resume 失败必回落 recovery_required（可逆，不自造
 test('A-L2 HK-01：L3 进程级 kill/restart 零代码（永久挂账）', () => {
   const src = fs.readFileSync(path.join(ROOT, 'server/helpers/runtime/external-supervisor-controller.js'), 'utf-8');
   assert.doesNotMatch(src, /\bkill\s*\(|process\.kill|SIGKILL|SIGTERM|\.restart\s*\(/i);
-  const note = fs.readFileSync(path.join(ROOT, 'acceptance/harness-observability/A-EXTERNAL-SUPERVISOR-BOUNDARY.md'), 'utf-8');
+  const note = readEvidenceText('acceptance/harness-observability/A-EXTERNAL-SUPERVISOR-BOUNDARY.md');
   assert.match(note, /L3.*挂账|进程级.*挂账/);
 });

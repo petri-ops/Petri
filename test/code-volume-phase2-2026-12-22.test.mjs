@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText, resolveEvidencePath } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = 'acceptance/code-volume-phase2-2026-12-22';
@@ -17,7 +18,7 @@ const REMOVED = [
   'scripts/block321c-resize-window.ps1',
   'test/helpers/block235-registry-probe.mjs',
 ];
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 test('9 个非活跃历史文件已从工作树删除', () => {
   for (const rel of REMOVED) {
@@ -42,9 +43,9 @@ test('归档包与清单完整（可恢复）', () => {
     assert.match(f.gitBlob, /^[0-9a-f]{40}$/);
     assert.ok(f.lines > 0);
   }
-  const tar = path.join(ROOT, manifest.archiveFile);
-  assert.ok(fs.existsSync(tar), '归档 tar 包应在场');
-  assert.ok(fs.statSync(tar).size > 10000, '归档 tar 包非空');
+  const tar = resolveEvidencePath(manifest.archiveFile);
+  assert.ok(hasEvidence(manifest.archiveFile), '归档 tar 包应在场');
+  assert.ok(tar && fs.statSync(tar).size > 10000, '归档 tar 包非空');
   assert.ok(read(`${PKG}/archive/ARCHIVE.md`).includes('docs/ui-productization-audit.md'));
 });
 

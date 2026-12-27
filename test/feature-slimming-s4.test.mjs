@@ -14,13 +14,14 @@ import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const EVIDENCE = path.join(ROOT, 'acceptance/feature-slimming-s4-2026-12-18');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+const EVIDENCE_REL = 'acceptance/feature-slimming-s4-2026-12-18';
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+const exists = (rel) => (rel.startsWith('acceptance/') ? hasEvidence(rel) : fs.existsSync(path.join(ROOT, rel)));
 const regDoc = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
 
 test('工作包登记：FEATURE-SLIMMING-S4-2026-12-18 与 plan 范围在场', () => {
@@ -113,14 +114,14 @@ test('UI 台账：UI-769/UI-770 verified（实机判据 pass，证据落盘）',
 });
 
 test('证据契约：REPORT + 红绿/基线/定向证据 + impact-map 规则', () => {
-  const report = fs.readFileSync(path.join(EVIDENCE, 'REPORT.md'), 'utf8');
+  const report = read(`${EVIDENCE_REL}/REPORT.md`);
   assert.match(report, /工具按需加载/);
   assert.match(report, /设置分区合并/);
   assert.match(report, /入口收敛/);
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-red.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-green.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'p0-baseline.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'targeted-tests.txt')));
+  assert.ok(exists(`${EVIDENCE_REL}/hk01-red.txt`));
+  assert.ok(exists(`${EVIDENCE_REL}/hk01-green.txt`));
+  assert.ok(exists(`${EVIDENCE_REL}/p0-baseline.txt`));
+  assert.ok(exists(`${EVIDENCE_REL}/targeted-tests.txt`));
   const map = JSON.parse(read('test/impact-map.json'));
   assert.ok(map.rules.find((r) => r.id === 'feature-slimming-s4'), 'impact-map 规则在场');
 });

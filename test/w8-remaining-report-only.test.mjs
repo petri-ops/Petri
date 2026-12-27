@@ -7,9 +7,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 test('W8-16 保留审计只读：零 DELETE/UPDATE，26 张零删除表证据在场', () => {
   const src = read('scripts/w8-16-retention-audit.mjs');

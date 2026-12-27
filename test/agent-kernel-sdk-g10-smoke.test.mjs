@@ -6,9 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const EVIDENCE_REL = 'acceptance/agent-kernel-sdk-g10-smoke/KERNEL-SDK-G10-SMOKE.json';
 const SCRIPT_REL = 'scripts/agent-kernel-sdk-g10-smoke.mjs';
 

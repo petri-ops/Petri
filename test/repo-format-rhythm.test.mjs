@@ -14,10 +14,11 @@ import path from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { hasEvidence, listEvidenceFiles, readEvidenceBuffer, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const cleanEnv = { ...process.env };
 delete cleanEnv.NODE_TEST_CONTEXT;
 const git = (args) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', env: cleanEnv });
@@ -412,19 +413,20 @@ const EVIDENCE_DIR = 'acceptance/format-rhythm-remediation-2026-12-19';
 const HK_SLICES = ['01', '02', '04', '05', '06', '07', '08', '09'];
 
 test('S-08 证据资产化：本包证据目录完整（每切片红绿成对 · 红有失败 · 绿零失败 · 无空文件）', () => {
-  const dir = path.join(ROOT, EVIDENCE_DIR);
-  const files = fs.readdirSync(dir);
+  const files = listEvidenceFiles(EVIDENCE_DIR);
   assert.ok(files.length >= 20, `证据目录文件数异常：${files.length}`);
-  for (const f of files) {
-    assert.ok(fs.statSync(path.join(dir, f)).size > 0, `证据空文件：${f}`);
-    assert.doesNotThrow(() => new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(path.join(dir, f))), `证据非 UTF-8：${f}`);
+  for (const rel of files) {
+    const buf = readEvidenceBuffer(rel);
+    if (buf === null) continue;
+    assert.ok(buf.length > 0, `证据空文件：${rel}`);
+    assert.doesNotThrow(() => new TextDecoder('utf-8', { fatal: true }).decode(buf), `证据非 UTF-8：${rel}`);
   }
   const greenMissing = [];
   for (const s of HK_SLICES) {
     const red = read(`${EVIDENCE_DIR}/s${s}-hk01-red.txt`);
     assert.match(red, /^ℹ fail [1-9]\d*$/m, `S-${s} 红证据须含失败`);
     assert.match(red, new RegExp(`^✖ .*S-${s}`, 'm'), `S-${s} 红证据失败的须是本切片契约`);
-    if (!fs.existsSync(path.join(ROOT, EVIDENCE_DIR, `s${s}-hk01-green.txt`))) { greenMissing.push(s); continue; }
+    if (!hasEvidence(`${EVIDENCE_DIR}/s${s}-hk01-green.txt`)) { greenMissing.push(s); continue; }
     const green = read(`${EVIDENCE_DIR}/s${s}-hk01-green.txt`);
     assert.match(green, /^ℹ fail 0$/m, `S-${s} 绿证据须零失败`);
     assert.match(green, new RegExp(`^✔ .*S-${s}`, 'm'), `S-${s} 绿证据须含本切片契约`);

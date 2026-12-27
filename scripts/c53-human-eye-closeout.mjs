@@ -22,6 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { deepStrictEqual } from 'node:assert/strict';
+import { hasEvidence, readEvidenceText } from './asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -56,7 +57,7 @@ export const CLOSEOUT_FLOOR = Object.freeze({
 });
 
 const ownGet = (obj, key) => Object.entries(obj ?? {}).find(([k]) => k === key)?.[1];
-const readText = (rel, root = ROOT) => fs.readFileSync(path.join(root, rel), 'utf8');
+const readText = (rel, root = ROOT) => (rel.startsWith('acceptance/') ? readEvidenceText(rel, root) : fs.readFileSync(path.join(root, rel), 'utf8'));
 const has = (text, re) => re.test(String(text ?? ''));
 
 /** UI-706/707/709/710 台账四槽：从段标题与相邻正文现读 in_progress + pending_human_eye、零 verified。 */
@@ -190,7 +191,7 @@ export function scanBatchNewUiFaces(root = ROOT, sourcesOverride = null) {
 export function scanEvidenceIndex(root = ROOT, sourcesOverride = null) {
   const entries = CLOSEOUT_FLOOR.evidencePaths.map((p) => {
     const overridden = ownGet(sourcesOverride ?? {}, p);
-    const exists = overridden !== undefined || fs.existsSync(path.join(root, p));
+    const exists = overridden !== undefined || (p.startsWith('acceptance/') ? hasEvidence(p, root) : fs.existsSync(path.join(root, p)));
     return { path: p, exists };
   });
   return {
@@ -298,8 +299,9 @@ function main(argv) {
   const manifestPath = path.join(ROOT, 'resources/design-context/manifest.json');
 
   if (argv.includes('--check')) {
-    if (!fs.existsSync(snapPath)) { console.error('[c53:closeout] 快照缺席，请先生成'); process.exitCode = 1; return; }
-    const snap = JSON.parse(fs.readFileSync(snapPath, 'utf8'));
+    const snapRel = 'acceptance/block476-c53-p7-human-eye-closeout/human-eye-closeout-snapshot.json';
+    if (!hasEvidence(snapRel)) { console.error('[c53:closeout] 快照缺席，请先生成'); process.exitCode = 1; return; }
+    const snap = JSON.parse(readEvidenceText(snapRel));
     for (const id of READING_IDS) {
       try { deepStrictEqual(ownGet(readings, id).value, ownGet(snap.readings, id).value); }
       catch { console.error(`[c53:closeout] --check 漂移: ${id}`); process.exitCode = 1; return; }

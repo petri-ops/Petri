@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { hasEvidence, readEvidenceBuffer, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const lines = (rel) => {
   const s = read(rel);
   if (!s) return 0;
@@ -58,7 +59,7 @@ test('26 个拆分原文件全部降到 700 行以内，新增模块均 <700 行
 });
 
 test('台账 LEDGER.json 计数一致（26 拆分 / 4 止损）且无新 >700 文件', () => {
-  const ledger = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, `${PKG}/LEDGER.json.gz`))).toString('utf8'));
+  const ledger = JSON.parse(zlib.gunzipSync(readEvidenceBuffer(`${PKG}/LEDGER.json.gz`)).toString('utf8'));
   assert.equal(ledger.baselineBigFiles, 128);
   assert.equal(ledger.splitDone, 26);
   assert.equal(ledger.stopLoss, 4);
@@ -165,8 +166,8 @@ test('影响图登记本包规则，台账与报告落盘', () => {
   const rule = map.rules.find((r) => r.id === 'large-file-opt-2026-12-22');
   assert.ok(rule, '缺 large-file-opt-2026-12-22 规则');
   assert.ok(rule.tests.includes('test/large-file-opt-2026-12-22.test.mjs'));
-  assert.ok(fs.existsSync(path.join(ROOT, PKG, 'LEDGER.md')));
-  assert.ok(fs.existsSync(path.join(ROOT, PKG, 'LEDGER.json.gz')));
+  assert.ok(hasEvidence(`${PKG}/LEDGER.md`));
+  assert.ok(hasEvidence(`${PKG}/LEDGER.json.gz`));
   const stopLossDoc = read(`${PKG}/STOP-LOSS.md`);
   for (const f of STOP_LOSS_FILES) assert.ok(stopLossDoc.includes(f), `STOP-LOSS.md 缺 ${f}`);
   assert.ok(stopLossDoc.includes('不再单独开波') && stopLossDoc.includes('复访条件'));

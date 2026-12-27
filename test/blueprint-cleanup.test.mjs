@@ -14,12 +14,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const REGISTRY = path.join(ROOT, 'docs/DOC-REGISTRY.json');
-const EVIDENCE_DIR = path.join(ROOT, 'acceptance/blueprint-cleanup-2026-12-17');
+const EVIDENCE_REL = 'acceptance/blueprint-cleanup-2026-12-17';
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -116,8 +117,8 @@ test('W3 保留类修订：G0-LF / remaining-work-plan / host-remaining-design-m
 
 test('证据契约：基线 / task 清账 / REPORT 落盘', () => {
   for (const f of ['p0-baseline.txt', 'w4-task-prune.txt', 'REPORT.md']) {
-    assert.ok(fs.existsSync(path.join(EVIDENCE_DIR, f)), `证据存在: ${f}`);
+    assert.ok(hasEvidence(`${EVIDENCE_REL}/${f}`), `证据存在: ${f}`);
   }
-  assert.match(fs.readFileSync(path.join(EVIDENCE_DIR, 'p0-baseline.txt'), 'utf8'), /NEXT-WORK-BLUEPRINT-2026-11-16 \| living-plan \| active/, '基线快照记录原状态');
-  assert.match(fs.readFileSync(path.join(EVIDENCE_DIR, 'w4-task-prune.txt'), 'utf8'), /9 total, 3 open\/failed[\s\S]*no runs/, 'task 清账前后记录');
+  assert.match(readEvidenceText(`${EVIDENCE_REL}/p0-baseline.txt`), /NEXT-WORK-BLUEPRINT-2026-11-16 \| living-plan \| active/, '基线快照记录原状态');
+  assert.match(readEvidenceText(`${EVIDENCE_REL}/w4-task-prune.txt`), /9 total, 3 open\/failed[\s\S]*no runs/, 'task 清账前后记录');
 });

@@ -6,6 +6,7 @@ import path from 'node:path';
 import tools from '../server/agent-tools/skill-tools.js';
 import { readSkillSection } from '../server/compat/skill-sections.js';
 import mcp from '../server/mcp/registry/skill-tools.js';
+import { listEvidenceFiles, readEvidenceBuffer, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 test('C57 索引容纳全部内置及额外条目，极长输入也保留发现提示', async () => {
   const result = await tools.tool_skill_discover({ source: 'built-in' });
@@ -67,7 +68,7 @@ test('C57 产品与 MCP 共用按需章节，主手册与样例离线可达', as
 });
 
 function readEvidence(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+  return JSON.parse(readEvidenceText(file));
 }
 
 function webpSize(bytes, file) {
@@ -96,15 +97,13 @@ function webpSize(bytes, file) {
 }
 
 function imageSize(file) {
-  const target = fs.existsSync(file)
-    ? file
-    : (file.endsWith('.png') && fs.existsSync(file.replace(/\.png$/, '.webp')) ? file.replace(/\.png$/, '.webp') : file);
-  const bytes = fs.readFileSync(target);
-  if (target.endsWith('.webp')) return webpSize(bytes, target);
-  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', target);
+  const bytes = readEvidenceBuffer(file);
+  const isWebp = bytes.subarray(0, 4).toString('ascii') === 'RIFF' && bytes.subarray(8, 12).toString('ascii') === 'WEBP';
+  if (isWebp) return webpSize(bytes, file);
+  assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', file);
   const width = bytes.readUInt32BE(16);
   const height = bytes.readUInt32BE(20);
-  assert.ok(width > 0 && height > 0, target);
+  assert.ok(width > 0 && height > 0, file);
   return { width, height };
 }
 
@@ -116,7 +115,7 @@ test('C57 浮窗对照：既有主题、关闭与布局证据，新三种动效�
     assert.equal(mode.hasDialog, true);
     assert.equal(mode.overflowInsideStage, false);
   }
-  for (const file of fs.readdirSync(before).filter(name => /\.(png|webp)$/.test(name))) imageSize(path.join(before, file));
+  for (const file of listEvidenceFiles(before).filter(name => /\.(png|webp)$/.test(name))) imageSize(file);
   const current = 'acceptance/c57-ui-craft';
   const report = readEvidence(current + '/ui-828-budget-live-darwin.json');
   const full = imageSize(current + '/full.png');

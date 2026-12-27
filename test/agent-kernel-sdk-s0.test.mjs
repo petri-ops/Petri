@@ -9,10 +9,11 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'scripts/agent-kernel-sdk-s0.mjs');
-const REPORT = path.join(ROOT, 'acceptance/agent-kernel-sdk-s0/S0-REPORT.md');
+const REPORT_REL = 'acceptance/agent-kernel-sdk-s0/S0-REPORT.md';
 
 test('S0 script 只读可复现：输出 KERNEL-INVENTORY.json 且 schema 自洽', () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ksdk-s0-'));
@@ -39,7 +40,7 @@ test('S0 script 只读可复现：输出 KERNEL-INVENTORY.json 且 schema 自洽
 });
 
 test('S0 端口/协议/门禁/抽取清单齐备且与报告一致', () => {
-  const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'acceptance/agent-kernel-sdk-s0/KERNEL-INVENTORY.json'), 'utf8'));
+  const inv = JSON.parse(readEvidenceText('acceptance/agent-kernel-sdk-s0/KERNEL-INVENTORY.json'));
   const portNames = inv.portsDraft.map((p) => p.port);
   for (const expected of ['ModelProvider', 'ToolRegistry', 'Policy', 'Storage', 'Event', 'Memory', 'Orchestrator']) {
     assert.ok(portNames.some((name) => name.includes(expected)), `portsDraft 缺 ${expected}`);
@@ -52,7 +53,7 @@ test('S0 端口/协议/门禁/抽取清单齐备且与报告一致', () => {
 });
 
 test('S0 报告关键章节在场且标明只读与口径对账', () => {
-  const report = fs.readFileSync(REPORT, 'utf8');
+  const report = readEvidenceText(REPORT_REL);
   for (const heading of ['基线实测与口径对账', '宿主耦合审计', '边界冻结', 'ports 草案', '协议与状态 schema 草案', '机械门禁设计', 'S1 抽取清单', '风险与裁决点']) {
     assert.ok(report.includes(heading), `报告缺章节：${heading}`);
   }

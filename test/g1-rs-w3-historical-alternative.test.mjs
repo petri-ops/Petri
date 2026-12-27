@@ -9,10 +9,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf-8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf-8'));
 
 test('W3 HK-01：historical alternative = 真 restore 为新 Revision cohort（非 harness 拼装）', () => {
   const { restoreArtifactRevision } = require(path.join(ROOT, 'server/domain/result-compare-service.js'));

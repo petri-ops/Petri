@@ -13,11 +13,12 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { triageLedger } from '../scripts/ui-ledger-triage.mjs';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const EVIDENCE = path.join(ROOT, 'acceptance/ui-ledger-reconcile-2026-12-18');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const EVIDENCE_REL = 'acceptance/ui-ledger-reconcile-2026-12-18';
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const LEDGER = read('docs/ui-productization-audit.md');
 const regDoc = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
 
@@ -72,8 +73,8 @@ test('工作包登记 + 证据落盘', () => {
   assert.equal(d.status, 'completed');
   assert.ok(fs.existsSync(path.join(ROOT, d.path)));
   assert.match(read('docs/README.md'), /ui-ledger-reconcile-plan-2026-12-18\.md/);
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'REPORT.md')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-red.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-green.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'targeted-tests.txt')));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/REPORT.md`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/hk01-red.txt`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/hk01-green.txt`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/targeted-tests.txt`));
 });

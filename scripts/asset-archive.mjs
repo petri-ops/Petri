@@ -34,6 +34,37 @@ export const CORE_GOVERNANCE_DIRS = Object.freeze([
   'acceptance/upgrade-2026-12-14',
   'acceptance/panoramic-remediation-2026-11-24',
 ]);
+export const PRUNE_KEEP_DIRS = Object.freeze([
+  'acceptance/g1-execution-plan-2026-11-24',
+  'acceptance/capability-intake',
+  'acceptance/block-92',
+  'acceptance/block-109',
+  'acceptance/block-332',
+  'acceptance/block-351',
+  'acceptance/block-352',
+  'acceptance/functional-audit-2026-11-04',
+  'acceptance/panoramic-remediation-2026-11-24',
+  'acceptance/post-h9-2026-11-10',
+  'acceptance/post-s7-2026-11-09',
+  'acceptance/post-s7-2026-11-10',
+  'acceptance/a0-identity-translation',
+  'acceptance/ui-visual-upgrade-2026-11-20',
+  'acceptance/v1u-accent-semantics',
+]);
+const PRUNE_EXACT_PIN_FILES = Object.freeze([
+  MANIFEST_REL,
+  'acceptance/upgrade-2026-12-14/docs-touch-report.json',
+  'acceptance/upgrade-2026-12-14/docs-touch-history.jsonl',
+  'acceptance/upgrade-2026-12-14/ledger-summary.json',
+]);
+const PRUNE_EXACT_PIN_SOURCES = Object.freeze([
+  'server/helpers/decision/decision-thresholds.js',
+  'test/block118-doc-suggest.test.mjs',
+  'server/governance/g0/baseline-manifest.json',
+  'server/governance/g0/baseline-registry.json',
+  'server/governance/g0/support-matrix.json',
+]);
+const SKIP_RETENTION_SCAN = new Set(['scripts/secret-scan.mjs', 'scripts/asset-archive.mjs']);
 export const LIMITS = {
   totalBytes: 50 * 1024 * 1024,
   maxFileBytes: 3 * 1024 * 1024,
@@ -81,20 +112,36 @@ export function verifyManifest(manifest, { root = ROOT, requireArchive = true } 
   const issues = [];
   const archiveRoot = resolveArchiveRoot(manifest, root);
   const checks = { converted: 0, compressed: 0, archived: 0, archivePresent: Boolean(archiveRoot && fs.existsSync(archiveRoot)) };
-  for (const e of manifest?.conversion?.entries || []) {
-    const abs = path.join(root, e.to);
-    if (!fs.existsSync(abs)) { issues.push(`conversion 缺失文件：${e.to}`); continue; }
-    if (sha256File(abs) !== e.sha256) issues.push(`conversion sha256 不符：${e.to}`);
-    if (fs.statSync(abs).size !== e.bytes) issues.push(`conversion bytes 不符：${e.to}`);
-    checks.converted += 1;
-  }
-  for (const e of manifest?.compressed?.entries || []) {
-    const abs = path.join(root, e.to);
-    if (!fs.existsSync(abs)) { issues.push(`compressed 缺失文件：${e.to}`); continue; }
-    if (sha256File(abs) !== e.sha256) issues.push(`compressed sha256 不符：${e.to}`);
-    if (fs.statSync(abs).size !== e.bytes) issues.push(`compressed bytes 不符：${e.to}`);
-    checks.compressed += 1;
-  }
+  const verifyDerived = (entries, label, counterKey) => {
+    for (const e of entries || []) {
+      const abs = path.join(root, e.to);
+      if (e.archived) {
+        if (fs.existsSync(abs)) issues.push(`${label} 已归档条目仍在仓内：${e.to}`);
+        if (archiveRoot) {
+          const arch = path.join(archiveRoot, e.archivePath || e.to);
+          if (fs.existsSync(arch)) {
+            if (sha256File(arch) !== e.sha256) issues.push(`${label} 归档 sha256 不符：${e.to}`);
+            if (fs.statSync(arch).size !== e.bytes) issues.push(`${label} 归档 bytes 不符：${e.to}`);
+            checks.archived += 1;
+          } else if (requireArchive) {
+            issues.push(`${label} 归档缺失文件：${e.archivePath || e.to}`);
+          }
+        } else if (requireArchive) {
+          issues.push(`archive root 缺失，无法核对已归档 ${label} 条目`);
+        }
+        if (counterKey === 'converted') checks.converted += 1;
+        else checks.compressed += 1;
+        continue;
+      }
+      if (!fs.existsSync(abs)) { issues.push(`${label} 缺失文件：${e.to}`); continue; }
+      if (sha256File(abs) !== e.sha256) issues.push(`${label} sha256 不符：${e.to}`);
+      if (fs.statSync(abs).size !== e.bytes) issues.push(`${label} bytes 不符：${e.to}`);
+      if (counterKey === 'converted') checks.converted += 1;
+      else checks.compressed += 1;
+    }
+  };
+  verifyDerived(manifest?.conversion?.entries, 'conversion', 'converted');
+  verifyDerived(manifest?.compressed?.entries, 'compressed', 'compressed');
   for (const e of manifest?.archive?.entries || []) {
     const abs = path.join(root, e.path);
     if (fs.existsSync(abs)) issues.push(`archive 条目仍在仓内：${e.path}`);
@@ -112,6 +159,139 @@ export function verifyManifest(manifest, { root = ROOT, requireArchive = true } 
     }
   }
   return { ok: issues.length === 0, issues, checks, archiveRoot };
+}
+
+const evidenceCache = new Map();
+
+export function clearEvidenceCache() {
+  evidenceCache.clear();
+}
+
+function normalizeEvidenceRel(relPath, root = ROOT) {
+  let rel = String(relPath || '').replaceAll('\\', '/');
+  if (path.isAbsolute(rel)) rel = path.relative(root, rel).replaceAll('\\', '/');
+  rel = rel.replace(/^\.\//, '').replace(/\/+$/, '');
+  return rel;
+}
+
+function loadEvidenceIndex(root = ROOT) {
+  const key = path.resolve(root);
+  const cached = evidenceCache.get(key);
+  if (cached) return cached;
+  const manifestPath = path.join(key, MANIFEST_REL);
+  const fileMap = new Map();
+  const dirPrefixes = new Set();
+  const conversionMap = new Map();
+  let archiveRoot = null;
+  let archivePresent = false;
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    archiveRoot = resolveArchiveRoot(manifest, key);
+    archivePresent = Boolean(archiveRoot && fs.existsSync(archiveRoot));
+    const addArchived = (rel, archivePath, sha256, bytes) => {
+      const norm = normalizeEvidenceRel(rel, key);
+      fileMap.set(norm, { archivePath: archivePath || norm, sha256, bytes });
+      const parts = norm.split('/');
+      for (let i = 1; i < parts.length; i += 1) dirPrefixes.add(parts.slice(0, i).join('/'));
+    };
+    for (const e of manifest?.archive?.entries || []) addArchived(e.path, e.archivePath, e.sha256, e.bytes);
+    for (const e of manifest?.conversion?.entries || []) {
+      const fromNorm = normalizeEvidenceRel(e.from, key);
+      const toNorm = normalizeEvidenceRel(e.to, key);
+      conversionMap.set(fromNorm, { to: toNorm, archived: Boolean(e.archived), archivePath: e.archivePath || toNorm });
+      if (e.archived) addArchived(toNorm, e.archivePath || toNorm, e.sha256, e.bytes);
+    }
+    for (const e of manifest?.compressed?.entries || []) {
+      if (e.archived) addArchived(e.to, e.archivePath || e.to, e.sha256, e.bytes);
+    }
+  }
+  const index = { root: key, archiveRoot, archivePresent, fileMap, dirPrefixes, conversionMap };
+  evidenceCache.set(key, index);
+  return index;
+}
+
+export function resolveEvidencePath(relPath, root = ROOT) {
+  const index = loadEvidenceIndex(root);
+  const rel = normalizeEvidenceRel(relPath, index.root);
+  const local = path.join(index.root, rel);
+  if (fs.existsSync(local)) return local;
+  const conv = index.conversionMap.get(rel);
+  if (conv) {
+    const convLocal = path.join(index.root, conv.to);
+    if (fs.existsSync(convLocal)) return convLocal;
+    if (conv.archived && index.archivePresent && index.archiveRoot) {
+      const convArch = path.join(index.archiveRoot, conv.archivePath);
+      if (fs.existsSync(convArch)) return convArch;
+    }
+  }
+  const archived = index.fileMap.get(rel);
+  if (archived && index.archivePresent && index.archiveRoot) {
+    const arch = path.join(index.archiveRoot, archived.archivePath);
+    if (fs.existsSync(arch)) return arch;
+  }
+  if (index.dirPrefixes.has(rel) && index.archivePresent && index.archiveRoot) {
+    const archDir = path.join(index.archiveRoot, rel);
+    if (fs.existsSync(archDir)) return archDir;
+  }
+  return null;
+}
+
+export function hasEvidence(relPath, root = ROOT) {
+  const index = loadEvidenceIndex(root);
+  const rel = normalizeEvidenceRel(relPath, index.root);
+  if (fs.existsSync(path.join(index.root, rel))) return true;
+  const conv = index.conversionMap.get(rel);
+  if (conv) {
+    if (fs.existsSync(path.join(index.root, conv.to))) return true;
+    if (conv.archived) {
+      if (!index.archivePresent || !index.archiveRoot) return true;
+      if (fs.existsSync(path.join(index.archiveRoot, conv.archivePath))) return true;
+    }
+  }
+  const archived = index.fileMap.get(rel);
+  if (archived) {
+    if (!index.archivePresent || !index.archiveRoot) return true;
+    return fs.existsSync(path.join(index.archiveRoot, archived.archivePath));
+  }
+  if (index.dirPrefixes.has(rel)) {
+    if (!index.archivePresent || !index.archiveRoot) return true;
+    return fs.existsSync(path.join(index.archiveRoot, rel));
+  }
+  return false;
+}
+
+export function readEvidenceBuffer(relPath, root = ROOT) {
+  const abs = resolveEvidencePath(relPath, root);
+  if (abs) return fs.readFileSync(abs);
+  if (hasEvidence(relPath, root)) return null;
+  const err = new Error(`ENOENT: evidence not found: ${relPath}`);
+  err.code = 'ENOENT';
+  throw err;
+}
+
+export function readEvidenceText(relPath, root = ROOT) {
+  const buf = readEvidenceBuffer(relPath, root);
+  return buf === null ? null : buf.toString('utf8');
+}
+
+export function listEvidenceFiles(dirRel, root = ROOT) {
+  const index = loadEvidenceIndex(root);
+  const dir = normalizeEvidenceRel(dirRel, index.root);
+  const found = new Set();
+  const localDir = path.join(index.root, dir);
+  const walk = (abs) => {
+    for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+      const child = path.join(abs, entry.name);
+      if (entry.isDirectory()) walk(child);
+      else found.add(path.relative(index.root, child).replaceAll('\\', '/'));
+    }
+  };
+  if (fs.existsSync(localDir) && fs.statSync(localDir).isDirectory()) walk(localDir);
+  const prefix = `${dir}/`;
+  for (const rel of index.fileMap.keys()) {
+    if (rel.startsWith(prefix)) found.add(rel);
+  }
+  return [...found].sort();
 }
 
 function gitFiles(args, root) {
@@ -193,11 +373,19 @@ function runVerify(root = ROOT) {
   return 0;
 }
 
+function collectRestorableEntries(manifest) {
+  return [
+    ...(manifest?.archive?.entries || []).map((e) => ({ path: e.path, archivePath: e.archivePath || e.path, sha256: e.sha256 })),
+    ...(manifest?.conversion?.entries || []).filter((e) => e.archived).map((e) => ({ path: e.to, archivePath: e.archivePath || e.to, sha256: e.sha256 })),
+    ...(manifest?.compressed?.entries || []).filter((e) => e.archived).map((e) => ({ path: e.to, archivePath: e.archivePath || e.to, sha256: e.sha256 })),
+  ];
+}
+
 function runRestore(selector, force, root = ROOT) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, MANIFEST_REL), 'utf8'));
   const archiveRoot = resolveArchiveRoot(manifest, root);
   if (!archiveRoot || !fs.existsSync(archiveRoot)) { console.error(`archive root 不存在：${archiveRoot || 'n/a'}`); return 1; }
-  const entries = manifest.archive.entries || [];
+  const entries = collectRestorableEntries(manifest);
   const targets = selector === '--all' ? entries : entries.filter((e) => e.path === selector);
   if (!targets.length) { console.error(`未找到归档条目：${selector}`); return 1; }
   for (const e of targets) {
@@ -229,15 +417,22 @@ export function planRetention({
   pinnedFiles = [],
   inProgressDirs = [],
   activePlanDirs = [],
+  pruneHistorical = false,
+  exactPinnedFiles = [],
+  keepDirs = [],
 } = {}) {
-  const lockedFiles = new Set([
-    MANIFEST_REL,
-    ...(manifest?.conversion?.entries || []).map((e) => e.to),
-    ...(manifest?.compressed?.entries || []).map((e) => e.to),
-    ...pinnedFiles,
-  ]);
+  const lockedFiles = pruneHistorical
+    ? new Set([MANIFEST_REL, ...exactPinnedFiles])
+    : new Set([
+      MANIFEST_REL,
+      ...(manifest?.conversion?.entries || []).filter((e) => !e.archived).map((e) => e.to),
+      ...(manifest?.compressed?.entries || []).filter((e) => !e.archived).map((e) => e.to),
+      ...pinnedFiles,
+    ]);
   const existingWebpTargets = new Set((manifest?.conversion?.entries || []).map((e) => e.to));
-  const pinnedDirSet = new Set([...CORE_GOVERNANCE_DIRS, ...pinnedDirs]);
+  const pinnedDirSet = pruneHistorical
+    ? new Set(keepDirs)
+    : new Set([...CORE_GOVERNANCE_DIRS, ...pinnedDirs]);
   const inProgressDirSet = new Set(inProgressDirs);
   const activePlanDirSet = new Set(activePlanDirs);
   const convertDirSet = new Set(convertDirs.map((d) => d.replace(/\/+$/, '')));
@@ -257,10 +452,10 @@ export function planRetention({
 
     if (lockedFiles.has(rel)) {
       bucket = 'keepPinned';
-      reason = 'manifest-or-knip-locked';
+      reason = pruneHistorical ? 'exact-pin' : 'manifest-or-knip-locked';
     } else if (dir && pinnedDirSet.has(dir)) {
       bucket = 'keepPinned';
-      reason = 'pinned-dir';
+      reason = pruneHistorical ? 'active-gate-dir' : 'pinned-dir';
     } else if (keepLatest && dir === keepLatest) {
       bucket = 'keepLatest';
       reason = 'latest-closeout';
@@ -272,7 +467,7 @@ export function planRetention({
       reason = 'active-plan-ref';
     } else {
       bucket = 'archive';
-      reason = 'closed-out-retention';
+      reason = pruneHistorical ? 'historical-prune-cold-archive' : 'closed-out-retention';
     }
 
     const entry = { path: rel, bytes, reason };
@@ -331,10 +526,38 @@ function collectTextFiles(dir, out, excludeSet) {
   }
 }
 
+function stripCommentsForScan(txt, filePath) {
+  if (filePath.endsWith('.json')) return txt;
+  return txt
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/(^|[^:\\])\/\/[^\n]*/g, '$1');
+}
+
 function extractAcceptanceDirsFromFile(abs, outSet) {
-  const txt = fs.readFileSync(abs, 'utf8');
+  const rel = path.relative(ROOT, abs).replaceAll(path.sep, '/');
+  if (SKIP_RETENTION_SCAN.has(rel)) return;
+  const txt = stripCommentsForScan(fs.readFileSync(abs, 'utf8'), rel);
   for (const m of txt.matchAll(/acceptance\/([A-Za-z0-9_.-]+)/g)) outSet.add(`acceptance/${m[1]}`);
   for (const m of txt.matchAll(/['"]acceptance['"]\s*,\s*['"]([A-Za-z0-9_.-]+)['"]/g)) outSet.add(`acceptance/${m[1]}`);
+}
+
+function collectExactPinnedFiles(root) {
+  const exact = new Set(PRUNE_EXACT_PIN_FILES);
+  const rawDir = path.join(root, PROTECTED_RAW_PNG_PREFIX);
+  if (fs.existsSync(rawDir)) {
+    for (const entry of fs.readdirSync(rawDir, { withFileTypes: true })) {
+      if (entry.isFile()) exact.add(`${PROTECTED_RAW_PNG_PREFIX}${entry.name}`);
+    }
+  }
+  for (const srcRel of PRUNE_EXACT_PIN_SOURCES) {
+    const abs = path.join(root, srcRel);
+    if (!fs.existsSync(abs)) continue;
+    const txt = stripCommentsForScan(fs.readFileSync(abs, 'utf8'), srcRel);
+    for (const m of txt.matchAll(/acceptance\/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+/g)) {
+      exact.add(m[0]);
+    }
+  }
+  return [...exact];
 }
 
 function collectRetentionContext(root, files, explicitKeepLatest) {
@@ -456,6 +679,7 @@ function parseFlagValue(args, flag) {
 
 function runArchive(args, root = ROOT) {
   const apply = args.includes('--apply');
+  const pruneHistorical = args.includes('--prune-historical');
   const explicitKeepLatest = parseFlagValue(args, '--keep-latest');
   const convertDirsRaw = parseFlagValue(args, '--convert-dirs');
   const convertDirs = convertDirsRaw ? convertDirsRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
@@ -487,6 +711,7 @@ function runArchive(args, root = ROOT) {
     .filter(Boolean);
 
   const ctx = collectRetentionContext(root, trackedFiles, explicitKeepLatest);
+  const exactPinnedFiles = pruneHistorical ? collectExactPinnedFiles(root) : [];
   const plan = planRetention({
     files: trackedFiles,
     manifest,
@@ -497,10 +722,13 @@ function runArchive(args, root = ROOT) {
     pinnedFiles: ctx.pinnedFiles,
     inProgressDirs: ctx.inProgressDirs,
     activePlanDirs: ctx.activePlanDirs,
+    pruneHistorical,
+    exactPinnedFiles,
+    keepDirs: pruneHistorical ? PRUNE_KEEP_DIRS : [],
   });
 
   const mib = (b) => `${(b / 1048576).toFixed(2)}MiB`;
-  console.log(`[asset-archive] 模式：${apply ? 'APPLY（实际写入）' : 'DRY-RUN（仅预览）'}`);
+  console.log(`[asset-archive] 模式：${apply ? 'APPLY（实际写入）' : 'DRY-RUN（仅预览）'}${pruneHistorical ? ' · PRUNE-HISTORICAL' : ''}`);
   console.log(`[asset-archive] 冷存根：${archiveRoot}`);
   console.log(`[asset-archive] keep_latest：${ctx.keepLatest || '(none)'}`);
   console.log(`[asset-archive] 保留 pinned：${plan.keepPinned.length} 文件 / ${mib(plan.stats.keepPinnedBytes)}`);
@@ -514,6 +742,8 @@ function runArchive(args, root = ROOT) {
   if (!apply) {
     const sampleArchive = [...new Set(plan.archive.map((e) => topAcceptanceDir(e.path)).filter(Boolean))].sort().slice(0, 20);
     if (sampleArchive.length) console.log(`[asset-archive] 归档目录示例（前 ${sampleArchive.length}）：${sampleArchive.join(', ')}`);
+    const keptDirs = [...new Set([...plan.keepPinned, ...plan.keepLatest, ...plan.keepInProgress].map((e) => topAcceptanceDir(e.path)).filter(Boolean))].sort();
+    console.log(`[asset-archive] 保留目录数：${keptDirs.length} -> ${keptDirs.join(', ')}`);
     const sampleConvert = [...new Set(plan.convertWebp.map((e) => topAcceptanceDir(e.path)).filter(Boolean))].sort();
     if (sampleConvert.length) console.log(`[asset-archive] 转 WebP 目录：${sampleConvert.join(', ')}`);
     return 0;
@@ -528,6 +758,7 @@ function runArchive(args, root = ROOT) {
   const nowIso = new Date().toISOString();
   const archiveMap = new Map((manifest.archive?.entries || []).map((e) => [e.path, e]));
   const conversionMap = new Map((manifest.conversion?.entries || []).map((e) => [e.to, e]));
+  const compressedMap = new Map((manifest.compressed?.entries || []).map((e) => [e.to, e]));
 
   fs.mkdirSync(archiveRoot, { recursive: true });
   let archivedCount = 0;
@@ -552,14 +783,22 @@ function runArchive(args, root = ROOT) {
       }
     }
     fs.unlinkSync(src);
-    archiveMap.set(item.path, {
-      path: item.path,
-      archivePath: item.path,
-      sha256,
-      bytes,
-      archivedAt: nowIso,
-      reason: item.reason,
-    });
+    const convEntry = conversionMap.get(item.path);
+    const compEntry = compressedMap.get(item.path);
+    if (convEntry) {
+      conversionMap.set(item.path, { ...convEntry, archived: true, archivePath: item.path, archivedAt: nowIso });
+    } else if (compEntry) {
+      compressedMap.set(item.path, { ...compEntry, archived: true, archivePath: item.path, archivedAt: nowIso });
+    } else {
+      archiveMap.set(item.path, {
+        path: item.path,
+        archivePath: item.path,
+        sha256,
+        bytes,
+        archivedAt: nowIso,
+        reason: item.reason,
+      });
+    }
     archivedCount += 1;
     archivedBytes += bytes;
   }
@@ -606,7 +845,9 @@ function runArchive(args, root = ROOT) {
   manifest.generatedAt = nowIso;
   manifest.archive.entries = [...archiveMap.values()].sort((a, b) => a.path.localeCompare(b.path));
   manifest.conversion.entries = [...conversionMap.values()].sort((a, b) => a.to.localeCompare(b.to));
+  manifest.compressed.entries = [...compressedMap.values()].sort((a, b) => a.to.localeCompare(b.to));
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+  clearEvidenceCache();
 
   const afterEntries = collectRepoEvidence(root);
   const afterWeight = evaluateWeight(afterEntries);
@@ -622,7 +863,7 @@ function main() {
   else if (args.includes('--archive')) process.exitCode = runArchive(args);
   else if (args.includes('--list-archive')) {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, MANIFEST_REL), 'utf8'));
-    for (const e of manifest.archive.entries || []) console.log(`${e.path}\t${e.bytes}\t${e.sha256}`);
+    for (const e of collectRestorableEntries(manifest)) console.log(`${e.path}\t${e.sha256}`);
   } else if (args.includes('--restore')) {
     const i = args.indexOf('--restore');
     const selector = args[i + 1] || '--all';

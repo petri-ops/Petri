@@ -13,13 +13,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const EVIDENCE = path.join(ROOT, 'acceptance/feature-slimming-2026-12-18');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const EVIDENCE_REL = 'acceptance/feature-slimming-2026-12-18';
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const regDoc = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
-const inv = JSON.parse(fs.readFileSync(path.join(EVIDENCE, 'inventory.json'), 'utf8'));
+const inv = JSON.parse(read(`${EVIDENCE_REL}/inventory.json`));
 
 test('工作包登记：FEATURE-SLIMMING-S0-2026-12-18 与 plan 范围在场', () => {
   const d = regDoc('FEATURE-SLIMMING-S0-2026-12-18');
@@ -67,11 +68,11 @@ test('工具分层与冻结项：124/53/69/2，2 条删除候选不重开', () =
 });
 
 test('证据契约：REPORT 收敛 S1 一项 / S2 无候选', () => {
-  const report = fs.readFileSync(path.join(EVIDENCE, 'REPORT.md'), 'utf8');
+  const report = read(`${EVIDENCE_REL}/REPORT.md`);
   assert.match(report, /S2（死代码逐案清理）证据不足/);
   assert.match(report, /真死候选为 0/);
   assert.match(report, /S1 范围收敛到 1 项低风险删除/);
   assert.match(report, /api\/ai\/interpret.*410 退役桩/);
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'p0-baseline.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'inventory-run.txt')));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/p0-baseline.txt`));
+  assert.ok(hasEvidence(`${EVIDENCE_REL}/inventory-run.txt`));
 });

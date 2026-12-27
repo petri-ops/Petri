@@ -8,11 +8,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+import { hasEvidence, listEvidenceFiles, readEvidenceBuffer } from '../scripts/asset-archive.mjs';
 
 const BATCH_DIRS = {
   'acceptance/next-05-3d-process': 109,
@@ -20,23 +16,14 @@ const BATCH_DIRS = {
   'acceptance/w11': 45,
 };
 
-function walkFiles(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkFiles(full, out);
-    else out.push(full);
-  }
-  return out;
-}
-
 test('证据资产化恢复：3 批目录证据完整性 + 文件数下限', () => {
   for (const [rel, minCount] of Object.entries(BATCH_DIRS)) {
-    const abs = path.join(ROOT, rel);
-    assert.ok(fs.existsSync(abs), `证据目录缺失：${rel}`);
-    const files = walkFiles(abs).map((f) => path.relative(ROOT, f).split(path.sep).join('/')).sort();
+    assert.ok(hasEvidence(rel), `证据目录缺失：${rel}`);
+    const files = listEvidenceFiles(rel);
     assert.ok(files.length >= minCount, `${rel} 文件数 ${files.length} < 下限 ${minCount}`);
     for (const file of files) {
-      const buf = fs.readFileSync(path.join(ROOT, file));
+      const buf = readEvidenceBuffer(file);
+      if (buf === null) continue;
       const allowEmpty = /\.(txt|log)$/i.test(file);
       assert.ok(buf.length > 0 || allowEmpty, `${file} 空文件`);
       if (/\.json$/i.test(file)) {

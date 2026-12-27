@@ -14,12 +14,13 @@ import { createRequire } from 'node:module';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SUPERVISOR = path.join(ROOT, 'server/helpers/runtime/external-supervisor.js');
 
-const raw = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const raw = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 function makeDeps() {
   const incidents = [];

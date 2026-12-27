@@ -16,19 +16,21 @@ import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const FLOW = path.join(ROOT, '.agents/skills/petri-dev-infra/dev-verify/flows/ui-767-copilot-ui.cjs');
-const EVIDENCE_DIR = path.join(ROOT, 'acceptance/ui-767-packaged-acceptance-2026-12-17');
-const LIVE = path.join(EVIDENCE_DIR, 'ui-767-copilot-ui-live-darwin.json');
-const RESULTS = path.join(EVIDENCE_DIR, 'ui-767-copilot-ui-results-darwin.json');
+const EVIDENCE_REL = 'acceptance/ui-767-packaged-acceptance-2026-12-17';
+const EVIDENCE_DIR = path.join(ROOT, EVIDENCE_REL);
+const LIVE_REL = `${EVIDENCE_REL}/ui-767-copilot-ui-live-darwin.json`;
+const RESULTS_REL = `${EVIDENCE_REL}/ui-767-copilot-ui-results-darwin.json`;
 const LEDGER = path.join(ROOT, 'docs/ui-productization-audit.md');
 
-function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+function readJson(rel) {
+  return JSON.parse(readEvidenceText(rel));
 }
 
 test('flow 契约：ui-767-copilot-ui 存在且声明证据目录与 run', () => {
@@ -40,11 +42,11 @@ test('flow 契约：ui-767-copilot-ui 存在且声明证据目录与 run', () =>
 });
 
 test('证据契约：live JSON allPass 且 results 逐条判据通过', () => {
-  assert.ok(fs.existsSync(LIVE), 'live 证据 JSON 存在');
-  assert.ok(fs.existsSync(RESULTS), 'results 证据 JSON 存在');
-  const live = readJson(LIVE);
+  assert.ok(hasEvidence(LIVE_REL), 'live 证据 JSON 存在');
+  assert.ok(hasEvidence(RESULTS_REL), 'results 证据 JSON 存在');
+  const live = readJson(LIVE_REL);
   assert.equal(live.allPass, true, 'live allPass');
-  const results = readJson(RESULTS);
+  const results = readJson(RESULTS_REL);
   assert.equal(results.package, 'UI-767-PACKAGED-ACCEPTANCE-2026-12-17');
   assert.ok(Array.isArray(results.items) && results.items.length === 1, '一条条目 UI-767');
   const item = results.items[0];
@@ -55,12 +57,12 @@ test('证据契约：live JSON allPass 且 results 逐条判据通过', () => {
   assert.ok(Array.isArray(item.screenshots) && item.screenshots.length >= 2, '截图 >= 2 在场');
   for (const s of item.screenshots) {
     assert.ok(s.endsWith('.webp'), `截图 WebP: ${s}`);
-    assert.ok(fs.existsSync(path.join(ROOT, s)), `截图文件存在: ${s}`);
+    assert.ok(hasEvidence(s), `截图文件存在: ${s}`);
   }
 });
 
 test('UI-767：打包态边界 + CopilotMarkdown/文件引用/交互/无溢出判据', () => {
-  const results = readJson(RESULTS);
+  const results = readJson(RESULTS_REL);
   const ui767 = results.items[0];
   const p = ui767.probe;
   assert.match(String(p.url || ''), /^http:\/\/(localhost|127\.0\.0\.1):3002\//, '打包静态服务 origin');

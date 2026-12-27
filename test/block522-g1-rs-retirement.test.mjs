@@ -11,9 +11,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 test('EXECUTION-PLAN 序列 4 改判落地：退役销号，不再宣称「进 G1=启动 RS 重资格」', () => {
   const doc = read('acceptance/g1-execution-plan-2026-11-24/EXECUTION-PLAN.md');

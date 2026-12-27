@@ -8,11 +8,11 @@
  *    （「无证据不改阈值」红线；Laya 裁决走 P1 证据与 P2 写回，不在此偷换）。
  */
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -21,12 +21,12 @@ const require = createRequire(import.meta.url);
 const decisionApi = require(path.join(root, 'server', 'helpers', 'decision-api.js'));
 const thresholds = require(path.join(root, 'server', 'helpers', 'decision', 'decision-thresholds.js'));
 
-const FIXTURES_DIR = path.join(root, 'acceptance', 'block-117', 'fixtures');
+const FIXTURES_REL = 'acceptance/block-117/fixtures';
 const FIXTURES = ['laya-answers-stuck-loop.json', 'laya-answers-test-weakening.json'];
 
 test('P0 线兼容：真实 Laya 响应 fixtures 通过 decision-api 请求/响应全量校验', () => {
   for (const name of FIXTURES) {
-    const doc = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, name), 'utf8'));
+    const doc = JSON.parse(readEvidenceText(`${FIXTURES_REL}/${name}`));
     assert.equal(doc.capture, 'block117-p0', `${name} 捕获标记在位`);
     assert.ok(doc.response && doc.response.answers, `${name} 含 answers`);
 
@@ -42,7 +42,7 @@ test('P0 线兼容：真实 Laya 响应 fixtures 通过 decision-api 请求/响�
     }
   }
   const allTypes = new Set(FIXTURES.flatMap((name) =>
-    Object.values(JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, name), 'utf8')).questions)
+    Object.values(JSON.parse(readEvidenceText(`${FIXTURES_REL}/${name}`)).questions)
       .map((q) => q.type)));
   for (const t of ['choice', 'noul', 'score']) {
     assert.ok(allTypes.has(t), `fixtures 覆盖题型 ${t}`);
@@ -72,6 +72,6 @@ test('P0 红线：Jev 注册表零漂移（本包不改任何 Jev 供给阈值/�
   assert.deepEqual(thresholds, { thresholdForPoint: thresholds.thresholdForPoint, configForPoint: thresholds.configForPoint, ...PINNED },
     '注册表与钉住值逐键一致（含函数成员外的全部接点）');
   for (const [point, entry] of Object.entries(PINNED)) {
-    assert.ok(fs.existsSync(path.join(root, entry.evidence)), `${point} 证据文件在位`);
+    assert.ok(hasEvidence(entry.evidence), `${point} 证据文件在位`);
   }
 });

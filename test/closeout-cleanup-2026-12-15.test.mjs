@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -102,9 +103,9 @@ test('收尾5：归档索引落档且阶段证据保留原位；本机 pyc 已�
   assert.ok(exists('docs/archive/checkpoints/closeout-2026-12-15.md'));
   const index = read('docs/archive/checkpoints/closeout-2026-12-15.md');
   assert.ok(index.includes('阶段证据保留原位'));
-  assert.ok(exists('acceptance/agent-kernel-sdk-s0/S0-REPORT.md'));
-  assert.ok(exists('acceptance/agent-kernel-sdk-s11/S11-EVIDENCE.md'));
-  assert.ok(exists('acceptance/agent-kernel-sdk-g10-smoke/KERNEL-SDK-G10-SMOKE.json'));
+  assert.ok(hasEvidence('acceptance/agent-kernel-sdk-s0/S0-REPORT.md'));
+  assert.ok(hasEvidence('acceptance/agent-kernel-sdk-s11/S11-EVIDENCE.md'));
+  assert.ok(hasEvidence('acceptance/agent-kernel-sdk-g10-smoke/KERNEL-SDK-G10-SMOKE.json'));
   assert.ok(!exists('vendor/kernel/sdk/clients/python/__pycache__'));
   assert.ok(!exists('resources/model3d/__pycache__'));
   assert.ok(!exists('dist/mac'), '旧 unpacked x64 打包缓存应已清理');

@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const read = (rel) => readFileSync(resolve(ROOT, rel), 'utf8');
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : readFileSync(resolve(ROOT, rel), 'utf8'));
 
 const BLUEPRINT = 'acceptance/next-stage-super-blueprint-2026-11-17/SUPER-BLUEPRINT.md';
 

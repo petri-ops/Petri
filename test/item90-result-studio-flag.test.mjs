@@ -13,6 +13,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 import express from 'express';
 import { createRequire } from 'node:module';
 
@@ -184,9 +185,9 @@ test('HK-90-P2-4：共享组件仍在、RS 独占入口已清、影响面清单�
   }
 
   // 影响面清单仍在案
-  const docPath = path.join(ROOT, 'acceptance', 'item90-result-studio-phase1', 'IMPACT-INVENTORY.md');
-  assert.ok(fs.existsSync(docPath), '《清理影响面清单》应存在');
-  const doc = fs.readFileSync(docPath, 'utf8');
+  const docRel = 'acceptance/item90-result-studio-phase1/IMPACT-INVENTORY.md';
+  assert.ok(hasEvidence(docRel), '《清理影响面清单》应存在');
+  const doc = readEvidenceText(docRel);
   for (const section of ['代码引用面', '插件与领域包契约', '数据流（写 RS 表/目录）', '验收测试锚点', '文档与 README']) {
     assert.ok(doc.includes(section), `清单应含「${section}」节`);
   }

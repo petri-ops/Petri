@@ -17,18 +17,20 @@ import path from 'node:path';
 import test from 'node:test';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const FLOW = path.join(ROOT, '.agents/skills/petri-dev-infra/dev-verify/flows/ui-699-761-data-state.cjs');
-const EVIDENCE_DIR = path.join(ROOT, 'acceptance/ui-699-761-data-state-backlog-2026-12-17');
-const LIVE = path.join(EVIDENCE_DIR, 'ui-699-761-data-state-live-darwin.json');
-const RESULTS = path.join(EVIDENCE_DIR, 'ui-699-761-data-state-results-darwin.json');
+const EVIDENCE_REL = 'acceptance/ui-699-761-data-state-backlog-2026-12-17';
+const EVIDENCE_DIR = path.join(ROOT, EVIDENCE_REL);
+const LIVE_REL = `${EVIDENCE_REL}/ui-699-761-data-state-live-darwin.json`;
+const RESULTS_REL = `${EVIDENCE_REL}/ui-699-761-data-state-results-darwin.json`;
 
-function readJson(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8'));
+function readJson(rel) {
+  return JSON.parse(readEvidenceText(rel));
 }
 
 test('flow 契约：ui-699-761-data-state 存在且声明证据目录与 run', () => {
@@ -40,11 +42,11 @@ test('flow 契约：ui-699-761-data-state 存在且声明证据目录与 run', (
 });
 
 test('证据契约：live JSON allPass 且 results 逐条判据通过', () => {
-  assert.ok(fs.existsSync(LIVE), 'live 证据 JSON 存在');
-  assert.ok(fs.existsSync(RESULTS), 'results 证据 JSON 存在');
-  const live = readJson(LIVE);
+  assert.ok(hasEvidence(LIVE_REL), 'live 证据 JSON 存在');
+  assert.ok(hasEvidence(RESULTS_REL), 'results 证据 JSON 存在');
+  const live = readJson(LIVE_REL);
   assert.equal(live.allPass, true, 'live allPass');
-  const results = readJson(RESULTS);
+  const results = readJson(RESULTS_REL);
   assert.equal(results.package, 'UI-699-761-DATA-STATE-BACKLOG-2026-12-17');
   assert.ok(Array.isArray(results.items) && results.items.length === 2, '两条条目');
   for (const item of results.items) {
@@ -53,13 +55,13 @@ test('证据契约：live JSON allPass 且 results 逐条判据通过', () => {
     for (const c of item.criteria) assert.equal(c.status, 'pass', `${item.id}/${c.name}`);
     assert.ok(Array.isArray(item.screenshots) && item.screenshots.length >= 1, `${item.id} 截图在场`);
     for (const s of item.screenshots) {
-      assert.ok(fs.existsSync(path.join(ROOT, s)), `${item.id} 截图文件存在: ${s}`);
+      assert.ok(hasEvidence(s), `${item.id} 截图文件存在: ${s}`);
     }
   }
 });
 
 test('UI-699：会话行长列表 cv 实机 pass；结果库行无挂载面如实记录', () => {
-  const results = readJson(RESULTS);
+  const results = readJson(RESULTS_REL);
   const ui699 = results.items.find((i) => i.id === 'UI-699');
   const p = ui699.probe;
   assert.ok(p.rows >= 15, `会话行数 >= 15（长列表），实际 ${p.rows}`);
@@ -71,7 +73,7 @@ test('UI-699：会话行长列表 cv 实机 pass；结果库行无挂载面如�
 });
 
 test('UI-761：releaseNotes 仅前 3 条 + 下载/回滚按钮在场（打包态）', () => {
-  const results = readJson(RESULTS);
+  const results = readJson(RESULTS_REL);
   const ui761 = results.items.find((i) => i.id === 'UI-761');
   const p = ui761.probe;
   assert.equal(p.version, '0.0.8', 'feed 版本');

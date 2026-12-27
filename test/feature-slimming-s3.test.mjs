@@ -12,12 +12,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { hasEvidence, readEvidenceText } from '../scripts/asset-archive.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const EVIDENCE = path.join(ROOT, 'acceptance/feature-slimming-s3-2026-12-18');
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+const EVIDENCE_REL = 'acceptance/feature-slimming-s3-2026-12-18';
+const read = (rel) => (rel.startsWith('acceptance/') ? readEvidenceText(rel) : fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+const exists = (rel) => (rel.startsWith('acceptance/') ? hasEvidence(rel) : fs.existsSync(path.join(ROOT, rel)));
 const regDoc = (id) => JSON.parse(read('docs/DOC-REGISTRY.json')).documents.find((d) => d.id === id);
 
 test('工作包登记：FEATURE-SLIMMING-S3-2026-12-18 与 plan 范围在场', () => {
@@ -74,14 +75,14 @@ test('零删除：三件历史证据与 S1/S2 证据仍在', () => {
 });
 
 test('证据契约：REPORT + 红绿/定向/基线证据 + impact-map 规则在场', () => {
-  const report = fs.readFileSync(path.join(EVIDENCE, 'REPORT.md'), 'utf8');
+  const report = read(`${EVIDENCE_REL}/REPORT.md`);
   assert.match(report, /零删除|不删文件/);
   assert.match(report, /Result Studio/);
   assert.match(report, /compareVersions/);
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-red.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'hk01-green.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'p0-baseline.txt')));
-  assert.ok(fs.existsSync(path.join(EVIDENCE, 'targeted-tests.txt')));
+  assert.ok(exists(`${EVIDENCE_REL}/hk01-red.txt`));
+  assert.ok(exists(`${EVIDENCE_REL}/hk01-green.txt`));
+  assert.ok(exists(`${EVIDENCE_REL}/p0-baseline.txt`));
+  assert.ok(exists(`${EVIDENCE_REL}/targeted-tests.txt`));
   const map = JSON.parse(read('test/impact-map.json'));
   assert.ok(map.rules.find((r) => r.id === 'feature-slimming-s3'), 'impact-map 规则在场');
 });
