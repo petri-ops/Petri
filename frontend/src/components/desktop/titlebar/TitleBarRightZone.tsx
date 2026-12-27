@@ -223,8 +223,8 @@ export function TitleBarRightZone(): React.ReactElement {
               aria-expanded={toolMenuOpen}
               aria-controls="titlebar-tool-menu"
             >
-              {/* UI-606 — 图标从 plus 换 more-horizontal：准确表达「更多」。 */}
-              <Icon name="more-horizontal" size={15} />
+              {/* UI-838 — 菜单已收敛为 7 个核心工作面，图标由 more-horizontal 回归 plus（+），直观表达打开新面板。 */}
+              <Icon name="plus" size={15} />
             </button>
             {toolMenuOpen && createPortal(
               <>
