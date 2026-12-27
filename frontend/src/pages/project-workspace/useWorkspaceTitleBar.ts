@@ -10,16 +10,26 @@ import { useToolCatalog } from '@/lib/tool-catalog';
 import { useConversationUnreviewedCount, useConversationShortstat } from '@/components/copilot/conversationChangesStore';
 
 /**
- * 右栏减负第一批 — 低频/合并工作面默认从「⋯」菜单隐藏，但保留 CORE_WORK_SURFACES 描述符与按需打开路径：
+ * 右栏减负（第一批 + UI-838 + UI-840）— 低频/合并工作面默认从「+」菜单隐藏，但保留 CORE_WORK_SURFACES 描述符与按需打开路径：
  * - generated：并入「文件」面板顶部「全部 / 本次生成」切换；保留描述符兼容既有 URL/tab
  * - model3d：按需打开（petriEvents.model3dOpen / openRightPanel('model3d')）
  * - agent：按需打开（会话工具行/活动条点击子智能体详情 → agentOpenInRail）
  * - io：UI-838 并入「审计」（trace）工作面分段切换；保留描述符兼容既有 URL/tab
  * - jobs：UI-838 并入「总览」（overview）工作面分段切换；保留描述符兼容既有 URL/tab
+ * - overview：UI-840 移出默认菜单（保留全局 /overview 路由与持久化 tab 兼容）
+ * - plan：UI-840 移出默认菜单（保留 petriEvents.planSurfaceOpen 按需自动弹出与审批链）
  */
-const HIDDEN_MENU_SURFACE_IDS: ReadonlySet<string> = new Set(['generated', 'model3d', 'agent', 'io', 'jobs']);
+const HIDDEN_MENU_SURFACE_IDS: ReadonlySet<string> = new Set([
+  'generated',
+  'model3d',
+  'agent',
+  'io',
+  'jobs',
+  'overview',
+  'plan',
+]);
 
-/** 右侧栏工具菜单三组呈现（UI-838 合并后 7 项常驻；分析仅在已装插件有工具时显现） */
+/** 右侧栏工具菜单三组呈现（UI-840 收敛后 5 项常驻；分析仅在已装插件有工具时显现） */
 const MENU_GROUPS = [
   { title: '主工作区', ids: ['files', 'browser', 'chat', 'overview'] },
   { title: '分析治理', ids: ['review', 'analyze'] },

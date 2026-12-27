@@ -1,0 +1,73 @@
+{
+  "opened": {
+    "alreadyOpen": true
+  },
+  "metrics": {
+    "ok": true,
+    "vw": 2154,
+    "vh": 1476,
+    "items": [
+      "文件",
+      "浏览器",
+      "侧聊",
+      "审阅",
+      "审计"
+    ],
+    "itemCount": 5,
+    "groups": [],
+    "hasOverview": false,
+    "hasPlan": false,
+    "hasAudit": true,
+    "cropRect": {
+      "x": 1311.5391845703125,
+      "y": -5.425215721130371,
+      "w": 229.98391723632812,
+      "h": 290.4466543197632
+    },
+    "menuRect": {
+      "x": 1355.53076171875,
+      "y": 36.559173583984375,
+      "width": 175.99234008789062,
+      "height": 238.46226501464844,
+      "top": 36.559173583984375,
+      "right": 1531.5231018066406,
+      "bottom": 275.0214385986328,
+      "left": 1355.53076171875
+    }
+  },
+  "cropLight": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      1543,
+      0,
+      1876,
+      370
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-840-tool-menu-5-items-2026-12-27/tool-menu-5-light.webp"
+  },
+  "cropDark": {
+    "viewport": [
+      2154,
+      1476
+    ],
+    "image": [
+      2582,
+      1770
+    ],
+    "crop": [
+      1543,
+      0,
+      1876,
+      370
+    ],
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-840-tool-menu-5-items-2026-12-27/tool-menu-5-dark.webp"
+  },
+  "origThemeRestored": "light"
+}
