@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { deriveHostPlatform } = require('../../../libs/libcore/host-platform');
 
 const MAX_ARCHIVE_ENTRIES = 500;
 const WIN_ABS_RE = /^[A-Za-z]:/;
@@ -40,7 +41,7 @@ function isSafeArchiveEntry(entry) {
  * @returns {string[]}
  */
 function tarFlags(baseArgs) {
-  return process.platform === 'win32' ? ['--force-local', ...baseArgs] : [...baseArgs];
+  return deriveHostPlatform() === 'windows-x64' ? ['--force-local', ...baseArgs] : [...baseArgs];
 }
 
 /**

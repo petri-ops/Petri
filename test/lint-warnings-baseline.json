@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "kind": "lint-warnings-domain-baseline",
   "domains": {
-    "production": 1023,
+    "production": 1015,
     "test": 234,
-    "scripts": 317
+    "scripts": 285
   },
-  "total": 1574,
-  "generatedAt": "2026-12-26T15:10:26.077Z",
+  "total": 1534,
+  "generatedAt": "2026-12-27T14:15:27.544Z",
   "note": "L0-6（L-88）warnings 分域只减棘轮基线；只许 --update 下调，任一域上涨即红"
 }
