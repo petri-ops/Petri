@@ -1,20 +1,28 @@
-/* BLOCK-49 加映三 / UI-834 — 主题色（强调色）分组色板选择控件 */
+/* BLOCK-49 加映三 / UI-834 — 主题色（强调色）精简分组色板选择控件 */
 .accent-control {
   display: flex;
-  flex-direction: column;
-  gap: var(--petri-space-3);
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--petri-space-4);
   padding-top: var(--petri-space-1);
 }
 
 .accent-control__group {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--petri-space-4);
+  gap: var(--petri-space-3);
   flex-wrap: wrap;
 }
 
+.accent-control__divider {
+  width: 1px;
+  height: 18px;
+  background: var(--petri-border);
+  flex-shrink: 0;
+}
+
 .accent-control__group-label {
-  min-width: 4.75em;
   flex-shrink: 0;
   font-size: 0.85em;
   color: var(--petri-text-muted);

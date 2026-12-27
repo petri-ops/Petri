@@ -6,7 +6,7 @@
 // ============================================================
 import React from 'react';
 import { Icon } from '@/components/icons/Icon';
-import { ACCENT_OPTIONS, type AccentGroup } from '@/themes/accents';
+import { CURATED_ACCENT_OPTIONS, type AccentGroup } from '@/themes/accents';
 import { useTheme } from '@/themes/ThemeProvider';
 import './accent-control.css';
 
@@ -20,27 +20,30 @@ export function AccentControl(): React.ReactElement {
 
   return (
     <div className="accent-control" role="radiogroup" aria-label="选择主题色">
-      {GROUPS.map((group) => (
-        <div key={group.id} className="accent-control__group">
-          <span className="accent-control__group-label">{group.label}</span>
-          <div className="accent-control__swatches">
-            {ACCENT_OPTIONS.filter((option) => option.group === group.id).map((option) => (
-              <button
-                key={option.id}
-                type="button"
-                role="radio"
-                aria-checked={accent === option.id}
-                className={`accent-control__swatch${accent === option.id ? ' is-active' : ''}`}
-                style={{ ['--swatch' as string]: option.swatch }}
-                onClick={() => setAccent(option.id)}
-                title={option.label}
-                aria-label={option.label}
-              >
-                {accent === option.id && <Icon name="check" size={13} />}
-              </button>
-            ))}
+      {GROUPS.map((group, idx) => (
+        <React.Fragment key={group.id}>
+          {idx > 0 && <span className="accent-control__divider" aria-hidden="true" />}
+          <div className="accent-control__group">
+            <span className="accent-control__group-label">{group.label}</span>
+            <div className="accent-control__swatches">
+              {CURATED_ACCENT_OPTIONS.filter((option) => option.group === group.id).map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={accent === option.id}
+                  className={`accent-control__swatch${accent === option.id ? ' is-active' : ''}`}
+                  style={{ ['--swatch' as string]: option.swatch }}
+                  onClick={() => setAccent(option.id)}
+                  title={option.label}
+                  aria-label={option.label}
+                >
+                  {accent === option.id && <Icon name="check" size={13} />}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        </React.Fragment>
       ))}
     </div>
   );

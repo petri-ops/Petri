@@ -17,7 +17,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCachedAccent, writeCachedAccent } from './prefCache';
-import { ACCENT_OPTIONS, applyAccent, surfaceForAccent } from './accents';
+import { ACCENT_OPTIONS, CURATED_ACCENT_OPTIONS, applyAccent, surfaceForAccent } from './accents';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const RULING = path.join(ROOT, 'acceptance', 'a0-identity-translation', 'ruling.json');
@@ -66,10 +66,17 @@ describe('默认身份面（A0 裁决落地 · S5/P1-3）', () => {
     localStorage.removeItem(ACCENT_STORAGE_KEY);
   });
 
-  it('选项表恰好一档标注（默认）且为 porcelain-cobalt', () => {
+  it('选项表恰好一档标注（默认）且为 porcelain-cobalt；精简色板仅保留 5 套完整方案', () => {
     const marked = ACCENT_OPTIONS.filter((o) => o.label.includes('（默认）'));
     expect(marked).toHaveLength(1);
     expect(marked[0].id).toBe('porcelain-cobalt');
+    expect(CURATED_ACCENT_OPTIONS.map((o) => o.id)).toEqual([
+      'porcelain-cobalt',
+      'paper-vermilion',
+      'celadon-ink',
+      'ultramarine-brass',
+      'indigo-mist',
+    ]);
   });
 
   it('身份 token 组件面真实消费 > 0（welcome 问候区：宣纸墨字；2026-12-25 裁决移除装饰圆点）', () => {

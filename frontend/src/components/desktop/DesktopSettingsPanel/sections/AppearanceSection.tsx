@@ -20,7 +20,10 @@ import styles from './Controls.module.css';
 
 export function AppearanceSection(): React.ReactElement {
   const { fontScale, setFontScale, accent } = useTheme();
-  const activeAccentLabel = ACCENT_OPTIONS.find((option) => option.id === accent)?.label ?? '';
+  const activeOption = ACCENT_OPTIONS.find((option) => option.id === accent);
+  const activeAccentLabel = activeOption
+    ? (activeOption.legacy ? `${activeOption.label}（旧版）` : activeOption.label)
+    : '';
 
   return (
     <section className="petri-settings-section petri-settings-section--soft">
@@ -57,7 +60,7 @@ export function AppearanceSection(): React.ReactElement {
         <span style={{ color: 'var(--petri-text-secondary)', fontSize: 'var(--petri-font-size-sm, 12px)' }}>%</span>
       </SettingsField>
 
-      <SettingsField icon="sparkles" label="主题色" meta={activeAccentLabel} hint="明亮科技配色与东方纸墨和声">
+      <SettingsField icon="sparkles" label="主题色" meta={activeAccentLabel} hint="明亮科技与东方纸墨五套预设">
         <AccentControl />
       </SettingsField>
 
