@@ -99,6 +99,15 @@
   color: var(--petri-text-secondary);
   font-size: var(--petri-font-size-body);
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.sc-model-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .sc-model-btn:hover {
@@ -140,6 +149,22 @@
   border-radius: var(--petri-radius-lg);
   background: var(--petri-bg-elevated);
   box-shadow: var(--petri-shadow-float);
+  transform-origin: bottom right;
+}
+
+@keyframes sc-popover-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html:not([data-motion='reduced']) .sc-model-menu {
+  animation: sc-popover-rise var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
 
 /* item105 — 单面板下钻：供应商页 / 模型页共用同一个 .sc-model-menu 容器。 */
@@ -172,10 +197,17 @@
   color: var(--petri-text-secondary);
   cursor: pointer;
   font: inherit;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 .sc-model-drill-back:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
+}
+.sc-model-drill-back:active {
+  transform: scale(0.96);
 }
 .sc-model-supplier {
   display: flex;
@@ -191,9 +223,16 @@
   text-align: left;
   cursor: pointer;
   font: inherit;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 .sc-model-supplier:hover {
   background: var(--petri-hover);
+}
+.sc-model-supplier:active {
+  transform: scale(0.985);
 }
 .sc-model-supplier-selected {
   box-shadow: inset 2px 0 0 var(--petri-accent-border);
@@ -217,7 +256,15 @@
   color: var(--petri-text);
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
   /* UI-215 补充：容器收敛 UA 默认字号（子级 title/meta 自带 token） */
+}
+
+.sc-model-option:active {
+  transform: scale(0.985);
 }
 
 .sc-model-group + .sc-model-group {

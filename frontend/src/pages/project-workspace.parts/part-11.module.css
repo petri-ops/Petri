@@ -30,6 +30,22 @@
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-menu);
+  transform-origin: top left;
+}
+
+@keyframes fileTreeMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .fileTreeMenu {
+  animation: fileTreeMenuIn var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
 
 .fileTreeMenuItem {
@@ -46,10 +62,18 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .fileTreeMenuItem:hover {
   background: var(--petri-hover);
+}
+
+.fileTreeMenuItem:active {
+  transform: scale(0.985);
 }
 
 .fileTreeMenuItemDanger {
@@ -66,6 +90,19 @@
   background: rgba(0, 0, 0, 0.32);
 }
 
+@keyframes fileTreeBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .fileTreeDialogBackdrop {
+  animation: fileTreeBackdropIn var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
 .fileTreeDialog {
   display: flex;
   flex-direction: column;
@@ -77,6 +114,21 @@
   border: 1px solid var(--petri-border-card);
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-float);
+}
+
+@keyframes fileTreeDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .fileTreeDialog {
+  animation: fileTreeDialogIn var(--petri-duration-base) var(--petri-ease-emphasized);
 }
 
 .fileTreeDialogTitle {

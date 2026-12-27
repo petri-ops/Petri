@@ -71,7 +71,10 @@
   gap: var(--petri-space-1);
   margin-top: var(--petri-space-3);
   opacity: 0;
-  transition: opacity var(--petri-duration-fast) ease;
+  transform: translateY(3px);
+  transition:
+    opacity var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .sc-msg-assistant:hover .sc-msg-actions,
@@ -79,6 +82,7 @@
 .sc-msg-user:hover .sc-msg-actions,
 .sc-msg-user:focus-within .sc-msg-actions {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .sc-msg-user .sc-msg-actions {
@@ -96,6 +100,7 @@
 
 .sc-msg-actions-summary {
   opacity: 1;
+  transform: translateY(0);
   flex-wrap: wrap;
 }
 
@@ -103,6 +108,7 @@
 .sc-msg-actions-open,
 .sc-msg-actions-open:focus-within {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .sc-msg-action-error {
@@ -278,11 +284,19 @@
   color: var(--petri-text-tertiary);
   cursor: pointer;
   font: inherit;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .sc-msg-action:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
+}
+
+.sc-msg-action:active:not(:disabled) {
+  transform: scale(0.9);
 }
 
 .sc-msg-action:disabled {

@@ -313,7 +313,10 @@
   gap: var(--petri-space-1);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--petri-duration-fast) var(--petri-ease-standard);
+  transform: translateY(-2px);
+  transition:
+    opacity var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .tableCard:hover .tableActions,
@@ -321,6 +324,7 @@
 .tableActionsVisible {
   opacity: 1;
   pointer-events: auto;
+  transform: translateY(0);
 }
 
 .tableControl {
@@ -340,13 +344,18 @@
   transition:
     color var(--petri-duration-fast) var(--petri-ease-standard),
     background-color var(--petri-duration-fast) var(--petri-ease-standard),
-    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .tableControl:hover {
   color: var(--petri-text);
   background: var(--petri-bg-elevated);
   border-color: var(--petri-border-strong);
+}
+
+.tableControl:active {
+  transform: scale(0.91);
 }
 
 .tableMenu {
@@ -363,6 +372,22 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  transform-origin: top right;
+}
+
+@keyframes tableMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .tableMenu {
+  animation: tableMenuIn var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
 
 .tableMenuItem {
@@ -380,11 +405,18 @@
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard);
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .tableMenuItem:hover {
   background: var(--petri-hover);
+}
+
+.tableMenuItem:active {
+  transform: scale(0.985);
 }
 
 .markdownBody table {

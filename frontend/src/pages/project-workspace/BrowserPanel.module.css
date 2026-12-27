@@ -55,12 +55,17 @@
   transition:
     background-color var(--petri-duration-fast) var(--petri-ease-standard),
     color var(--petri-duration-fast) var(--petri-ease-standard),
-    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .toolAction:hover:not(:disabled) {
   background: var(--petri-hover);
   color: var(--petri-text);
+}
+
+.toolAction:active:not(:disabled) {
+  transform: scale(0.91);
 }
 
 .toolAction:disabled {
@@ -145,12 +150,17 @@
   flex-shrink: 0;
   transition:
     background-color var(--petri-duration-fast) var(--petri-ease-standard),
-    color var(--petri-duration-fast) var(--petri-ease-standard);
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .addressSubmit:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
+}
+
+.addressSubmit:active:not(:disabled) {
+  transform: scale(0.91);
 }
 
 .addressSubmit:focus-visible {
@@ -256,6 +266,21 @@
   box-shadow: var(--petri-shadow-sm);
 }
 
+@keyframes browserErrorCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .errorCard {
+  animation: browserErrorCardIn var(--petri-duration-base) var(--petri-ease-emphasized);
+}
+
 :global(html[data-theme='dark']) .errorCard,
 :global([data-theme='dark']) .errorCard {
   background: color-mix(in srgb, var(--petri-bg-subtle) 82%, var(--petri-bg-surface));
@@ -310,12 +335,17 @@
   cursor: pointer;
   transition:
     background-color var(--petri-duration-fast) var(--petri-ease-standard),
-    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .errorAction:hover {
   background: var(--petri-hover);
   border-color: var(--petri-border-strong);
+}
+
+.errorAction:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .errorAction:focus-visible {

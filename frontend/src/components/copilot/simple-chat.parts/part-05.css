@@ -460,10 +460,18 @@
   font-size: var(--petri-font-size-body);
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .sc-access-btn:hover {
   background: var(--petri-accent-orange-bg);
+}
+
+.sc-access-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .sc-access-btn span {
@@ -484,10 +492,19 @@
   color: var(--petri-text-tertiary, var(--petri-text-secondary, #9ca3af));
   cursor: pointer;
   flex-shrink: 0;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .sc-knowledge-toggle:hover:not(:disabled) {
   background: var(--petri-accent-surface); color: var(--petri-text);
+}
+
+.sc-knowledge-toggle:active:not(:disabled) {
+  transform: scale(0.91);
 }
 
 .sc-knowledge-toggle:disabled {
@@ -542,6 +559,11 @@
   border-radius: var(--petri-radius-lg);
   background: var(--petri-bg-surface);
   box-shadow: var(--petri-shadow-float);
+  transform-origin: bottom left;
+}
+
+html:not([data-motion='reduced']) .sc-access-menu {
+  animation: sc-popover-rise var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
 
 .sc-access-option {
@@ -556,6 +578,13 @@
   color: var(--petri-text);
   text-align: left;
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.sc-access-option:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .sc-access-option:hover,
@@ -582,8 +611,19 @@
   border-radius: var(--petri-radius-pill);
   box-shadow: none;
   cursor: pointer;
-  transition: transform var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease, opacity var(--petri-duration-fast) ease;
+  transition:
+    transform var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    opacity var(--petri-duration-fast) var(--petri-ease-standard);
   /* UI-215 补充：纯图标按钮收敛 UA 默认字号到 token */
+}
+
+.sc-send-cta:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.sc-send-cta:active:not(:disabled) {
+  transform: scale(0.91);
 }
 
 .sc-send-cta:disabled {

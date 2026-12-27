@@ -11167,6 +11167,20 @@
       "commands": [
         "docs-check"
       ]
+    },
+    {
+      "id": "ui-830-motion-craft",
+      "note": "UI-830 全工作台克制微动效与触感反馈契约（零 transition: all、零字面时长、data-motion=reduced 门控、:active 按压反馈）。",
+      "patterns": [
+        "test/ui-830-motion-craft.test.mjs",
+        "acceptance/ui-830-motion-craft-2026-12-27/**"
+      ],
+      "tests": [
+        "test/ui-830-motion-craft.test.mjs",
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ],
+      "frontendRelated": true,
+      "classifiesScripts": true
     }
   ]
 }

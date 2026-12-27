@@ -276,17 +276,21 @@
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-float);
   overflow: hidden;
-  animation: sc-slash-fade-in 0.12s ease;
+  transform-origin: bottom center;
+}
+
+html:not([data-motion='reduced']) .sc-slash-panel {
+  animation: sc-slash-fade-in var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
 
 @keyframes sc-slash-fade-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -345,7 +349,13 @@
   color: var(--petri-text);
   text-align: left;
   cursor: pointer;
-  transition: background var(--petri-duration-fast);
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.sc-slash-item:active {
+  transform: scale(0.985);
 }
 
 .sc-slash-item:hover,
@@ -415,7 +425,11 @@
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-float);
   overflow: hidden;
-  animation: sc-slash-fade-in 0.12s ease;
+  transform-origin: bottom right;
+}
+
+html:not([data-motion='reduced']) .sc-mention-panel {
+  animation: sc-slash-fade-in var(--petri-duration-fast) var(--petri-ease-emphasized);
 }
 
 .sc-mention-group + .sc-mention-group {
@@ -443,7 +457,13 @@
   color: var(--petri-text);
   text-align: left;
   cursor: pointer;
-  transition: background var(--petri-duration-fast);
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.sc-mention-item:active {
+  transform: scale(0.985);
 }
 
 .sc-mention-item:hover {

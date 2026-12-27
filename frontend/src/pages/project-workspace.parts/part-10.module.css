@@ -554,13 +554,20 @@
   text-align: left;
   cursor: pointer;
   border-radius: var(--petri-radius-md);
-  transition: background var(--petri-duration-fast) ease, box-shadow var(--petri-duration-fast) ease;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
   font-size: var(--petri-font-size-body);
   font-family: inherit;
 }
 
 .fileTreeRow:hover {
   background: var(--petri-hover);
+}
+
+.fileTreeRow:active {
+  transform: scale(0.99);
 }
 
 .fileTreeRow:focus-visible {
@@ -585,6 +592,10 @@
   justify-content: center;
   flex: 0 0 13px;
   color: var(--petri-text-tertiary);
+}
+
+.fileTreeChevron svg {
+  transition: transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .fileTreeName {

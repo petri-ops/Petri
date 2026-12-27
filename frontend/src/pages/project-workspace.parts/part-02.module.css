@@ -491,13 +491,21 @@
   border-radius: var(--petri-radius-md);
   cursor: pointer;
   color: var(--petri-text-secondary);
-  transition: background var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
   user-select: none;
 }
 
 .convItem:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
+}
+
+.convItem:active {
+  transform: scale(0.99);
 }
 
 .convItemActive {
@@ -558,6 +566,11 @@
   color: var(--petri-text-muted);
   cursor: pointer;
   opacity: 0;
+  transition:
+    opacity var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .convItem:hover .convItemTrashBtn,
@@ -568,6 +581,10 @@
 .convItemTrashBtn:hover {
   background: var(--petri-hover);
   color: var(--petri-status-error-fg);
+}
+
+.convItemTrashBtn:active:not(:disabled) {
+  transform: scale(0.9);
 }
 
 .convItemTrashBtn:disabled {
@@ -599,6 +616,11 @@
   color: var(--petri-text-muted);
   cursor: pointer;
   opacity: 0;
+  transition:
+    opacity var(--petri-duration-fast) var(--petri-ease-standard),
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .convItem:hover .convItemForkBtn,
@@ -608,6 +630,10 @@
 
 .convItemForkBtn:hover {
   background: var(--petri-hover); color: var(--petri-text);
+}
+
+.convItemForkBtn:active:not(:disabled) {
+  transform: scale(0.9);
 }
 
 .treeRenameInput {

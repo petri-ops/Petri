@@ -34,6 +34,10 @@
   border-radius: var(--petri-radius-md);
   color: var(--petri-text-secondary);
   line-height: 1.5;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .timeline :global(.sc-tool-qoder-head:focus-visible),
@@ -128,9 +132,28 @@
   color: var(--petri-text);
 }
 
+.header button:active {
+  transform: scale(0.98);
+}
+
 .details {
   min-width: 0;
   margin: var(--petri-space-1) 0 var(--petri-space-1) var(--petri-space-2);
   border-left: 1px solid var(--petri-divider);
   padding: var(--petri-space-1) 0 var(--petri-space-1) var(--petri-space-4);
+}
+
+@keyframes timelineDetailsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .details {
+  animation: timelineDetailsReveal var(--petri-duration-fast) var(--petri-ease-emphasized);
 }

@@ -14,6 +14,14 @@
   background: transparent;
   color: var(--petri-text-secondary);
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.iconBase:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 /* 页头返回按钮（global-page 单源的唯一形态，页头标准件配套） */
@@ -28,6 +36,15 @@
   border-radius: var(--petri-radius-lg);
   color: var(--petri-text-secondary);
   cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.backBtn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 /* 标准按钮基形 */
@@ -43,7 +60,15 @@
   font-size: var(--petri-font-size-body);
   font-weight: 500;
   cursor: pointer;
-  transition: background var(--petri-duration-fast) var(--petri-ease-standard);
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.base:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 /* 主按钮：accent 底白字（五类合法语义之主按钮） */
