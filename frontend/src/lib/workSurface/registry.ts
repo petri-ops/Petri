@@ -52,7 +52,7 @@ function coreSurface(
 /** Order mirrors the pre-Q5 right-panel rail so the existing UI stays visually stable. */
 export const CORE_WORK_SURFACES: readonly WorkSurfaceDescriptor[] = Object.freeze([
   coreSurface('home', '工作台', 'home', 0, { closeable: false, persist: false }),
-  coreSurface('overview', '项目总览', 'layers', 5, { emptyState: '目标树 / 协作关系图 / 审计流水（只读投影）。' }),
+  coreSurface('overview', '总览', 'layers', 5, { emptyState: '目标树 / 协作关系图 / 作业与工作流。' }),
   coreSurface('files', '文件', 'folder', 20),
   coreSurface('generated', '生成文件', 'file', 25, { emptyState: '当前会话还没有写入过工作区文件。' }),
   coreSurface('model3d', '3D 模型', 'layers', 27, { emptyState: '打开一个 SceneSpec 或导入 GLB/GLTF 开始预览。' }),
@@ -61,7 +61,7 @@ export const CORE_WORK_SURFACES: readonly WorkSurfaceDescriptor[] = Object.freez
   coreSurface('chat', '侧聊', 'message-circle', 45, { emptyState: '侧聊会话与主窗独立——在此继续对话，或拖拽标签弹出独立窗。' }),
   coreSurface('review', '审阅', 'git-branch', 50),
   coreSurface('jobs', '指挥中心', 'command', 60),
-  coreSurface('trace', '轨迹', 'layers', 65, { emptyState: '当前会话还没有可回放的执行记录。' }),
+  coreSurface('trace', '审计', 'layers', 65, { emptyState: '当前会话的执行轨迹与模型 I/O。' }),
   coreSurface('io', '模型 I/O', 'list-details', 70),
   coreSurface('agent', '智能体', 'bot', 80),
   coreSurface('plan', '计划', 'list-details', 90, { emptyState: '当前会话还没有计划。' }),

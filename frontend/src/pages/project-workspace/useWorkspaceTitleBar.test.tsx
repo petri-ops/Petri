@@ -130,13 +130,15 @@ describe('useWorkspaceTitleBar slimmed tool menu (right panel slimming batch 1)'
     expect(ids).not.toContain('agent');
     expect(ids).not.toContain('generated');
     expect(ids).not.toContain('analyze');
+    expect(ids).not.toContain('io');
+    expect(ids).not.toContain('jobs');
     expect(ids.some((id) => String(id).startsWith('host:mode:'))).toBe(false);
 
     // Core descriptors remain intact for on-demand/legacy open paths
     const coreIds = CORE_WORK_SURFACES.map((surface) => surface.id);
-    expect(coreIds).toEqual(expect.arrayContaining(['model3d', 'agent', 'generated', 'analyze']));
+    expect(coreIds).toEqual(expect.arrayContaining(['model3d', 'agent', 'generated', 'analyze', 'io', 'jobs']));
 
-    // Explicit group membership for chat & overview, 3 groups total (no 环境入口)
+    // Explicit group membership for chat & overview, 3 groups total (no 环境入口), 7 default items
     const groups = items.map((item) => item.group);
     expect(groups).not.toContain('环境入口');
     expect(items.find((item) => item.id === 'chat')?.group).toBe('主工作区');
@@ -147,9 +149,7 @@ describe('useWorkspaceTitleBar slimmed tool menu (right panel slimming batch 1)'
       ['主工作区', 'chat'],
       ['主工作区', 'overview'],
       ['分析治理', 'review'],
-      ['分析治理', 'jobs'],
       ['审计证据', 'trace'],
-      ['审计证据', 'io'],
       ['审计证据', 'plan'],
     ]);
 

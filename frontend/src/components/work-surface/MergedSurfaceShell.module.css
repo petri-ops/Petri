@@ -1,0 +1,95 @@
+/* UI-838 — 合并工作面分段切换容器（审计 = 执行轨迹 / 模型 I/O；总览 = 目标总览 / 指挥中心）。
+   仅使用 --petri-* 语义 token；字号继承正文阶梯，零裸色、零 accent 滥用。 */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--petri-text);
+}
+
+.headerBar {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: var(--petri-space-2) var(--petri-space-3);
+  border-bottom: 1px solid var(--petri-divider);
+  background: var(--petri-bg-surface);
+}
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+}
+
+.segmentTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 var(--petri-space-3);
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.segmentTab:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.segmentTab:active {
+  transform: scale(0.97);
+}
+
+.segmentTab:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
+.segmentTabActive,
+.segmentTabActive:hover {
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  font-weight: 600;
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.bodyFlush {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}

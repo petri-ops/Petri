@@ -14,14 +14,16 @@ import { useConversationUnreviewedCount, useConversationShortstat } from '@/comp
  * - generated：并入「文件」面板顶部「全部 / 本次生成」切换；保留描述符兼容既有 URL/tab
  * - model3d：按需打开（petriEvents.model3dOpen / openRightPanel('model3d')）
  * - agent：按需打开（会话工具行/活动条点击子智能体详情 → agentOpenInRail）
+ * - io：UI-838 并入「审计」（trace）工作面分段切换；保留描述符兼容既有 URL/tab
+ * - jobs：UI-838 并入「总览」（overview）工作面分段切换；保留描述符兼容既有 URL/tab
  */
-const HIDDEN_MENU_SURFACE_IDS: ReadonlySet<string> = new Set(['generated', 'model3d', 'agent']);
+const HIDDEN_MENU_SURFACE_IDS: ReadonlySet<string> = new Set(['generated', 'model3d', 'agent', 'io', 'jobs']);
 
-/** 右侧栏工具菜单三组呈现（移除了重复的 host:terminal / host:side-chat 及空组「环境入口」；chat/overview 显式入组） */
+/** 右侧栏工具菜单三组呈现（UI-838 合并后 7 项常驻；分析仅在已装插件有工具时显现） */
 const MENU_GROUPS = [
   { title: '主工作区', ids: ['files', 'browser', 'chat', 'overview'] },
-  { title: '分析治理', ids: ['review', 'jobs', 'analyze'] },
-  { title: '审计证据', ids: ['trace', 'io', 'plan'] },
+  { title: '分析治理', ids: ['review', 'analyze'] },
+  { title: '审计证据', ids: ['trace', 'plan'] },
 ] as const;
 
 function menuGroupFor(id: string): string {

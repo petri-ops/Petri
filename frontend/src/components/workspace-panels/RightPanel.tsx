@@ -15,7 +15,7 @@ import { useConversationShortstat, useConversationUnreviewedCount } from '@/comp
 import { CommandCenterJobsWall } from '@/pages/window/CommandCenterJobsWall';
 import { WorkflowRunsPanel } from '@/components/work-surface/WorkflowRunsPanel';
 import { Model3DSurface } from '@/components/work-surface/Model3DSurface';
-import { WorkbenchOverviewSurface } from '@/components/work-surface/WorkbenchOverviewSurface';
+import { OverviewHubSurface } from '@/components/work-surface/OverviewHubSurface';
 import { useSubAgentTasksForConversation } from '@/components/copilot/conversationRunStore/subAgentTasks';
 // BLOCK-28.5 — 审阅并入右侧边栏 tab 体系（复用 dock 紧凑形态，填满 tab 容器）
 import { ReviewMode } from '@/components/desktop/WorkingTreeReview/ReviewMode';
@@ -28,7 +28,7 @@ import { GeneratedFilesSurface } from '@/components/work-surface/GeneratedFilesS
 import { SideChatPanel } from '@/components/copilot/SideChatPanel';
 import { PlanSurface } from '@/components/work-surface/PlanSurface';
 // BLOCK-248（Q3）— 事件级执行轨迹（与模型 I/O 互相链接，不互相替代）
-import { TraceSurface } from '@/components/work-surface/TraceSurface';
+import { AuditSurface } from '@/components/work-surface/AuditSurface';
 import { PackSurfaceFrame } from '@/components/work-surface/PackSurfaceFrame';
 import type { PackUiActionDescriptor, WorkSurfaceDescriptor } from '@/lib/workSurface/types';
 import styles from '@/pages/project-workspace.module.css';
@@ -267,8 +267,9 @@ export function RightPanel({
                   />
                 )}
                 {/* BLOCK-68 / UI-317 — 模型 I/O 信息流 dock（绑当前会话，只读；无会话诚实空态） */}
+                {/* UI-838 — 合并「目标总览」与「指挥中心」（含工作流）为单一「总览」工作面 */}
                 {tab === 'overview' && (
-                  <WorkbenchOverviewSurface
+                  <OverviewHubSurface
                     tasks={overviewTasks}
                     rootTaskId={ctx.activeConvId || null}
                     conversationId={ctx.activeConvId}
@@ -277,11 +278,10 @@ export function RightPanel({
                   />
                 )}
                 {tab === 'io' && <LlmTranscriptViewer conversationId={ctx.activeConvId} />}
-                {/* BLOCK-248（Q3）— 事件级执行轨迹：只读已记录事件；与模型 I/O 互链 */}
+                {/* UI-838 — 合并「执行轨迹」与「模型 I/O」为单一「审计」工作面 */}
                 {tab === 'trace' && (
-                  <TraceSurface
+                  <AuditSurface
                     conversationId={ctx.activeConvId}
-                    onOpenIo={() => ctx.openRightPanel('io')}
                     active={ctx.rightTab === tab}
                   />
                 )}

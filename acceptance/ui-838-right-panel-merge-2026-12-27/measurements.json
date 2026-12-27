@@ -1,0 +1,96 @@
+{
+  "capturedAt": "2026-12-27T07:11:12.551Z",
+  "panelBox": {
+    "x": 1235,
+    "y": 0,
+    "w": 919,
+    "h": 720
+  },
+  "menuInfo": {
+    "rect": {
+      "x": 1356,
+      "y": 37,
+      "w": 176,
+      "h": 302
+    },
+    "groups": [],
+    "items": [
+      "文件",
+      "浏览器",
+      "侧聊",
+      "总览",
+      "审阅",
+      "审计",
+      "计划"
+    ]
+  },
+  "menuCrop": "2582x1770 -> crop(1480,0,1936,454) = 456x454",
+  "auditTraceInfo": {
+    "tabs": [
+      {
+        "testid": "audit-tab-trace",
+        "text": "执行轨迹",
+        "selected": "true"
+      },
+      {
+        "testid": "audit-tab-io",
+        "text": "模型 I/O",
+        "selected": "false"
+      }
+    ],
+    "hasTrace": true,
+    "hasIo": false,
+    "hasDupOpenIo": false
+  },
+  "auditTraceCrop": "2582x1770 -> crop(1480,0,2582,576) = 1102x576",
+  "auditIoInfo": {
+    "tabs": [
+      {
+        "testid": "audit-tab-trace",
+        "text": "执行轨迹",
+        "selected": "false"
+      },
+      {
+        "testid": "audit-tab-io",
+        "text": "模型 I/O",
+        "selected": "true"
+      }
+    ],
+    "hasTrace": false,
+    "hasIo": true
+  },
+  "auditIoCrop": "2582x1770 -> crop(1480,0,2582,576) = 1102x576",
+  "overviewGoalsInfo": {
+    "tabs": [
+      {
+        "testid": "overview-tab-goals",
+        "text": "目标总览",
+        "selected": "true"
+      },
+      {
+        "testid": "overview-tab-jobs",
+        "text": "指挥中心",
+        "selected": "false"
+      }
+    ],
+    "hasOverview": true
+  },
+  "overviewGoalsCrop": "2582x1770 -> crop(1480,0,2582,624) = 1102x624",
+  "overviewJobsInfo": {
+    "tabs": [
+      {
+        "testid": "overview-tab-goals",
+        "text": "目标总览",
+        "selected": "false"
+      },
+      {
+        "testid": "overview-tab-jobs",
+        "text": "指挥中心",
+        "selected": "true"
+      }
+    ],
+    "hasOverview": false,
+    "hasWorkflowOrJobs": true
+  },
+  "overviewJobsCrop": "2582x1770 -> crop(1480,0,2582,624) = 1102x624"
+}
