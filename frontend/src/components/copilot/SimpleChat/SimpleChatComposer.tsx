@@ -586,7 +586,8 @@ export function SimpleChatComposer({
           runUsage={runUsage}
           conversationUsage={conversationUsage}
           contextPct={tokenBudget ? tokenBudget.pct : null}
-          contextSlot={<ContextBudgetButton budget={tokenBudget} activeContextWindow={tokenBudgetState.activeContextWindow} />}
+          contextSlot={<ContextBudgetButton budget={tokenBudget} activeContextWindow={tokenBudgetState.activeContextWindow} showInlinePct />}
+          contextSlotIncludesPct
           narrow={composerNarrow}
           running={Boolean(streaming)}
           conversationId={conversationId}

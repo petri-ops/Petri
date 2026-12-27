@@ -111,6 +111,13 @@
   background: var(--petri-bg);
 }
 
+/* UI-831 — Markdown 预览顶部固定安全带，滚动时悬浮目录/编辑钮永不压字 */
+.workspacePreviewBodyMd {
+  background: var(--petri-bg-surface);
+  overflow: hidden;
+  padding-top: 44px;
+}
+
 /* BLOCK-246 C12 — 划词动作的结果提示（复制成功/已加入对话/存速记失败等） */
 .workspaceSelectionNotice {
   flex-shrink: 0;
@@ -327,8 +334,8 @@
   flex: 1;
   height: 100%;
   min-height: 0;
-  /* 顶部 48px = 悬浮钮簇安全带；左右 26px 留出舒展阅读呼吸感；z-base 隔绝全局水印透穿正文与表格 */
-  padding: 48px 26px 36px;
+  /* 顶部安全带由 workspacePreviewBodyMd 承载（44px），内距 6px 合计 50px 首屏呼吸感 */
+  padding: 6px 26px 36px;
   transition: padding-left var(--petri-duration-base) var(--petri-ease-standard);
   background: var(--petri-bg-surface);
   overflow-y: auto;

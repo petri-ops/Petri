@@ -1,11 +1,4 @@
-/* ============================================================
- * ReviewMode.css — BLOCK-28 主区一级审阅模式（方案 B）
- *
- * BLOCK-28.1：全量迁移到应用语义 token（custom.css 明暗双套），
- * 修复浅色主题串色。布局对标 VS Code SCM。
- * BLOCK-28.2：新增 dock 停靠形态（右侧边栏 review tab 内，横向文件条 +
- * 纵向 diff），字号升档对齐全局基线，hunk 控件卡片化。
- * ============================================================ */
+/* ReviewMode.css — 审阅模式（主区 + dock） */
 
 .rvw-container {
   height: calc(100vh - var(--petri-titlebar-height, 38px));
@@ -23,7 +16,7 @@
   height: 100%;
 }
 
-/* ===== 顶部 summary 条（BLOCK-29.6 UI-243 — 单行紧凑，不折行） ===== */
+/* 顶部 summary 条 */
 .rvw-summary {
   display: flex;
   align-items: center;
@@ -46,7 +39,6 @@
 
 .rvw-summary-left {
   flex: 1 1 auto;
-  /* UI-225 修复由 nowrap + 子元素 shrink 规则接管：标题/tabs 不缩，stats 弹性省略 */
   min-width: 0;
   overflow: hidden;
 }
@@ -56,7 +48,7 @@
   flex-shrink: 0;
 }
 
-/* UI-247 — 并入 summary 行的历史控件：不参与挤压，分支选择限宽防吃掉 stats */
+/* 历史控件 */
 .rvw-summary-left .rvw-branch-select {
   max-width: 150px;
 }
@@ -66,13 +58,13 @@
   flex-shrink: 0;
 }
 
-/* UI-248 — 批量展开/收起按钮（dock 摘要行） */
+/* 批量展开/收起 */
 .rvw-expand-all-btn {
   flex-shrink: 0;
   padding: 2px var(--petri-space-3);
 }
 
-/* UI-260/261 — 文件树开合按钮：默认收起右侧文件树；图标形式与「文件」侧一致（chevron + 文件夹） */
+/* 文件树开合 */
 .rvw-tree-toggle-btn {
   flex-shrink: 0;
   display: inline-flex;
@@ -91,7 +83,7 @@
   border-color: var(--petri-accent);
 }
 
-/* UI-250 — 文件行悬停浮动预览：只读 diff/内容 + 状态统计头（fixed 定位，不拦截点击） */
+/* 悬停预览 */
 .rvw-hover-preview {
   position: fixed;
   z-index: var(--petri-z-dropdown);
@@ -100,12 +92,15 @@
   max-height: 60vh;
   display: flex;
   flex-direction: column;
-  background: var(--petri-bg-elevated, var(--petri-bg-surface));
-  border: 1px solid var(--petri-border-card);
+  background: color-mix(in srgb, var(--petri-bg-elevated, var(--petri-bg-surface)) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-menu);
   overflow: hidden;
+  transform-origin: top left;
 }
+html:not([data-motion='reduced']) .rvw-hover-preview { animation: rvw-menu-in var(--petri-duration-fast) var(--petri-ease-emphasized); }
 
 .rvw-hover-preview-head {
   display: flex;
@@ -204,7 +199,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   background: var(--petri-accent);
-  transition: width var(--petri-duration-base) ease;
+  transition: width var(--petri-duration-base) var(--petri-ease-standard);
 }
 
 /* ===== 主体：左栏文件树 + 右栏大空间 diff ===== */
@@ -243,8 +238,6 @@
   min-height: 0;
 }
 
-/* UI-249 — `.rvw-filestrip`/`.rvw-filechip`（两提交对比的横向文件条）随对比模式移除 */
-
 .rvw-file {
   flex: 1;
   display: flex;
@@ -260,7 +253,7 @@
 
 /* ===== P2 — 文件树：目录分组 ===== */
 .rvw-group {
-  border-bottom: 1px solid var(--petri-border-card);
+  border-bottom: 1px solid var(--petri-divider);
 }
 
 .rvw-group-header {
@@ -286,7 +279,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--petri-text-muted);
-  transition: transform var(--petri-duration-fast) ease;
+  transition: transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .rvw-caret-collapsed .rvw-caret-icon {
@@ -294,7 +287,7 @@
 }
 
 .rvw-caret-icon {
-  transition: transform var(--petri-duration-fast) ease;
+  transition: transform var(--petri-duration-fast) var(--petri-ease-standard);
   display: inline-flex;
 }
 
@@ -444,8 +437,9 @@
   margin-left: 10px;
   vertical-align: baseline;
   padding: 3px var(--petri-space-2);
-  background: var(--petri-bg-elevated);
-  border: 1px solid var(--petri-border-card);
+  background: color-mix(in srgb, var(--petri-bg-elevated, var(--petri-bg-surface)) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-menu);
 }
@@ -456,7 +450,9 @@
   border-radius: var(--petri-radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
+.wt-hunk-btn:active { transform: scale(0.97); }
 
 .wt-hunk-btn-accept {
   background: var(--petri-status-success-bg);
@@ -484,8 +480,7 @@
   color: var(--petri-text-muted);
 }
 
-/* ===== BLOCK-147 #3 — 键盘焦点 hunk 视觉反馈（↑↓/j/k 流） ===== */
-/* 焦点 hunk 控件卡片：accent 描边 + 柔光圈（组件级 class 限定，避免 infima 特异性冲突） */
+/* 焦点 hunk */
 .wt-hunk-controls.is-focused {
   border-color: var(--petri-accent);
   box-shadow: var(--petri-shadow-menu), 0 0 0 2px var(--petri-accent-soft);
@@ -497,9 +492,7 @@
   box-shadow: 0 0 0 2px var(--petri-accent-soft);
 }
 
-/* ===== P4 — 底部内嵌提交框（VS Code SCM 风格） ===== */
-/* BLOCK-28.9 — 提交条按需出现（hasDecisions 才渲染），单行紧凑布局：
-   meta 统计行 + 输入行 + 提交按钮 */
+/* 提交框 */
 .rvw-commitbox {
   flex-shrink: 0;
   border-top: 1px solid var(--petri-divider);
@@ -596,23 +589,30 @@
 /* ===== BLOCK-29 — 改动/历史分区切换 + 提交历史列表 ===== */
 .rvw-view-switch {
   display: inline-flex;
-  border: 1px solid var(--petri-border-card);
+  padding: 2px;
+  gap: 2px;
+  background: color-mix(in srgb, var(--petri-text) 7%, transparent);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-md);
   overflow: hidden;
   flex-shrink: 0;
 }
-
 .rvw-view-switch-btn {
   border: none;
+  border-radius: var(--petri-radius-sm);
   background: transparent;
   color: var(--petri-text-secondary);
   font-family: inherit;
-  padding: 3px 10px;
+  padding: 2px 10px;
   cursor: pointer;
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard), transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
-
+.rvw-view-switch-btn:hover:not(.active) { color: var(--petri-text); }
+.rvw-view-switch-btn:active { transform: scale(0.97); }
 .rvw-view-switch-btn.active {
-  background: var(--petri-accent-soft); color: var(--petri-text);
+  background: var(--petri-bg-elevated, var(--petri-bg-surface));
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-sm);
   font-weight: 600;
 }
 
@@ -636,11 +636,11 @@
   text-align: left;
 }
 
-/* UI-237 — hover 只留极轻反馈 */
 .rvw-history-row:hover {
   background: var(--petri-hover);
   color: var(--petri-text);
 }
+.rvw-history-row:active { transform: scale(0.992); }
 
 .rvw-history-sha {
   font-family: var(--petri-font-mono);
@@ -695,7 +695,7 @@
   padding: var(--petri-space-1) 0 var(--petri-space-3);
 }
 
-/* UI-254/260 — 右侧文件树（按钮切换显示）：并排占据右侧（flex 列，非浮层） */
+/* 右侧文件树 */
 .rvw-dock-tree {
   width: 230px;
   max-width: 46%;
@@ -752,30 +752,12 @@
   cursor: pointer;
 }
 
-.rvw-dock-tree-file:hover {
-  background: var(--petri-hover);
-}
-
-.rvw-dock-tree-file.active {
-  background: var(--petri-accent-soft);
-}
-
-.rvw-dock-tree-file-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.rvw-acc-item {
-  border-bottom: 1px solid var(--petri-border-card);
-}
-
-.rvw-acc-item.active {
-  background: var(--petri-accent-soft);
-}
-
+.rvw-dock-tree-file:hover { background: var(--petri-hover); }
+.rvw-dock-tree-file:active { transform: scale(0.992); }
+.rvw-dock-tree-file.active { background: var(--petri-accent-soft); }
+.rvw-dock-tree-file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rvw-acc-item { border-bottom: 1px solid var(--petri-divider); }
+.rvw-acc-item.active { background: var(--petri-accent-soft); }
 .rvw-acc-row {
   display: flex;
   align-items: center;
@@ -788,10 +770,8 @@
   cursor: pointer;
   text-align: left;
 }
-
-.rvw-acc-row:hover {
-  background: var(--petri-bg-subtle);
-}
+.rvw-acc-row:hover { background: var(--petri-bg-subtle); }
+.rvw-acc-row:active { transform: scale(0.992); }
 
 .rvw-acc-name {
   font-weight: 600;
@@ -800,7 +780,7 @@
   text-overflow: ellipsis;
 }
 
-/* BLOCK-29.7 UI-244 — dock 目录分组树：组头与 /review 主区左树同构，文件缩进 + 缩进参考线 */
+/* dock 分组树 */
 .rvw-acc-group-files {
   margin-left: 13px;
   padding-left: var(--petri-space-1);
@@ -812,7 +792,7 @@
 }
 
 .rvw-acc-diff {
-  border-top: 1px solid var(--petri-border-card);
+  border-top: 1px solid var(--petri-divider);
   background: var(--petri-bg-canvas);
   max-height: 60vh;
   overflow-y: auto;
@@ -828,7 +808,7 @@
   border-radius: var(--petri-radius-sm);
   color: var(--petri-text-muted);
   opacity: 0;
-  transition: opacity var(--petri-duration-fast) ease, background var(--petri-duration-fast) ease;
+  transition: opacity var(--petri-duration-fast) var(--petri-ease-standard), background-color var(--petri-duration-fast) var(--petri-ease-standard);
   flex-shrink: 0;
 }
 
@@ -851,23 +831,12 @@
   color: var(--petri-status-error-fg);
 }
 
-/* UI-247 — 历史第二行（.rvw-history-head/.rvw-history-tools）已取消：
-   过滤徽标/分支/对比并入 summary 行，⋯ 菜单入 summary-actions，
-   UI-246 的行内 sticky 随整行删除（summary 本身固定于顶部） */
-
-/* UI-246/UI-247 — ⋯ 溢出菜单容器：不可复用 .rvw-history-more，
-   那是「加载更多」按钮的类（全宽虚线框），会致工具条多余层 + 菜单锚点漂移 */
-.rvw-history-menu {
-  position: relative;
-  flex-shrink: 0;
+@keyframes rvw-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
-
-.rvw-menu-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: var(--petri-z-dropdown);
-}
-
+.rvw-history-menu { position: relative; flex-shrink: 0; }
+.rvw-menu-backdrop { position: fixed; inset: 0; z-index: var(--petri-z-dropdown); }
 .rvw-overflow-menu {
   position: absolute;
   right: 0;
@@ -875,12 +844,14 @@
   z-index: var(--petri-z-dropdown);
   min-width: 168px;
   padding: var(--petri-space-1);
-  background: var(--petri-bg-elevated, var(--petri-bg-surface));
-  border: 1px solid var(--petri-border-card);
+  background: color-mix(in srgb, var(--petri-bg-elevated, var(--petri-bg-surface)) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-lg);
   box-shadow: var(--petri-shadow-menu);
+  transform-origin: top right;
 }
-
+html:not([data-motion='reduced']) .rvw-overflow-menu { animation: rvw-menu-in var(--petri-duration-fast) var(--petri-ease-emphasized); }
 .rvw-overflow-menu-item {
   display: block;
   width: 100%;
@@ -893,10 +864,8 @@
   text-align: left;
   cursor: pointer;
 }
-
-.rvw-overflow-menu-item:hover:not(:disabled) {
-  background: var(--petri-hover);
-}
+.rvw-overflow-menu-item:hover:not(:disabled) { background: var(--petri-hover); }
+.rvw-overflow-menu-item:active:not(:disabled) { transform: scale(0.992); }
 
 .rvw-overflow-menu-item--danger {
   color: var(--petri-status-error-fg);
@@ -953,8 +922,7 @@
   color: var(--petri-text);
 }
 
-/* UI-231 — 历史行内展开详情（列表不跳转，可同开多条） */
-/* UI-237 — 展开行不再铺灰底：左侧 accent 竖线 + 标题变色标记选中 */
+/* 展开行 */
 .rvw-history-row[aria-expanded='true'] {
   background: transparent;
   box-shadow: inset 2px 0 0 var(--petri-text);
@@ -965,8 +933,7 @@
   font-weight: 600;
 }
 
-/* UI-236 — 视觉统一：内容区单一画布色，结构靠发丝线；
-   灰底只保留给交互态（行 hover/选中、按钮）。展开区以左侧竖线标记，不再铺灰。 */
+/* 展开详情 */
 .rvw-history-detail {
   margin: 2px 0 var(--petri-space-3);
   padding: 2px var(--petri-space-3) var(--petri-space-2) 10px;
@@ -975,13 +942,13 @@
   border-radius: 0 7px 7px 0;
 }
 
-/* BLOCK-29.7 UI-244 — 提交详情：左 mini 目录树 + 右 diff，版本改动 ↔ 项目结构对应可见 */
+/* 提交详情 */
 .rvw-commit-detail-body {
   display: flex;
   align-items: stretch;
   gap: 0;
   margin-top: var(--petri-space-2);
-  border: 1px solid var(--petri-border-card);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-md);
   overflow: hidden;
   background: var(--petri-bg-canvas);
@@ -1073,11 +1040,7 @@
   white-space: nowrap;
 }
 
-/* UI-233/UI-249 — `.rvw-commit-info(-head)`/`.rvw-commit-subject`/`.rvw-commit-meta`/
-   `.rvw-commit-summary`（提交详情头 + 对比区间头）已随 UI-233 详情头移除与 UI-249 对比模式移除删除 */
-
-/* UI-230 — 完整提交说明默认直接展开（用户反馈：点开就应向下展开，不再折叠） */
-/* UI-236 — blockquote 化：去灰底盒子和四边框，左竖线 + 弱化等宽文字，排版驱动 */
+/* 提交说明 */
 .rvw-commit-body pre {
   margin: 0;
   padding: 2px 0 2px 10px;
@@ -1113,27 +1076,19 @@
   cursor: pointer;
 }
 
-.rvw-viewmode-btn:hover:not(:disabled) {
-  background: var(--petri-bg-subtle);
-  color: var(--petri-text);
-}
-
+.rvw-viewmode-btn:hover:not(:disabled) { background: var(--petri-bg-subtle); color: var(--petri-text); }
+.rvw-viewmode-btn:active:not(:disabled) { transform: scale(0.97); }
 .rvw-viewmode-btn.active {
   background: var(--petri-bg-elevated);
   border-color: var(--petri-border-strong);
   color: var(--petri-text);
   font-weight: 600;
 }
-
-.rvw-viewmode-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
+.rvw-viewmode-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .rvw-fulltext-wrap {
   max-height: 60vh;
   overflow: auto;
-  border: 1px solid var(--petri-border-card);
+  border: 1px solid var(--petri-divider);
   border-radius: var(--petri-radius-md);
   background: var(--petri-bg-canvas);
 }
@@ -1198,9 +1153,7 @@
   color: var(--petri-text);
 }
 
-/* UI-249 — `.rvw-compare-hint`（两提交对比提示）随对比模式移除 */
-
-/* BLOCK-29.5 — stash 只读列表（UI-236：去灰底与虚线，发丝线 + 左竖线标记） */
+/* stash 列表 */
 .rvw-stash-list {
   margin: 0 var(--petri-space-4) var(--petri-space-2);
   padding: 2px var(--petri-space-3);
@@ -1218,9 +1171,7 @@
   padding: 2px 0;
 }
 
-/* ===== BLOCK-41 — git 写操作三期：暂存两栏 / stage-unstage / 分支切换错误 / push-pull ===== */
-
-/* 两栏分区（暂存的更改 / 更改）：分区标题行 + 目录组沿用既有 rvw-acc-group / rvw-group */
+/* 暂存两栏 */
 .rvw-stage-section {
   display: flex;
   flex-direction: column;

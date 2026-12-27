@@ -375,7 +375,7 @@ export function WorkspaceFilePreview({
         </div>
       ) : null}
       <div
-        className={styles.workspacePreviewBody}
+        className={`${styles.workspacePreviewBody}${isMarkdown && status === 'ready' && mdView === 'preview' ? ` ${styles.workspacePreviewBodyMd}` : ''}`}
         ref={previewBodyRef}
         onKeyDown={handlePreviewKeyDown}
         onMouseUp={previewSelection.capture}

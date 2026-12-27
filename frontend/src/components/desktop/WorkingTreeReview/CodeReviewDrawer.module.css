@@ -10,11 +10,15 @@
   position: fixed;
   inset: 0;
   z-index: var(--petri-z-overlay);
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in srgb, var(--petri-bg-canvas) 62%, transparent);
+  backdrop-filter: blur(2px);
   display: flex;
   align-items: stretch;
   justify-content: flex-end;
-  animation: fadeIn 150ms ease-out;
+}
+
+:global(html:not([data-motion='reduced'])) .drawerBackdrop {
+  animation: fadeIn var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 @keyframes fadeIn {
@@ -27,14 +31,17 @@
   width: 640px;
   max-width: 90vw;
   height: 100%;
-  background: var(--petri-surface-dim, #1e1e1e);
-  color: var(--petri-text, #e0e0e0);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
   border-left: 1px solid var(--petri-divider);
   box-shadow: var(--petri-shadow-menu);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: slideIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:global(html:not([data-motion='reduced'])) .drawerPanel {
+  animation: slideIn var(--petri-duration-base) var(--petri-ease-emphasized);
 }
 
 @keyframes slideIn {
@@ -49,7 +56,7 @@
   justify-content: space-between;
   padding: var(--petri-space-4) var(--petri-space-5);
   border-bottom: 1px solid var(--petri-divider);
-  background: var(--petri-bg-elevated, #2a2a2a);
+  background: var(--petri-bg-subtle);
   flex-shrink: 0;
   gap: var(--petri-space-4);
   min-height: 52px;
@@ -73,7 +80,7 @@
 
 .drawerFilePath {
   font-family: var(--petri-font-mono);
-  color: var(--petri-text-muted, #888);
+  color: var(--petri-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -88,13 +95,7 @@
 }
 
 .unsavedMarker {
-  color: #e0a040;
-  animation: pulse 1.4s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  color: var(--petri-status-warning-fg);
 }
 
 /* Error bar — BLOCK-161 W1 对比度修复：原 #ffc8c8/rgba 硬编码亮色 1.45:1 且零暗色适配，改状态 token 明暗自适应 */
@@ -119,7 +120,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--petri-text-muted, #888);
+  color: var(--petri-text-muted);
   font-size: var(--petri-font-size-body);
 }
 
@@ -132,7 +133,7 @@
 }
 
 .binaryMarker {
-  color: var(--petri-text-muted, #888);
+  color: var(--petri-text-muted);
   font-style: italic;
   font-size: var(--petri-font-size-body);
   text-align: center;
@@ -163,21 +164,21 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--petri-space-2) var(--petri-space-4);
-  background: var(--petri-bg-elevated, #2a2a2a);
+  background: var(--petri-bg-subtle);
   border-bottom: 1px solid var(--petri-divider);
   flex-shrink: 0;
 }
 
 .diffPaneLabel {
   font-family: var(--petri-font-mono);
-  color: var(--petri-text-muted, #888);
+  color: var(--petri-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-weight: 600;
 }
 
 .editedMarker {
-  color: #e0a040;
+  color: var(--petri-status-warning-fg);
   font-family: var(--petri-font-mono);
 }
 
@@ -186,8 +187,8 @@
 .editorTextarea {
   flex: 1;
   width: 100%;
-  background: var(--petri-bg, #1e1e1e);
-  color: var(--petri-text, #e0e0e0);
+  background: var(--petri-bg-canvas);
+  color: var(--petri-text);
   border: none;
   padding: 10px var(--petri-space-4);
   font-family: var(--petri-font-mono);
@@ -205,7 +206,7 @@
 }
 
 .editorTextarea:focus {
-  outline: 2px solid rgba(60, 130, 220, 0.35);
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
   outline-offset: -2px;
 }
 
@@ -216,7 +217,7 @@
   justify-content: space-between;
   padding: 10px var(--petri-space-5);
   border-top: 1px solid var(--petri-divider);
-  background: var(--petri-bg-elevated, #2a2a2a);
+  background: var(--petri-bg-subtle);
   flex-shrink: 0;
   gap: var(--petri-space-4);
   min-height: 48px;
@@ -225,7 +226,7 @@
 
 .drawerHint {
   font-size: var(--petri-font-size-sm);
-  color: var(--petri-text-muted, #888);
+  color: var(--petri-text-muted);
   flex: 1;
   min-width: 0;
 }
@@ -241,17 +242,24 @@
 .drawerBtn {
   padding: var(--petri-space-2) 14px;
   border: 1px solid var(--petri-border-card);
-  border-radius: var(--petri-radius-sm);
-  background: var(--petri-bg-surface, #3a3a3a);
-  color: inherit;
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
   cursor: pointer;
-  transition: background var(--petri-duration-fast) ease;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
   font-family: inherit;
   line-height: 1.4;
 }
 
 .drawerBtn:hover:not(:disabled) {
-  background: var(--petri-hover, #4a4a4a);
+  background: var(--petri-hover);
+}
+
+.drawerBtn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .drawerBtn:disabled {
@@ -260,13 +268,15 @@
 }
 
 .drawerBtnPrimary {
-  background: rgba(60, 130, 220, 0.22);
-  border-color: rgba(60, 130, 220, 0.55);
-  color: #80b8f0;
+  background: var(--petri-text);
+  border-color: var(--petri-text);
+  color: var(--petri-bg-surface);
+  font-weight: 600;
 }
 
 .drawerBtnPrimary:hover:not(:disabled) {
-  background: rgba(60, 130, 220, 0.38);
+  background: var(--petri-text-secondary);
+  border-color: var(--petri-text-secondary);
 }
 
 /* W2 a11y — 键盘焦点可见：outline:none 的 focus 面补 :focus-visible 回退 */

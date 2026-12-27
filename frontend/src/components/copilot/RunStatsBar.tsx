@@ -31,6 +31,8 @@ export interface RunStatsBarProps {
   contextPct: number | null;
   /** 上下文预算环（由 SimpleChat 注入同一 ContextBudgetButton 实例） */
   contextSlot?: React.ReactNode;
+  /** UI-831 — 为 true 时 contextSlot 已内含可点百分比读数，不重复渲染外部文本 */
+  contextSlotIncludesPct?: boolean;
   /** 窄容器：收起范围标签与缓存段，只留数字 */
   narrow?: boolean;
   /** 运行中：速率用强调色（纯视觉，不改读数） */
@@ -51,6 +53,7 @@ export function RunStatsBar({
   conversationUsage,
   contextPct,
   contextSlot,
+  contextSlotIncludesPct = false,
   narrow = false,
   running = false,
   conversationId = null,
@@ -124,9 +127,9 @@ export function RunStatsBar({
       </span>
       )}
       {hasConversation && <span className={styles.divider} aria-hidden="true" />}
-      <span className={styles.group} title="上下文用量（点击圆环查看明细）" data-testid="run-stats-context">
+      <span className={styles.group} title={contextSlotIncludesPct ? '上下文用量（点击查看明细）' : '上下文用量（点击圆环查看明细）'} data-testid="run-stats-context">
         {contextSlot}
-        <span>{contextPct ?? 0}%</span>
+        {!contextSlotIncludesPct && <span>{contextPct ?? 0}%</span>}
       </span>
     </div>
   );

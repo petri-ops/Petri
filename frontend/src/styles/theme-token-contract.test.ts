@@ -267,7 +267,6 @@ describe('theme token contract', () => {
       'components/desktop/DesktopSettingsPanel/sections/Federation.module.css': 1,
       'components/desktop/FolderPicker.module.css': 1,
       'components/desktop/TestInstanceBadge.module.css': 1,
-      'components/desktop/WorkingTreeReview/CodeReviewDrawer.module.css': 14,
       'components/artifact-core/ResultStudioChangeSetPanel.module.css': 1,
       'components/settings/ExperimentalFeaturesSection.module.css': 6,
       'components/window/window-shell.module.css': 15,

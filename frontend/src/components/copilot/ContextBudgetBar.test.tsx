@@ -151,3 +151,17 @@ it('UI-828 浮窗获焦并关联读数，Escape 归还焦点，Tab 离开不抢�
   fireEvent.blur(screen.getByRole('dialog'), { relatedTarget: screen.getByText('下一项') });
   expect(screen.queryByRole('dialog')).toBeNull();
 });
+
+it('UI-831 showInlinePct 下百分比数字与圆环合一可点击并支持 Escape 回焦', () => {
+  render(<ContextBudgetButton budget={budget()} showInlinePct />);
+  const pctNode = screen.getByTestId('context-budget-pct');
+  expect(pctNode.textContent).toBe('45%');
+  const button = screen.getByRole('button', { name: '上下文用量' });
+  expect(button.contains(pctNode)).toBe(true);
+  fireEvent.click(pctNode);
+  expect(screen.getByRole('dialog', { name: '上下文用量' })).toBeTruthy();
+  expect(button.getAttribute('aria-expanded')).toBe('true');
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('dialog', { name: '上下文用量' })).toBeNull();
+  expect(document.activeElement).toBe(button);
+});

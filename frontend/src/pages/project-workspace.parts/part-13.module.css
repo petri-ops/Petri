@@ -10,7 +10,7 @@
 /* BLOCK-18 / UI-323 / UI-824 — 悬浮编辑切换钮：轻磨砂质感 + 微阴影 */
 .workspaceMdViewToggle {
   position: absolute;
-  top: 10px;
+  top: 8px;
   right: 14px;
   z-index: var(--petri-z-raised);
   display: inline-flex;
@@ -30,13 +30,18 @@
     background-color var(--petri-duration-fast) var(--petri-ease-standard),
     border-color var(--petri-duration-fast) var(--petri-ease-standard),
     color var(--petri-duration-fast) var(--petri-ease-standard),
-    box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
+    box-shadow var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .workspaceMdViewToggle:hover {
   border-color: var(--petri-border-card);
   background: var(--petri-bg-surface);
   color: var(--petri-text);
+}
+
+.workspaceMdViewToggle:active {
+  transform: scale(0.92);
 }
 
 /* 保存失败诚实面（含 ssh 409/502）：悬浮顶部，仅出错时出现，不再占常驻行 */

@@ -10,7 +10,7 @@
 /* UI-400-6 — Markdown 预览目录（TOC）：左上角悬浮开关 + 左侧悬浮面板 */
 .workspaceMdTocToggle {
   position: absolute;
-  top: 10px;
+  top: 8px;
   left: 10px;
   z-index: var(--petri-z-raised);
   display: inline-flex;

@@ -33,6 +33,8 @@ interface ContextBudgetButtonProps {
   budget: TokenBudget | null | undefined;
   /** Cached context window from the last active run — used in idle to show a meaningful ring. */
   activeContextWindow?: number;
+  /** UI-831 — 把百分比读数并入同一按钮，避免状态栏数字不可点击 */
+  showInlinePct?: boolean;
 }
 
 type BudgetTone = 'idle' | 'ok' | 'warn' | 'danger';
@@ -181,7 +183,7 @@ function Ring({ pct, stroke }: { pct: number; stroke: string }) {
   );
 }
 
-export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudgetButtonProps) {
+export function ContextBudgetButton({ budget, activeContextWindow, showInlinePct = false }: ContextBudgetButtonProps) {
   const [open, setOpen] = useState(false);
   const [lastBudget, setLastBudget] = useState<TokenBudget | null>(null);
   const panelId = useId();
@@ -239,7 +241,7 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
     >
       <button
         type="button"
-        className={`sc-context-budget-btn ${styles.trigger}`}
+        className={`sc-context-budget-btn ${styles.trigger}${showInlinePct ? ` ${styles.triggerWithPct}` : ''}`}
         onClick={() => setOpen((v) => !v)}
         title="上下文用量（点击查看详情）"
         aria-label="上下文用量"
@@ -249,6 +251,11 @@ export function ContextBudgetButton({ budget, activeContextWindow }: ContextBudg
         aria-expanded={open}
       >
         <Ring pct={hasData ? pct : 0} stroke={ringStrokeToken(tone)} />
+        {showInlinePct && (
+          <span className={styles.triggerPct} data-testid="context-budget-pct">
+            {hasData ? pct : 0}%
+          </span>
+        )}
       </button>
 
       {open && (

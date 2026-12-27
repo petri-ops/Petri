@@ -221,9 +221,9 @@
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1301,
-      "bytes": 30604,
-      "sha256": "14fbf888afc6663bc9c073e5285ab984cc4368d0d29ab85cf62eea92f86708a6"
+      "lines": 1252,
+      "bytes": 29063,
+      "sha256": "9c95374c78f7739ae7a44a03c59798f56379a5b0a00429235294a5af2729b68f"
     },
     {
       "path": "frontend/src/lib/electron.d.ts",
@@ -274,7 +274,7 @@
       "sha256": "1dadf103aa505d8ed595169d3f2771e6c2f655bb0835c648a7ce27202920d5e4"
     }
   ],
-  "total": 24106,
+  "total": 24057,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",

@@ -33,8 +33,11 @@
   background: var(--petri-bg-surface);
   color: var(--petri-text);
   cursor: pointer;
-  box-shadow: var(--petri-shadow-sm);
-  transition: background var(--petri-duration-fast) ease, border-color var(--petri-duration-fast) ease, box-shadow var(--petri-duration-fast) ease;
+  box-shadow: none;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
   /* UI-245 — 窄面板 flex 挤压下文字不得换行（对比按钮曾被压成竖排字） */
   white-space: nowrap;
   flex-shrink: 0;
@@ -43,7 +46,10 @@
 .wt-btn:hover:not(:disabled) {
   background: var(--petri-hover);
   border-color: var(--petri-border-strong);
-  box-shadow: var(--petri-shadow-sm);
+}
+
+.wt-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .wt-btn:disabled,
@@ -67,12 +73,19 @@
   cursor: pointer;
   font-size: var(--petri-font-size-sm);
   line-height: 1;
-  transition: background var(--petri-duration-fast) ease, color var(--petri-duration-fast) ease;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .wt-icon-btn:hover:not(:disabled) {
   background: var(--petri-hover);
   color: var(--petri-text);
+}
+
+.wt-icon-btn:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 /* 危险操作（Revert all）— UI-243 降为 danger-ghost，唯一 primary 留给提交审阅 */
@@ -117,7 +130,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--petri-text-tertiary);
-  border-bottom: 1px solid var(--petri-border-card);
+  border-bottom: 1px solid var(--petri-divider);
 }
 
 .wt-file-list-item {
@@ -131,7 +144,10 @@
   color: var(--petri-text-secondary);
   cursor: pointer;
   text-align: left;
-  border-bottom: 1px solid var(--petri-border-card);
+  border-bottom: 1px solid var(--petri-divider);
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .wt-file-list-item:hover {
@@ -141,8 +157,9 @@
 
 .wt-file-list-item.active {
   background: var(--petri-accent-soft);
-  border-left: 3px solid var(--petri-accent);
-  padding-left: 9px;
+  border-left: 0;
+  box-shadow: inset 2px 0 0 var(--petri-accent);
+  padding-left: var(--petri-space-4);
   color: var(--petri-text);
 }
 
@@ -340,5 +357,5 @@
 .wt-diff-deleted-note {
   padding: var(--petri-space-2) var(--petri-space-5);
   color: var(--petri-text-muted);
-  border-bottom: 1px solid var(--petri-border-card);
+  border-bottom: 1px solid var(--petri-divider);
 }

@@ -160,4 +160,22 @@ describe('RunStatsBar（UI-523 计量条）', () => {
     expect(container.textContent).not.toContain('2 轮');
     expect(container.textContent).not.toContain('7 步');
   });
+
+  it('UI-831 contextSlotIncludesPct 为 true 时不重复渲染外部百分比文本', () => {
+    const { container, getByTestId } = render(
+      <RunStatsBar
+        rounds={1}
+        steps={2}
+        runUsage={usage()}
+        conversationUsage={conversation()}
+        contextPct={37}
+        contextSlot={<button type="button" data-testid="inline-budget-btn">37%</button>}
+        contextSlotIncludesPct
+      />,
+    );
+    const contextGroup = getByTestId('run-stats-context');
+    expect(contextGroup.textContent).toBe('37%');
+    expect(container.querySelectorAll('[data-testid="run-stats-context"] > span')).toHaveLength(0);
+    expect(getByTestId('inline-budget-btn').textContent).toBe('37%');
+  });
 });

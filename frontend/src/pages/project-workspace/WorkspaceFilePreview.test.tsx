@@ -285,6 +285,20 @@ describe('UI-400-6 补：MD 目录点击跳转与正文避让', () => {
     expect(screen.getByTitle('标题一')).toBeTruthy();
     expect(document.querySelector('[class*="workspaceMarkdownPreviewTocGutter"]')).toBeTruthy();
   });
+
+  it('UI-831 预览态挂 workspacePreviewBodyMd 安全带类，切到编辑态后卸载', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response('# 标题一\n\n正文\n', { status: 200 }))),
+    );
+    renderPreview();
+    await waitFor(() => expect(screen.getByTitle('标题一')).toBeTruthy());
+    expect(document.querySelector('[class*="workspacePreviewBodyMd"]')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('md-view-toggle'));
+    expect(document.querySelector('[class*="workspacePreviewBodyMd"]')).toBeNull();
+    fireEvent.click(screen.getByTestId('md-view-toggle'));
+    expect(document.querySelector('[class*="workspacePreviewBodyMd"]')).toBeTruthy();
+  });
 });
 
 describe('item96 Markdown 相对路径图片与链接安全解析', () => {
