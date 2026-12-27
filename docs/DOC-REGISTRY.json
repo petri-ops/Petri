@@ -6564,7 +6564,7 @@
       "capability": "milestone-4-ecosystem-closeout",
       "path": "docs/milestone-4-ecosystem-closeout-plan.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "milestone-4-ecosystem-closeout",
       "entrypoint": "docs/README.md",
@@ -6578,7 +6578,7 @@
         "automation",
         "G0"
       ],
-      "notes": "用户发令「开工。」，P2。补齐插件生命周期 Hook（TurnEnded/Interrupt）、.skill 拖放安全安装、设置独立弹出窗（/window/settings，UI-848）与自动化 heartbeat/failed_runs_only；跳过已有 MCP App 沙箱域，0 新依赖。"
+      "notes": "2026-12-27 完成并收口（completed，串行槽位清空）：owner 原话「行。」签收 UI-848（a7f8bc670）为 verified（dev Electron 边界内），补齐插件生命周期 Hook（TurnEnded/Interrupt）、.skill 拖放安全安装、设置独立弹出窗（/window/settings）与自动化 heartbeat/failed_runs_only；跳过已有 MCP App 沙箱域，0 新依赖、0 棘轮放宽。"
     }
   ],
   "lastUpdated": "2026-12-27"

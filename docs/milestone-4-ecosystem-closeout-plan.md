@@ -1,6 +1,6 @@
 ---
 capability: milestone-4-ecosystem-closeout
-status: active
+status: completed
 goal: 补齐生态收口 4 项真缺口（插件生命周期 Hook、.skill 拖放安装、设置独立弹出窗、自动化 heartbeat 与 failed_runs_only），复用既有 MCP App 沙箱域，0 新依赖。
 acceptance:
   - 插件声明式/动态生命周期钩子与路径穿越/超时隔离测试、.skill 归档与目录安全安装测试、设置独立窗路由/白名单与组件测试、heartbeat 固定节奏与 failed_runs_only/silent 端到端测试、UI-848 离屏 Electron :9223 截图证据、影响面与全套静态/治理门禁。
@@ -8,7 +8,7 @@ reopen: 若扩展插件 Hook 至工具级拦截或支持外部远程签名源安
 ---
 # 里程碑 4 · 生态收口（生命周期钩子、.skill 拖放、设置独立窗与心跳自动化）
 
-M4-ECOSYSTEM-CLOSEOUT-2026-12-27 · active · P2
+M4-ECOSYSTEM-CLOSEOUT-2026-12-27 · completed · P2
 
 2026-12-27 用户发令「开工。」。承接[交接 §5](./handoff-2026-12-27.md)与只读评估结论（MCP App 受控沙箱域已在位，跳过不重复造轮），单包串行。未知 `CLAUDE-2.md` 不触碰。G0 永久 maintained · G1 进行中（六序按令推进）。
 
@@ -28,7 +28,7 @@ M4-ECOSYSTEM-CLOSEOUT-2026-12-27 · active · P2
    - 扩展 `server/helpers/automation/automation-runner.js`（`shouldNotifyScheduleRun` 控制提醒写入与失败触达）与 `server/routes/automation.js`（透传参数并暴露 `POST /api/schedules/:id/notify-policy`）。
 5. **先测后验与零代签**：
    - 新增 HK-01 后端测试 `test/m4-ecosystem-closeout.test.mjs` 与前端组件测 `SkillDropZone.test.tsx` / `SettingsWindowPage.test.tsx`，登记 `test/impact-map.json`。
-   - 离屏 Electron `:9223` 实拍 `UI-848` 截图落 `acceptance/m4-ecosystem-closeout-2026-12-27/`；`UI-848` 保持 `in_progress` 待 owner 过目，本包保持 `active` 等签收。
+   - 离屏 Electron `:9223` 实拍 `UI-848` 截图落 `acceptance/m4-ecosystem-closeout-2026-12-27/`；2026-12-27 经 owner 实机验收原话「行。」翻 `UI-848` 为 `verified`（dev Electron 边界内，提交 `a7f8bc670`），本包正式收口 `completed`（0 新依赖、0 棘轮放宽，单包串行槽位已空出）。
 
 ## 一进一出与边界
 

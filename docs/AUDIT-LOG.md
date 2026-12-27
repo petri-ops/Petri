@@ -1,3 +1,4 @@
+最后更新：2026-12-27（✅ **M4-ECOSYSTEM-CLOSEOUT-2026-12-27 收口 + UI-848 翻 verified**：owner 原话「行。」→ `UI-848`（`a7f8bc670`）翻 `verified`（dev Electron 边界内），[里程碑 4](./milestone-4-ecosystem-closeout-plan.md) 由 `active` 翻 `completed`，单包串行槽位空出，0 新依赖、0 棘轮放宽；[交接 §5](./handoff-2026-12-27.md) M1–M4 全部收口并推送 `origin/main` 同步。G0 永久 maintained · G1 进行中（六序按令推进））。
 最后更新：2026-12-27（[M4-ECOSYSTEM-CLOSEOUT-2026-12-27](./milestone-4-ecosystem-closeout-plan.md) 实施与离屏 `:9223` 验证完成：插件 `TurnEnded`/`Interrupt` Hook、`.skill` 拖放安全安装、`/window/settings` 设置独立窗与 `heartbeat`/`failed_runs_only` 低打扰自动化，跳过已有 MCP App 沙箱域，0 新依赖、0 棘轮放宽；`UI-848` 保持 `in_progress` 待 owner 审图签收；G0 永久 maintained · G1 进行中（六序按令推进））。
 最后更新：2026-12-27（✅ **M3-PERF-ISOLATION-2026-12-27 收口**：用户发令「开工。」→ SQLite 读写双 Worker 隔离（最大滞后 `89.22→1.32ms` / `12.79→0.26ms`）、Git 工作树扫描 Worker 与 single-flight（`110.31→1.36ms`）、高频终端流 `MessagePort` 直连微合并（`2000→2` 条 `-99.9%`）；0 新依赖、0 棘轮放宽，串行槽位空出；证据 `acceptance/m3-perf-isolation-2026-12-27/benchmark.json`；G0 永久 maintained · G1 进行中（六序按令推进））。
 最后更新：2026-12-27（✅ **M2-BROWSER-SECURITY-2026-12-27 收口 + UI-847 翻 verified**：owner 原话「行。」→ `UI-847`（`cd94e2060`）翻 `verified`（dev Electron 边界内），[里程碑 2](./milestone-2-browser-security-plan.md) 由 `active` 翻 `completed`，单包串行槽位空出，0 新依赖、0 棘轮放宽；已推送 `origin/main` 同步。G0 永久 maintained · G1 进行中（六序按令推进））。
@@ -5,8 +6,6 @@
 最后更新：2026-12-27（✅ **M1-APPROVAL-RECOVERY-2026-12-27 收口 + UI-846 翻 verified**：owner 原话「可以的，行」→ `UI-846`（`ed0139da8`）翻 `verified`，连同 `UI-844`（`25355edad`）与 `UI-845`（`4c6b1caa6`）全部签收；[里程碑 1](./milestone-1-approval-recovery-plan.md) 由 `active` 翻 `completed`，单包串行槽位空出，0 新依赖、0 棘轮放宽；已推送 `origin/main` 同步。G0 永久 maintained · G1 进行中（六序按令推进））。
 最后更新：2026-12-27（`UI-844`/`UI-845` 已按 owner「可以翻为 verified」翻 `verified`；`UI-846` 设置面板两平面与内嵌发丝分组列表重构完成离屏验证并保持 `in_progress` 待 owner 实机过目；0 新依赖、0 棘轮放宽；G0 永久 maintained · G1 进行中（六序按令推进））。
 最后更新：2026-12-27（`UI-845` 设置面板全局瘦身完成离屏验证并保持 `in_progress` 待 owner 实机过目；[M1-APPROVAL-RECOVERY-2026-12-27](./milestone-1-approval-recovery-plan.md) `UI-844` 同期保持 `in_progress`；0 新依赖、0 棘轮放宽；G0 永久 maintained · G1 进行中（六序按令推进））。
-最后更新：2026-12-27（[M1-APPROVAL-RECOVERY-2026-12-27](./milestone-1-approval-recovery-plan.md) 实施与离屏验证完成，0 新依赖，`UI-844` 保持 `in_progress` 待 owner 实机观感签收；G0 永久 maintained · G1 进行中（六序按令推进））。
-最后更新：2026-12-27（✅ **C57-FINESSE-UI-CRAFT-INTAKE-2026-12-27 收口 + UI-830 翻 verified**：用户确认「翻了 / 我说行」→ `UI-830`（`b534f6e64`）与 `UI-828`（`fb32bb032`）均 `verified`，C-57 工作包翻 `completed`、层 1 串行槽位空出；专项测 11/11、`skills:check` 15/15、`docs:reconcile` 零候选，0 新依赖；`closeout` `[1/37]–[4/37]` PASS、`[5/37] test:changed` 93/96（3 条本轮前既有红：`block404` 550≠551、`tracked-consistency` 5 条已删文件残留、`S-07` 336>332）、`[6/37]–[37/37]` 未运行，如实归属未代修。G0 永久 maintained · G1 进行中（六序按令推进）。）
 
 # 审计广播台 (AUDIT-LOG)
 
