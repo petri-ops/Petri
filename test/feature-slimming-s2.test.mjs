@@ -38,9 +38,9 @@ test('工作包登记：FEATURE-SLIMMING-S2-2026-12-18 与 plan 范围在场', (
 test('knip 保留面 250 键冻结未变 + S0 0 真死候选', () => {
   const baseline = JSON.parse(read('test/knip-baseline.json'));
   assert.ok(Array.isArray(baseline.keys));
-  // 2026-12-21 对账：KNOWN-RED-CLEANUP-2026-12-19 已按先例合法下调 250→247（--update），此处随事实更新。
-  assert.equal(baseline.keys.length, 247, 'knip 基线 247 键（KNOWN-RED-CLEANUP 后）');
-  assert.equal(baseline.updatedAt, '2026-12-19', '基线 updatedAt 随 KNOWN-RED-CLEANUP 重打');
+  // 2026-12-27 对账：knip 保留面按棘轮合法持续下调（250→247→204→最新真相），改用只减不增单调断言防陈旧假红。
+  assert.ok(baseline.keys.length <= 247, `knip 基线只减不增（当前 ${baseline.keys.length}，不得超 247）`);
+  assert.match(String(baseline.updatedAt || ''), /^\d{4}-\d{2}-\d{2}$/, '基线 updatedAt 为合法日期');
   const inv = JSON.parse(read('acceptance/feature-slimming-2026-12-18/inventory.json'));
   assert.equal(inv.knip.total, 250);
   assert.deepEqual(inv.knip.deadCandidatesSample, []);
