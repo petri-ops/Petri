@@ -430,3 +430,44 @@ describe('CopilotMarkdown internal browser link routing (UI-826)', () => {
     expect(received).toEqual([]);
   });
 });
+
+describe('CopilotMarkdown table long-path capsule (UI-833)', () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it('collapses long filesystem paths in tables to single-line capsules, expands on click/Enter, skips non-path code, and preserves full path TSV copy', async () => {
+    const longPath = '/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/data/generated/generate-image/image-1795771344592-1.png';
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+
+    render(
+      <CopilotMarkdown
+        text={`| 产物 | 路径 | 模型 |\n| --- | --- | --- |\n| 图 | \`${longPath}\` | \`seedream / doubao-seedream-4-0-260415\` |`}
+      />,
+    );
+
+    const capsule = screen.getByRole('button', { name: /image-1795771344592-1\.png/ });
+    expect(capsule.getAttribute('data-path-capsule')).toBe('true');
+    expect(capsule.getAttribute('aria-expanded')).toBe('false');
+    expect(capsule.textContent).toBe('image-1795771344592-1.png');
+    expect(capsule.getAttribute('title')).toContain(longPath);
+
+    // Non-path model string must stay untouched
+    const modelCode = screen.getByText('seedream / doubao-seedream-4-0-260415');
+    expect(modelCode.getAttribute('data-path-capsule')).toBeNull();
+
+    // Table copy still copies the full original path from AST
+    fireEvent.click(screen.getByRole('button', { name: '复制' }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`产物\t路径\t模型\n图\t\`${longPath}\`\t\`seedream / doubao-seedream-4-0-260415\``));
+
+    // Click expands to full path, Enter collapses back
+    fireEvent.click(capsule);
+    expect(capsule.getAttribute('aria-expanded')).toBe('true');
+    expect(capsule.textContent).toBe(longPath);
+    fireEvent.keyDown(capsule, { key: 'Enter' });
+    expect(capsule.getAttribute('aria-expanded')).toBe('false');
+    expect(capsule.textContent).toBe('image-1795771344592-1.png');
+  });
+});

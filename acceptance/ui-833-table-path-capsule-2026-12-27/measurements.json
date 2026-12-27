@@ -1,0 +1,163 @@
+{
+  "at": "2026-12-27T02:59:33.592Z",
+  "allPass": true,
+  "collapsedLight": {
+    "overflow": false,
+    "scrollClientW": 822,
+    "scrollW": 822,
+    "rowHeights": [
+      72,
+      92,
+      51,
+      51,
+      51,
+      51,
+      51,
+      51
+    ],
+    "ths": [
+      {
+        "text": "产物",
+        "w": 66
+      },
+      {
+        "text": "完整落盘路径",
+        "w": 381
+      },
+      {
+        "text": "格式",
+        "w": 54
+      },
+      {
+        "text": "字节",
+        "w": 85
+      },
+      {
+        "text": "ai_usage 记账",
+        "w": 236
+      }
+    ],
+    "capsules": [
+      {
+        "text": "image-1795771344592-1.png",
+        "expanded": "false",
+        "fullLen": 123,
+        "w": 198,
+        "h": 23
+      },
+      {
+        "text": "video-cgt-20261127172309-f8cax-1795771490094.mp4",
+        "expanded": "false",
+        "fullLen": 146,
+        "w": 260,
+        "h": 23
+      }
+    ]
+  },
+  "expandedLight": {
+    "overflow": false,
+    "scrollClientW": 822,
+    "scrollW": 822,
+    "rowHeights": [
+      92,
+      132,
+      51,
+      51,
+      51,
+      51,
+      72,
+      71
+    ],
+    "ths": [
+      {
+        "text": "产物",
+        "w": 54
+      },
+      {
+        "text": "完整落盘路径",
+        "w": 421
+      },
+      {
+        "text": "格式",
+        "w": 54
+      },
+      {
+        "text": "字节",
+        "w": 85
+      },
+      {
+        "text": "ai_usage 记账",
+        "w": 207
+      }
+    ],
+    "capsules": [
+      {
+        "text": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/.petri-dev-user-data/data/generated/generate-image/image-1795771344592-1.png",
+        "expanded": "true",
+        "fullLen": 123,
+        "w": 403,
+        "h": 61
+      },
+      {
+        "text": "video-cgt-20261127172309-f8cax-1795771490094.mp4",
+        "expanded": "false",
+        "fullLen": 146,
+        "w": 260,
+        "h": 23
+      }
+    ]
+  },
+  "collapsedDark": {
+    "overflow": false,
+    "scrollClientW": 822,
+    "scrollW": 822,
+    "rowHeights": [
+      72,
+      92,
+      51,
+      51,
+      51,
+      51,
+      51,
+      51
+    ],
+    "ths": [
+      {
+        "text": "产物",
+        "w": 66
+      },
+      {
+        "text": "完整落盘路径",
+        "w": 381
+      },
+      {
+        "text": "格式",
+        "w": 54
+      },
+      {
+        "text": "字节",
+        "w": 85
+      },
+      {
+        "text": "ai_usage 记账",
+        "w": 236
+      }
+    ],
+    "capsules": [
+      {
+        "text": "image-1795771344592-1.png",
+        "expanded": "false",
+        "fullLen": 123,
+        "w": 198,
+        "h": 23
+      },
+      {
+        "text": "video-cgt-20261127172309-f8cax-1795771490094.mp4",
+        "expanded": "false",
+        "fullLen": 146,
+        "w": 260,
+        "h": 23
+      }
+    ]
+  }
+}

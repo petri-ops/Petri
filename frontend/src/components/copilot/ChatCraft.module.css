@@ -607,6 +607,53 @@
   word-break: normal;
 }
 
+/* UI-833 — 表格内长绝对/工作区外路径：默认收束为单行圆角胶囊，悬停看完整路径，点击展开/收起 */
+:global(.cp-md .cp-table td code.cp-inline-code[data-path-capsule='true']) {
+  display: inline-block;
+  max-width: min(260px, 100%);
+  padding: 2px 9px;
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-pill);
+  background: color-mix(in srgb, var(--petri-bg-subtle) 86%, var(--petri-bg-surface));
+  color: var(--petri-text-secondary);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    background-color var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+:global(.cp-md .cp-table td code.cp-inline-code[data-path-capsule='true']:hover) {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-card);
+  color: var(--petri-text);
+}
+
+:global(.cp-md .cp-table td code.cp-inline-code[data-path-capsule='true']:active) {
+  transform: scale(0.985);
+}
+
+:global(.cp-md .cp-table td code.cp-inline-code[data-path-capsule='true']:focus-visible) {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+:global(.cp-md .cp-table td code.cp-inline-code[data-path-capsule='true'][data-expanded='true']) {
+  max-width: 100%;
+  border-radius: var(--petri-radius-md);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.5;
+  padding: 3px 9px;
+}
+
 :global(.sc-msg-user .sc-msg-body) {
   border: 1px solid var(--petri-divider);
   border-radius: 16px 16px 6px 16px;
