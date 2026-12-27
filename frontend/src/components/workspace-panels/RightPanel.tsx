@@ -61,6 +61,7 @@ export interface RightPanelContext {
   openRightPanel: (tab: string) => void;
   closeRightPanelTab: (tab: string) => void;
   closeOtherTabs?: (tabId: string) => void;
+  closeTabsToLeft?: (tabId: string) => void;
   closeTabsToRight?: (tabId: string) => void;
   closeAllTabs?: () => void;
   /** BLOCK-216 Q5 — pack/core descriptor for a (possibly numbered) tab id. */

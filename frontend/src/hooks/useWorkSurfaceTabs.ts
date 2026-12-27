@@ -6,6 +6,7 @@ import {
   closeAllWorkSurfaceTabs,
   closeOtherWorkSurfaceTabs,
   closeWorkSurfaceTab,
+  closeWorkSurfaceTabsToLeft,
   closeWorkSurfaceTabsToRight,
   createWorkSurfaceState,
   openWorkSurfaceTab,
@@ -88,6 +89,7 @@ export interface UseWorkSurfaceTabsResult {
   setRightTab: (surfaceId: string) => void;
   closeRightPanelTab: (surfaceId: string) => void;
   closeOtherTabs: (surfaceId: string) => void;
+  closeTabsToLeft: (surfaceId: string) => void;
   closeTabsToRight: (surfaceId: string) => void;
   closeAllTabs: () => void;
   reorderTab: (surfaceId: string, toIndex: number) => void;
@@ -160,6 +162,10 @@ export function useWorkSurfaceTabs(projectId: string | null | undefined): UseWor
     setState((current) => closeOtherWorkSurfaceTabs(current, surfaceId, descriptorFor));
   }, [descriptorFor]);
 
+  const closeTabsToLeft = React.useCallback((surfaceId: string) => {
+    setState((current) => closeWorkSurfaceTabsToLeft(current, surfaceId, descriptorFor));
+  }, [descriptorFor]);
+
   const closeTabsToRight = React.useCallback((surfaceId: string) => {
     setState((current) => closeWorkSurfaceTabsToRight(current, surfaceId, descriptorFor));
   }, [descriptorFor]);
@@ -202,6 +208,7 @@ export function useWorkSurfaceTabs(projectId: string | null | undefined): UseWor
     setRightTab,
     closeRightPanelTab,
     closeOtherTabs,
+    closeTabsToLeft,
     closeTabsToRight,
     closeAllTabs,
     reorderTab,

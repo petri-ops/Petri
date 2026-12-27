@@ -101,12 +101,13 @@ describe('WorkspaceFileTabStrip 渲染与切换', () => {
 });
 
 describe('WorkspaceFileTabStrip 右键批量菜单', () => {
-  it('右键弹出菜单，含关闭/关闭其他/关闭右侧/关闭全部', () => {
+  it('右键弹出菜单，含关闭/关闭其他/关闭左侧/关闭右侧/关闭全部', () => {
     renderStrip();
     fireEvent.contextMenu(screen.getByRole('tab', { name: /b\.md/ }));
     expect(screen.getByTestId('file-tab-menu')).toBeTruthy();
     expect(screen.getByTestId('file-tab-menu-close')).toBeTruthy();
     expect(screen.getByTestId('file-tab-menu-closeOthers')).toBeTruthy();
+    expect(screen.getByTestId('file-tab-menu-closeLeft')).toBeTruthy();
     expect(screen.getByTestId('file-tab-menu-closeRight')).toBeTruthy();
     expect(screen.getByTestId('file-tab-menu-closeAll')).toBeTruthy();
   });
@@ -119,15 +120,36 @@ describe('WorkspaceFileTabStrip 右键批量菜单', () => {
     expect(screen.queryByTestId('file-tab-menu')).toBeNull();
   });
 
-  it('末位 tab 无「关闭右侧」；单 tab 无「关闭其他」', () => {
+  it('点击「关闭左侧标签页」回调 onMenuAction(closeLeft, path) 并收起菜单', () => {
+    const { props } = renderStrip();
+    fireEvent.contextMenu(screen.getByRole('tab', { name: /b\.md/ }));
+    fireEvent.click(screen.getByTestId('file-tab-menu-closeLeft'));
+    expect(props.onMenuAction).toHaveBeenCalledWith('closeLeft', 'b.md');
+    expect(screen.queryByTestId('file-tab-menu')).toBeNull();
+  });
+
+  it('首位 tab 无「关闭左侧」、末位 tab 无「关闭右侧」、单 tab 无「关闭其他」与「关闭全部」按钮', () => {
     renderStrip();
+    fireEvent.contextMenu(screen.getByRole('tab', { name: /a\.txt/ }));
+    expect(screen.queryByTestId('file-tab-menu-closeLeft')).toBeNull();
+    expect(screen.getByTestId('file-tab-menu-closeRight')).toBeTruthy();
+    fireEvent.keyDown(window, { key: 'Escape' });
     fireEvent.contextMenu(screen.getByRole('tab', { name: /c\.json/ }));
     expect(screen.queryByTestId('file-tab-menu-closeRight')).toBeNull();
+    expect(screen.getByTestId('file-tab-menu-closeLeft')).toBeTruthy();
     cleanup();
     renderStrip({ files: [A], activePath: 'a.txt' });
+    expect(screen.queryByTestId('file-tab-close-all')).toBeNull();
     fireEvent.contextMenu(screen.getByRole('tab', { name: /a\.txt/ }));
     expect(screen.queryByTestId('file-tab-menu-closeOthers')).toBeNull();
     expect(screen.getByTestId('file-tab-menu-close')).toBeTruthy();
+  });
+
+  it('多文件标签时显示一键「关闭全部」按钮并走 closeAll 回调', () => {
+    const { props } = renderStrip();
+    const closeAllBtn = screen.getByTestId('file-tab-close-all');
+    fireEvent.click(closeAllBtn);
+    expect(props.onMenuAction).toHaveBeenCalledWith('closeAll', 'b.md');
   });
 
   it('Esc 与 backdrop 外点关闭菜单', () => {

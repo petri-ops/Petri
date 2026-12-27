@@ -131,6 +131,16 @@ export function closeOtherWorkSurfaceTabs(
   );
 }
 
+export function closeWorkSurfaceTabsToLeft(
+  state: WorkSurfaceState,
+  tabId: string,
+  lookup: WorkSurfaceLookup
+): WorkSurfaceState {
+  const index = state.tabs.findIndex((tab) => tab.id === tabId);
+  if (index <= 0) return state;
+  return closeWorkSurfaceTabs(state, state.tabs.slice(0, index).map((tab) => tab.id), lookup);
+}
+
 export function closeWorkSurfaceTabsToRight(
   state: WorkSurfaceState,
   tabId: string,

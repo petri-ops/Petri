@@ -75,3 +75,46 @@
 .diffRemoved {
   color: var(--petri-status-error-fg);
 }
+
+/* UI-837 — 右侧辅助工作区多标签一键「关闭全部」与右键菜单禁用态 */
+.closeAllAction {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 var(--petri-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-tertiary);
+  font: inherit;
+  font-size: 0.88em;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.closeAllAction:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.closeAllAction:active {
+  transform: scale(0.96);
+}
+
+.closeAllAction:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
+.tabMenuAction:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}

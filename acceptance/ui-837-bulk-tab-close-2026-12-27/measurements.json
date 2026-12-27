@@ -1,0 +1,141 @@
+{
+  "capturedAt": "2026-12-27T07:09:16.262Z",
+  "wsTabsBefore": {
+    "pills": [
+      "files",
+      "chat",
+      "browser"
+    ],
+    "hasCloseAll": true,
+    "closeAllText": "关闭全部",
+    "closeAllRect": {
+      "x": 1532,
+      "y": 7,
+      "w": 76,
+      "h": 24
+    },
+    "viewport": {
+      "w": 2154,
+      "h": 1476
+    }
+  },
+  "wsMenuInfo": {
+    "menuRect": {
+      "x": 1361,
+      "y": 30,
+      "w": 176,
+      "h": 172
+    },
+    "firstTabX": 1238,
+    "items": [
+      {
+        "testid": "work-surface-tab-menu-close",
+        "text": "关闭",
+        "disabled": false
+      },
+      {
+        "testid": "work-surface-tab-menu-closeOthers",
+        "text": "关闭其他",
+        "disabled": false
+      },
+      {
+        "testid": "work-surface-tab-menu-closeLeft",
+        "text": "关闭左侧",
+        "disabled": false
+      },
+      {
+        "testid": "work-surface-tab-menu-closeRight",
+        "text": "关闭右侧",
+        "disabled": false
+      },
+      {
+        "testid": "work-surface-tab-menu-closeAll",
+        "text": "关闭全部",
+        "disabled": false
+      }
+    ]
+  },
+  "wsShotCrop": "2582x1770 -> crop(1455,0,2582,290) = 1127x290",
+  "wsTabsAfterCloseLeft": [
+    "chat",
+    "browser"
+  ],
+  "wsTabsAfterCloseAll": [],
+  "clickedFiles": {
+    "opened": [
+      "AGENTS.md",
+      "package.json",
+      "README.md"
+    ],
+    "tabPaths": [
+      "AGENTS.md",
+      "package.json",
+      "README.md"
+    ]
+  },
+  "fileStripInfo": {
+    "stripRect": {
+      "x": 1235,
+      "y": 79,
+      "w": 699,
+      "h": 34
+    },
+    "closeAllRect": {
+      "x": 1853,
+      "y": 86,
+      "w": 75,
+      "h": 22
+    },
+    "closeAllText": "关闭全部",
+    "tabs": [
+      "AGENTS.md",
+      "package.json",
+      "README.md"
+    ],
+    "viewport": {
+      "w": 2154,
+      "h": 1476
+    }
+  },
+  "fileLightCrop": "2582x1770 -> crop(1466,42,2582,222) = 1116x180",
+  "fileMenuInfo": {
+    "menuRect": {
+      "x": 1450,
+      "y": 111,
+      "w": 148,
+      "h": 178
+    },
+    "items": [
+      {
+        "testid": "file-tab-menu-close",
+        "text": "关闭"
+      },
+      {
+        "testid": "file-tab-menu-closeOthers",
+        "text": "关闭其他"
+      },
+      {
+        "testid": "file-tab-menu-closeLeft",
+        "text": "关闭左侧标签页"
+      },
+      {
+        "testid": "file-tab-menu-closeRight",
+        "text": "关闭右侧标签页"
+      },
+      {
+        "testid": "file-tab-menu-closeAll",
+        "text": "关闭全部"
+      },
+      {
+        "testid": "file-tab-menu-reveal",
+        "text": "在树中显示"
+      }
+    ]
+  },
+  "fileDarkCrop": "2582x1770 -> crop(1466,42,2582,390) = 1116x348",
+  "fileTabsAfterCloseLeft": [
+    "package.json",
+    "README.md"
+  ],
+  "fileTabsAfterCloseAll": []
+}

@@ -17,7 +17,8 @@ export const FILE_TAB_DRAG_MIME = 'application/x-petri-file-tab';
 
 // UI-451 加映 v2 — reveal = 在文件树中定位该 tab（展开祖先目录 + 行滚入视野）
 // UI-451 加映 v3 — reopen = 重开最近关闭的 tab（历史存在时才出现在菜单）
-export type FileTabMenuAction = 'close' | 'closeOthers' | 'closeRight' | 'closeAll' | 'reveal' | 'reopen';
+// UI-837 — closeLeft = 关闭左侧标签页（与右栏工作区标签对齐完整 5 项关闭）
+export type FileTabMenuAction = 'close' | 'closeOthers' | 'closeLeft' | 'closeRight' | 'closeAll' | 'reveal' | 'reopen';
 
 type DragHint = { path: string; half: 'left' | 'right' } | null;
 
@@ -123,6 +124,7 @@ export function WorkspaceFileTabStrip({
       { key: 'close', label: '关闭', icon: 'x' },
     ];
     if (files.length > 1) items.push({ key: 'closeOthers', label: '关闭其他', icon: 'minus' });
+    if (index > 0) items.push({ key: 'closeLeft', label: '关闭左侧标签页', icon: 'arrow-left' });
     if (index !== -1 && index < files.length - 1) items.push({ key: 'closeRight', label: '关闭右侧标签页', icon: 'arrow-right' });
     items.push({ key: 'closeAll', label: '关闭全部', icon: 'square-stack' });
     if (canReopen) items.push({ key: 'reopen', label: '重新打开已关闭的标签页', icon: 'restore' });
@@ -221,6 +223,19 @@ export function WorkspaceFileTabStrip({
             </div>
           );
         })}
+        {files.length >= 2 && (
+          <button
+            type="button"
+            className={styles.workspaceFileTabCloseAll}
+            data-testid="file-tab-close-all"
+            aria-label="关闭全部文件标签"
+            title={`关闭全部文件标签（${files.length}）`}
+            onClick={() => onMenuAction('closeAll', activePath || files[0].path)}
+          >
+            <Icon name="x" size={11} />
+            <span>关闭全部</span>
+          </button>
+        )}
       </div>
       {menu && (
         <div
@@ -238,7 +253,10 @@ export function WorkspaceFileTabStrip({
             className={styles.fileTreeMenu}
             role="menu"
             data-testid="file-tab-menu"
-            style={{ left: menu.x, top: menu.y }}
+            style={{
+              left: typeof window !== 'undefined' ? Math.max(8, Math.min(menu.x, window.innerWidth - 196)) : menu.x,
+              top: typeof window !== 'undefined' ? Math.max(8, Math.min(menu.y, window.innerHeight - 252)) : menu.y,
+            }}
           >
             {buildMenuItems(menu.path).map((item) => (
               <button

@@ -5,6 +5,7 @@ import {
   closeAllWorkSurfaceTabs,
   closeOtherWorkSurfaceTabs,
   closeWorkSurfaceTab,
+  closeWorkSurfaceTabsToLeft,
   closeWorkSurfaceTabsToRight,
   createWorkSurfaceState,
   openWorkSurfaceTab,
@@ -90,14 +91,18 @@ describe('work surface tab model', () => {
     expect(state.activeId).toBe(HOME.id);
   });
 
-  it('close others / right / all never remove non-closable surfaces', () => {
+  it('close others / left / right / all never remove non-closable surfaces', () => {
     let state = baseState();
     state = closeOtherWorkSurfaceTabs(state, FILES.id, LOOKUP);
     expect(state.tabs.map((tab) => tab.id)).toEqual([HOME.id, FILES.id]);
 
     state = openWorkSurfaceTab(state, REVIEW);
-    state = closeWorkSurfaceTabsToRight(state, FILES.id, LOOKUP);
-    expect(state.tabs.map((tab) => tab.id)).toEqual([HOME.id, FILES.id]);
+    state = closeWorkSurfaceTabsToLeft(state, REVIEW.id, LOOKUP);
+    expect(state.tabs.map((tab) => tab.id)).toEqual([HOME.id, REVIEW.id]);
+
+    state = openWorkSurfaceTab(state, FILES);
+    state = closeWorkSurfaceTabsToRight(state, REVIEW.id, LOOKUP);
+    expect(state.tabs.map((tab) => tab.id)).toEqual([HOME.id, REVIEW.id]);
 
     state = closeAllWorkSurfaceTabs(state, LOOKUP);
     expect(state.tabs.map((tab) => tab.id)).toEqual([HOME.id]);

@@ -315,6 +315,48 @@
   background: var(--petri-accent);
 }
 
+/* UI-837 — 文件多标签条右侧吸顶一键「关闭全部」（仅 ≥2 个文件标签时显示） */
+.workspaceFileTabCloseAll {
+  position: sticky;
+  right: 0;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  align-self: center;
+  height: 22px;
+  padding: 0 var(--petri-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-tertiary);
+  font: inherit;
+  font-size: 0.88em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: -8px 0 8px -4px var(--petri-bg-subtle);
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.workspaceFileTabCloseAll:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.workspaceFileTabCloseAll:active {
+  transform: scale(0.96);
+}
+
+.workspaceFileTabCloseAll:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
 .workspaceFileTabClose {
   display: inline-flex;
   align-items: center;

@@ -46,6 +46,7 @@ export interface TitleBarState {
   onSelectTab: ((id: string) => void) | null;
   onCloseTab: ((id: string) => void) | null;
   onCloseOtherTabs?: ((id: string) => void) | null;
+  onCloseTabsToLeft?: ((id: string) => void) | null;
   onCloseTabsToRight?: ((id: string) => void) | null;
   onCloseAllTabs?: (() => void) | null;
   onMoreAction: (() => void) | null;
@@ -90,6 +91,7 @@ const DEFAULT_TITLE_BAR: TitleBarState = {
   onSelectTab: null,
   onCloseTab: null,
   onCloseOtherTabs: null,
+  onCloseTabsToLeft: null,
   onCloseTabsToRight: null,
   onCloseAllTabs: null,
   onMoreAction: null,
@@ -115,6 +117,7 @@ function titleBarDataEqual(a: TitleBarState, b: TitleBarState): boolean {
     a.canGoBack === b.canGoBack &&
     a.canGoForward === b.canGoForward &&
     a.onCloseOtherTabs === b.onCloseOtherTabs &&
+    a.onCloseTabsToLeft === b.onCloseTabsToLeft &&
     a.onCloseTabsToRight === b.onCloseTabsToRight &&
     a.onCloseAllTabs === b.onCloseAllTabs &&
     a.onPopOutChat === b.onPopOutChat &&

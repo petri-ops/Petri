@@ -75,6 +75,7 @@ interface UseWorkspaceTitleBarOptions {
   openRightPanel: (tab: RightPanelMode) => void;
   closeRightPanelTab: (tab: RightPanelMode) => void;
   closeOtherTabs?: (tabId: string) => void;
+  closeTabsToLeft?: (tabId: string) => void;
   closeTabsToRight?: (tabId: string) => void;
   closeAllTabs?: () => void;
   setRightOpen: (open: boolean) => void;
@@ -106,6 +107,7 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
     openRightPanel,
     closeRightPanelTab,
     closeOtherTabs,
+    closeTabsToLeft,
     closeTabsToRight,
     closeAllTabs,
     setRightOpen,
@@ -167,6 +169,7 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
       onSelectTab: null,
       onCloseTab: null,
       onCloseOtherTabs: null,
+      onCloseTabsToLeft: null,
       onCloseTabsToRight: null,
       onCloseAllTabs: null,
       onMoreAction: null,
@@ -199,6 +202,7 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
       },
       onCloseTab: (tabId) => closeRightPanelTab(tabId as RightPanelMode),
       onCloseOtherTabs: closeOtherTabs ? (tabId) => closeOtherTabs(tabId) : null,
+      onCloseTabsToLeft: closeTabsToLeft ? (tabId) => closeTabsToLeft(tabId) : null,
       onCloseTabsToRight: closeTabsToRight ? (tabId) => closeTabsToRight(tabId) : null,
       onCloseAllTabs: closeAllTabs ? () => closeAllTabs() : null,
       onMoreAction: () => setRightToolMenuOpen((value) => !value),
@@ -234,6 +238,7 @@ export function useWorkspaceTitleBar(options: UseWorkspaceTitleBarOptions): void
   }, [
     closeRightPanelTab,
     closeOtherTabs,
+    closeTabsToLeft,
     closeTabsToRight,
     closeAllTabs,
     browserCanGoBack,

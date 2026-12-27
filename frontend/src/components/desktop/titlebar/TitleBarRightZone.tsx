@@ -70,6 +70,7 @@ export function TitleBarRightZone(): React.ReactElement {
     onSelectTab,
     onCloseTab,
     onCloseOtherTabs,
+    onCloseTabsToLeft,
     onCloseTabsToRight,
     onCloseAllTabs,
     onMoreAction,
@@ -85,6 +86,10 @@ export function TitleBarRightZone(): React.ReactElement {
   const tabsRailRef = React.useRef<HTMLDivElement | null>(null);
   const [compactTabs, setCompactTabs] = React.useState(false);
   const tabLabels = React.useMemo(() => tabs.map((tab) => tab.label), [tabs]);
+  const closableTabCount = React.useMemo(
+    () => tabs.filter((tab) => tab.closable !== false).length,
+    [tabs],
+  );
 
   // UI-615 — 标签多/栏窄时自动折叠为图标（仍放不下则保留横向滚动兜底）。
   React.useLayoutEffect(() => {
@@ -262,61 +267,112 @@ export function TitleBarRightZone(): React.ReactElement {
               document.body,
             )}
           </div>
+          {/* UI-837 — 多标签一键关闭全部（仅 ≥2 个可关标签时呈现，0-1 标签保持零噪音） */}
+          {closableTabCount >= 2 && onCloseAllTabs && (
+            <button
+              type="button"
+              className={badgeStyles.closeAllAction}
+              onClick={() => onCloseAllTabs()}
+              title={`关闭全部标签（${closableTabCount}）`}
+              aria-label="关闭全部标签"
+              data-testid="work-surface-close-all"
+            >
+              <Icon name="x" size={12} />
+              {!compactTabs && <span>关闭全部</span>}
+            </button>
+          )}
         </div>
       )}
 
-      {tabMenu && (
-        <>
-          <button
-            type="button"
-            className={styles.toolMenuOverlay}
-            onClick={() => setTabMenu(null)}
-            aria-label="关闭标签菜单"
-          />
-          <div
-            className={styles.toolMenu}
-            role="menu"
-            data-testid="work-surface-tab-menu"
-            style={{ position: 'fixed', left: tabMenu.x, top: tabMenu.y, zIndex: 'var(--petri-z-dropdown)' }}
-          >
-            <button
-              type="button"
-              className={styles.toolMenuItem}
-              role="menuitem"
-              disabled={!onCloseTab}
-              onClick={() => { onCloseTab?.(tabMenu.id); setTabMenu(null); }}
-            >
-              关闭
-            </button>
-            <button
-              type="button"
-              className={styles.toolMenuItem}
-              role="menuitem"
-              disabled={!onCloseOtherTabs}
-              onClick={() => { onCloseOtherTabs?.(tabMenu.id); setTabMenu(null); }}
-            >
-              关闭其他
-            </button>
-            <button
-              type="button"
-              className={styles.toolMenuItem}
-              role="menuitem"
-              disabled={!onCloseTabsToRight}
-              onClick={() => { onCloseTabsToRight?.(tabMenu.id); setTabMenu(null); }}
-            >
-              关闭右侧
-            </button>
-            <button
-              type="button"
-              className={styles.toolMenuItem}
-              role="menuitem"
-              disabled={!onCloseAllTabs}
-              onClick={() => { onCloseAllTabs?.(); setTabMenu(null); }}
-            >
-              全部关闭
-            </button>
-          </div>
-        </>
+      {tabMenu && createPortal(
+        (() => {
+          const tabIndex = tabs.findIndex((candidate) => candidate.id === tabMenu.id);
+          const targetTab = tabs.find((candidate) => candidate.id === tabMenu.id) ?? null;
+          const canCloseSelf = Boolean(onCloseTab) && targetTab?.closable !== false;
+          const canCloseOthers = Boolean(onCloseOtherTabs) && tabs.some((candidate) => candidate.id !== tabMenu.id && candidate.closable !== false);
+          const canCloseLeft = Boolean(onCloseTabsToLeft) && tabIndex > 0 && tabs.slice(0, tabIndex).some((candidate) => candidate.closable !== false);
+          const canCloseRight = Boolean(onCloseTabsToRight) && tabIndex >= 0 && tabs.slice(tabIndex + 1).some((candidate) => candidate.closable !== false);
+          const canCloseAll = Boolean(onCloseAllTabs) && closableTabCount > 0;
+          const clampedLeft = typeof window !== 'undefined'
+            ? Math.max(8, Math.min(tabMenu.x, window.innerWidth - 176))
+            : tabMenu.x;
+          const clampedTop = typeof window !== 'undefined'
+            ? Math.max(8, Math.min(tabMenu.y, window.innerHeight - 208))
+            : tabMenu.y;
+          return (
+            <>
+              <button
+                type="button"
+                className={styles.toolMenuOverlay}
+                onClick={() => setTabMenu(null)}
+                aria-label="关闭标签菜单"
+              />
+              <div
+                className={styles.toolMenu}
+                role="menu"
+                data-testid="work-surface-tab-menu"
+                style={{ position: 'fixed', left: clampedLeft, top: clampedTop, right: 'auto', zIndex: 'var(--petri-z-dropdown)' }}
+              >
+                <button
+                  type="button"
+                  className={`${styles.toolMenuItem} ${badgeStyles.tabMenuAction}`}
+                  role="menuitem"
+                  data-testid="work-surface-tab-menu-close"
+                  disabled={!canCloseSelf}
+                  onClick={() => { onCloseTab?.(tabMenu.id); setTabMenu(null); }}
+                >
+                  <Icon name="x" size={13} />
+                  <span>关闭</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolMenuItem} ${badgeStyles.tabMenuAction}`}
+                  role="menuitem"
+                  data-testid="work-surface-tab-menu-closeOthers"
+                  disabled={!canCloseOthers}
+                  onClick={() => { onCloseOtherTabs?.(tabMenu.id); setTabMenu(null); }}
+                >
+                  <Icon name="minus" size={13} />
+                  <span>关闭其他</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolMenuItem} ${badgeStyles.tabMenuAction}`}
+                  role="menuitem"
+                  data-testid="work-surface-tab-menu-closeLeft"
+                  disabled={!canCloseLeft}
+                  onClick={() => { onCloseTabsToLeft?.(tabMenu.id); setTabMenu(null); }}
+                >
+                  <Icon name="arrow-left" size={13} />
+                  <span>关闭左侧</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolMenuItem} ${badgeStyles.tabMenuAction}`}
+                  role="menuitem"
+                  data-testid="work-surface-tab-menu-closeRight"
+                  disabled={!canCloseRight}
+                  onClick={() => { onCloseTabsToRight?.(tabMenu.id); setTabMenu(null); }}
+                >
+                  <Icon name="arrow-right" size={13} />
+                  <span>关闭右侧</span>
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.toolMenuItem} ${badgeStyles.tabMenuAction}`}
+                  role="menuitem"
+                  data-testid="work-surface-tab-menu-closeAll"
+                  disabled={!canCloseAll}
+                  onClick={() => { onCloseAllTabs?.(); setTabMenu(null); }}
+                >
+                  <Icon name="square-stack" size={13} />
+                  <span>关闭全部</span>
+                </button>
+              </div>
+            </>
+          );
+        })(),
+        document.body,
       )}
 
       <div className={styles.windowTools}>

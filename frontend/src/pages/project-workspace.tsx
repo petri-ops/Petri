@@ -161,7 +161,7 @@ export function ProjectWorkspace(): React.ReactElement {
   useWorkspacePanelShortcuts();
   const workSurface = useWorkSurfaceTabs(projectId);
   const { rightTab, setRightTab, openRightTabs, tabs: surfaceTabs, surfaces: workSurfaces, uiActions: workSurfaceUiActions, rightToolMenuOpen, setRightToolMenuOpen, browserUrl, setBrowserUrl } = workSurface;
-  const { closeRightPanelTab: closeRightPanelTabRaw, closeOtherTabs: closeOtherSurfaceTabs, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs, openRightPanel: openSurface, descriptorFor: descriptorForSurface } = workSurface;
+  const { closeRightPanelTab: closeRightPanelTabRaw, closeOtherTabs: closeOtherSurfaceTabs, closeTabsToLeft: closeSurfaceTabsToLeft, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs, openRightPanel: openSurface, descriptorFor: descriptorForSurface } = workSurface;
   // UI-451 加映 v2 (P1-2) / v3 (P2-7/P2-8) — 脏位图/文件面板关闭/整窗关闭守卫状态簇外迁
   // （./project-workspace/useWorkspaceCloseGuards.ts；调用点保持在组件级早退之前）。
   const {
@@ -428,7 +428,7 @@ export function ProjectWorkspace(): React.ReactElement {
     handleSwitchConversation,
     openRightPanel,
     closeRightPanelTab,
-    closeOtherTabs: closeOtherSurfaceTabs, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs,
+    closeOtherTabs: closeOtherSurfaceTabs, closeTabsToLeft: closeSurfaceTabsToLeft, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs,
     setRightOpen, setRightTab, setRightToolMenuOpen,
     bottomTerminalOpen, onToggleBottomTerminal: handleToggleBottomTerminal, onToggleSideChat: handleToggleSideChat,
     onPopOutChat: handlePopOutSideChat,
@@ -506,7 +506,7 @@ export function ProjectWorkspace(): React.ReactElement {
     setRightToolMenuOpen,
     openRightPanel,
     closeRightPanelTab,
-    closeOtherTabs: closeOtherSurfaceTabs, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs,
+    closeOtherTabs: closeOtherSurfaceTabs, closeTabsToLeft: closeSurfaceTabsToLeft, closeTabsToRight: closeSurfaceTabsToRight, closeAllTabs: closeAllSurfaceTabs,
     descriptorForTab: (tabId: string) => descriptorForSurface(surfaceTabs.find((candidate) => candidate.id === tabId)?.surfaceId ?? tabId),
     uiActions: workSurfaceUiActions,
     openWorkspaceFiles,

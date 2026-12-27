@@ -140,6 +140,8 @@ export function useRightFileTreeTabs({
       requestCloseFiles([path]);
     } else if (action === 'closeOthers') {
       requestCloseFiles(openFiles.filter((item) => item.path !== path).map((item) => item.path));
+    } else if (action === 'closeLeft') {
+      requestCloseFiles(index > 0 ? openFiles.slice(0, index).map((item) => item.path) : []);
     } else if (action === 'closeRight') {
       requestCloseFiles(openFiles.slice(index + 1).map((item) => item.path));
     } else if (action === 'reveal') {
