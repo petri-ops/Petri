@@ -1,3 +1,5 @@
+最后更新：2026-12-27（**UI-843 交接门禁恢复**，`ef804d70e`）。37 项阻断门通过，0 新依赖。9 份测试材料由冷仓按原 SHA-256 恢复，历史证据未改。影响面 Node 1,605 通过、2 项 sample-metrics 实机用例跳过，前端两组 212、902 通过，post-H9 149/149。缺失 petri-pack-bio 注册表的覆盖检查跳过。非阻断报告中，性能需原 win32-x64 采集机重测，EAR 台账仍引用冷存前的证据，保留冻结口径。下一候选见 [里程碑 1](./handoff-2026-12-27.md)，逐包等发令。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 最后更新：2026-12-27（**UI-843 右上角异步任务看板**，`verified`，dev Electron 边界内）。顶栏显示主任务步骤、子任务和待确认数，展开补充作业和会话进程。定向 151/151、关联 392/392、[离屏 Electron 样例回放](../acceptance/ui-843-async-task-board-2026-12-27/evidence.json) 17/17，用户已签收观感。仓库影响面仍有历史断言、归档路径和旧证据映射问题。详见 [UI 台账](./ui-productization-audit.md)。
 
 最后更新：2026-12-27（✅ **C-57 收口 + UI-830 签收 verified**）：用户确认「翻了 / 我说行」→ `UI-827~830` 全部 `verified`（dev Electron 边界内），[C-57](./c57-finesse-ui-craft-intake-plan.md) 正式收口 `completed`、层 1 单包串行槽位空出，0 新依赖；既有 6 条跨包存量红测如实归属未代修；下一候选（代码审阅视图 `ReviewMode` 精修及 `UI-827` 发现的两处小瑕疵）待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。
