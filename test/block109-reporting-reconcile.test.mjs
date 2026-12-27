@@ -83,11 +83,13 @@ test('包二 终态对账 — 失败子任务 × 全完成清单 → 提示；�
 });
 
 test('包二 终态对账 — agent-runner 终态接线（源码契约）', () => {
-  assert.match(runnerSrc, /reconciliation_notice/);
-  assert.match(runnerSrc, /computeReconciliationNotice\(/);
-  assert.match(runnerSrc, /phase: 'reconciliation'/);
+  assert.match(runnerSrc, /emitPostTerminalSideEffects\(\{/);
+  const terminal = require('node:fs').readFileSync(path.join(root, 'server/helpers/agent/agent-run-context.js'), 'utf8');
+  assert.match(terminal, /reconciliation_notice/);
+  assert.match(terminal, /computeReconciliationNotice\(/);
+  assert.match(terminal, /phase: 'reconciliation'/);
   // 仅主任务对账（子任务不做）
-  assert.match(runnerSrc, /if \(kind !== 'subagent'\) \{[^]*?computeReconciliationNotice/);
+  assert.match(terminal, /if \(kind !== 'subagent'\) \{[^]*?computeReconciliationNotice/);
 });
 
 // ---------- 包三：自动计划意图恢复 ----------

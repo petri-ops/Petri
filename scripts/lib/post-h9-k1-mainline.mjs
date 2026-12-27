@@ -20,6 +20,21 @@ const require = createRequire(import.meta.url);
 
 export const GOAL_TOOLS = Object.freeze(['create_goal', 'get_goal', 'update_goal']);
 
+// K-08 约束 stdio 工具执行。客户端反向采样单独计量，只识别策略拒绝分支之后的唯一调用。
+export function hasUnexpectedModelUse(file, source) {
+  const llmTokens = /llm-providers|model-gateway|llm-client|callModelTask|ai-usage-helper|recordAiUsage/;
+  if (file === path.join('server', 'mcp', 'client-capabilities.js')) {
+    source = source.replace(/^async function handleSamplingRequest\([^]*?^}/m, handler => {
+      const guard = handler.indexOf('if (policy.allowSampling !== true)');
+      const denial = handler.indexOf("throw new Error('mcp_sampling_denied_by_policy')");
+      const call = "const exec = _samplingExecutor || require('../helpers/model/model-tasks').callModelTask;";
+      return guard >= 0 && denial > guard && handler.indexOf(call) > denial
+        ? handler.replace(call, '') : handler;
+    });
+  }
+  return llmTokens.test(source);
+}
+
 /** 只读采集：源码静态事实 + Node 侧可 require 的运行时事实。 */
 export function collectMainlineTruth(root = ROOT) {
   const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -41,8 +56,7 @@ export function collectMainlineTruth(root = ROOT) {
     }
   };
   walk(mcpDir);
-  const llmTokens = /llm-providers|model-gateway|llm-client|callModelTask|ai-usage-helper|recordAiUsage/;
-  const llmHits = mcpFiles.filter((f) => llmTokens.test(read(f)));
+  const llmHits = mcpFiles.filter((f) => hasUnexpectedModelUse(f, read(f)));
 
   // ② ai_usage 单表 + token 语义
   const singleTable = /CREATE TABLE IF NOT EXISTS ai_usage/.test(aiUsageSrc) &&

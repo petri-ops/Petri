@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  collectMainlineTruth, adjudicateMainline, GOAL_TOOLS,
+  collectMainlineTruth, adjudicateMainline, GOAL_TOOLS, hasUnexpectedModelUse,
 } from '../scripts/lib/post-h9-k1-mainline.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -81,11 +81,21 @@ test('K1 四条结论在真实源码下成立，默认语义零改动', () => {
   });
 });
 
-test('K-08：MCP 目录 24 个 .js 文件的 require 图零 LLM/计量命中', () => {
+test('K-08：除显式授权的客户端采样外，MCP 工具链零 LLM/计量命中', () => {
   assert.ok(truth.mcpFileCount >= 20);
   assert.deepEqual(truth.llmHits, []);
   assert.equal(truth.shellNoUserContext, true);
   assert.equal(truth.registryDecisionComment, true);
+});
+
+test('K-08：客户端采样以外的调用、重复调用及策略缺失均阻断', () => {
+  const file = path.join('server', 'mcp', 'client-capabilities.js');
+  const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  assert.equal(hasUnexpectedModelUse(file, src), false);
+  assert.equal(hasUnexpectedModelUse(file, src.replace('policy.allowSampling !== true', 'false')), true);
+  assert.equal(hasUnexpectedModelUse(file, src.replace('await exec(callInput)', 'await callModelTask(callInput)')), true);
+  assert.equal(hasUnexpectedModelUse(file, src + '\nrecordAiUsage()'), true);
+  assert.equal(hasUnexpectedModelUse('server/mcp/registry.js', src), true);
 });
 
 test('K-08：ai_usage 是单表 token 计量，写零 token 行会污染（禁止接线）', () => {

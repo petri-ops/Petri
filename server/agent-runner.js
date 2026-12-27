@@ -14,14 +14,8 @@ const {
 /**
  * agent-runner.js — agent loop 执行器（PHASE 3.1 thin facade）
  *
- * This file is now a thin facade that:
- * 1. Builds system prompt from config
- * 2. Delegates loop body to loop-orchestrator.js
- * 3. Delegates conversation persistence to conversation-adapter.js
- *
- * All loop state machine logic moved to loop-orchestrator.js (~700 lines).
- * All conversation/message logic moved to conversation-adapter.js (~350 lines).
- *
+ * Builds prompts and delegates loop execution and persistence to
+ * loop-orchestrator.js and conversation-adapter.js.
  * runAgentLoop function signature: 100% unchanged from before refactor.
  */
 
@@ -288,6 +282,7 @@ async function runAgentLoop({
   }
   let knowledgeTokens = 0;
   ({ staticPrompt, systemPrompt, knowledgeTokens } = await enrichAgentPromptContext({
+    createWorkspaceTools: () => require('./agent-tools/workspace-tools').createWorkspaceTools(),
     staticPrompt, systemPrompt, context, userId, conversationId, _activeConv, messages, taskId, emit: _emit,
     tool_skill_discover, buildSkillsIndexBlock, buildSiteSnapshotAsync, renderSiteSnapshotForPrompt,
     buildFactsBlockAsync, getChatSummaryAsync, getActivePlanForUserAsync, renderActivePlanForPrompt, knowledgeSpace,
@@ -392,6 +387,7 @@ async function runAgentLoop({
   });
   // 工具子集过滤 + BLOCK-113 路由 + BLOCK-202 黑名单 + 领域工具按需展开（见 agent-run-context.js）
   const { effectiveTools, toolSurface } = await resolveAgentToolSurface({
+    createDeferredToolSurface: require('./agent-tools/domain-tool-loader').createDeferredToolSurface,
     context, kind, messages, getToolDefs, resolveToolDefsForContext, DOMAIN_TOOL_DEFS, emit: _emit,
   });
 

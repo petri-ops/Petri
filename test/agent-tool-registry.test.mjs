@@ -38,6 +38,7 @@ const {
   getProviderToolDefs,
   getToolContract,
   getToolRegistry,
+  toProviderToolName,
 } = require('../server/agent-tools/registry.js');
 const { getProviderToolDefs: getToolDefs } = require('../server/agent-tools/registry.js');
 const { dispatchTool } = require('../server/agent-tools/index.js');
@@ -211,6 +212,12 @@ test('Provider definitions are fresh OpenAI function projections without interna
   assert.notEqual(first, second);
   assert.notEqual(first[0], second[0]);
   assert.deepEqual(first, second);
+  const names = new Set(first.map(tool => tool.function.name));
+  assert.equal(names.size, first.length);
+  for (const name of ['mcp_authenticate', 'generate.image', 'generate.video', 'generate.model3d', 'generate.html']) {
+    assert.ok(names.has(toProviderToolName(name)), name);
+  }
+  for (const retired of ['generate_methods', 'verify_state']) assert.ok(!names.has(retired), retired);
 
   for (const tool of first) {
     assert.deepEqual(Object.keys(tool), ['type', 'function']);

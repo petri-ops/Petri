@@ -10,10 +10,12 @@
  *     主动投递与终态 delta 合并。
  */
 
+const logger = require('../../logger');
 const pathMod = require('node:path');
 const fspMod = require('node:fs/promises');
 
 async function enrichAgentPromptContext({
+  createWorkspaceTools,
   staticPrompt: initialStaticPrompt,
   systemPrompt: initialSystemPrompt,
   context,
@@ -56,10 +58,10 @@ async function enrichAgentPromptContext({
         systemPrompt += '\n\n=== Gen UI 可用数据源（petri.getData(jobId) 只读；片段中绑定真实数据） ===\n' + lines.join('\n');
       }
     } catch (e) {
-      console.warn('[agent-runner] gen-ui data sources injection failed:', e && e.message ? e.message : e);
+      logger.warn('[agent-runner] gen-ui data sources injection failed', { error: e && e.message ? e.message : e });
     }
   } catch (e) {
-    console.error('[agent-runner] gen-ui output root injection failed:', e && e.message ? e.message : e);
+    logger.error('[agent-runner] gen-ui output root injection failed', { error: e && e.message ? e.message : e });
   }
 
   // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（run 内恒定，进静态前缀）。
@@ -70,7 +72,7 @@ async function enrichAgentPromptContext({
       if (skillsBlock) staticPrompt += '\n\n' + skillsBlock;
     }
   } catch (e) {
-    console.warn('[agent-runner] skills index injection failed:', e && e.message ? e.message : e);
+    logger.warn('[agent-runner] skills index injection failed', { error: e && e.message ? e.message : e });
   }
 
   try {
@@ -85,7 +87,6 @@ async function enrichAgentPromptContext({
       }
       // BLOCK-172 CP-6 — 项目记忆文件注入（.petri/MEMORY.md，有界 6000 字符）
       try {
-        const { createWorkspaceTools } = require('../../agent-tools/workspace-tools');
         const memoryWorkspace = await createWorkspaceTools().withWorkspace(
           { userId, projectId },
           async ({ root }) => {
@@ -102,7 +103,7 @@ async function enrichAgentPromptContext({
         );
         if (memoryWorkspace) systemPrompt += '\n\n' + memoryWorkspace;
       } catch (e) {
-        console.warn('[agent-runner] project memory injection failed:', e && e.message ? e.message : e);
+        logger.warn('[agent-runner] project memory injection failed', { error: e && e.message ? e.message : e });
       }
       const sumRow = await getChatSummaryAsync(userId, projectId);
       if (sumRow && sumRow.summary) {
@@ -117,7 +118,7 @@ async function enrichAgentPromptContext({
       }
     }
   } catch (e) {
-    console.error('[agent-runner] memory/context injection failed:', e && e.message ? e.message : e);
+    logger.error('[agent-runner] memory/context injection failed', { error: e && e.message ? e.message : e });
   }
 
   // BLOCK-69 / BLOCK-94 / BLOCK-99 — 知识空间自动召回与引用溯源
@@ -153,7 +154,7 @@ async function injectResidentHandover({ systemPrompt, context }) {
       }
     }
   } catch (e) {
-    console.warn('[agent-runner] resident handover inject failed:', e && e.message);
+    logger.warn('[agent-runner] resident handover inject failed', { error: e && e.message });
   }
   return systemPrompt;
 }
@@ -208,6 +209,7 @@ function emitPostTerminalSideEffects({
 }
 
 async function resolveAgentToolSurface({
+  createDeferredToolSurface,
   context,
   kind,
   messages,
@@ -230,17 +232,17 @@ async function resolveAgentToolSurface({
           effectiveTools = narrowToolDefsByFamily(tools, route.family, DOMAIN_TOOL_DEFS);
           routedByBlock113 = true;
           try { _emit({ event: 'tool_route', family: route.family, confidence: route.confidence, defs: `${effectiveTools.length}/${tools.length}` }); } catch { /* 观测失败不阻断路由 */ }
-          try { console.log(`[block113] tool route adopted: family=${route.family} confidence=${route.confidence} defs=${effectiveTools.length}/${tools.length}`); } catch { /* 日志自身失败不阻断 */ }
+          try { logger.info(`[block113] tool route adopted: family=${route.family} confidence=${route.confidence} defs=${effectiveTools.length}/${tools.length}`); } catch { /* 日志自身失败不阻断 */ }
         }
       } catch (e) {
-        try { console.warn('[block113] tool route failed, falling back to full defs:', e && e.message); } catch { /* warn 自身失败可忽略 */ }
+        try { logger.warn('[block113] tool route failed, falling back to full defs', { error: e && e.message }); } catch { /* warn 自身失败可忽略 */ }
       }
     }
   }
   try { effectiveTools = require('../runtime-policy').filterToolDefs(effectiveTools); } catch (e) {
-    try { console.warn('[block202] tool deny filter skipped:', e && e.message); } catch { /* warn 自身失败可忽略 */ }
+    try { logger.warn('[block202] tool deny filter skipped', { error: e && e.message }); } catch { /* warn 自身失败可忽略 */ }
   }
-  const toolSurface = require('../../agent-tools/domain-tool-loader').createDeferredToolSurface(effectiveTools, {
+  const toolSurface = createDeferredToolSurface(effectiveTools, {
     context,
     userText: require('../automation/plan-intent').latestUserText(messages),
     enabled: !(context && context.toolSubset) && !routedByBlock113,

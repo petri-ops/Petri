@@ -165,6 +165,22 @@ test('保留策略归档规划：最近收口/进行中/强依赖保留，旧收
   );
 });
 
+test('CI 无冷仓时仅允许原样恢复的指定证据，缺失、同长篡改和未指定副本均阻断', (t) => {
+  const root = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'petri-ci-evidence-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const entry = { path: 'acceptance/a4-harmony-preview/CRITERIA.md', bytes: 2, sha256: createHash('sha256').update('ok').digest('hex') };
+  const check = () => verifyManifest({ archive: { entries: [entry] } }, { root, requireArchive: false }).ok;
+  fs.mkdirSync(path.dirname(path.join(root, entry.path)), { recursive: true });
+  assert.equal(check(), false);
+  fs.writeFileSync(path.join(root, entry.path), 'ok');
+  assert.equal(check(), true);
+  fs.writeFileSync(path.join(root, entry.path), 'no');
+  assert.equal(check(), false);
+  entry.path += '.copy';
+  fs.writeFileSync(path.join(root, entry.path), 'ok');
+  assert.equal(check(), false);
+});
+
 test('冷存对账助手与已归档 conversion/compressed 校验（tempdir 隔离）', (t) => {
   const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'petri-arch-helper-'));
   const fakeArch = path.join(tmp, 'cold');

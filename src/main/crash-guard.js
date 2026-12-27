@@ -9,6 +9,7 @@
  * - 只做文件级证据，minidump 解析属 reopen。
  */
 
+const logger = require('./shell-logger');
 const fs = require('node:fs');
 const path = require('node:path');
 const { summarizeDumpFile } = require('./minidump-summary');
@@ -99,7 +100,7 @@ function createCrashGuard({ app, crashReporter, isTestInstance = false, isPidAli
       try {
         fs.writeFileSync(path.join(dir, file), JSON.stringify({ ...rest, acknowledged: true, acknowledgedAt }));
       } catch (err) {
-        if (process.env.PETRI_DEBUG) console.warn('[crash-guard] acknowledge failed:', err?.message || err);
+        if (process.env.PETRI_DEBUG) logger.warn('[crash-guard] acknowledge failed', { error: err?.message || err });
       }
     }
 

@@ -494,7 +494,8 @@ const EXPECTED_CONSUMPTION = {
   'host-sdk': { server: 1 },
   'host-tools': { server: 2 },
   // LARGE-FILE-OPT W2B（2026-12-22）：result-contracts-selection.js（canonical-json）+ knowledge-space-search.js（embedding-dim-guard）拆出后各 +1 消费文件 → kernel server 80→82。
-  kernel: { 'frontend/src': 2, server: 82 },
+  // domain-tool-loader.js 复用 kernel/agent/provider-tool-names.js 投影工具名，新增一个消费文件。
+  kernel: { 'frontend/src': 2, server: 83 },
   'kernel-adapters': { server: 48, libs: 3 },
   'kernel-cli': { server: 1 },
   'kernel-sdk-ts': { server: 1 },

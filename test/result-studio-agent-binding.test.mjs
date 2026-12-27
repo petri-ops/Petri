@@ -247,11 +247,13 @@ test('P4R-3 wires the context/progress helpers into the durable task production 
     /finalizeResultEditProgress\(resultEditProgress/,
     /agent_run_failed/,
     /createResultEditCompletionGuard/,
-    /resultEditCompletionGuard\.recordToolResult\(name, result\)/,
-    /result_edit_completion_retry/,
+    /await executeAgentToolBatch\(/,
+    /await handleNoToolTurn\(/,
     /resultEditCompletionGuard\.requiresToolExecution\(\)/,
   ]) {
     assert.match(orchestratorText, pattern);
   }
+  assert.match(source('server/helpers/loop-orchestrator/tool-batch-exec.js'), /resultEditCompletionGuard\.recordToolResult\(name, result\)/);
+  assert.match(source('server/helpers/loop-orchestrator/no-tool-turn.js'), /result_edit_completion_retry/);
   assert.match(source('server/packs/result/result-context-binding.js'), /已完成的阶段结论已保留/);
 });

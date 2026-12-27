@@ -9,6 +9,7 @@
  *     重试/失败与正常收尾判定。
  */
 
+const logger = require('../../logger');
 function repairPlainTextToolCalls({
   toolCalls,
   streamedText,
@@ -40,7 +41,7 @@ function repairPlainTextToolCalls({
       }));
       assistantContentForHistory = streamedText || (msg && msg.content) || '';
     } else if (repairScan.reasons.length > 0) {
-      try { console.log(`[block179] tool-call repair keep: ${JSON.stringify(repairScan.reasons)}`); } catch { /* log best-effort */ }
+      try { logger.info(`[block179] tool-call repair keep: ${JSON.stringify(repairScan.reasons)}`); } catch { /* log best-effort */ }
     }
   }
   return { effectiveToolCalls, assistantContentForHistory };

@@ -46,7 +46,7 @@ test('A1 HK-01：fail-soft 保留且注释清晰（吞错理由可追）', () =>
   // 抽样核对代表性 fail-soft 段：清理/通知降级/后台任务/事件回调兜底。
   // UPG-P0-04：final-report SSH 分支清理随 handleGenerateFinalReport 迁入 private-file-handlers.js。
   assert.match(read('vendor/kernel-adapters/tools/private-file-handlers.js'), /A1 A 类[\s\S]{0,120}rmSync\(tmp/);
-  assert.match(read('server/agent-runner.js'), /coalesceTaskDeltas[\s\S]{0,120}A1 A 类/);
+  assert.match(read('server/helpers/agent/agent-run-context.js'), /coalesceTaskDeltas[\s\S]{0,120}A1 A 类/);
   assert.match(read('server/conversation-adapter.js'), /saveMemoryVector[\s\S]{0,400}A1 A 类/);
   assert.match(read('frontend/src/components/copilot/copilotClient/agentTaskApi.ts'), /A1 A 类/);
 });

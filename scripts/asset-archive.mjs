@@ -51,7 +51,20 @@ export const PRUNE_KEEP_DIRS = Object.freeze([
   'acceptance/ui-visual-upgrade-2026-11-20',
   'acceptance/v1u-accent-semantics',
 ]);
+const CI_EVIDENCE = new Set([
+  'acceptance/upgrade-2026-12-14/UPG-P1-04-MODEL-ROUTING-COST.json',
+  'acceptance/block-119/corpus-judge-fit.json',
+  'acceptance/upgrade-2026-12-14/baseline.json',
+  'acceptance/upgrade-2026-12-14/UPG-P0-02-RULE-PARITY.md',
+  // CI 的材料消费测试必须能脱离冷仓运行。
+  'acceptance/a4-harmony-preview/CRITERIA.md',
+  'acceptance/a4-harmony-preview/round1/a4-harmony-preview-live-darwin.json',
+  'acceptance/u-skeleton-per-accent/RULING.md',
+  'acceptance/u-skeleton-per-accent/U-DECISION-MATERIAL.md',
+  'acceptance/upgrade-2026-12-14/UPG-P1-01-HARNESS-V2.json',
+]);
 const PRUNE_EXACT_PIN_FILES = Object.freeze([
+  ...CI_EVIDENCE,
   MANIFEST_REL,
   'acceptance/upgrade-2026-12-14/docs-touch-report.json',
   'acceptance/upgrade-2026-12-14/docs-touch-history.jsonl',
@@ -144,7 +157,12 @@ export function verifyManifest(manifest, { root = ROOT, requireArchive = true } 
   verifyDerived(manifest?.compressed?.entries, 'compressed', 'compressed');
   for (const e of manifest?.archive?.entries || []) {
     const abs = path.join(root, e.path);
-    if (fs.existsSync(abs)) issues.push(`archive 条目仍在仓内：${e.path}`);
+    if (CI_EVIDENCE.has(e.path)) {
+      if (!fs.existsSync(abs)) issues.push(`CI 证据缺失：${e.path}`);
+      else if (fs.statSync(abs).size !== e.bytes || sha256File(abs) !== e.sha256) {
+        issues.push(`CI 证据与归档不一致：${e.path}`);
+      }
+    } else if (fs.existsSync(abs)) issues.push(`archive 条目仍在仓内：${e.path}`);
     if (archiveRoot) {
       const arch = path.join(archiveRoot, e.archivePath || e.path);
       if (fs.existsSync(arch)) {

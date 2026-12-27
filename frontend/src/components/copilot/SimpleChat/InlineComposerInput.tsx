@@ -121,7 +121,7 @@ function offsetFromDomPosition(root: HTMLElement, targetNode: Node, targetOffset
       } else {
         const limit = Math.min(targetOffset, node.childNodes.length);
         for (let i = 0; i < limit; i += 1) {
-          total += lengthOfNode(node.childNodes[i]);
+          total += lengthOfNode(node.childNodes.item(i));
         }
       }
       found = true;
@@ -142,8 +142,8 @@ function offsetFromDomPosition(root: HTMLElement, targetNode: Node, targetOffset
       total += 1;
       return;
     }
-    for (let i = 0; i < el.childNodes.length; i += 1) {
-      walk(el.childNodes[i]);
+    for (const child of el.childNodes) {
+      walk(child);
       if (found) return;
     }
   };
@@ -180,8 +180,7 @@ function setSerializedCaret(root: HTMLElement, targetOffset: number): void {
   let placed = false;
 
   const children = Array.from(root.childNodes);
-  for (let i = 0; i < children.length; i += 1) {
-    const child = children[i];
+  for (const [i, child] of children.entries()) {
     if (child.nodeType === Node.TEXT_NODE) {
       const len = (child.nodeValue || '').length;
       if (safeTarget <= acc + len) {
@@ -346,9 +345,9 @@ function renderDomFromValue(
       continue;
     }
     const lines = seg.text.split('\n');
-    for (let i = 0; i < lines.length; i += 1) {
+    for (const [i, line] of lines.entries()) {
       if (i > 0) frag.appendChild(document.createElement('br'));
-      if (lines[i]) frag.appendChild(document.createTextNode(lines[i]));
+      if (line) frag.appendChild(document.createTextNode(line));
     }
   }
   if (value.endsWith('\n')) {

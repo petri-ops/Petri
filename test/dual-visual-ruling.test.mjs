@@ -1,7 +1,7 @@
 /**
  * owner 双裁决（msg_b2c65cbb4890）：背景分区 B + 身份标识 A 的 HK-01 静态契约。
  * B：左右栏 tint color-mix 派生、中栏纯 --petri-bg-surface、零新 token；
- * A：agent avatar 用 petri 品牌缩略（Icon name）、用户侧 user 不动、Icon 有 petri mark。
+ * A：UI-819 已取消双方头像，Icon 有 petri mark。
  */
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -39,10 +39,12 @@ test('HK-01-B2：中栏纯主底完全不动（消息气泡/卡片可读性零�
   assert.doesNotMatch(center, /color-mix|gradient/);
 });
 
-test('HK-01-A1：agent avatar 用 petri 品牌缩略、用户侧 user 不变', () => {
-  assert.match(row, /m\.role === 'user' \? \(\s*<Icon name="user"/);
-  assert.match(row, /<Icon name="petri"/);
-  assert.doesNotMatch(row, /<Icon name="cpu"/);
+test('HK-01-A1：UI-819 取消双方头像，保留用户消息列', () => {
+  const timeline = read('frontend/src/components/copilot/SimpleChat/SimpleChatTimeline.tsx');
+  assert.match(row, /sc-msg-user-col/);
+  for (const source of [row, timeline]) {
+    assert.doesNotMatch(source, /sc-msg-avatar|petriLogo|<Icon name="(?:cpu|petri|user)"/);
+  }
 });
 
 test('HK-01-A2：Icon 组件含 petri mark（自有内联 SVG、currentColor 随暗色主题）', () => {

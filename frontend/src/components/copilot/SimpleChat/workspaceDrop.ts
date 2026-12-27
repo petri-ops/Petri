@@ -12,8 +12,8 @@ import { isImagePath, workspaceFileUrl } from './attachmentInline';
 import { imageContextItem, type ComposerContextItem } from './contextItems';
 import { makeImageReference } from './imageReferences';
 
-/** 与 FileTreeItem.tsx 导出的 TREE_DRAG_MIME 同值（避免反向跨层依赖）。 */
-export const WORKSPACE_TREE_DRAG_MIME = 'application/x-petri-tree-item';
+import { WORKSPACE_TREE_DRAG_MIME } from './dragTypes';
+export { WORKSPACE_TREE_DRAG_MIME } from './dragTypes';
 
 export interface TreeDragPayload {
   path: string;

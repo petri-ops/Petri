@@ -14,8 +14,7 @@
 
 import type * as React from 'react';
 import { attachmentCountNotice, attachmentTooLargeNotice } from './contextLimits';
-import { CONVERSATION_DRAG_MIME } from './dragTypes';
-import { WORKSPACE_TREE_DRAG_MIME } from './workspaceDrop';
+import { CONVERSATION_DRAG_MIME, WORKSPACE_TREE_DRAG_MIME } from './dragTypes';
 
 export interface UploadedAttachmentRef {
   name: string;

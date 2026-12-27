@@ -190,7 +190,9 @@ test('P1 E1 — agent-runner 生命周期事件与终态合并接线（源码契
   assert.ok(src.includes("event: 'run_terminal'"), 'run_terminal 生命周期事件在位（E1）');
   assert.ok(/_emit\(\{\s*event: 'run_terminal'[^}]*status: terminal\.status/.test(src.replace(/\n/g, ' ')),
     'run_terminal 携带终态 status');
-  assert.ok(src.includes('agentTaskStore.coalesceTaskDeltas(taskId)'), '终态后接线 delta 合并（E3）');
+  assert.ok(src.indexOf('emitPostTerminalSideEffects({') > src.indexOf("event: 'run_terminal'"));
+  const terminal = fs.readFileSync(path.join(root, 'server/helpers/agent/agent-run-context.js'), 'utf8');
+  assert.ok(terminal.includes('agentTaskStore.coalesceTaskDeltas(taskId)'), '终态后接线 delta 合并（E3）');
   // run_started 必须先于 runLoop 调用（生命周期起点在循环前）
   const startedIdx = src.indexOf("event: 'run_started'");
   const loopIdx = src.indexOf('await runLoop(');

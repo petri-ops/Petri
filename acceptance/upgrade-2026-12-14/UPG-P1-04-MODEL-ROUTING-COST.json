@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "kind": "upg-p1-04-model-routing-cost-evidence",
+  "generatedAt": "2026-12-15T03:48:04.724Z",
+  "baselineRef": "121f9c7f6",
+  "classification": "deterministic_local_mock_provider_no_real_model_claim",
+  "metrics": {
+    "cacheCallsV2": 4,
+    "cacheCallsBaseline": 12,
+    "cacheTokensV2": 624,
+    "cacheTokensBaseline": 1872,
+    "cacheReductionPct": 66.7,
+    "cacheEstimatedCostV2Cny": 0.000911,
+    "cacheEstimatedCostBaselineCny": 0.002733,
+    "taskEstimatedCostCny": 0.0003,
+    "taskTotalTokens": 150
+  },
+  "cache": {
+    "v2": {
+      "root": "/Users/zhangdiandian/Documents/1.WorkDir/Petri",
+      "calls": 4,
+      "promptTokens": 464,
+      "completionTokens": 160,
+      "totalTokens": 624,
+      "cacheStats": {
+        "entries": 4,
+        "hits": 8,
+        "misses": 4,
+        "ttlMs": 600000,
+        "maxEntries": 200
+      }
+    },
+    "baseline": {
+      "root": "/var/folders/21/qbc03mcn1zd2kgnj7vkqgsnh0000gn/T/petri-p104-baseline-XiBJAM",
+      "calls": 12,
+      "promptTokens": 1392,
+      "completionTokens": 480,
+      "totalTokens": 1872,
+      "cacheStats": null
+    }
+  },
+  "routing": {
+    "routes": {
+      "plan": {
+        "role": "planner",
+        "model": "strong-model",
+        "profileId": "strong-p",
+        "fallbacks": []
+      },
+      "execute": {
+        "role": "agent",
+        "model": "cheap-model",
+        "profileId": "cheap-p"
+      },
+      "summary": {
+        "role": "summary",
+        "model": "cheap-model",
+        "profileId": "cheap-p",
+        "fallbacks": [
+          "strong-p"
+        ]
+      }
+    },
+    "actualCalls": [
+      {
+        "provider": "strong",
+        "model": "strong-model"
+      },
+      {
+        "provider": "cheap",
+        "model": "cheap-model"
+      }
+    ],
+    "planText": "strong-reply",
+    "summaryText": "cheap-reply",
+    "fallback": {
+      "calls": [
+        "failing",
+        "ok"
+      ],
+      "text": "fallback-reply",
+      "error": null,
+      "routing": {
+        "role": "summary",
+        "profileId": "ok-p",
+        "fallbackFrom": "fail-p",
+        "fallbackReason": {
+          "code": "http_error",
+          "status": 503
+        }
+      }
+    },
+    "checks": {
+      "planStrong": true,
+      "executeCheap": true,
+      "summaryCheap": true,
+      "actualPlanStrong": true,
+      "actualSummaryCheap": true,
+      "fallbackRecovered": true
+    }
+  },
+  "taskLedger": {
+    "taskId": "6db546e1-1db5-404f-849b-abc0faf11ee7",
+    "status": "done",
+    "providerCalls": 1,
+    "usageTask": {
+      "status": 200,
+      "calls": 1,
+      "inputTokens": 120,
+      "outputTokens": 30,
+      "totalTokens": 150,
+      "estimatedCostCny": 0.0003,
+      "costStatus": "estimated",
+      "models": [
+        {
+          "model": "golden-p104-model",
+          "provider": "openai-compatible",
+          "calls": 1,
+          "inputTokens": 120,
+          "outputTokens": 30,
+          "estimatedCostCny": 0.0003
+        }
+      ],
+      "rounds": 1
+    },
+    "usageMine": {
+      "status": 200,
+      "estimatedCostCny": 0.0003,
+      "taskCount": 1,
+      "ledgerRow": {
+        "taskId": "6db546e1-1db5-404f-849b-abc0faf11ee7",
+        "calls": 1,
+        "inputTokens": 120,
+        "outputTokens": 30,
+        "cacheReadTokens": 0,
+        "estimatedCostCny": 0.0003,
+        "unknownCostCalls": 0,
+        "failedCalls": 0,
+        "lastAt": "2026-12-15T03:48:04.448Z",
+        "firstAt": "2026-12-15T03:48:04.448Z",
+        "totalTokens": 150,
+        "costStatus": "estimated",
+        "status": "completed",
+        "agentStatus": "done"
+      }
+    },
+    "checks": {
+      "completed": true,
+      "attributed": true,
+      "costPositive": true,
+      "listedInMine": true
+    }
+  },
+  "gates": {
+    "allPass": true,
+    "passed": 7,
+    "total": 7,
+    "failed": [],
+    "items": [
+      {
+        "name": "cache_calls_reduced_vs_baseline",
+        "ok": true,
+        "detail": "v2 calls=4 tokens=624 vs baseline calls=12 tokens=1872"
+      },
+      {
+        "name": "cache_cost_reduction_ge_50pct",
+        "ok": true,
+        "detail": "66.7%"
+      },
+      {
+        "name": "routing_plan_strong_execute_summary_cheap",
+        "ok": true,
+        "detail": "plan=strong-model execute=cheap-model summary=cheap-model calls=[{\"provider\":\"strong\",\"model\":\"strong-model\"},{\"provider\":\"cheap\",\"model\":\"cheap-model\"}]"
+      },
+      {
+        "name": "fallback_recovers_on_primary_failure",
+        "ok": true,
+        "detail": "calls=failing>ok routing=fail-p→ok-p"
+      },
+      {
+        "name": "task_cost_attributed",
+        "ok": true,
+        "detail": "status=done calls=1 tokens=150"
+      },
+      {
+        "name": "task_cost_visible_positive",
+        "ok": true,
+        "detail": "¥0.0003 (estimated)"
+      },
+      {
+        "name": "task_ledger_recent_listed",
+        "ok": true,
+        "detail": "tasks=1 row=yes"
+      }
+    ]
+  },
+  "honestGaps": [
+    "mock 脚本化 provider / 确定性假 provider：验证缓存、角色路由、回退与账本机制，不代表真实模型质量或真实账单。",
+    "成本为估算（AI_PRICING 定价表；未知模型按兜底价并标 costStatus=estimated），不冒充外部账单。",
+    "本地模型路径/不绑定单一供应商由既有 roleBindings/ModelGateway provider 无关性覆盖，本包未接真实外部供应商。"
+  ]
+}

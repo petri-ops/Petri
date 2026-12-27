@@ -98,10 +98,11 @@ test('K-17：门禁在干净树判绿且逐文件与基线一致', () => {
   assert.equal(Object.keys(truth.inlineBaseline).length, INLINE_DEBT_FILES.length);
 });
 
-test('负测 新机械门：任一文件新增一个裸 hex → 判红', () => {
+test('负测 新机械门：超出冻结基线一个裸 hex → 判红', () => {
   const first = INLINE_DEBT_FILES[0];
   const current = Object.entries(truth.inlineDebt).find(([key]) => key === first)?.[1];
-  const bumped = { ...truth.inlineDebt, [first]: { ...current, color: current.color + 1 } };
+  const baseline = Object.entries(truth.inlineBaseline).find(([key]) => key === first)?.[1];
+  const bumped = { ...truth.inlineDebt, [first]: { ...current, color: baseline.color + 1 } };
   const v = adjudicateInlineDebt(bumped, truth.inlineBaseline);
   assert.equal(v.ok, false);
   assert.ok(v.issues.some((i) => i.includes('新增即红')));

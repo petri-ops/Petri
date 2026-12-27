@@ -973,7 +973,8 @@
         "frontend/AGENTS.md",
         "docs/**",
         ".agents/**",
-        ".gitignore"
+        ".gitignore",
+        "CLAUDE-*.md"
       ],
       "commands": [
         "docs-check"
@@ -2419,7 +2420,6 @@
         "server/helpers/remote-execution/ssh-transport.js",
         "server/helpers/remote-execution/target-registry.js",
         "server/helpers/workspace-gateway.js",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/RemoteTargets.tsx",
         "frontend/src/pages/project-workspace/RightFileTree.tsx",
         "frontend/src/pages/project-workspace/FileTreeList.tsx",
         "frontend/src/pages/project-workspace/FileTreeItem.tsx"
@@ -2880,8 +2880,7 @@
         "src/migrations/011_decision_log.sql",
         "acceptance/block-116/**",
         "test/block116-*.test.mjs",
-        "test/w7-05-decision-credential.test.mjs",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionUsagePanel.tsx"
+        "test/w7-05-decision-credential.test.mjs"
       ],
       "tests": [
         "test/w7-05-decision-credential.test.mjs"
@@ -6508,7 +6507,6 @@
       "patterns": [
         "frontend/src/components/desktop/DesktopSettingsPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/RuntimePolicyPanel.tsx",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/NetworkProxyPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/AuditTabs.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/AdvancedSettingsWave2.test.tsx"
@@ -6806,10 +6804,11 @@
       "id": "a4-harmony-preview",
       "note": "A4 四档整体观感预审闭环：9223 离屏逐档切 data-accent+data-surface 截三面，46/46 断言 + 人工复核 P1–P5 全过，首轮即过按偏好预审裁决翻四档观感 verified（边界 sc-access-btn 状态色未改/顶部黄条 dev 提示）；HK-01 7/7、9223 已 kill。证据 acceptance/a4-harmony-preview/**。",
       "patterns": [
-        "acceptance/a4-harmony-preview/**"
+        "acceptance/a4-harmony-preview/**",
+        "test/preview-criteria.test.mjs"
       ],
       "tests": [
-        "acceptance/a4-harmony-preview/PREVIEW-CRITERIA.test.mjs"
+        "test/preview-criteria.test.mjs"
       ],
       "commands": [
         "ui-audit"
@@ -6839,10 +6838,11 @@
       "id": "u-skeleton-per-accent",
       "note": "U 类裁决材料：骨架是否随 data-accent 档切换。三方案 A保持/B新建正交 data-surface(唯一推荐)/C直接写accent块，记录 c53 navyLadder 全文末次定义硬红与 accent/theme 正交契约；消费测试 6/6（三方案/单一推荐/篡改负测），零产品代码，pending_user_ruling。证据 acceptance/u-skeleton-per-accent/**。",
       "patterns": [
-        "acceptance/u-skeleton-per-accent/**"
+        "acceptance/u-skeleton-per-accent/**",
+        "test/u-decision-material.test.mjs"
       ],
       "tests": [
-        "acceptance/u-skeleton-per-accent/u-decision-material.test.mjs"
+        "test/u-decision-material.test.mjs"
       ],
       "commands": [],
       "classifiesScripts": false,
@@ -7615,7 +7615,8 @@
         "test/qoder-e12-notebook-edit.test.mjs",
         "test/qoder-j2-suggestions-route.test.mjs",
         "test/qoder-j4-tool-registration.test.mjs",
-        "test/qoder-l1l2-wiring.test.mjs"
+        "test/qoder-l1l2-wiring.test.mjs",
+        "test/agent-tool-registry.test.mjs"
       ],
       "classifiesScripts": true
     },
@@ -9795,7 +9796,6 @@
         "frontend/src/lib/friendlyError.ts",
         "frontend/src/lib/friendlyError.test.ts",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageCostPanel.tsx",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionUsagePanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/UsageResourcePanel.tsx"
       ],
       "tests": [
@@ -10571,7 +10571,6 @@
       "patterns": [
         "frontend/src/lib/model-provider-options.ts",
         "frontend/src/components/settings/ExperimentalFeaturesSection.tsx",
-        "frontend/src/components/desktop/DesktopSettingsPanel/sections/DecisionConfigPanel.tsx",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/ReasoningDefaultsPanel.tsx"
       ],
       "tests": [
@@ -11201,6 +11200,104 @@
       ],
       "frontendRelated": true,
       "classifiesScripts": true
+    },
+    {
+      "id": "ui-833-table-path-capsule",
+      "patterns": [
+        "acceptance/ui-833-table-path-capsule-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/copilot/copilotMarkdown.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-834-porcelain-bright-theme",
+      "patterns": [
+        "acceptance/ui-834-porcelain-bright-theme-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ]
+    },
+    {
+      "id": "ui-835-right-panel-slimming",
+      "patterns": [
+        "acceptance/ui-835-right-panel-slimming-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/workspace-panels/RightPanel.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-836-titlebar-review-pill",
+      "patterns": [
+        "acceptance/ui-836-titlebar-review-pill-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/TitleBar.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-837-bulk-tab-close",
+      "patterns": [
+        "acceptance/ui-837-bulk-tab-close-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/titlebar/TitleBarRightZone.tabBulkClose.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-838-right-panel-merge",
+      "patterns": [
+        "acceptance/ui-838-right-panel-merge-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/workspace-panels/RightPanel.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-839-composer-link-chips",
+      "patterns": [
+        "acceptance/ui-839-composer-link-chips-2026-12-27/**",
+        "test/ui839-vision-inline-workspace-image.test.mjs",
+        "server/agent-tools/vision-inline.js",
+        "frontend/src/components/copilot/SimpleChat/attachments.ts",
+        "frontend/src/components/copilot/SimpleChat/attachments.test.ts",
+        "frontend/src/components/copilot/SimpleChat/InlineComposerInput.tsx"
+      ],
+      "tests": [
+        "frontend/src/components/copilot/SimpleChat/attachments.test.ts",
+        "test/ui839-vision-inline-workspace-image.test.mjs",
+        "frontend/src/components/copilot/SimpleChat/InlineComposerInput.test.tsx",
+        "frontend/src/components/copilot/SimpleChat/attachmentInline.test.ts"
+      ]
+    },
+    {
+      "id": "ui-840-tool-menu-5-items",
+      "patterns": [
+        "acceptance/ui-840-tool-menu-5-items-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/titlebar/TitleBarRightZone.toolMenu.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-841-file-toolbar-craft",
+      "patterns": [
+        "acceptance/ui-841-file-toolbar-craft-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/pages/project-workspace/WorkspaceFilePreview.test.tsx"
+      ]
+    },
+    {
+      "id": "ui-842-file-header-unify",
+      "patterns": [
+        "acceptance/ui-842-file-header-unify-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/pages/project-workspace/WorkspaceFilePreview.test.tsx"
+      ]
     }
   ]
 }

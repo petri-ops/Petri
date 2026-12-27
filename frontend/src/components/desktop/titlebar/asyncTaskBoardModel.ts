@@ -4,9 +4,9 @@ import type { ConversationRunSnapshot } from '@/components/copilot/conversationR
 import type { ToolJob } from '@/lib/project-types';
 
 export type AsyncTaskKind = 'primary' | 'subagent' | 'job' | 'process';
-export type AsyncTaskStatus = 'running' | 'awaiting_approval' | 'done' | 'error' | 'stopped';
+type AsyncTaskStatus = 'running' | 'awaiting_approval' | 'done' | 'error' | 'stopped';
 
-export interface AsyncTaskStep {
+interface AsyncTaskStep {
   id: string;
   content: string;
   status: 'pending' | 'in_progress' | 'completed';

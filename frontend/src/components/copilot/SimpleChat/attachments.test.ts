@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import {
+  type AttachmentFile,
   onDragOver,
   onDrop,
   onPaste,
@@ -31,13 +32,21 @@ function fakeDropEvent(files: File[]) {
 }
 
 describe('BLOCK-518 声明面退役 — 贴图/拖图始终放行（双位前置门退役）', () => {
-  it('onPaste 图片 → 始终放行：preventDefault、无阻断文案、进入附件读取', () => {
-    const setAttachments = vi.fn();
+  it('onPaste 图片 → 始终放行：preventDefault、无阻断文案、同步预览后异步填充同一附件', async () => {
+    let items: AttachmentFile[] = [];
+    const setAttachments = vi.fn((next: React.SetStateAction<AttachmentFile[]>) => {
+      items = typeof next === 'function' ? next(items) : next;
+    });
     const { event, preventDefault } = fakePasteEvent(['image/png']);
     const notice = onPaste(event, setAttachments);
     expect(preventDefault).toHaveBeenCalled();
     expect(notice).toBeUndefined();
-    expect(setAttachments).not.toHaveBeenCalled(); // FileReader 异步，同步阶段不落
+    expect(setAttachments).toHaveBeenCalledTimes(1);
+    const preview = items;
+    expect(preview).toHaveLength(1);
+    expect(preview[0].dataUrl).toBeUndefined();
+    await vi.waitFor(() => expect(setAttachments).toHaveBeenCalledTimes(2));
+    expect(items).toEqual([{ ...preview[0], dataUrl: 'data:image/png;base64,ZjA=', previewUrl: 'data:image/png;base64,ZjA=' }]);
   });
 
   it('onDrop 图片文件 → 正常入列、不返回阻断文案；非图片文件不受影响', () => {
