@@ -20,16 +20,19 @@ import {
 } from '../toolActivity';
 import { fetchLoopRuns, type LoopRunCompact } from '@/lib/loop-client';
 import { formatErrorForUser } from '../errorMessages';
+import { taskProgressChanged } from './runListeners';
 import type { ConversationRunSnapshot, ConversationRunStatus } from './types';
 
 const subTaskRuns = new Map<string, ConversationRunSnapshot>();
 const subTaskListeners = new Map<string, Set<() => void>>();
 const subTaskConvListeners = new Map<string, Set<() => void>>();
+const allSubTaskListeners = new Set<() => void>();
 
-function emitSubTask(taskId: string): void {
+function emitSubTask(taskId: string, progressChanged = true): void {
   subTaskListeners.get(taskId)?.forEach((listener) => listener());
   const convId = subTaskRuns.get(taskId)?.conversationId;
   if (convId) subTaskConvListeners.get(convId)?.forEach((listener) => listener());
+  if (progressChanged) allSubTaskListeners.forEach((listener) => listener());
 }
 
 function replaceSubTask(
@@ -38,8 +41,9 @@ function replaceSubTask(
 ): void {
   const current = subTaskRuns.get(taskId);
   if (!current) return;
-  subTaskRuns.set(taskId, update(current));
-  emitSubTask(taskId);
+  const next = update(current);
+  subTaskRuns.set(taskId, next);
+  emitSubTask(taskId, taskProgressChanged(current, next));
 }
 
 /** 模型 spawn_agent 派生：登记 running 快照（面板可见；已存在则跳过）。 */
@@ -447,9 +451,21 @@ export function stopSubAgentTask(taskId: string | null | undefined): void {
 }
 
 
+export function listAllSubAgentTasks(): ConversationRunSnapshot[] {
+  return [...subTaskRuns.values()];
+}
+
+export function subscribeAllSubAgentTasks(listener: () => void): () => void {
+  allSubTaskListeners.add(listener);
+  return () => {
+    allSubTaskListeners.delete(listener);
+  };
+}
+
 /** Test-only：清空子 agent 存储（由 __resetConversationRunsForTests 统一调用）。 */
 export function __resetSubAgentTaskStoresForTests(): void {
   subTaskRuns.clear();
   subTaskListeners.clear();
   subTaskConvListeners.clear();
+  allSubTaskListeners.clear();
 }

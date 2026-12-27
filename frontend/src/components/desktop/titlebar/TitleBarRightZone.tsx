@@ -10,6 +10,8 @@ import { NotificationCenterBell } from './NotificationCenterBell';
 import { GlobalVoiceButton } from './GlobalVoiceButton';
 // UI-705 — 标题栏更新 pill（对标 Qoder「⬇ 更新」形态；推送制，有新版本才出现）
 import { UpdatePill } from './UpdatePill';
+// UI-843 — 右上角实时异步任务看板（空闲纯图标，运行中/待确认显动态胶囊与步骤进度）
+import { AsyncTaskBoardPill } from './AsyncTaskBoardPill';
 
 /**
  * BLOCK-62 P1a — TitleBar 右区片段（右栏标签 pills +「+」工具菜单 + 底部终端 /
@@ -128,7 +130,7 @@ export function TitleBarRightZone(): React.ReactElement {
   }, [tabMenu]);
 
   return (
-    <div className={`${styles.rightZone} ${!panels.rightOpen ? styles.rightZoneCollapsed : ''}`}>
+    <div className={`${styles.rightZone} ${!panels.rightOpen || !workspacePanelsAvailable ? styles.rightZoneCollapsed : ''}`}>
       {panels.rightOpen && workspacePanelsAvailable && (
         <div
           className={`${styles.tabsRail} ${compactTabs ? styles.tabsRailCompact : ''}`}
@@ -378,6 +380,7 @@ export function TitleBarRightZone(): React.ReactElement {
       <div className={styles.windowTools}>
         {/* UI-705 — 更新 pill：检测到新版本（主进程推送）才出现，点击就地面板 */}
         <UpdatePill />
+        <AsyncTaskBoardPill />
         <GlobalVoiceButton />
         <NotificationCenterBell />
         {/* UI-361 — 指挥中心入口迁入壳层左栏底部（LeftSidebarFooter）：

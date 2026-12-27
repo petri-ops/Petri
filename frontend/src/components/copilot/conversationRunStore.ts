@@ -45,6 +45,7 @@ export { clearConversationCitationsForTests as __resetConversationCitationsForTe
 import {
   clearConversationRunListeners,
   emitConversationRun as emit,
+  taskProgressChanged,
   subscribeConversationRun,
 } from './conversationRunStore/runListeners';
 import { mergeLoopIteration, mergeLoopPhase } from './conversationRunStore/loopProjection';
@@ -125,8 +126,14 @@ function replaceRun(
 ): void {
   const current = runs.get(conversationId);
   if (!current) return;
-  runs.set(conversationId, update(current));
-  emit(conversationId);
+  const next = update(current);
+  runs.set(conversationId, next);
+  emit(conversationId, taskProgressChanged(current, next));
+}
+
+/** 只读枚举当前快照。对账清除后无需同步另一份会话索引。 */
+export function listConversationRuns(): readonly ConversationRunSnapshot[] {
+  return [...runs.values()];
 }
 
 export function getConversationRunSnapshot(

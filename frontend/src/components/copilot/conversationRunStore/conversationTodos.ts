@@ -7,6 +7,7 @@ import type { AgentTaskTodoItem } from '../copilotClient';
 // agent 任务运行，plan §3）。写入通过订阅回调驱动摘要卡实时勾选。
 const lastTodos = new Map<string, AgentTaskTodoItem[]>();
 const listeners = new Map<string, Set<() => void>>();
+const anyTodoListeners = new Set<() => void>();
 
 // useSyncExternalStore 以 Object.is 比较快照：空态必须返回同一引用，
 // 每次 new [] 会导致「Maximum update depth exceeded」无限重渲染（P3 实机抓真）。
@@ -22,12 +23,14 @@ export function getConversationTodoList(
 export function setConversationTodoList(conversationId: string, items: AgentTaskTodoItem[]): void {
   lastTodos.set(conversationId, items);
   listeners.get(conversationId)?.forEach((fn) => fn());
+  anyTodoListeners.forEach((fn) => fn());
 }
 
 /** 新 run 开始时清除上一轮清单（生命周期=单次任务运行）。 */
 export function clearConversationTodo(conversationId: string): void {
   if (!lastTodos.delete(conversationId)) return;
   listeners.get(conversationId)?.forEach((fn) => fn());
+  anyTodoListeners.forEach((fn) => fn());
 }
 
 export function subscribeConversationTodo(
@@ -46,7 +49,15 @@ export function subscribeConversationTodo(
   };
 }
 
+export function subscribeAnyConversationTodo(fn: () => void): () => void {
+  anyTodoListeners.add(fn);
+  return () => {
+    anyTodoListeners.delete(fn);
+  };
+}
+
 export function clearConversationTodosForTests(): void {
   lastTodos.clear();
   listeners.clear();
+  anyTodoListeners.clear();
 }

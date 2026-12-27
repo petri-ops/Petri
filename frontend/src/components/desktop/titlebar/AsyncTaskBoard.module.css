@@ -1,0 +1,443 @@
+/* UI-843 — 右上角实时异步任务看板胶囊与弹层。
+   严守 --petri-* 语义 token：零裸色、零 *Btn* 类名、零 bare px 字号、零 accent 滥用。 */
+
+.anchor {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.triggerIdle {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-md);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.triggerIdle:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.triggerIdle:active {
+  transform: scale(0.95);
+}
+
+.triggerIdle:focus-visible,
+.triggerActive:focus-visible,
+.triggerApproval:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
+.triggerActive,
+.triggerApproval {
+  -webkit-app-region: no-drag;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  height: 24px;
+  padding: 0 var(--petri-space-2);
+  border-radius: var(--petri-radius-pill);
+  font: inherit;
+  font-size: 0.88em;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard),
+    transform var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.triggerActive {
+  border: 1px solid var(--petri-border-card);
+  background: var(--petri-bg-elevated);
+  color: var(--petri-text);
+  box-shadow: var(--petri-shadow-sm);
+}
+
+.triggerActive:hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.triggerApproval {
+  border: 1px solid var(--petri-status-warning-border);
+  background: var(--petri-status-warning-bg);
+  color: var(--petri-status-warning-fg);
+}
+
+.triggerApproval:hover {
+  filter: brightness(0.98);
+}
+
+.triggerActive:active,
+.triggerApproval:active {
+  transform: scale(0.96);
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-status-info);
+}
+
+.statusDotApproval {
+  background: var(--petri-status-warning-fg);
+}
+
+@keyframes taskPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .statusDotRunning {
+  animation: taskPulse 1.6s var(--petri-ease-standard) infinite;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--petri-z-dropdown);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.popover {
+  position: fixed;
+  z-index: var(--petri-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  max-height: min(520px, 72vh);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-lg);
+  background: color-mix(in srgb, var(--petri-bg-elevated) 94%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--petri-shadow-menu);
+  color: var(--petri-text);
+  overflow: hidden;
+  transform-origin: top right;
+}
+
+@keyframes boardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+:global(html:not([data-motion='reduced'])) .popover {
+  animation: boardReveal var(--petri-duration-fast) var(--petri-ease-emphasized);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-3) var(--petri-space-3) var(--petri-space-2);
+  border-bottom: 1px solid var(--petri-divider);
+  flex-shrink: 0;
+}
+
+.headTitleWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.headTitle {
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+.headMeta {
+  font-size: 0.86em;
+  color: var(--petri-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.headAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  cursor: pointer;
+}
+
+.headAction:hover:not(:disabled) {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.headAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-2) var(--petri-space-3) var(--petri-space-3);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-6) var(--petri-space-4);
+  color: var(--petri-text-tertiary);
+  text-align: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-2);
+  padding: var(--petri-space-3);
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+}
+
+.cardApproval {
+  border-color: var(--petri-status-warning-border);
+  background: color-mix(in srgb, var(--petri-status-warning-bg) 55%, var(--petri-bg-surface));
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2);
+  min-width: 0;
+}
+
+.cardTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.kindTag {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: var(--petri-radius-sm);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text-secondary);
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+
+.cardTitle {
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.elapsed {
+  flex: 0 0 auto;
+  font-size: 0.82em;
+  color: var(--petri-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--petri-space-2);
+  min-width: 0;
+  font-size: 0.9em;
+}
+
+.stepBadge {
+  flex: 0 0 auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--petri-status-info);
+}
+
+.stepBadgeApproval {
+  color: var(--petri-status-warning-fg);
+}
+
+.stepBadgeDone {
+  color: var(--petri-status-success-fg);
+}
+
+.stepBadgeError {
+  color: var(--petri-status-error-fg);
+}
+
+.stepText {
+  min-width: 0;
+  color: var(--petri-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressTrack {
+  height: 3px;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-bg-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: var(--petri-radius-pill);
+  background: var(--petri-status-info);
+  transition: width var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: var(--petri-space-1) 0 0;
+  list-style: none;
+  border-top: 1px solid var(--petri-divider);
+}
+
+.stepListItem {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  font-size: 0.86em;
+  color: var(--petri-text-secondary);
+  min-width: 0;
+}
+
+.stepListItemActive {
+  color: var(--petri-text);
+  font-weight: 500;
+}
+
+.stepListItemDone {
+  color: var(--petri-text-tertiary);
+}
+
+.stepListText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--petri-space-2);
+}
+
+.toolMeta {
+  min-width: 0;
+  font-size: 0.82em;
+  color: var(--petri-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  flex: 0 0 auto;
+}
+
+.cardAction {
+  height: 22px;
+  padding: 0 var(--petri-space-2);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  font-size: 0.82em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cardAction:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.cardActionDanger {
+  color: var(--petri-status-error-fg);
+}
+
+.backendError {
+  color: var(--petri-status-error-fg);
+  font-size: 0.9em;
+}
+
+.popover:focus {
+  outline: none;
+}
+
+.popover button:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html:not([data-motion='reduced'])) .statusDotRunning,
+  :global(html:not([data-motion='reduced'])) .popover {
+    animation: none;
+  }
+  .progressFill {
+    transition: none;
+  }
+}

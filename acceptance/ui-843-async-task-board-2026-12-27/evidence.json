@@ -1,0 +1,110 @@
+{
+  "source": "dev Electron 9223, isolated local task SSE fixture through subscribeAgentTask; no external requests for fixture, no real jobs submitted",
+  "at": "2026-12-27T09:12:34.453Z",
+  "checks": [
+    {
+      "name": "trigger mounted",
+      "pass": true
+    },
+    {
+      "name": "idle icon only",
+      "pass": true
+    },
+    {
+      "name": "SSE subscription",
+      "pass": true
+    },
+    {
+      "name": "live step 2/5",
+      "pass": true
+    },
+    {
+      "name": "focused trigger",
+      "pass": true
+    },
+    {
+      "name": "Enter opens step list",
+      "pass": true
+    },
+    {
+      "name": "running-light animation settled",
+      "pass": true
+    },
+    {
+      "name": "live step 3/5",
+      "pass": true
+    },
+    {
+      "name": "parallel child",
+      "pass": true
+    },
+    {
+      "name": "approval prioritized",
+      "pass": true
+    },
+    {
+      "name": "narrow repositioned",
+      "pass": true
+    },
+    {
+      "name": "no overlap on refresh",
+      "pass": true
+    },
+    {
+      "name": "dark theme settled",
+      "pass": true
+    },
+    {
+      "name": "approval-narrow-dark animation settled",
+      "pass": true
+    },
+    {
+      "name": "Tab targets refresh",
+      "pass": true
+    },
+    {
+      "name": "Escape returns focus",
+      "pass": true
+    },
+    {
+      "name": "no stale active count after cleanup",
+      "pass": true
+    }
+  ],
+  "testOverlay": "test-only window manager bar hidden during capture",
+  "running-light": {
+    "vw": 1600,
+    "vh": 1000,
+    "x": 1171.015625,
+    "y": 36.9921875,
+    "width": 360,
+    "height": 274.775390625,
+    "triggerLeft": 1442.36328125,
+    "bellRight": 1593.0078125,
+    "dpr": 1.600000023841858,
+    "bellGap": 33.994140625,
+    "aligned": true,
+    "visible": true,
+    "items": 1,
+    "overflow": 0,
+    "focus": true
+  },
+  "approval-narrow-dark": {
+    "vw": 820,
+    "vh": 640,
+    "x": 389.0234375,
+    "y": 36.9921875,
+    "width": 360,
+    "height": 374.3359375,
+    "triggerLeft": 672.060546875,
+    "bellRight": 813.0078125,
+    "dpr": 1.600000023841858,
+    "bellGap": 35.986328125,
+    "aligned": true,
+    "visible": true,
+    "items": 2,
+    "overflow": 0,
+    "focus": true
+  },
+  "allPass": true
+}

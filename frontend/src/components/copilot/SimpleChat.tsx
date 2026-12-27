@@ -337,7 +337,7 @@ export function SimpleChat({
   }, [conversationId, refreshConversations]);
 
   // BLOCK-264（C-39）— 待审批通知深定位（./SimpleChat/hooks/useApprovalCardFocus.ts）
-  useApprovalCardFocus(conversationId);
+  useApprovalCardFocus(conversationId, scrollRef, pendingApproval?.ackToken);
 
   // 消息区外围动作 / 斜杠命令 / 附件 / 行级动作的连续调用簇外迁。
   const { messageChrome, slash, attachments, messageActions } = useMessageSurface({

@@ -5,9 +5,9 @@
       "path": "frontend/src/components/copilot/conversationRunStore.ts",
       "wave": "A",
       "module": "W-03",
-      "lines": 652,
-      "bytes": 26420,
-      "sha256": "7923419412483c9414f20e9b4572592216350f24e8561b113593ecf105db5ee3"
+      "lines": 659,
+      "bytes": 26695,
+      "sha256": "af11e5be8d235854ff5bf508cd8f68c369f490ebba4eef57824425ecfdadf59e"
     },
     {
       "path": "frontend/src/components/copilot/copilotClient.ts",
@@ -22,8 +22,8 @@
       "wave": "A",
       "module": "W-03",
       "lines": 651,
-      "bytes": 32039,
-      "sha256": "6367fcdcb4e3294fa4fce70bac1f3b70471f01b79af919d94e3f17c3c2cad2fc"
+      "bytes": 32077,
+      "sha256": "ef4413316ee68cf93a9ba9254c36b8f5b3920dce843594c4147790ac19c71c3d"
     },
     {
       "path": "frontend/src/components/copilot/SimpleChat/hooks/useThinkingLevel.ts",
@@ -245,9 +245,9 @@
       "path": "frontend/src/components/desktop/TitleBar.module.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 991,
-      "bytes": 22549,
-      "sha256": "f71edca866518fcbf9e609d2eb104de5114f08284a641b75027c2808b69d513f"
+      "lines": 1001,
+      "bytes": 22872,
+      "sha256": "0bb3c8552180ff3725313a18b89e01430b09ba36942d592bddebe067eb8ae0ad"
     },
     {
       "path": "frontend/src/pages/extensions/styles.module.css",
@@ -274,7 +274,7 @@
       "sha256": "1dadf103aa505d8ed595169d3f2771e6c2f655bb0835c648a7ce27202920d5e4"
     }
   ],
-  "total": 24103,
+  "total": 24120,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1608,6 +1608,32 @@
       "to": {
         "lines": 1453,
         "bytes": 50023
+      }
+    },
+    {
+      "path": "frontend/src/components/copilot/conversationRunStore.ts",
+      "reason": "UI-843 直接枚举既有任务快照，区分进度通知与正文流，避免二次索引与逐帧全量刷新",
+      "date": "2026-12-27",
+      "from": {
+        "lines": 652,
+        "bytes": 26420
+      },
+      "to": {
+        "lines": 659,
+        "bytes": 26695
+      }
+    },
+    {
+      "path": "frontend/src/components/desktop/TitleBar.module.css",
+      "reason": "UI-843 固定顶栏随进度胶囊自适应留位，修复收起态通知按钮越出视口（离屏 820/1600px 复验）",
+      "date": "2026-12-27",
+      "from": {
+        "lines": 991,
+        "bytes": 22549
+      },
+      "to": {
+        "lines": 1001,
+        "bytes": 22872
       }
     }
   ]

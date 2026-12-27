@@ -1,3 +1,5 @@
+最后更新：2026-12-27（**UI-843 右上角异步任务看板**，`in_progress`）。顶栏显示主任务步骤、子任务和待确认数，展开补充作业和会话进程。定向 151/151、关联 392/392、[离屏 Electron 样例回放](../acceptance/ui-843-async-task-board-2026-12-27/evidence.json) 17/17，观感待签收。仓库影响面仍有历史断言、归档路径和旧证据映射问题。详见 [UI 台账](./ui-productization-audit.md)。
+
 最后更新：2026-12-27（✅ **C-57 收口 + UI-830 签收 verified**）：用户确认「翻了 / 我说行」→ `UI-827~830` 全部 `verified`（dev Electron 边界内），[C-57](./c57-finesse-ui-craft-intake-plan.md) 正式收口 `completed`、层 1 单包串行槽位空出，0 新依赖；既有 6 条跨包存量红测如实归属未代修；下一候选（代码审阅视图 `ReviewMode` 精修及 `UI-827` 发现的两处小瑕疵）待 owner 发令。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 最后更新：2026-12-27（[C-57 双轨实施](./c57-finesse-ui-craft-intake-plan.md)）。UI-828 键盘与微动效、原创 ui-craft 五章、按需分段及离线比较图已实现。UI 观感 `in_progress`，完整收口受仓库既有门禁限制。

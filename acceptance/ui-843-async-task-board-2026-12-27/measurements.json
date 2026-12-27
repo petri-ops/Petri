@@ -1,0 +1,104 @@
+{
+  "idle": {
+    "ok": true,
+    "vw": 2154,
+    "vh": 1476,
+    "triggerText": "",
+    "triggerRect": {
+      "x": 1998.7115478515625,
+      "y": 4.574784278869629,
+      "w": 27.996116638183594,
+      "h": 27.996116638183594
+    },
+    "bellRect": {
+      "x": 2029.705322265625,
+      "y": 4.574784278869629,
+      "w": 55.07988357543945,
+      "h": 27.996116638183594
+    },
+    "centerYDelta": 0,
+    "cropRect": {
+      "x": 1758.7115478515625,
+      "y": 0,
+      "w": 387.2884521484375,
+      "h": 64
+    }
+  },
+  "popover": {
+    "ok": true,
+    "vw": 2154,
+    "vh": 1476,
+    "popoverRect": {
+      "left": 1666.707275390625,
+      "top": 38.56634521484375,
+      "right": 2026.694580078125,
+      "bottom": 187.29244995117188,
+      "width": 359.9873046875,
+      "height": 148.72610473632812
+    },
+    "withinViewport": true,
+    "itemCount": 0,
+    "hasEmpty": true,
+    "hasRefresh": true,
+    "cropRect": {
+      "x": 1634.707275390625,
+      "y": 0,
+      "w": 519.292724609375,
+      "h": 211.29244995117188
+    }
+  },
+  "crops": {
+    "idleLight": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        2093,
+        0,
+        2582,
+        91
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-843-async-task-board-2026-12-27/titlebar-idle-light.webp"
+    },
+    "popoverLight": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        1945,
+        0,
+        2582,
+        267
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-843-async-task-board-2026-12-27/popover-light.webp"
+    },
+    "popoverDark": {
+      "viewport": [
+        2154,
+        1476
+      ],
+      "image": [
+        2582,
+        1770
+      ],
+      "crop": [
+        1945,
+        0,
+        2582,
+        267
+      ],
+      "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-843-async-task-board-2026-12-27/popover-dark.webp"
+    }
+  },
+  "origThemeRestored": "light"
+}

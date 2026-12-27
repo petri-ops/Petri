@@ -55,6 +55,7 @@ import {
 } from './conversationRunStore';
 import type { KnowledgeCitation, StreamChatOptions } from './copilotClient/types';
 import { petriEvents, subscribePetriEvent } from '@/lib/events';
+import { subscribeAnyConversationRun } from './conversationRunStore/runListeners';
 import { deriveLoopDisplay } from '@/lib/loop-client';
 
 /** 取第 N 次 streamChat 调用的 StreamChatOptions（vi.mock 的 mock.calls 无类型，统一收口 cast）。 */
@@ -102,6 +103,26 @@ describe('conversation run store', () => {
 
   afterEach(() => {
     __resetConversationRunsForTests();
+  });
+
+  it('UI-843 看板订阅跟踪真实运行与清除，正文增量只通知本会话', () => {
+    const progress = vi.fn();
+    const local = vi.fn();
+    const unsub = subscribeAnyConversationRun(progress);
+    const unsubLocal = subscribeConversationRun('board', local);
+    start('board', '检查改动');
+    expect(progress).toHaveBeenCalledTimes(1);
+    lastStreamCallOpts().onDelta?.('整理中');
+    expect(local).toHaveBeenCalledTimes(2);
+    expect(progress).toHaveBeenCalledTimes(1);
+    lastStreamCallOpts().onIter?.(2);
+    expect(progress).toHaveBeenCalledTimes(2);
+    clearConversationRun('board');
+    expect(progress).toHaveBeenCalledTimes(3);
+    unsub();
+    unsubLocal();
+    start('board', '再次检查');
+    expect(progress).toHaveBeenCalledTimes(3);
   });
 
   it('keeps parallel conversation streams isolated', () => {

@@ -11169,6 +11169,26 @@
       ]
     },
     {
+      "id": "ui-843-async-task-board",
+      "note": "UI-843 顶栏异步任务看板。覆盖任务订阅、会话切换、审批定位与运行态证据。",
+      "patterns": [
+        "frontend/src/components/desktop/titlebar/*TaskBoard*",
+        "frontend/src/components/desktop/titlebar/TitleBarRightZone.tsx",
+        "frontend/src/components/copilot/conversationRunStore.ts",
+        "frontend/src/components/copilot/conversationRunStore/conversationTodos.ts",
+        "frontend/src/components/copilot/conversationRunStore/runListeners.ts",
+        "frontend/src/components/copilot/conversationRunStore/subAgentTasks.ts",
+        "frontend/src/components/copilot/SimpleChat/hooks/useApprovalCardFocus.ts",
+        "acceptance/ui-843-async-task-board-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/titlebar/AsyncTaskBoardPill.test.tsx",
+        "frontend/src/components/desktop/titlebar/asyncTaskBoardModel.test.ts",
+        "frontend/src/components/copilot/conversationRunStore.test.ts",
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ]
+    },
+    {
       "id": "ui-830-motion-craft",
       "note": "UI-830 全工作台克制微动效与触感反馈契约（零 transition: all、零字面时长、data-motion=reduced 门控、:active 按压反馈）。",
       "patterns": [

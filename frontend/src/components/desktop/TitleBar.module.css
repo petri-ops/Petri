@@ -421,6 +421,16 @@
   height: 100%;
 }
 
+/* UI-843：固定顶栏没有右栏时，按任务进度、通知和窗口按钮的实际宽度留位。 */
+.titleBar:has(> .rightZoneCollapsed) {
+  grid-template-columns: var(--titlebar-left-span) minmax(0, 1fr) max-content;
+}
+
+.titleBar > .rightZoneCollapsed {
+  width: auto;
+  min-width: var(--titlebar-right-span);
+}
+
 .rightZoneCollapsed {
   justify-content: flex-end;
 }
