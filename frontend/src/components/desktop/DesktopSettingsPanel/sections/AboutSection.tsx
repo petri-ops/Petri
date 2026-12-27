@@ -15,22 +15,21 @@ export function AboutSection(): React.ReactElement {
   return (
     <section className="petri-settings-section petri-settings-section--soft">
       <div className="petri-settings-section__heading">
-        <h3>关于</h3>
-        <p>应用版本与本地主权信息。</p>
+        <h3>版本与主权</h3>
       </div>
-      <div data-testid="about-section">
-        <div className="petri-field">
-          <div className="petri-field__head">
-            <span className="petri-field__label">{BRAND.APP_NAME} Desktop</span>
+      <div className="petri-settings-group">
+        <div data-testid="about-section">
+          <div className="petri-field">
+            <div className="petri-field__head">
+              <span className="petri-field__label">{BRAND.APP_NAME} Desktop</span>
+              <span className="petri-field__meta">
+                {version ? `v${version}` : '版本未知'}
+              </span>
+            </div>
+            <p className="petri-field__hint">
+              本地主权 · 全链可审计 · 证据自证。
+            </p>
           </div>
-          <div className="petri-field__main">
-            <span className="petri-field__text">
-              {version ? `当前版本 v${version}` : '当前版本未知'}
-            </span>
-          </div>
-          <p className="petri-field__hint">
-            本地主权 · 全链可审计 · 证据自证。
-          </p>
         </div>
       </div>
     </section>

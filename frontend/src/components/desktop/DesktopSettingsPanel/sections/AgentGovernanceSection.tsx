@@ -20,27 +20,39 @@ export function AgentGovernanceSection({ versionKey }: Props): React.ReactElemen
     <>
       <section className="petri-settings-section petri-settings-section--soft">
         <div className="petri-settings-section__heading">
-          <h3>Agent 与记忆</h3>
-          <p>规则约束、长期记忆与工具审批边界。</p>
+          <h3>用户规则</h3>
         </div>
-        <AgentRulesPanel />
-      </section>
-      <section className="petri-settings-section petri-settings-section--soft">
-        <MemoryPanel />
+        <div className="petri-settings-group">
+          <AgentRulesPanel />
+        </div>
       </section>
       <section className="petri-settings-section petri-settings-section--soft">
         <div className="petri-settings-section__heading">
-          <h3>工具审批与策略</h3>
-          <p>工具默认放行档位、逐工具确认策略与运行时并发限制。</p>
+          <h3>长期记忆</h3>
         </div>
-        <ToolApprovalPanel />
-        <RuntimePolicyPanel key={`runtime-policy-${versionKey}`} />
+        <div className="petri-settings-group">
+          <MemoryPanel />
+        </div>
+      </section>
+      <section className="petri-settings-section petri-settings-section--soft">
+        <div className="petri-settings-section__heading">
+          <h3>工具审批与编排</h3>
+        </div>
+        <div className="petri-settings-group">
+          <ToolApprovalPanel />
+          <RuntimePolicyPanel key={`runtime-policy-${versionKey}`} />
+        </div>
       </section>
       <section className="petri-settings-section">
-        <details className="petri-settings-advanced-details" data-testid="governance-audit-fold">
-          <summary>审批记录</summary>
-          <GuardAckHistoryPanel />
-        </details>
+        <div className="petri-settings-section__heading">
+          <h3>审计记录</h3>
+        </div>
+        <div className="petri-settings-group">
+          <details className="petri-settings-advanced-details" data-testid="governance-audit-fold">
+            <summary>审批记录</summary>
+            <GuardAckHistoryPanel />
+          </details>
+        </div>
       </section>
     </>
   );

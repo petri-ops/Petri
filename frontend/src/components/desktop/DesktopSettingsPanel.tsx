@@ -58,8 +58,7 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(initialDiagnosticsOpen);
   // BLOCK-455 D6 — 渠道行详情展开态（能力位/选择器控件在详情里）
   const [expandedEndpoints, setExpandedEndpoints] = useState<Record<string, boolean>>({});
-  // BLOCK-92 Wave B-4 — API Endpoint 编辑器状态簇外迁
-  // （./useEndpointProfilesEditor.ts：渠道/角色绑定/凭据/连通性/导入导出，纯搬运零行为变化）。
+  // API Endpoint 编辑器状态簇外迁至 ./useEndpointProfilesEditor.ts
   const {
     loadingModels,
     availableModels,
@@ -131,8 +130,7 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
   return (
     <div className="petri-desktop-panel" role="dialog" aria-label="设置">
       <div className="petri-desktop-panel__header">
-        {/* UI-393 — × 关闭按钮退役，左侧「← 返回」对齐 Skills/知识空间页头形态
-            （backBtn 样式单一真源=global-page.module.css，onClose 语义即离开设置） */}
+        {/* 返回按钮对齐全局页头 */}
         <button
           type="button"
           className={backStyles.backBtn}
@@ -181,15 +179,18 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
           onPointerMove={resizeSidebarMove}
         />
         <div className="petri-desktop-panel__body petri-settings-content">
+        <header className="petri-settings-page-header"><h2>{activeSectionMeta.label}</h2><p>{activeSectionMeta.description}</p></header>
         {activeSection === 'appearance' && (
           <>
             <AppearanceSection />
             <DesktopSection />
             <section className="petri-settings-section">
-              <details className="petri-settings-advanced-details">
-                <summary>快捷键</summary>
-                <KeymapPanel key={`keymap-${settingsVersion}`} />
-              </details>
+              <div className="petri-settings-group">
+                <details className="petri-settings-advanced-details">
+                  <summary>快捷键</summary>
+                  <KeymapPanel key={`keymap-${settingsVersion}`} />
+                </details>
+              </div>
             </section>
           </>
         )}
@@ -203,8 +204,7 @@ export function DesktopSettingsPanel({ onClose, initialSection, initialDiagnosti
                 管理 API 渠道、凭据与默认模型；Key 保存在{credentialBackend === 'keychain' ? ' macOS Keychain' : '本地凭据存储'}。
               </p>
             </div>
-            {/* 试用反馈②（owner msg_5526ae23113c）：识图角色选择器退役（BLOCK-518 vision 门已撤），
-                向量模型配置迁至 /knowledge 知识空间设置区；设置页只留通用渠道/模型能力管理。 */}
+            {/* 渠道与模型能力管理 */}
             <div className="petri-model-list">
               <div className={cardStyles.stack}>
                 {userModelProfiles.map((profile) => {

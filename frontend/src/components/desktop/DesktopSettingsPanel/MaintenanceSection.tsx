@@ -21,30 +21,39 @@ export function MaintenanceSection({ versionKey, onConfigChanged }: Props): Reac
     <>
       <section className="petri-settings-section petri-settings-section--soft">
         <div className="petri-settings-section__heading">
-          <h3>数据与用量</h3>
+          <h3>用量与本机数据</h3>
           <p role="note" data-testid="local-sovereignty-note">
             本地主权：数据、凭据与产物均保存在本机，核心链路可审计。
           </p>
         </div>
-        <UsageCostPanel key={`usage-cost-${versionKey}`} />
-        <DataManagement />
+        <div className="petri-settings-group">
+          <UsageCostPanel key={`usage-cost-${versionKey}`} />
+          <DataManagement />
+        </div>
       </section>
       <section className="petri-settings-section petri-settings-section--soft">
         <div className="petri-settings-section__heading">
           <h3>配置备份与导入</h3>
           <p>导出或恢复当前配置；凭据与未登记字段默认排除。</p>
         </div>
-        <ConfigTransferPanel onChanged={onConfigChanged} />
+        <div className="petri-settings-group">
+          <ConfigTransferPanel onChanged={onConfigChanged} />
+        </div>
       </section>
       <section className="petri-settings-section">
-        <details className="petri-settings-advanced-details">
-          <summary>从其他 Agent 导入</summary>
-          <ExternalImportPanel />
-        </details>
-        <details className="petri-settings-advanced-details">
-          <summary>回收站</summary>
-          <TrashManagement />
-        </details>
+        <div className="petri-settings-section__heading">
+          <h3>导入与恢复</h3>
+        </div>
+        <div className="petri-settings-group">
+          <details className="petri-settings-advanced-details">
+            <summary>从其他 Agent 导入</summary>
+            <ExternalImportPanel />
+          </details>
+          <details className="petri-settings-advanced-details">
+            <summary>回收站</summary>
+            <TrashManagement />
+          </details>
+        </div>
       </section>
     </>
   );

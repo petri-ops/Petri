@@ -31,49 +31,50 @@ export function AppearanceSection(): React.ReactElement {
         <h3>外观</h3>
         <p>主题、字号、主题色、水印与动效。</p>
       </div>
+      <div className="petri-settings-group">
+        <SettingsField icon="sun" label="外观主题" trailing hint="跟随系统，或固定日间 / 夜间">
+          <ThemeControl menuPlacement="bottom" />
+        </SettingsField>
 
-      <SettingsField icon="sun" label="外观主题" trailing hint="跟随系统，或固定日间 / 夜间">
-        <ThemeControl menuPlacement="bottom" />
-      </SettingsField>
+        <SettingsField
+          icon="list-details"
+          label="界面字号"
+          htmlFor="font-scale-input"
+          trailing
+          hint="缩放文字大小（80–140%）"
+        >
+          <input
+            id="font-scale-input"
+            type="number"
+            min={Math.round(FONT_SCALE_MIN * 100)}
+            max={Math.round(FONT_SCALE_MAX * 100)}
+            step={5}
+            value={Math.round(fontScale * 100)}
+            onChange={(e) => {
+              const pct = Number(e.target.value);
+              if (Number.isFinite(pct)) setFontScale(pct / 100);
+            }}
+            className={styles.textControl}
+            style={{ width: 78, textAlign: 'right' }}
+          />
+          <span style={{ color: 'var(--petri-text-secondary)', fontSize: 'var(--petri-font-size-sm, 12px)' }}>%</span>
+        </SettingsField>
 
-      <SettingsField
-        icon="list-details"
-        label="界面字号"
-        htmlFor="font-scale-input"
-        trailing
-        hint="缩放文字大小（80–140%）"
-      >
-        <input
-          id="font-scale-input"
-          type="number"
-          min={Math.round(FONT_SCALE_MIN * 100)}
-          max={Math.round(FONT_SCALE_MAX * 100)}
-          step={5}
-          value={Math.round(fontScale * 100)}
-          onChange={(e) => {
-            const pct = Number(e.target.value);
-            if (Number.isFinite(pct)) setFontScale(pct / 100);
-          }}
-          className={styles.textControl}
-          style={{ width: 78, textAlign: 'right' }}
-        />
-        <span style={{ color: 'var(--petri-text-secondary)', fontSize: 'var(--petri-font-size-sm, 12px)' }}>%</span>
-      </SettingsField>
+        <SettingsField icon="sparkles" label="主题色" meta={activeAccentLabel} hint="明亮科技与东方纸墨五套预设">
+          <AccentControl />
+        </SettingsField>
 
-      <SettingsField icon="sparkles" label="主题色" meta={activeAccentLabel} hint="明亮科技与东方纸墨五套预设">
-        <AccentControl />
-      </SettingsField>
+        <SettingsField
+          icon="image"
+          label="背景水印"
+          htmlFor="watermark-mode-input"
+          hint="无 / 内置水墨 / 自定义图片；透明度 0–30%"
+        >
+          <WatermarkControl />
+        </SettingsField>
 
-      <SettingsField
-        icon="image"
-        label="背景水印"
-        htmlFor="watermark-mode-input"
-        hint="无 / 内置水墨 / 自定义图片；透明度 0–30%"
-      >
-        <WatermarkControl />
-      </SettingsField>
-
-      <MotionControl />
+        <MotionControl />
+      </div>
     </section>
   );
 }

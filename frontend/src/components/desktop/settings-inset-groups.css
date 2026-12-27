@@ -1,0 +1,211 @@
+/**
+ * settings-inset-groups.css — UI-846 设置页内嵌发丝分组列表与全宽手风琴行（全 --petri-* token）。
+ * 紧随 settings-redesign.css 导入；零 --petri-font-size-sm、零 --petri-accent、零裸色。
+ */
+
+/* ── 分组内标准设置行：全宽发丝线分隔，去除每行前缀图标噪点 ── */
+[role='dialog'][aria-label='设置'] .petri-settings-group > .petri-field,
+[role='dialog'][aria-label='设置'] .petri-settings-group > .petri-field--iconed,
+[role='dialog'][aria-label='设置'] .petri-settings-group > div > .petri-field,
+[role='dialog'][aria-label='设置'] .petri-settings-group > div > .petri-field--iconed {
+  display: block;
+  padding: 14px 20px;
+  border-bottom: none;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-field--iconed .petri-field__icon {
+  display: none;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group > * + *,
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-field--iconed + .petri-field--iconed {
+  border-top: 1px solid var(--petri-divider);
+}
+
+/* ── 分组内资源/表单面板：去掉重复内层卡框，统一 16×20 内边距 ── */
+[role='dialog'][aria-label='设置'] .petri-settings-group > .petri-usage-resource,
+[role='dialog'][aria-label='设置'] .petri-settings-group > .petri-data-section,
+[role='dialog'][aria-label='设置'] .petri-settings-group > [data-testid='about-section'],
+[role='dialog'][aria-label='设置'] .petri-settings-group > [data-testid='runtime-policy-panel'],
+[role='dialog'][aria-label='设置'] .petri-settings-group > [data-testid='web-access-panel'],
+[role='dialog'][aria-label='设置'] .petri-settings-group > [data-testid='config-transfer-panel'] {
+  padding: 16px 20px;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-resource-heading {
+  margin-bottom: 12px;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-resource-heading strong {
+  font-size: var(--petri-font-size-body);
+  font-weight: 600;
+  color: var(--petri-text);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-resource-heading p {
+  margin-top: 3px;
+  line-height: 1.5;
+  color: var(--petri-text-tertiary);
+}
+
+/* ── 分组内指标条：单层水平 4 格发丝表，取代 4 块重框小卡 ── */
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--petri-divider);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-canvas);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+html[data-theme='dark'] [role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid,
+[data-theme='dark'] [role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid {
+  background: var(--petri-bg-surface);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid > div {
+  padding: 12px 14px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid > div + div {
+  border-left: 1px solid var(--petri-divider);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid strong {
+  font-size: var(--petri-font-size-lg);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  [role='dialog'][aria-label='设置'] .petri-settings-group .petri-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── 展平分组内 SettingsQuickwins 的嵌套行卡（语音/键位/联网等） ── */
+[role='dialog'][aria-label='设置'] .petri-settings-group [class*='rows'] {
+  gap: 0;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group [class*='rows'] > [class*='row'] {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group [class*='rows'] > [class*='row'] + [class*='row'] {
+  border-top: 1px solid var(--petri-divider);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group [class*='rowLabel'] {
+  font-weight: 500;
+  color: var(--petri-text);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-data-section > .petri-btn {
+  align-self: flex-start;
+  width: fit-content;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='runtime-policy-panel'] [class*='field'] > [class*='hint'] {
+  flex-basis: 100%;
+}
+
+/* ── 手风琴折叠行：独立时为细框圆角条，进入分组容器即自动退化为全宽发丝行 ── */
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details {
+  margin-top: 8px;
+  background: var(--petri-bg-surface);
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-card);
+  overflow: hidden;
+  transition: border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+html[data-theme='dark'] [role='dialog'][aria-label='设置'] .petri-settings-advanced-details,
+[data-theme='dark'] [role='dialog'][aria-label='设置'] .petri-settings-advanced-details {
+  background: var(--petri-bg-subtle);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-settings-advanced-details {
+  margin-top: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-usage-resource .petri-settings-advanced-details,
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-data-section .petri-settings-advanced-details,
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='runtime-policy-panel'] .petri-settings-advanced-details,
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='web-access-panel'] .petri-settings-advanced-details {
+  margin: 0 -20px;
+  border-top: 1px solid var(--petri-divider);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-usage-resource .petri-settings-advanced-details:not(:last-child),
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-data-section .petri-settings-advanced-details:not(:last-child),
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='runtime-policy-panel'] .petri-settings-advanced-details:not(:last-child),
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='web-access-panel'] .petri-settings-advanced-details:not(:last-child) {
+  border-bottom: 1px solid var(--petri-divider);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-usage-resource .petri-settings-advanced-details:last-child,
+[role='dialog'][aria-label='设置'] .petri-settings-group .petri-data-section .petri-settings-advanced-details:last-child,
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='runtime-policy-panel'] .petri-settings-advanced-details:last-child,
+[role='dialog'][aria-label='设置'] .petri-settings-group [data-testid='web-access-panel'] .petri-settings-advanced-details:last-child {
+  margin-bottom: -16px;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--petri-font-size-body);
+  font-weight: 500;
+  color: var(--petri-text);
+  transition: background-color var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details > summary::after {
+  content: '›';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  font-size: var(--petri-font-size-lg);
+  line-height: 1;
+  color: var(--petri-text-tertiary);
+  transition: transform var(--petri-duration-fast) var(--petri-ease-standard), color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details[open] > summary::after {
+  transform: rotate(90deg);
+  color: var(--petri-text-secondary);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details > summary:hover {
+  background: var(--petri-hover);
+}
+
+[role='dialog'][aria-label='设置'] .petri-settings-advanced-details[open] > :not(summary) {
+  padding: 14px 20px 16px;
+  background: var(--petri-bg-canvas);
+  border-top: 1px solid var(--petri-divider);
+}
+
+html[data-theme='dark'] [role='dialog'][aria-label='设置'] .petri-settings-advanced-details[open] > :not(summary),
+[data-theme='dark'] [role='dialog'][aria-label='设置'] .petri-settings-advanced-details[open] > :not(summary) {
+  background: var(--petri-bg-surface);
+}

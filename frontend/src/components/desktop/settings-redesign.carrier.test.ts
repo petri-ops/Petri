@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../..');
 const plainCssPath = resolve(root, 'frontend/src/components/desktop/settings-redesign.css');
+const insetCssPath = resolve(root, 'frontend/src/components/desktop/settings-inset-groups.css');
 const moduleCssPath = resolve(root, 'frontend/src/components/desktop/settings-redesign.module.css');
 const appTsx = readFileSync(resolve(root, 'frontend/src/App.tsx'), 'utf8');
 
@@ -44,14 +45,16 @@ describe('UI-752 settings-redesign 纯 CSS 承载契约', () => {
 
   it('App.tsx 导入指向纯 CSS；module 形态退役（文件删除）', () => {
     expect(appTsx).toContain("import '@/components/desktop/settings-redesign.css'");
+    expect(appTsx).toContain("import '@/components/desktop/settings-inset-groups.css'");
     expect(appTsx).not.toContain('settings-redesign.module.css');
     expect(existsSync(moduleCssPath), 'module 文件应删除（防再走可摇树通道）').toBe(false);
   });
 
-  it('关键规则计数守恒：UI-816 视觉精修后纯 CSS 顶层规则数 = 100 条（一条不丢）', () => {
-    const css = readFileSync(plainCssPath, 'utf8');
+  it('关键规则计数守恒：UI-846 纯 CSS（主体 + 内嵌分组伴随表）合计顶层规则数 = 126 条（一条不丢）', () => {
+    expect(existsSync(insetCssPath), 'settings-inset-groups.css 应存在（纯 CSS）').toBe(true);
+    const css = [readFileSync(plainCssPath, 'utf8'), readFileSync(insetCssPath, 'utf8')].join('\n');
     const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '');
     const count = (stripped.match(/[^{}]+\{[^{}]*\}/g) || []).length;
-    expect(count, 'UI-816 纯 CSS 规则计数').toBe(100);
+    expect(count, 'UI-846 纯 CSS 规则计数').toBe(126);
   });
 });

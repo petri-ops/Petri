@@ -36,41 +36,40 @@ export function DeveloperSection({
 }: Props): React.ReactElement {
   return (
     <>
-      <section className="petri-settings-section">
-        <div className="petri-settings-section__heading">
-          <h3>开发者与诊断</h3>
-          <p>网络代理、本机环境与内部诊断工具。</p>
-        </div>
-      </section>
       <NetworkSection />
       <section className="petri-settings-section">
-        <details className="petri-settings-advanced-details" data-testid="developer-env-fold">
-          <summary>本机资源与环境</summary>
-          <UsageResourcePanel />
-          <HarnessEnvironment />
-        </details>
-        <details className="petri-settings-advanced-details" data-testid="runtime-evolution-fold">
-          <summary>运行时槽与自进化控制</summary>
-          <RuntimeEvolutionPanel />
-        </details>
-        <DiagnosticsFold open={diagnosticsOpen} onToggle={onToggleDiagnostics}>
-          <TerminalPanel backendStatus={backendStatus} active={diagnosticsOpen} />
-          <SettingsField icon="download" label="诊断日志" trailing hint="导出本地诊断信息用于排查问题">
-            <ExportDiagnostic />
-          </SettingsField>
-        </DiagnosticsFold>
-        <details className="petri-settings-advanced-details">
-          <summary>实验特性</summary>
-          <ExperimentalFeaturesSection
-            key={`experimental-${versionKey}`}
-            bridge={agentWorkbenchFlagsBridge}
-            showHeading={false}
-          />
-        </details>
-        <details className="petri-settings-advanced-details">
-          <summary>Harness 自进化证据（只读）</summary>
-          <LessonEvidencePanel />
-        </details>
+        <div className="petri-settings-section__heading">
+          <h3>环境与诊断</h3>
+        </div>
+        <div className="petri-settings-group">
+          <details className="petri-settings-advanced-details" data-testid="developer-env-fold">
+            <summary>本机资源与环境</summary>
+            <UsageResourcePanel />
+            <HarnessEnvironment />
+          </details>
+          <details className="petri-settings-advanced-details" data-testid="runtime-evolution-fold">
+            <summary>运行时槽与自进化控制</summary>
+            <RuntimeEvolutionPanel />
+          </details>
+          <DiagnosticsFold open={diagnosticsOpen} onToggle={onToggleDiagnostics}>
+            <TerminalPanel backendStatus={backendStatus} active={diagnosticsOpen} />
+            <SettingsField icon="download" label="诊断日志" trailing hint="导出本地诊断信息用于排查问题">
+              <ExportDiagnostic />
+            </SettingsField>
+          </DiagnosticsFold>
+          <details className="petri-settings-advanced-details">
+            <summary>实验特性</summary>
+            <ExperimentalFeaturesSection
+              key={`experimental-${versionKey}`}
+              bridge={agentWorkbenchFlagsBridge}
+              showHeading={false}
+            />
+          </details>
+          <details className="petri-settings-advanced-details">
+            <summary>Harness 自进化证据（只读）</summary>
+            <LessonEvidencePanel />
+          </details>
+        </div>
       </section>
     </>
   );

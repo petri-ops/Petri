@@ -216,7 +216,11 @@ export function ChannelPreferencePanel(): React.ReactElement {
   }
 
   return (
-    <div className={`${styles.section ?? ''} petri-settings-section--soft`} data-testid="channel-panel">
+    <div className={`${styles.section ?? ''} petri-settings-section petri-settings-section--soft`} data-testid="channel-panel">
+      <div className="petri-settings-section__heading">
+        <h3>语音输入与播报</h3>
+      </div>
+      <div className="petri-settings-group">
       <div className={styles.rows}>
         <div className={styles.row}>
           <div className={styles.rowMain}>
@@ -367,6 +371,7 @@ export function ChannelPreferencePanel(): React.ReactElement {
         )}
 
         {notice && <p className="petri-field__hint" role="alert">{notice}</p>}
+      </div>
       </div>
     </div>
   );

@@ -67,8 +67,9 @@ const CommandCenterPage = lazy(() => import('@/pages/window/CommandCenterPage').
 const SideChatWindowPage = lazy(() => import('@/pages/window/SideChatWindowPage').then((m) => ({ default: m.SideChatWindowPage })));
 // BLOCK-59 P4 — agent 详情窗（BLOCK-49 spawn 链路只读投影）
 import '@/components/desktop/desktop.css';
-// BLOCK-423 — 设置页视觉语言（参照 reference/ZCode 规范，作用域挂 .petri-settings-panel）
+// BLOCK-423 / UI-846 — 设置页视觉语言（两平面骨架 + 内嵌发丝分组列表纯 CSS 承载）
 import '@/components/desktop/settings-redesign.css';
+import '@/components/desktop/settings-inset-groups.css';
 // 断点6：注入平台 API 给 @petri/copilot-ui 渲染层组件（如 ActionCard；真源 ../petri-copilot-ui）
 import { configureApi } from '../../vendor/copilot-ui/src/api-inject';
 import { getApiPrefix, getToken } from '@/lib/authClient';

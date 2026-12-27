@@ -11320,6 +11320,18 @@
       "tests": [
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/SettingsSlimming.test.tsx"
       ]
+    },
+    {
+      "id": "ui-846-settings-craft",
+      "patterns": [
+        "frontend/src/components/desktop/settings-inset-groups.css",
+        "acceptance/ui-846-settings-craft-2026-12-27/**"
+      ],
+      "tests": [
+        "frontend/src/components/desktop/settings-redesign-softcard.test.ts",
+        "frontend/src/components/desktop/settings-redesign.carrier.test.ts",
+        "frontend/src/styles/theme-token-contract.test.ts"
+      ]
     }
   ]
 }

@@ -21,29 +21,31 @@ export function DesktopSection(): React.ReactElement {
         <h3>通知与桌面</h3>
         <p>提醒、窗口关闭与免打扰时段。</p>
       </div>
-      <DesktopBehaviorPanel />
-      <SettingsField
-        icon="bell"
-        label={NOTIFY_ON_DONE_LABEL}
-        htmlFor="petri-notify-on-done-toggle"
-        trailing
-        meta={notifyOnDone ? '已开启' : '已关闭'}
-        hint="窗口失焦时，任务完成弹系统通知（点击通知回到窗口）"
-      >
-        <input
-          id="petri-notify-on-done-toggle"
-          className="petri-toggle"
-          type="checkbox"
-          role="switch"
-          aria-label={NOTIFY_ON_DONE_LABEL}
-          checked={notifyOnDone}
-          onChange={(event) => {
-            const next = event.target.checked;
-            setNotifyOnDone(next);
-            try { writeStorage(NOTIFY_ON_DONE_STORAGE_KEY, next ? '1' : '0'); } catch { /* 忽略 */ }
-          }}
-        />
-      </SettingsField>
+      <div className="petri-settings-group">
+        <DesktopBehaviorPanel />
+        <SettingsField
+          icon="bell"
+          label={NOTIFY_ON_DONE_LABEL}
+          htmlFor="petri-notify-on-done-toggle"
+          trailing
+          meta={notifyOnDone ? '已开启' : '已关闭'}
+          hint="窗口失焦时，任务完成弹系统通知（点击通知回到窗口）"
+        >
+          <input
+            id="petri-notify-on-done-toggle"
+            className="petri-toggle"
+            type="checkbox"
+            role="switch"
+            aria-label={NOTIFY_ON_DONE_LABEL}
+            checked={notifyOnDone}
+            onChange={(event) => {
+              const next = event.target.checked;
+              setNotifyOnDone(next);
+              try { writeStorage(NOTIFY_ON_DONE_STORAGE_KEY, next ? '1' : '0'); } catch { /* 忽略 */ }
+            }}
+          />
+        </SettingsField>
+      </div>
     </section>
   );
 }

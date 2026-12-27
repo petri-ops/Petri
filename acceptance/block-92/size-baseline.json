@@ -70,8 +70,8 @@
       "wave": "B",
       "module": "W-01",
       "lines": 336,
-      "bytes": 16555,
-      "sha256": "273f7ba3f4a1d1a5e7fbe4fbac6aadc7f5800fe5e18cd45608ae525d262a48af"
+      "bytes": 16290,
+      "sha256": "c74b09ffcbb13c6629afca94f476de53d9e2d40d734dca359e3880481f1f7fc1"
     },
     {
       "path": "frontend/src/components/desktop/PluginStorePanel.tsx",
@@ -258,23 +258,23 @@
       "sha256": "6d123d210bf738fef0bd2645bda0a36b01f36c85eeed68efe62a71adc7a266fa"
     },
     {
-      "path": "frontend/src/components/desktop/settings-redesign.css",
-      "wave": "L0",
-      "module": "auto-discovered",
-      "lines": 779,
-      "bytes": 24374,
-      "sha256": "3ee298d607a347073b2f5147c0fba75dd32f6ad72496a278dfe93f4d4096304e"
-    },
-    {
       "path": "server/loop-orchestrator.js",
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 725,
       "bytes": 37507,
       "sha256": "790b97382cdfd5c911241ebcea77409b608e521f089d59273860149aa8ff23f1"
+    },
+    {
+      "path": "frontend/src/components/desktop/settings-redesign.css",
+      "wave": "L0",
+      "module": "auto-discovered",
+      "lines": 720,
+      "bytes": 20599,
+      "sha256": "707ab227b8e23a71f6fb9485589e579c1b5d91bde09f9f84314397a0c89c6fe0"
     }
   ],
-  "total": 24120,
+  "total": 24061,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
