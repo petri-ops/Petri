@@ -47,6 +47,8 @@ import { QueuedMessagesPanel } from './QueuedMessagesPanel';
 import { SlashCommandPanel } from './SlashCommandPanel';
 import { composerPlaceholder } from './ComposerYield';
 import { QUEUE_CAP } from './hooks/useChatStream';
+import { InlineComposerInput } from './InlineComposerInput';
+import { extractPendingAttachmentIds } from './inlineTokens';
 
 export interface SimpleChatComposerProps {
   composerOnly: boolean;
@@ -188,6 +190,8 @@ export function SimpleChatComposer({
   } = sendApi;
 
   const [micError, setMicError] = useState<string | null>(null);
+  const inlinedPendingIds = extractPendingAttachmentIds(input);
+  const trayAttachments = attachmentList.filter((att) => !inlinedPendingIds.has(att.id));
   const runUsage = useRunUsage(conversationId);
   const conversationUsage = useConversationUsage(conversationId, activeRun?.status ?? null);
   const tokenBudgetState = useTokenBudgetState();
@@ -316,10 +320,10 @@ export function SimpleChatComposer({
           onSendNow={handleSendNowQueued}
           onMove={handleMoveQueued}
         />
-        {/* Attachments preview — UI-839：粘贴/外部图片与文件统一收敛为紧凑可点击短链芯片 */}
-        {attachmentList.length > 0 && (
+        {/* Attachments preview — UI-839 续：未内联到光标处的外部附件保留紧凑托盘（保留焦点环契约类） */}
+        {trayAttachments.length > 0 && (
           <div className={`sc-attachments ${linkStyles.attachmentRow}`}>
-            {attachmentList.map((att) => {
+            {trayAttachments.map((att) => {
               const uploadedPath = att.uploadedRef?.path;
               const canOpenUploaded = Boolean(projectId && uploadedPath);
               const openUploaded = () => {
@@ -416,19 +420,17 @@ export function SimpleChatComposer({
           })}
         />
         <div className="sc-composer-body">
-          <textarea
-            ref={taRef}
-            className="sc-input"
-            data-testid="composer-input"
-            rows={1}
+          <InlineComposerInput
+            editorRef={taRef}
             value={input}
             placeholder={composerPlaceholder(compact)}
-            onChange={(event) => {
-              onInputChange(event);
-            }}
-            onKeyDown={(event) => {
-              onKeyDown(event);
-            }}
+            projectId={projectId}
+            attachments={attachmentList}
+            onChange={onInputChange}
+            onKeyDown={onKeyDown}
+            onPaste={handlePaste}
+            onRemoveAttachment={removeAttachment}
+            onPreviewAttachment={openPreview}
           />
           {!slimComposer && <PromptEnhanceControls prompt={input} hasProject={Boolean(projectId)} contextItems={composerContext.items} onApplyText={handleInsertComposerText} />}
         </div>

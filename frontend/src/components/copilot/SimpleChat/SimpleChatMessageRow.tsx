@@ -36,6 +36,8 @@ import type { SimpleMessage } from './types';
 import type { ExtractContext, FileReferenceClickDetail } from '@/lib/chat-file-references';
 import type { FormattedError } from '../useErrorFormatter';
 import { parseUserMessageChips } from './attachmentInline';
+import { hasInlineTokens } from './inlineTokens';
+import { UserMessageInlineContent } from './UserMessageInlineContent';
 import { UserMessageMediaChips } from './UserMessageMediaChips';
 import { MessageStatsPanel } from './MessageStatsPanel';
 // BLOCK-246 C4 — 动作注册表（复制/重新生成/分支/加入上下文/评价）
@@ -240,17 +242,24 @@ export const SimpleChatMessageRow = React.memo(function SimpleChatMessageRow({
         {m.role === 'user' ? (
           <div className="sc-msg-user-col">
             <div className="sc-msg-body">
-              {(!hasMessageChips || parsedChips.text || m.statusMessage || m.pending) && (
-                <CopilotMarkdown
-                  text={hasMessageChips
-                    ? (parsedChips.text || m.statusMessage || (m.pending ? '…' : ''))
-                    : (m.content || m.statusMessage || (m.pending ? '…' : ''))}
-                  onFileReferenceClick={onFileReferenceClick}
-                  resolveContext={m.pending ? null : settledContext}
-                  resolveNonce={resolveNonce}
-                  highlightCode={undefined}
-                />
-              )}
+              {(() => {
+                const bodyText = hasMessageChips
+                  ? (parsedChips.text || m.statusMessage || (m.pending ? '…' : ''))
+                  : (m.content || m.statusMessage || (m.pending ? '…' : ''));
+                if (hasMessageChips && !bodyText) return null;
+                if (hasInlineTokens(bodyText)) {
+                  return <UserMessageInlineContent text={bodyText} projectId={projectId} />;
+                }
+                return (
+                  <CopilotMarkdown
+                    text={bodyText}
+                    onFileReferenceClick={onFileReferenceClick}
+                    resolveContext={m.pending ? null : settledContext}
+                    resolveNonce={resolveNonce}
+                    highlightCode={undefined}
+                  />
+                );
+              })()}
               {hasMessageChips && (
                 <UserMessageMediaChips
                   images={parsedChips.images}

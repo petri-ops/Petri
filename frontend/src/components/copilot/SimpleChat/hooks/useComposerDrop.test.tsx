@@ -187,4 +187,68 @@ describe('useComposerDrop', () => {
       Object.defineProperty(window, 'petri', { configurable: true, value: prevPetri });
     }
   });
+
+  it('UI-839 续 — 存在 onInsertInlineTokens 时：树拖拽与 OS 工作区/外部文件均插入光标内联 token', () => {
+    const onInsertInlineTokens = vi.fn();
+    const getDropCaretOffset = vi.fn(() => 4);
+
+    // 1) 文件树 MIME 拖入
+    const treeOpts = options({
+      projectId: 'p1',
+      workspacePath: '/ws/demo',
+      onInsertInlineTokens,
+      getDropCaretOffset,
+    });
+    const { result: treeRes, unmount } = renderHook(() => useComposerDrop(treeOpts));
+    const treeData = new Map<string, string>([
+      ['application/x-petri-tree-item', JSON.stringify({ path: 'docs/README.md', name: 'README.md', type: 'file' })],
+    ]);
+    act(() => treeRes.current.handleDrop(dropEvent({
+      types: [...treeData.keys()],
+      getData: (type: string) => treeData.get(type) ?? '',
+      files: [],
+    } as unknown as DataTransfer).event));
+    expect(treeOpts.addItem).not.toHaveBeenCalled();
+    expect(onInsertInlineTokens).toHaveBeenCalledWith(['【文件:docs/README.md】'], 4);
+    unmount();
+
+    // 2) OS 拖入工作区图片 + 外部文件
+    onInsertInlineTokens.mockClear();
+    const wsImg = new File(['img'], 'shot.png', { type: 'image/png' });
+    const extFile = new File(['ext'], 'outside.txt', { type: 'text/plain' });
+    const pathMap = new Map<File, string>([
+      [wsImg, '/ws/demo/assets/shot.png'],
+      [extFile, '/tmp/outside.txt'],
+    ]);
+    const prevPetri = (window as unknown as Record<string, unknown>).petri;
+    Object.defineProperty(window, 'petri', {
+      configurable: true,
+      value: { files: { pathForFile: (file: File) => pathMap.get(file) ?? '' } },
+    });
+    try {
+      const osOpts = options({
+        projectId: 'p1',
+        workspacePath: '/ws/demo',
+        onInsertInlineTokens,
+        getDropCaretOffset,
+      });
+      const { result: osRes } = renderHook(() => useComposerDrop(osOpts));
+      act(() => osRes.current.handleDrop(dropEvent({
+        types: ['Files'],
+        getData: () => '',
+        files: [wsImg, extFile],
+        items: [],
+      } as unknown as DataTransfer).event));
+      expect(osOpts.addItem).not.toHaveBeenCalled();
+      expect(onInsertInlineTokens).toHaveBeenNthCalledWith(1, ['【图片:assets/shot.png】'], 4);
+      expect(onInsertInlineTokens).toHaveBeenNthCalledWith(
+        2,
+        [expect.stringMatching(/^【暂存文件:att-/)],
+        4,
+      );
+      expect(osOpts.setAttachments).toHaveBeenCalledTimes(1);
+    } finally {
+      Object.defineProperty(window, 'petri', { configurable: true, value: prevPetri });
+    }
+  });
 });

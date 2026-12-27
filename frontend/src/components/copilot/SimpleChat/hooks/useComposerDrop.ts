@@ -6,8 +6,10 @@ import { useCallback } from 'react';
 import type * as React from 'react';
 import { getBridge } from '@/lib/desktopBridge';
 import { onDragLeave, onDragOver, onDrop, type AttachmentFile } from '../attachments';
+import { isImagePath } from '../attachmentInline';
 import { loadConversationDragItem, readConversationDragData } from '../conversationDrag';
 import type { ComposerContextItem } from '../contextItems';
+import { formatInlineToken } from '../inlineTokens';
 import {
   buildDroppedWorkspaceContextItem,
   readTreeDragItem,
@@ -25,12 +27,25 @@ export interface UseComposerDropOptions {
   existingCount: number;
   /** 复用既有可见提示条（当前会话自引用/读取失败/附件提示）。 */
   onNotice?: (message: string | null) => void;
+  /** UI-839 续 — 内联短链插入回调（存在时优先插入光标位置，不再落入顶部托盘）。 */
+  onInsertInlineTokens?: (tokens: string[], dropOffset?: number | null) => void;
+  getDropCaretOffset?: (event: React.DragEvent) => number | null;
 }
 
 export interface ComposerDropHandlers {
   handleDragOver: (event: React.DragEvent) => void;
   handleDragLeave: (event: React.DragEvent) => void;
   handleDrop: (event: React.DragEvent) => void;
+}
+
+function tokenForWorkspaceEntry(relativePath: string, type: 'file' | 'dir'): string {
+  if (type === 'dir') return formatInlineToken('folder', relativePath);
+  if (isImagePath(relativePath)) return formatInlineToken('image', relativePath);
+  return formatInlineToken('file', relativePath);
+}
+
+function tokenForPendingAttachment(att: AttachmentFile): string {
+  return formatInlineToken(att.type.startsWith('image/') ? 'pending-image' : 'pending-file', att.id);
 }
 
 export function useComposerDrop(options: UseComposerDropOptions): ComposerDropHandlers {
@@ -43,6 +58,8 @@ export function useComposerDrop(options: UseComposerDropOptions): ComposerDropHa
     setIsDraggingOver,
     existingCount,
     onNotice,
+    onInsertInlineTokens,
+    getDropCaretOffset,
   } = options;
 
   const handleDrop = useCallback((event: React.DragEvent) => {
@@ -68,18 +85,24 @@ export function useComposerDrop(options: UseComposerDropOptions): ComposerDropHa
       return;
     }
 
+    const dropOffset = getDropCaretOffset?.(event) ?? null;
+
     // UI-839 — 优先识别右侧文件树内部拖拽（若 HTML5 MIME 仍在）。
     const treeItem = readTreeDragItem(event.dataTransfer);
     if (treeItem) {
       event.preventDefault();
       event.stopPropagation();
       setIsDraggingOver(false);
-      addItem(buildDroppedWorkspaceContextItem({
-        projectId: projectId || '',
-        relativePath: treeItem.path,
-        name: treeItem.name,
-        type: treeItem.type,
-      }));
+      if (onInsertInlineTokens) {
+        onInsertInlineTokens([tokenForWorkspaceEntry(treeItem.path, treeItem.type)], dropOffset);
+      } else {
+        addItem(buildDroppedWorkspaceContextItem({
+          projectId: projectId || '',
+          relativePath: treeItem.path,
+          name: treeItem.name,
+          type: treeItem.type,
+        }));
+      }
       onNotice?.(null);
       return;
     }
@@ -109,16 +132,30 @@ export function useComposerDrop(options: UseComposerDropOptions): ComposerDropHa
         event.preventDefault();
         event.stopPropagation();
         setIsDraggingOver(false);
-        for (const hit of workspaceHits) {
-          addItem(buildDroppedWorkspaceContextItem({
-            projectId,
-            relativePath: hit.relativePath,
-            name: hit.file.name,
-            type: 'file',
-          }));
+        if (onInsertInlineTokens) {
+          const wsTokens = workspaceHits.map((hit) => tokenForWorkspaceEntry(hit.relativePath, 'file'));
+          onInsertInlineTokens(wsTokens, dropOffset);
+        } else {
+          for (const hit of workspaceHits) {
+            addItem(buildDroppedWorkspaceContextItem({
+              projectId,
+              relativePath: hit.relativePath,
+              name: hit.file.name,
+              type: 'file',
+            }));
+          }
         }
         if (externalFiles.length > 0) {
-          const notice = onDrop(event, setAttachments, setIsDraggingOver, existingCount, externalFiles);
+          const notice = onDrop(
+            event,
+            setAttachments,
+            setIsDraggingOver,
+            existingCount,
+            externalFiles,
+            onInsertInlineTokens
+              ? (added) => onInsertInlineTokens(added.map(tokenForPendingAttachment), dropOffset)
+              : undefined,
+          );
           onNotice?.(notice ?? null);
         } else {
           onNotice?.(null);
@@ -128,12 +165,23 @@ export function useComposerDrop(options: UseComposerDropOptions): ComposerDropHa
     }
 
     // BLOCK-518 声明面退役 — 图片/视频门参数随 attachments.ts 双位门一并移除。
-    const notice = onDrop(event, setAttachments, setIsDraggingOver, existingCount);
+    const notice = onDrop(
+      event,
+      setAttachments,
+      setIsDraggingOver,
+      existingCount,
+      undefined,
+      onInsertInlineTokens
+        ? (added) => onInsertInlineTokens(added.map(tokenForPendingAttachment), dropOffset)
+        : undefined,
+    );
     if (notice) onNotice?.(notice);
   }, [
     addItem,
     conversationId,
     existingCount,
+    getDropCaretOffset,
+    onInsertInlineTokens,
     onNotice,
     projectId,
     setAttachments,

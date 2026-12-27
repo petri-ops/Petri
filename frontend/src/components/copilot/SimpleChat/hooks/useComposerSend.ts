@@ -20,6 +20,7 @@ import { INITIAL_NAV_STATE, type HistoryNavState } from '../../chatHistoryNav';
 import { clearConversationDraft, saveConversationDraft } from '../../conversationDraft';
 import { composeQueuedPromptText, enqueueQueuedPrompt, QUEUE_CAP, type QueuedPrompt } from './useChatStream';
 import type { UploadedAttachmentRef } from '../attachmentUpload';
+import { resolvePendingTokensForSend } from '../inlineTokens';
 import { resolveGenUiFollowUp, type GenUiFollowUpRequest, type GenUiFollowUpResult } from '../../gen-ui/followUp';
 import type { ComposerAttachmentsApi } from './useComposerAttachments';
 import type { ComposerContextApi } from './useComposerContext';
@@ -35,6 +36,19 @@ export interface ComposerSendApi {
   handleGenUiFollowUp: (request: GenUiFollowUpRequest) => Promise<GenUiFollowUpResult>;
   submitComposer: (rawText: string, opts?: { steer?: boolean; voiceReplyMode?: boolean }) => Promise<void>;
   loadPromptHistory: () => string[];
+}
+
+function resolveInlineForSend(
+  text: string,
+  uploaded: { refs: UploadedAttachmentRef[]; refsById?: Map<string, UploadedAttachmentRef> },
+): { text: string; tailRefs: UploadedAttachmentRef[] } {
+  const hasPending = text.includes('【暂存');
+  if (!hasPending && (!uploaded.refsById || uploaded.refsById.size === 0)) {
+    return { text, tailRefs: uploaded.refs };
+  }
+  const resolved = resolvePendingTokensForSend(text, uploaded.refsById ?? new Map());
+  const tailRefs = uploaded.refs.filter((ref) => !resolved.inlinedPaths.has(ref.path));
+  return { text: resolved.text, tailRefs };
 }
 
 export function useComposerSend({
@@ -111,7 +125,8 @@ export function useComposerSend({
     // 诚实报错——不再静默丢弃附件。
     const uploaded = await uploadForSend();
     if (!uploaded.ok) return false;
-    const composed = composerContext.composeForSend(text, uploaded.refs);
+    const { text: resolvedText, tailRefs } = resolveInlineForSend(text, uploaded);
+    const composed = composerContext.composeForSend(resolvedText, tailRefs);
     // A3 — 用户主动发送 = 回到底部意图，恢复自动跟随。
     atBottomRef.current = true;
     setShowJumpToBottom(false);
@@ -143,8 +158,9 @@ export function useComposerSend({
       return (async () => {
         const uploaded = await uploadForSend();
         if (!uploaded.ok) return { ok: false, reason: '附件上传失败' };
-        const queuedWithRefs = composerContext.composeSelectionsOnly(prompt);
-        const enqueued = enqueueQueuedPrompt(queuedPrompts, queuedWithRefs, conversationId ?? '', uploaded.refs);
+        const { text: resolvedPrompt, tailRefs } = resolveInlineForSend(prompt, uploaded);
+        const queuedWithRefs = composerContext.composeSelectionsOnly(resolvedPrompt);
+        const enqueued = enqueueQueuedPrompt(queuedPrompts, queuedWithRefs, conversationId ?? '', tailRefs);
         if (!enqueued.ok) { showQueueOverflow(); return { ok: false, reason: '队列已满（上限 20）' }; }
         setQueuedPrompts(enqueued.next);
         setInput('');
@@ -177,9 +193,10 @@ export function useComposerSend({
     }
     const uploaded = await uploadForSend();
     if (!uploaded.ok) return;
-    const composed = composerContext.composeSelectionsOnly(trimmed);
+    const { text: resolvedTrimmed, tailRefs } = resolveInlineForSend(trimmed, uploaded);
+    const composed = composerContext.composeSelectionsOnly(resolvedTrimmed);
     if (opts?.steer) {
-      const steered = composeQueuedPromptText({ text: composed, attachments: uploaded.refs });
+      const steered = composeQueuedPromptText({ text: composed, attachments: tailRefs });
       const result = await steerText(steered);
       if (result.ok) {
         setInput('');
@@ -192,7 +209,7 @@ export function useComposerSend({
       }
       setSteerNotice('插话未受理，已转入消息排队（收尾后自动发送）');
     }
-    const enqueued = enqueueQueuedPrompt(queuedPrompts, composed, conversationId, uploaded.refs);
+    const enqueued = enqueueQueuedPrompt(queuedPrompts, composed, conversationId, tailRefs);
     if (!enqueued.ok) { showQueueOverflow(); return; }
     setQueuedPrompts(enqueued.next);
     setInput('');

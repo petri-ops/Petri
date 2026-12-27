@@ -54,3 +54,9 @@ test('UI-839-2：inlineVisionImagesForRequest 将工作区引用图片内联为 
   assert.equal(out[0].content[1].type, 'image_url');
   assert.equal(out[0].content[1].image_url.url, 'data:image/jpeg;base64,AAAA_docs/shot.jpg');
 });
+
+test('UI-839-3：支持句内 【图片:...】 短链 token 提取与去重（兼容 svg 过滤）', async () => {
+  const content = '对比 【图片:figures/umap.png】 和 【图片:.chat-attachments/pasted.png】 以及 【图片:figures/umap.png】 与 【图片:icons/a.svg】';
+  const paths = lastUserAttachmentImagePaths([{ role: 'user', content }]);
+  assert.deepEqual(paths, ['figures/umap.png', '.chat-attachments/pasted.png']);
+});

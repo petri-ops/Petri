@@ -33,6 +33,8 @@ const ATTACHMENT_LINE_RE = /^\[附件: (.+?)(?:（[^）]*）)?\]$/;
 /** 工作区引用图片块头与路径行（UI-839：工作区拖入图片不再重复上传 .chat-attachments/）。 */
 const IMAGE_QUOTE_HEADER_RE = /^【引用图片 .+】$/;
 const IMAGE_QUOTE_PATH_RE = /^> path[：:]\s*(.+?)$/;
+/** 内联短链图片 token（UI-839：光标处插入的 `【图片:relPath】`）。 */
+const INLINE_IMAGE_TOKEN_RE = /【图片:([^】\n]+)】/g;
 /**
  * 内联图片扩展白名单——比 vision-image-io 的 IMAGE_EXT_RE（png/jpg/jpeg/svg）**刻意收窄**：
  * svg 不内联（换眼评审 P2-1）。openai/anthropic chat 端点的 image_url media_type 均不收
@@ -42,7 +44,7 @@ const IMAGE_QUOTE_PATH_RE = /^> path[：:]\s*(.+?)$/;
 const INLINE_IMAGE_EXT_RE = /\.(png|jpg|jpeg)$/i;
 
 /**
- * 从消息正文里抽出图片类附件行与工作区 `【引用图片 …】` 的相对路径（保持出现顺序、去重）。
+ * 从消息正文里抽出图片类附件行、工作区 `【引用图片 …】` 及句内 `【图片:…】` 的相对路径（保持出现顺序、去重）。
  * @param {string} text
  * @returns {string[]}
  */
@@ -62,6 +64,14 @@ function extractAttachmentImagePaths(text) {
       inImageQuote = false;
       push(m[1]);
       continue;
+    }
+    if (line.includes('【图片:')) {
+      INLINE_IMAGE_TOKEN_RE.lastIndex = 0;
+      let tokenMatch = INLINE_IMAGE_TOKEN_RE.exec(line);
+      while (tokenMatch !== null) {
+        push(tokenMatch[1].trim());
+        tokenMatch = INLINE_IMAGE_TOKEN_RE.exec(line);
+      }
     }
     if (IMAGE_QUOTE_HEADER_RE.test(trimmed)) {
       inImageQuote = true;

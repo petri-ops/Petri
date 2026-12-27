@@ -48,6 +48,8 @@ export function useMessageSurface(options: Options) {
     conversationId: options.conversationId,
     ownsCopilotAsk: options.ownsCopilotAsk,
     composerContext: options.composerContext,
+    setInput: options.setInput,
+    taRef: options.taRef,
   });
   const messageActions = useMessageActions({
     conversationId: options.conversationId,

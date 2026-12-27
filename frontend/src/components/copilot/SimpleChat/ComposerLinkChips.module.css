@@ -212,3 +212,163 @@
   background: var(--petri-bg-subtle);
   color: var(--petri-text-secondary);
 }
+
+/* UI-839 续 — 光标跟随内联短链编辑器与句内芯片样式（严格使用 --petri-* token）。 */
+
+.inlineEditorWrap {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.inlineEditor {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  cursor: text;
+}
+
+.inlineEditor[data-empty='true']::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  left: 14px;
+  top: var(--petri-space-4);
+  right: 40px;
+  color: var(--petri-text-tertiary);
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.inlineChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  vertical-align: middle;
+  max-width: 240px;
+  height: 24px;
+  margin: 0 3px;
+  padding: 0 6px 0 4px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-subtle);
+  color: var(--petri-text);
+  font-size: var(--petri-font-size-body);
+  line-height: 1;
+  user-select: none;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.inlineChip:hover {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.inlineChipImage {
+  padding-left: 2px;
+}
+
+.inlineThumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  border-radius: var(--petri-radius-sm);
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.inlineIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--petri-text-secondary);
+  pointer-events: none;
+}
+
+.inlineChipLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.inlineChipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--petri-radius-sm);
+  background: transparent;
+  color: var(--petri-text-secondary);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.inlineChipRemove:hover {
+  background: var(--petri-hover);
+  color: var(--petri-text);
+}
+
+.inlineMsgProse {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.inlineMsgChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--petri-space-1);
+  vertical-align: middle;
+  max-width: 240px;
+  height: 24px;
+  margin: 0 3px;
+  padding: 0 6px 0 4px;
+  border: 1px solid var(--petri-border-card);
+  border-radius: var(--petri-radius-md);
+  background: var(--petri-bg-surface);
+  color: var(--petri-text);
+  font-family: inherit;
+  font-size: var(--petri-font-size-body);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--petri-duration-fast) var(--petri-ease-standard),
+    border-color var(--petri-duration-fast) var(--petri-ease-standard);
+}
+
+.inlineMsgChip:hover:not(:disabled) {
+  background: var(--petri-hover);
+  border-color: var(--petri-border-strong);
+}
+
+.inlineMsgChip:disabled {
+  cursor: default;
+}
+
+.inlineMsgChip:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 2px;
+}
+
+.inlineMsgChipImage {
+  padding-left: 2px;
+}

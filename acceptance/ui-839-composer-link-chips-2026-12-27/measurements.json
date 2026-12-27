@@ -1,47 +1,80 @@
 {
-  "dropResult": {
-    "ok": true
+  "before": {
+    "value": "帮我看看 【文件:README.md】 和 【暂存图:paste-1798357087840-80ef7rl】 的区别",
+    "fileInside": true,
+    "imgInside": true,
+    "fileRect": {
+      "x": 544.6339111328125,
+      "y": 1348.088623046875,
+      "width": 126.30835723876953,
+      "height": 23.994808197021484,
+      "top": 1348.088623046875,
+      "right": 670.942268371582,
+      "bottom": 1372.0834312438965,
+      "left": 544.6339111328125
+    },
+    "imgRect": {
+      "x": 700.5155029296875,
+      "y": 1348.088623046875,
+      "width": 239.9871826171875,
+      "height": 23.994808197021484,
+      "top": 1348.088623046875,
+      "right": 940.502685546875,
+      "bottom": 1372.0834312438965,
+      "left": 700.5155029296875
+    },
+    "trayAttCount": 0,
+    "refTrayCount": 0,
+    "imgThumbTag": true
   },
-  "metricsLight": {
+  "after": {
     "vw": 2154,
     "vh": 1476,
     "composer": {
-      "x": 480.37841796875,
-      "y": 1251.874755859375,
-      "w": 719.9876098632812,
-      "h": 181.59678649902344,
-      "right": 1200.3660278320312,
-      "bottom": 1433.4715423583984
+      "x": 460.99749755859375,
+      "y": 1333.8167724609375,
+      "width": 758.7625122070312,
+      "height": 99.65470123291016,
+      "top": 1333.8167724609375,
+      "right": 1219.760009765625,
+      "bottom": 1433.4714736938477,
+      "left": 460.99749755859375
     },
-    "fileLinkText": "README.md",
-    "fileLinkRect": {
-      "x": 520.0134887695312,
-      "y": 1308.2188720703125,
-      "w": 78.68368530273438,
-      "h": 16.878477096557617,
-      "right": 598.6971740722656,
-      "bottom": 1325.0973491668701
+    "value": "请你帮我看看 【文件:README.md】 和 【暂存图:paste-1798357087840-80ef7rl】 的区别",
+    "fileRect": {
+      "x": 575.4974365234375,
+      "y": 1348.088623046875,
+      "width": 126.30835723876953,
+      "height": 23.994808197021484,
+      "top": 1348.088623046875,
+      "right": 701.805793762207,
+      "bottom": 1372.0834312438965,
+      "left": 575.4974365234375
     },
-    "attLinkText": "pasted-demo.png",
-    "attLinkRect": {
-      "x": 525.0184326171875,
-      "y": 1267.25439453125,
-      "w": 112.17996978759766,
-      "h": 16.878477096557617,
-      "right": 637.1984024047852,
-      "bottom": 1284.1328716278076
+    "imgRect": {
+      "x": 731.3789672851562,
+      "y": 1348.088623046875,
+      "width": 239.9871826171875,
+      "height": 23.994808197021484,
+      "top": 1348.088623046875,
+      "right": 971.3661499023438,
+      "bottom": 1372.0834312438965,
+      "left": 731.3789672851562
     },
-    "attThumbRect": {
-      "x": 497.03533935546875,
-      "y": 1263.6961669921875,
-      "w": 23.994808197021484,
-      "h": 23.994808197021484,
-      "right": 521.0301475524902,
-      "bottom": 1287.690975189209
-    },
-    "attCount": 1,
-    "fileChipCount": 1
+    "sameLine": true,
+    "thumbRect": {
+      "x": 734.207275390625,
+      "y": 1350.082763671875,
+      "width": 19.993501663208008,
+      "height": 19.993501663208008,
+      "top": 1350.082763671875,
+      "right": 754.200777053833,
+      "bottom": 1370.076265335083,
+      "left": 734.207275390625
+    }
   },
+  "chipShiftedRight": true,
+  "shiftDeltaPx": 30.86,
   "cropLight": {
     "viewport": [
       2154,
@@ -52,12 +85,12 @@
       1770
     ],
     "crop": [
-      547,
-      1472,
-      1467,
+      523,
+      1570,
+      1490,
       1747
     ],
-    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-839-composer-link-chips-2026-12-27/composer-chips-light.webp"
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-839-composer-link-chips-2026-12-27/composer-inline-light.webp"
   },
   "cropDark": {
     "viewport": [
@@ -69,12 +102,12 @@
       1770
     ],
     "crop": [
-      547,
-      1472,
-      1467,
+      523,
+      1570,
+      1490,
       1747
     ],
-    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-839-composer-link-chips-2026-12-27/composer-chips-dark.webp"
+    "out": "/Users/zhangdiandian/Documents/1.WorkDir/Petri/acceptance/ui-839-composer-link-chips-2026-12-27/composer-inline-dark.webp"
   },
   "fileLinkClickDispatched": [
     {

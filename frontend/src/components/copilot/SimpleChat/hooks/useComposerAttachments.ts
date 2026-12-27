@@ -12,6 +12,8 @@ import {
   useState,
   type ClipboardEvent,
   type Dispatch,
+  type DragEvent,
+  type RefObject,
   type SetStateAction,
 } from 'react';
 import {
@@ -24,6 +26,8 @@ import {
 } from '../attachments';
 import { uploadAttachment, type UploadedAttachmentRef } from '../attachmentUpload';
 import { workspaceFileUrl } from '../attachmentInline';
+import { formatInlineToken, insertInlineTokensAtCaret } from '../inlineTokens';
+import { saveConversationDraft } from '../../conversationDraft';
 import { useComposerDrop, type ComposerDropHandlers } from './useComposerDrop';
 import { petriEvents, subscribePetriEvent } from '@/lib/events';
 import { useAppRailOptional } from '@/components/desktop/AppRailContext';
@@ -42,7 +46,11 @@ export interface ComposerAttachmentsApi {
   removeAttachment: (id: string) => void;
   openPreview: (attachment: AttachmentFile) => void;
   closePreview: () => void;
-  uploadForSend: () => Promise<{ ok: boolean; refs: UploadedAttachmentRef[] }>;
+  uploadForSend: () => Promise<{
+    ok: boolean;
+    refs: UploadedAttachmentRef[];
+    refsById?: Map<string, UploadedAttachmentRef>;
+  }>;
   restoreUploaded: (refs: UploadedAttachmentRef[]) => void;
   clearAfterSend: () => void;
 }
@@ -52,11 +60,15 @@ export function useComposerAttachments({
   conversationId,
   ownsCopilotAsk,
   composerContext,
+  setInput,
+  taRef,
 }: {
   projectId: string;
   conversationId: string | null;
   ownsCopilotAsk: boolean;
   composerContext: Pick<ComposerContextApi, 'addItem'>;
+  setInput?: Dispatch<SetStateAction<string>>;
+  taRef?: RefObject<HTMLTextAreaElement>;
 }): ComposerAttachmentsApi {
   const [attachments, setAttachments] = useState<AttachmentFile[]>([]);
   // BLOCK-91 — 附件发送失败/守卫提示（诚实可见，不再静默丢弃）。
@@ -79,7 +91,31 @@ export function useComposerAttachments({
     ? appRail.currentProject.workspacePath
     : appRail?.allProjects?.find((p) => p.id === projectId)?.workspacePath ?? null;
 
-  // Drag/drop handlers（附件 + BLOCK-255 会话引用 + UI-839 工作区短链；逻辑在 hooks/useComposerDrop）
+  const insertInlineAtCaret = useCallback((tokens: string[], dropOffset?: number | null) => {
+    if (!setInput || tokens.length === 0) return;
+    const rawCaret = typeof dropOffset === 'number'
+      ? dropOffset
+      : (typeof taRef?.current?.selectionStart === 'number' ? taRef.current.selectionStart : null);
+    setInput((prev) => {
+      const pos = rawCaret === null ? prev.length : rawCaret;
+      const res = insertInlineTokensAtCaret(prev, pos, tokens);
+      saveConversationDraft(projectId, conversationId, res.text);
+      requestAnimationFrame(() => {
+        taRef?.current?.focus();
+        taRef?.current?.setSelectionRange(res.caret, res.caret);
+      });
+      return res.text;
+    });
+  }, [conversationId, projectId, setInput, taRef]);
+
+  const getDropCaretOffset = useCallback((event: DragEvent): number | null => {
+    const adapter = taRef?.current as (HTMLTextAreaElement & {
+      __getDropOffset?: (ev: DragEvent) => number | null;
+    }) | null;
+    return adapter?.__getDropOffset?.(event) ?? null;
+  }, [taRef]);
+
+  // Drag/drop handlers（附件 + BLOCK-255 会话引用 + UI-839 工作区光标内联短链；逻辑在 hooks/useComposerDrop）
   const { handleDragOver, handleDragLeave, handleDrop } = useComposerDrop({
     conversationId,
     projectId,
@@ -89,12 +125,20 @@ export function useComposerAttachments({
     setIsDraggingOver,
     existingCount: attachments.length,
     onNotice: setAttachmentNotice,
+    onInsertInlineTokens: setInput ? insertInlineAtCaret : undefined,
+    getDropCaretOffset: taRef ? getDropCaretOffset : undefined,
   });
 
   const handlePaste = useCallback((e: ClipboardEvent) => {
-    const notice = onPaste(e, setAttachments);
+    const notice = onPaste(
+      e,
+      setAttachments,
+      setInput
+        ? (att) => insertInlineAtCaret([formatInlineToken('pending-image', att.id)])
+        : undefined,
+    );
     if (notice) setAttachmentNotice(notice);
-  }, []);
+  }, [insertInlineAtCaret, setInput]);
 
   const removeAttachment = useCallback((id: string) => {
     removeAttachmentById(id, setAttachments);
@@ -110,24 +154,31 @@ export function useComposerAttachments({
 
   // BLOCK-91 — 发送前上传到工作区 .chat-attachments/；无项目（欢迎页）诚实报错。
   // 已带 uploadedRef 的附件（如排队撤回编辑）直接复用，免重复上传。
-  const uploadForSend = useCallback(async (): Promise<{ ok: boolean; refs: UploadedAttachmentRef[] }> => {
+  const uploadForSend = useCallback(async (): Promise<{
+    ok: boolean;
+    refs: UploadedAttachmentRef[];
+    refsById: Map<string, UploadedAttachmentRef>;
+  }> => {
     const refs: UploadedAttachmentRef[] = [];
+    const refsById = new Map<string, UploadedAttachmentRef>();
     if (attachments.length > 0) {
       const needsUpload = attachments.some((att) => !att.uploadedRef);
       if (needsUpload && !projectId) {
         setAttachmentNotice('附件需在项目工作区中使用；请先选择项目再发送附件');
-        return { ok: false, refs };
+        return { ok: false, refs, refsById };
       }
       try {
         for (const att of attachments) {
-          refs.push(att.uploadedRef ? att.uploadedRef : await uploadAttachment(projectId, att));
+          const ref = att.uploadedRef ? att.uploadedRef : await uploadAttachment(projectId, att);
+          refs.push(ref);
+          refsById.set(att.id, ref);
         }
       } catch (error) {
         setAttachmentNotice((error as Error).message || '附件上传失败');
-        return { ok: false, refs };
+        return { ok: false, refs, refsById };
       }
     }
-    return { ok: true, refs };
+    return { ok: true, refs, refsById };
   }, [attachments, projectId]);
 
   const restoreUploaded = useCallback((refs: UploadedAttachmentRef[]) => {

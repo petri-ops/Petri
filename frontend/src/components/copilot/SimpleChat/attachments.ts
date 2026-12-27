@@ -95,6 +95,7 @@ export function onDrop(
   setIsDraggingOver: (value: boolean) => void,
   existingCount = 0,
   filesOverride?: File[],
+  onAddedAttachments?: (added: AttachmentFile[]) => void,
 ): string | void {
   e.preventDefault();
   e.stopPropagation();
@@ -127,15 +128,18 @@ export function onDrop(
       file,
     });
   }
-  const rejected = Math.max(0, newAttachments.length - Math.max(0, MAX_ATTACHMENTS - existingCount));
+  const roomNow = Math.max(0, MAX_ATTACHMENTS - existingCount);
+  const rejected = Math.max(0, newAttachments.length - roomNow);
   if (rejected > 0) notices.push(attachmentCountNotice(MAX_ATTACHMENTS, rejected));
   if (newAttachments.length === 0) return notices.length > 0 ? notices.join('；') : undefined;
 
+  const actuallyAdded = newAttachments.slice(0, roomNow);
   setAttachments((prev) => {
     const room = Math.max(0, MAX_ATTACHMENTS - prev.length);
     if (newAttachments.length > room) return [...prev, ...newAttachments.slice(0, room)];
     return [...prev, ...newAttachments];
   });
+  if (actuallyAdded.length > 0) onAddedAttachments?.(actuallyAdded);
 
   for (const att of newAttachments) {
     if (att.file && att.type.startsWith('image/')) {
@@ -154,7 +158,8 @@ export function onDrop(
 
 export function onPaste(
   e: React.ClipboardEvent,
-  setAttachments: React.Dispatch<React.SetStateAction<AttachmentFile[]>>
+  setAttachments: React.Dispatch<React.SetStateAction<AttachmentFile[]>>,
+  onAddedAttachment?: (attachment: AttachmentFile) => void,
 ): string | void {
   const items = e.clipboardData?.items;
   if (!items) return;
@@ -171,18 +176,29 @@ export function onPaste(
     const file = item.getAsFile();
     if (!file) return;
 
+    const attId = `paste-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    const tempPreviewUrl = (
+      typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+    ) ? URL.createObjectURL(file) : undefined;
+    const newAttachment: AttachmentFile = {
+      id: attId,
+      name: `pasted-image-${Date.now()}.png`,
+      type: file.type || 'image/png',
+      size: file.size,
+      previewUrl: tempPreviewUrl,
+    };
+    setAttachments((prev) => [...prev, newAttachment]);
+    onAddedAttachment?.(newAttachment);
+
     const reader = new FileReader();
     reader.onload = (event) => {
       const dataUrl = event.target?.result as string;
-      const newAttachment: AttachmentFile = {
-        id: `paste-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-        name: `pasted-image-${Date.now()}.png`,
-        type: file.type || 'image/png',
-        size: file.size,
-        dataUrl,
-        previewUrl: dataUrl,
-      };
-      setAttachments((prev) => [...prev, newAttachment]);
+      if (tempPreviewUrl && typeof URL !== 'undefined' && typeof URL.revokeObjectURL === 'function') {
+        URL.revokeObjectURL(tempPreviewUrl);
+      }
+      setAttachments((prev) => prev.map((att) => (
+        att.id === attId ? { ...att, dataUrl, previewUrl: dataUrl } : att
+      )));
     };
     reader.readAsDataURL(file);
   });
