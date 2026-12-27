@@ -204,7 +204,7 @@ module.exports = {
       const resumeMessages = [...originalMessages, { role: 'user', content: resumeInstruction }];
 
       // 模型与凭据按当前设置重新解析（params 不持久化 apiKey，重启后凭据可能已更换）
-      const { getChatModelPreset, getChatModelCredential } = require('../../helpers/ai-settings');
+      const { getChatModelPreset, getChatModelCredential } = require('../../helpers/model/ai-settings');
       let selectedPreset = null;
       try {
         selectedPreset = getChatModelPreset(req.body && req.body.modelPresetId);
@@ -248,7 +248,7 @@ module.exports = {
         });
       } catch { /* fail-soft: best-effort optional resume preview/event emit/release */ }
 
-      const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../../helpers/runtime');
+      const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../../helpers/runtime/runtime');
       // BLOCK-51 M1 — resume 恢复的是用户主动发起的对话，恒为 primary（预留槽语义）
       // BLOCK-56 P1 顺带修 — acquire 返回对象恒为真值，原 `!acquired` 永不触发；
       // 改判 `ok === false`，并发受限时诚实 429（此前会超限拉起 loop）。
@@ -260,7 +260,7 @@ module.exports = {
 
       let _activeConv = null;
       try {
-        const convSync = require('../../helpers/conversations');
+        const convSync = require('../../helpers/storage/conversations');
         _activeConv = convSync.getOrCreateActiveConversation(userId, {
           conversationId,
           page: context && context.page,

@@ -1,7 +1,7 @@
 // spawn-agent helpers — extracted from spawn-agent-tools.js (2026-12-22 LARGE-FILE-OPT)
 'use strict';
 const { EventEmitter } = require('events');
-const { getAiSettings, getChatModelPreset } = require('../helpers/ai-settings');
+const { getAiSettings, getChatModelPreset } = require('../helpers/model/ai-settings');
 const agentTaskStore = require('../agent-task-store');
 const subagentProfiles = require('../helpers/config/subagent-profile');
 const agentTeam = require('../helpers/agent/agent-team');

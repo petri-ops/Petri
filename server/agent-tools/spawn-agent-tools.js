@@ -27,9 +27,9 @@ const subagentProfiles = require('../helpers/config/subagent-profile');
 const {
   getChatModelCredential,
   getChatProviderName,
-} = require('../helpers/ai-settings');
-const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../helpers/runtime');
-const { getOrCreateActiveConversation } = require('../helpers/conversations');
+} = require('../helpers/model/ai-settings');
+const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../helpers/runtime/runtime');
+const { getOrCreateActiveConversation } = require('../helpers/storage/conversations');
 // BLOCK-249（Q4a）— 结构化输出 / 团队 journal / 工具约束
 const jsonSchemaSubset = require('../../vendor/kernel/agent/json-schema-subset.js');
 const toolFilter = require('../helpers/tools/tool-filter');

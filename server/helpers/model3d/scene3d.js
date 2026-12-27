@@ -1,9 +1,9 @@
 'use strict';
 
-const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
-const { isPlainObject } = require('../../vendor/std/is-plain-object');
-const model3dFeatures = require('./model3d/model3d-features');
-const { sha256 } = require('./runtime/sha256');
+const { stableStringify } = require('../../../vendor/kernel/lib/canonical-json.js');
+const { isPlainObject } = require('../../../vendor/std/is-plain-object');
+const model3dFeatures = require('./model3d-features');
+const { sha256 } = require('../runtime/sha256');
 const {
   SCENE_VERSION,
   MATE_FACE_AXIS,
@@ -16,8 +16,8 @@ const {
   isSafeId,
   featureVersionKeyOf,
   resolveConstraintFeature,
-} = require('./model3d/scene3d-validation');
-const { JOINT_KINDS, validateJoints, validateSceneSpec } = require('./model3d/scene3d-constraints');
+} = require('./scene3d-validation');
+const { JOINT_KINDS, validateJoints, validateSceneSpec } = require('./scene3d-constraints');
 
 function resolveDimension(value, parameters) {
   return typeof value === 'string' ? parameters[value] : value;

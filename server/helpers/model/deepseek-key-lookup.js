@@ -7,7 +7,7 @@
 
 function defaultDeepseekKeyLookup() {
   try {
-    const { getApiKey } = require('../ai-settings');
+    const { getApiKey } = require('./ai-settings');
     return getApiKey('deepseek') || '';
   } catch {
     return '';

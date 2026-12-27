@@ -156,7 +156,7 @@ test('M4-4: 自动化 heartbeat 固定节奏（不叠加退避）与 failed_runs
 
   const connPath = require.resolve(path.join(ROOT, 'server/db/connection.js'));
   const dbIndexPath = require.resolve(path.join(ROOT, 'server/db.js'));
-  const storePath = require.resolve(path.join(ROOT, 'server/helpers/automation-store.js'));
+  const storePath = require.resolve(path.join(ROOT, 'server/helpers/automation/automation-store.js'));
   const runnerPath = require.resolve(path.join(ROOT, 'server/helpers/automation/automation-runner.js'));
 
   const Database = require(path.join(ROOT, 'server/node_modules/better-sqlite3'));

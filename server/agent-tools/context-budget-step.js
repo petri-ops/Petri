@@ -9,7 +9,7 @@
  *
  * @returns {Promise<{ contextBudgetTrims: number, contextBudgetHysteresisUntil: number }>}
  */
-const { estimateRequestTokens, computeContextBreakdown, isExactTokenizerAvailable } = require('../helpers/token-estimator');
+const { estimateRequestTokens, computeContextBreakdown, isExactTokenizerAvailable } = require('../helpers/model/token-estimator');
 const { trimMessagesToBudget } = require('../helpers/agent/message-trimmer');
 const logger = require('../logger');
 

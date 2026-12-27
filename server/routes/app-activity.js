@@ -14,7 +14,7 @@
  * 响应 = { ok, counts, total, fetchedAt }；只读，无任何取消/停止动作。
  */
 
-const approvalRequests = require('../helpers/approval-request-store');
+const approvalRequests = require('../helpers/approval/approval-request-store');
 const {
   countRunningBackgroundProcesses,
 } = require('../helpers/agent/workspace-tools-internals');
@@ -25,7 +25,7 @@ const agentTasks = require('../agent-task-store');
  * 完成即全部为真；不虚构进度。
  */
 function readOnboardingStatus() {
-  const aiSettingsMod = require('../helpers/ai-settings');
+  const aiSettingsMod = require('../helpers/model/ai-settings');
   const db = require('../db').getDatabase();
   const settings = aiSettingsMod.getAiSettings() || {};
   const preset = settings.active_chat_model_id

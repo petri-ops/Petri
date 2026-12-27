@@ -22,13 +22,13 @@ import { fileURLToPath } from 'node:url';
 import { OcctKernel } from 'occt-wasm';
 
 const require = createRequire(import.meta.url);
-const cadExchange = require('../server/helpers/cad-exchange.js');
+const cadExchange = require('../server/helpers/model3d/cad-exchange.js');
 const assets = require('../server/helpers/model3d/model3d-assets.js');
-const scene3d = require('../server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/model3d/scene3d.js');
 const model3dFeatures = require('../server/helpers/model3d/model3d-features.js');
 
 const read = (rel) => fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
-const cadSource = read('../server/helpers/cad-exchange.js');
+const cadSource = read('../server/helpers/model3d/cad-exchange.js');
 const assetsSource = read('../server/helpers/model3d/model3d-assets.js');
 const editorSource = read('../frontend/src/components/work-surface/SceneConstraintEditor.tsx');
 const frontFeaturesSource = read('../frontend/src/lib/workSurface/sceneFeatures.ts');

@@ -197,7 +197,7 @@ const { runMigrations } = require('../src/migration-runner.js');
 const migrationsDir = resolve(__dirname, '..', 'src', 'migrations');
 await runMigrations(process.env.PETRI_DB_PATH, migrationsDir);
 
-const ks = require('../server/helpers/knowledge-space.js');
+const ks = require('../server/helpers/knowledge/knowledge-space.js');
 const { createDocument, ingestDocument } = require('../server/helpers/knowledge/knowledge-ingest.js');
 
 /** 极简无文本层 PDF（扫描件模拟）：单空白页、精确 xref，pdfjs 提取文本为空。 */

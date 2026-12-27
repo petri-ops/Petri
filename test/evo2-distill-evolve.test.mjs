@@ -154,7 +154,7 @@ describe('EVO-2 · selfEvolution prompt 注入段', () => {
   });
 
   it('14 system-prompt 有 selfEvolution 预算键 + add 调用（源级断言）', () => {
-    const s = fs.readFileSync(path.join(ROOT, 'server/helpers/system-prompt.js'), 'utf8');
+    const s = fs.readFileSync(path.join(ROOT, 'server/helpers/agent/system-prompt.js'), 'utf8');
     assert.match(s, /selfEvolution:/);
     assert.match(s, /renderSelfEvolutionForPrompt/);
     // 必须落在 body（动态段），不进 base/staticPrefix

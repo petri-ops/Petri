@@ -18,7 +18,7 @@
  * 最外层收窄。
  */
 
-const ks = require('../helpers/knowledge-space');
+const ks = require('../helpers/knowledge/knowledge-space');
 const ingest = require('../helpers/knowledge/knowledge-ingest');
 const confirmStore = require('../helpers/knowledge/knowledge-confirm');
 

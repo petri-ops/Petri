@@ -20,7 +20,7 @@ for (const file of fs.readdirSync(path.join(ROOT, 'src', 'migrations')).filter((
 bootDb.close();
 
 const dbMod = require('../server/db');
-const { getOrCreateActiveConversation } = require('../server/helpers/conversations');
+const { getOrCreateActiveConversation } = require('../server/helpers/storage/conversations');
 const sqlite = dbMod.getDatabase();
 
 test.after(() => {

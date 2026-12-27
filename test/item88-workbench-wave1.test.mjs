@@ -31,7 +31,7 @@ test('HK-01 迁移025四表在册且幂等；workbench flag 默认 off', async (
   for (const table of ['wb_goals', 'wb_tasks', 'wb_documents', 'wb_changes']) {
     assert.ok(names.includes(table), `${table} 应在册`);
   }
-  const { getPointRuntime } = require_(path.join(ROOT, 'server', 'helpers', 'decision-config.js'));
+  const { getPointRuntime } = require_(path.join(ROOT, 'server', 'helpers', 'decision', 'decision-config.js'));
   assert.equal(getPointRuntime('workbench').enabled, false, 'workbench.enabled 默认 off');
 });
 
@@ -101,7 +101,7 @@ test('HK-01 文档链 append-only + 计量按 taskId 聚合', () => {
   const src = read('server/helpers/workbench/workbench-docs.js');
   assert.doesNotMatch(src, /UPDATE\s+wb_documents|DELETE\s+FROM\s+wb_documents/);
 
-  const { recordAiUsage, summarizeTaskUsage } = require_(path.join(ROOT, 'server', 'helpers', 'ai-usage.js'));
+  const { recordAiUsage, summarizeTaskUsage } = require_(path.join(ROOT, 'server', 'helpers', 'model', 'ai-usage.js'));
   recordAiUsage({ userId: 'u1', taskId: 'task-a', kind: 'chat', model: 'deepseek-flash', promptTokens: 100, completionTokens: 50, latencyMs: 200, costCny: 0.01, costStatus: 'estimated' });
   const usage = summarizeTaskUsage({ taskId: 'task-a' });
   assert.equal(usage.calls, 1);

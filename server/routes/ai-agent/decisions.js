@@ -10,7 +10,7 @@
 const express = require('express');
 
 const decisionLog = require('../../helpers/decision/decision-log');
-const decisionConfig = require('../../helpers/decision-config');
+const decisionConfig = require('../../helpers/decision/decision-config');
 
 module.exports = {
   register(app) {

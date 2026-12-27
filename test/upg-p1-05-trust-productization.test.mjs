@@ -31,7 +31,7 @@ boot.close();
 const db = require(path.join(ROOT, 'server/db.js'));
 const sqlite = db.getDatabase();
 const store = require(path.join(ROOT, 'server/agent-task-store.js'));
-const { recordAiUsage } = require(path.join(ROOT, 'server/helpers/ai-usage.js'));
+const { recordAiUsage } = require(path.join(ROOT, 'server/helpers/model/ai-usage.js'));
 const { logMemoryOutbound } = require(path.join(ROOT, 'server/helpers/memory/memory-outbound.js'));
 const { buildTaskProvenance } = require(path.join(ROOT, 'server/helpers/trust/artifact-provenance.js'));
 const { createEvidenceBundle, verifyEvidenceBundle, isSafeRelativeArtifactPath } = require(path.join(ROOT, 'server/helpers/trust/evidence-bundle.js'));

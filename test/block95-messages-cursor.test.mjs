@@ -69,7 +69,7 @@ before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
   // helpers/conversations.js require 即建 copilot_* 表（同步侧）
-  require(resolve('server/helpers/conversations'));
+  require(resolve('server/helpers/storage/conversations'));
   adb = require(resolve('server/db')).getAsyncDatabase();
 
   await seedMessages(CONV_BIG, TOTAL, false);

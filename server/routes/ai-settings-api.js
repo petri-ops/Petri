@@ -6,7 +6,7 @@
  */
 
 const express = require('express');
-const { getAiSettings, saveAiSettings, testApiKey, getChatProviderName, getEmbedProviderName, getGenerationDefaults, saveGenerationDefaults } = require('../helpers/ai-settings');
+const { getAiSettings, saveAiSettings, testApiKey, getChatProviderName, getEmbedProviderName, getGenerationDefaults, saveGenerationDefaults } = require('../helpers/model/ai-settings');
 
 /**
  * UI-696 — 模型菜单快捷面只送兼容快照 chat_model_presets 时，把窗口同步进
@@ -138,7 +138,7 @@ function registerAiSettingsRoutes(app) {
   let pricingCache = null;
   app.get('/api/ai/pricing', (_req, res) => {
     if (!pricingCache) {
-      const { AI_PRICING } = require('../helpers/ai-usage');
+      const { AI_PRICING } = require('../helpers/model/ai-usage');
       pricingCache = { ...AI_PRICING };
     }
     res.json({ status: 'ok', pricing: pricingCache, cached: true });
@@ -255,7 +255,7 @@ function registerAiSettingsRoutes(app) {
   // 拦截器经 helper 缓存读取；整单 PUT + 单条 DELETE，校验在 helper saveUserRules）
   app.get('/api/ai/agent-rules', (req, res) => {
     try {
-      const rules = require('../helpers/agent-user-rules').loadUserRules();
+      const rules = require('../helpers/agent/agent-user-rules').loadUserRules();
       res.json({ status: 'ok', rules });
     } catch (error) {
       res.status(500).json({ status: 'error', error: error.message });
@@ -264,7 +264,7 @@ function registerAiSettingsRoutes(app) {
 
   app.put('/api/ai/agent-rules', express.json(), (req, res) => {
     try {
-      const result = require('../helpers/agent-user-rules').saveUserRules(
+      const result = require('../helpers/agent/agent-user-rules').saveUserRules(
         Array.isArray(req.body && req.body.rules) ? req.body.rules : []
       );
       if (!result.ok) {
@@ -279,7 +279,7 @@ function registerAiSettingsRoutes(app) {
 
   app.delete('/api/ai/agent-rules/:id', (req, res) => {
     try {
-      const helper = require('../helpers/agent-user-rules');
+      const helper = require('../helpers/agent/agent-user-rules');
       const remaining = helper.loadUserRules().filter((r) => r.id !== req.params.id);
       const result = helper.saveUserRules(remaining);
       if (!result.ok) {

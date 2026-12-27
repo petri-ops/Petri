@@ -22,7 +22,7 @@ function routeInteraction(mode) {
 }
 
 function isWorkbenchEnabled() {
-  const { getPointRuntime } = require('../decision-config');
+  const { getPointRuntime } = require('../decision/decision-config');
   return getPointRuntime('workbench').enabled === true;
 }
 

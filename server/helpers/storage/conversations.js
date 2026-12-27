@@ -11,10 +11,10 @@
  *   _maybeDetectTopicShift(conversationId, userId)       (async, returns null|{shifted, reason})
  */
 
-const dbMod = require('../db');
+const dbMod = require('../../db');
 const sqlite = dbMod.getDatabase();
 const {v4: uuidv4} = require('uuid');
-const logger = require('../../vendor/kernel-adapters/lib/logger.js');
+const logger = require('../../../vendor/kernel-adapters/lib/logger.js');
 
 // One-time table create + migrations (idempotent)
 sqlite.exec(`
@@ -193,7 +193,7 @@ async function _maybeAutoTitleConversation(conversationId, userId) {
     if (!userBits) return;
 
     const prompt = '基于以下用户提问和助手回答，生成一个 6 到 12 个字的中文短标题，概括对话核心。不要标点，不要引号，直接输出标题文本。\n\n用户：' + userBits + '\n助手：' + assistantBits;
-    const { callModelTask } = require('./model/model-tasks');
+    const { callModelTask } = require('../model/model-tasks');
     const result = await callModelTask({
       role: 'summary',
       messages: [
@@ -252,9 +252,9 @@ async function _maybeDetectTopicShift(conversationId, userId) {
     // 杀开关：PETRI_JEV_TOPIC_SHIFT=0 整体停用（回退现行为）。
     if (process.env.PETRI_JEV_TOPIC_SHIFT !== '0') {
       try {
-        const jevGates = require('./decision-config').getPointRuntime('topic-shift').gates
+        const jevGates = require('../decision/decision-config').getPointRuntime('topic-shift').gates
           || { yes: 0.85, no: 0.5 }; // 防御兜底（注册表缺键时维持校准初值）
-        const { askDecision } = require('./decision-api');
+        const { askDecision } = require('../decision/decision-api');
         const jevRecent = sqlite.prepare('SELECT role, content FROM copilot_messages WHERE conversation_id=? ORDER BY ts DESC LIMIT 6').all(conversationId);
         if (jevRecent && jevRecent.length >= 4) {
           jevRecent.reverse();
@@ -298,7 +298,7 @@ async function _maybeDetectTopicShift(conversationId, userId) {
     const latest = recent.slice(-4).map(m => m.role + ': ' + String(m.content || '').slice(0, 200)).join('\n');
     if (!earlier || !latest) return null;
 
-    const { callModelTask, parseJsonText } = require('./model/model-tasks');
+    const { callModelTask, parseJsonText } = require('../model/model-tasks');
     const result = await callModelTask({
       role: 'summary',
       messages: [

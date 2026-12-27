@@ -120,7 +120,7 @@ module.exports = async function registerRoutes(app) {
       app.get('/api/_internal/activity', requireLocalRequestToken, (_req, res) => {
         try {
           const agentTasks = require('../agent-task-store');
-          const approvalRequests = require('../helpers/approval-request-store');
+          const approvalRequests = require('../helpers/approval/approval-request-store');
           const { countRunningBackgroundProcesses } = require('../helpers/agent/workspace-tools-internals');
           const one = (sql) => {
             try { return Number(db.prepare(sql).get().n) || 0; } catch { return 0; }

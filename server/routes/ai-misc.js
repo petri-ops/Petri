@@ -79,7 +79,7 @@ module.exports = function mountMisc(app) {
       total.cost_status = Number(total.unknown_cost_calls || 0) > 0 ? 'partial' : 'estimated';
       // BLOCK-79 P2 — 按供应商的输出速率分组（端到端平均输出速率口径；embedding
       // 排除；completion=0 的渠道 measurable=false 前端显「不可算」）。
-      const providers = require('../helpers/ai-usage').summarizeProviderUsage({ userId, since: cutoff });
+      const providers = require('../helpers/model/ai-usage').summarizeProviderUsage({ userId, since: cutoff });
       // BLOCK-163 W3 P9（MDL-4）— 按模型聚合（成本面板数据源；additive 字段）
       const models = adb.prepare(`SELECT COALESCE(model,'(unknown)') AS model, COUNT(*) AS calls,
         SUM(prompt_tokens) AS prompt_tokens, SUM(completion_tokens) AS completion_tokens,
@@ -87,7 +87,7 @@ module.exports = function mountMisc(app) {
         FROM ai_usage WHERE user_id=? AND ts >= ? GROUP BY COALESCE(model,'(unknown)')
         ORDER BY estimated_cost_cny DESC, calls DESC LIMIT 20`).all(userId, cutoff);
       // UPG-P1-04 — 任务级成本账本（最近 10 个有 task_id 归因的任务，只读聚合）。
-      const tasks = require('../helpers/ai-usage').listRecentTaskUsage({ userId, limit: 10 });
+      const tasks = require('../helpers/model/ai-usage').listRecentTaskUsage({ userId, limit: 10 });
       res.json({status:'ok', days, ...total, providers, models, tasks});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });
@@ -101,7 +101,7 @@ module.exports = function mountMisc(app) {
     const projectId = String((req.query && req.query.projectId) || '').trim();
     if (!projectId) return res.status(400).json({status:'error', error:'projectId 不能为空'});
     try {
-      const usage = require('../helpers/ai-usage').summarizeProjectUsage({ projectId, userId });
+      const usage = require('../helpers/model/ai-usage').summarizeProjectUsage({ projectId, userId });
       res.json({status:'ok', projectId, ...usage});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });
@@ -114,7 +114,7 @@ module.exports = function mountMisc(app) {
     const conversationId = String((req.query && req.query.conversationId) || '').trim();
     if (!conversationId) return res.status(400).json({status:'error', error:'conversationId 不能为空'});
     try {
-      const usage = require('../helpers/ai-usage').summarizeConversationUsage({ conversationId, userId });
+      const usage = require('../helpers/model/ai-usage').summarizeConversationUsage({ conversationId, userId });
       res.json({status:'ok', conversationId, ...usage});
     } catch (e) { res.status(500).json({status:'error', error: e.message}); }
   });
@@ -126,7 +126,7 @@ module.exports = function mountMisc(app) {
     const taskId = String((req.query && req.query.taskId) || '').trim();
     if (!taskId) return res.status(400).json({status:'error', error:'taskId 不能为空'});
     try {
-      const usage = require('../helpers/ai-usage').summarizeTaskUsage({ taskId, userId });
+      const usage = require('../helpers/model/ai-usage').summarizeTaskUsage({ taskId, userId });
       const db = require('../db').getDatabase();
       const roundsRow = db.prepare("SELECT COUNT(*) AS n FROM task_events WHERE task_id = ? AND event_type LIKE '%iter%'").get(taskId);
       res.json({ status: 'ok', taskId, ...usage, rounds: roundsRow ? roundsRow.n : 0 });

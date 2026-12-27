@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const store = require('../server/helpers/model3d/model3d-scene-store.js');
-const scene3d = require('../server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/model3d/scene3d.js');
 
 function scene(overrides = {}) {
   return {

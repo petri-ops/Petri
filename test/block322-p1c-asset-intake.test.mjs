@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const meshAssets = require('../server/helpers/model3d/mesh-assets.js');
-const scene3d = require('../server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/model3d/scene3d.js');
 
 function tempWorkspace(prefix = 'b322-asset-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));

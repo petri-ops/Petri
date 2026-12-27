@@ -82,7 +82,7 @@ module.exports = {
       }
       const root = project.remote_path || '';
       try {
-        const { createSshBackend } = require('../../helpers/workspace-gateway');
+        const { createSshBackend } = require('../../helpers/tools/workspace-gateway');
         const backend = createSshBackend({ alias });
         const info = await backend.sysResource(root || undefined);
         const snapshot = buildRemoteSnapshot(info, { alias });

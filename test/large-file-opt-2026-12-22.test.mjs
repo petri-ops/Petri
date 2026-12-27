@@ -18,7 +18,7 @@ const lines = (rel) => {
 const PKG = 'acceptance/large-file-opt-2026-12-22';
 const STOP_LOSS_FILES = ['src/main.js', 'server/agent-runner.js', 'server/loop-orchestrator.js', 'server/mcp/registry/run-plugin-script.js'];
 const SPLIT = {
-  'server/helpers/scene3d.js': ['server/helpers/model3d/scene3d-validation.js', 'server/helpers/model3d/scene3d-constraints.js'],
+  'server/helpers/model3d/scene3d.js': ['server/helpers/model3d/scene3d-validation.js', 'server/helpers/model3d/scene3d-constraints.js'],
   'server/agent-task-store.js': ['server/agent-task-retry.js', 'server/agent-task-read-model.js', 'server/agent-task-maintenance.js', 'server/agent-task-lifecycle.js'],
   'server/agent-tools/spawn-agent-tools.js': ['server/agent-tools/spawn-agent-helpers.js', 'server/agent-tools/spawn-agent-query-tools.js'],
   'server/domain/result-compare-service.js': ['server/domain/result-compare-utils.js', 'server/domain/result-compare-adopt.js', 'server/domain/result-compare-restore.js'],
@@ -38,7 +38,7 @@ const SPLIT = {
   'server/helpers/agent/agent-loop-control.js': ['server/helpers/agent/agent-finalization.js'],
   'server/agent-tools/registry.js': ['server/agent-tools/tool-registry-builder.js'],
   'server/agent-tools/learning.js': ['server/agent-tools/learning-tools.js'],
-  'server/helpers/knowledge-space.js': ['server/helpers/knowledge/knowledge-space-constants.js', 'server/helpers/knowledge/knowledge-chunking.js', 'server/helpers/knowledge/knowledge-space-search.js'],
+  'server/helpers/knowledge/knowledge-space.js': ['server/helpers/knowledge/knowledge-space-constants.js', 'server/helpers/knowledge/knowledge-chunking.js', 'server/helpers/knowledge/knowledge-space-search.js'],
   'frontend/src/components/svg-editor/SvgEditorCanvas.tsx': ['frontend/src/components/svg-editor/svgEditorCanvasTypes.ts', 'frontend/src/components/svg-editor/SvgCanvasSelectionActions.tsx', 'frontend/src/components/svg-editor/SvgCanvasNodeOverlay.tsx'],
   'frontend/src/pages/project-workspace/WorkspaceFilePreview.tsx': ['frontend/src/pages/project-workspace/useWorkspaceFileSave.ts', 'frontend/src/pages/project-workspace/WorkspaceMarkdownToc.tsx'],
   'frontend/src/components/workspace-panels/LeftPanel.tsx': ['frontend/src/components/workspace-panels/leftPanelTypes.ts', 'frontend/src/components/workspace-panels/LeftPanelFooter.tsx', 'frontend/src/components/workspace-panels/LeftPanelConversationItem.tsx'],
@@ -79,7 +79,7 @@ test('台账 LEDGER.json 计数一致（26 拆分 / 4 止损）且无新 >700 �
 });
 
 test('后端拆分模块保持原导出面（源码契约）', () => {
-  const scene = read('server/helpers/scene3d.js') + read('server/helpers/model3d/scene3d-validation.js') + read('server/helpers/model3d/scene3d-constraints.js');
+  const scene = read('server/helpers/model3d/scene3d.js') + read('server/helpers/model3d/scene3d-validation.js') + read('server/helpers/model3d/scene3d-constraints.js');
   for (const k of ['validateSceneSpec', 'resolveSceneSpec', 'applySceneOperations', 'validateJoints', 'hashSceneSpec']) assert.ok(scene.includes(k), `scene3d 缺 ${k}`);
   const store = read('server/agent-task-store.js') + read('server/agent-task-retry.js') + read('server/agent-task-read-model.js') + read('server/agent-task-maintenance.js') + read('server/agent-task-lifecycle.js');
   for (const k of ['getAgentTask', 'cancelAgentTaskCascade', 'sweepInterruptedRunningTasks', 'getRetryStats', 'getAgentTaskTrajectoryStats', 'listConversationChanges']) assert.ok(store.includes(k), `agent-task-store 缺 ${k}`);
@@ -105,7 +105,7 @@ test('后端拆分模块保持原导出面（源码契约）', () => {
   for (const k of ['buildToolRegistry', 'CATEGORIES', 'TOOL_REGISTRY']) assert.ok(reg.includes(k), `registry 缺 ${k}`);
   const lrn = read('server/agent-tools/learning.js') + read('server/agent-tools/learning-tools.js');
   for (const k of ['tool_run_tool', 'tool_suggest_next_steps', 'tool_record_learning_signal']) assert.ok(lrn.includes(k), `learning 缺 ${k}`);
-  const ks = read('server/helpers/knowledge-space.js') + read('server/helpers/knowledge/knowledge-space-constants.js') + read('server/helpers/knowledge/knowledge-chunking.js') + read('server/helpers/knowledge/knowledge-space-search.js');
+  const ks = read('server/helpers/knowledge/knowledge-space.js') + read('server/helpers/knowledge/knowledge-space-constants.js') + read('server/helpers/knowledge/knowledge-chunking.js') + read('server/helpers/knowledge/knowledge-space-search.js');
   for (const k of ['searchKnowledge', 'chunkText', 'fuseRank', 'SPACE_ID']) assert.ok(ks.includes(k), `knowledge-space 缺 ${k}`);
 });
 

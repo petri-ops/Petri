@@ -8,7 +8,7 @@ module.exports = createJobRunFinalizerFactory({
     logError: require('../../../libs/libcore/error-log').logError,
     createResultArchive: require('../../packs/result/result-archive').createResultArchive,
     decodeRDeparseManifest: require('../../domain/r-deparse-decode').decodeRDeparseManifest,
-    reconcileArtifactTruth: require('../artifact-truth').reconcileArtifactTruth,
+    reconcileArtifactTruth: require('../artifact/artifact-truth').reconcileArtifactTruth,
     createCanonicalExecutionContext: require('../../domain/execution-context').createExecutionContext,
     attachProvenanceToResult: require('../../domain/execution-provenance').attachProvenanceToResult,
     writeArtifactManifest: require('../../domain/artifact-manifest').writeArtifactManifest,

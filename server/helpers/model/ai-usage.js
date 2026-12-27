@@ -9,8 +9,8 @@
  *   AI_PRICING        — exported pricing table (¥ per 1M tokens)
  */
 
-const dbMod = require('../db');
-const logger = require('../logger');
+const dbMod = require('../../db');
+const logger = require('../../logger');
 const sqlite = dbMod.getDatabase();
 
 // One-time table create (idempotent)
@@ -304,7 +304,7 @@ function summarizeTaskUsage({ taskId = null, userId = null } = {}) {
       models,
     };
   } catch (e) {
-    try { require('../../libs/libcore/error-log').logError('ai_usage_summarize_task_failed', e, { taskId: taskId || null }); } catch { /* 日志失败不反噬 */ }
+    try { require('../../../libs/libcore/error-log').logError('ai_usage_summarize_task_failed', e, { taskId: taskId || null }); } catch { /* 日志失败不反噬 */ }
     return empty;
   }
 }
@@ -357,7 +357,7 @@ function listRecentTaskUsage({ userId = null, limit = 10 } = {}) {
       agentStatus: statusByTask.get(r.taskId)?.agentStatus || null,
     }));
   } catch (e) {
-    try { require('../../libs/libcore/error-log').logError('ai_usage_list_recent_tasks_failed', e, { userId: userId || null }); } catch { /* 日志失败不反噬 */ }
+    try { require('../../../libs/libcore/error-log').logError('ai_usage_list_recent_tasks_failed', e, { userId: userId || null }); } catch { /* 日志失败不反噬 */ }
     return [];
   }
 }

@@ -37,7 +37,7 @@ test('migration 009 已应用且重放为 no-op：三表 + FTS 虚表 + 默认�
   // 重放：schema_migrations 已记录 → 幂等 no-op（不重复 ALTER/INSERT）
   const replay = await runMigrations(process.env.PETRI_DB_PATH, migrationsDir);
   assert.equal(replay, bootVersion);
-  const ksFresh = require('../server/helpers/knowledge-space.js');
+  const ksFresh = require('../server/helpers/knowledge/knowledge-space.js');
   const space = ksFresh.getSpace();
   assert.ok(space, 'default space row seeded');
   assert.equal(space.id, 'ks_default');
@@ -45,7 +45,7 @@ test('migration 009 已应用且重放为 no-op：三表 + FTS 虚表 + 默认�
   assert.equal(ksFresh.listDocuments().length, 0);
 });
 
-const ks = require('../server/helpers/knowledge-space.js');
+const ks = require('../server/helpers/knowledge/knowledge-space.js');
 const sqlite = require('../server/db.js').getDatabase();
 
 // ---------- D3 chunker ----------

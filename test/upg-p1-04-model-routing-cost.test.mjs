@@ -29,7 +29,7 @@ boot.close();
 const { ModelGateway } = require(path.join(ROOT, 'vendor/kernel-adapters/providers/model-gateway.js'));
 const { callModelTask, roleForTaskKind, getModelTaskCacheStats, clearModelTaskCache } = require(path.join(ROOT, 'server/helpers/model/model-tasks.js'));
 const { resolveTaskRoute, describeTaskRoutes } = require(path.join(ROOT, 'server/helpers/model/task-routing.js'));
-const { estimateCostCNY, recordAiUsage, summarizeTaskUsage, listRecentTaskUsage } = require(path.join(ROOT, 'server/helpers/ai-usage.js'));
+const { estimateCostCNY, recordAiUsage, summarizeTaskUsage, listRecentTaskUsage } = require(path.join(ROOT, 'server/helpers/model/ai-usage.js'));
 
 after(() => {
   try { fs.rmSync(tmpRoot, { recursive: true, force: true }); } catch { /* Windows handle delay */ }

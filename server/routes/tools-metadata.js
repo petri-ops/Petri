@@ -5,7 +5,7 @@ const path = require('path');
 const {
   STAGED_INPUT_EXCLUSION_POLICY,
   reconcileArtifactTruth,
-} = require('../helpers/artifact-truth');
+} = require('../helpers/artifact/artifact-truth');
 const { publicRecoveryParams } = require('../helpers/automation/harness-workflow-recovery');
 const { resolveProjectRunLayout } = require('../domain/project-run-layout');
 // C-22（BLOCK-144）：项目布局契约单源——日志端点 UI-454 兜底不再手拼

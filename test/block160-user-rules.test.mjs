@@ -23,7 +23,7 @@ const ROOT = path.resolve('.');
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'b160-user-rules-'));
 process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
 
-const rulesHelper = require(path.join(ROOT, 'server/helpers/agent-user-rules'));
+const rulesHelper = require(path.join(ROOT, 'server/helpers/agent/agent-user-rules'));
 const policy = require(path.join(ROOT, 'server/agent-tools/agent-tool-policy'));
 
 const EXEC_CONTRACT = { sideEffect: 'execution', riskTier: 'R2' };

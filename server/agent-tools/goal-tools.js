@@ -7,7 +7,7 @@
  * 状态机迁移由 automation-store 单一实现；用量/预算由 store 从真实 ai_usage 投影。
  */
 
-const store = require('../helpers/automation-store');
+const store = require('../helpers/automation/automation-store');
 
 function readString(value) {
   return typeof value === 'string' ? value.trim() : '';

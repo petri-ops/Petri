@@ -27,7 +27,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 // ── B-04 ──────────────────────────────────────────────────────────────
 export const ADMISSION_ENTRYPOINTS = [
   { id: 'workspace_exec', file: 'server/agent-tools/workspace-tools.js', marker: 'consumeExecutionAdmission', state: 'consumed' },
-  { id: 'tools_executor', file: 'server/helpers/tools-executor.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
+  { id: 'tools_executor', file: 'server/helpers/tools-executor/tools-executor.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
   { id: 'ssh_direct_runner', file: 'server/helpers/remote-execution/ssh-direct-runner.js', marker: 'consumeExecutionAdmission', state: 'deferred' },
 ];
 

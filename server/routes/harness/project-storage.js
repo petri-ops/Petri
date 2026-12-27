@@ -19,7 +19,7 @@
 
 const fsp = require('fs/promises');
 const db = require('../../db');
-const workspaceGateway = require('../../helpers/workspace-gateway');
+const workspaceGateway = require('../../helpers/tools/workspace-gateway');
 const { createStorageCache, walkSize, parseDuOutput } = require('../../helpers/storage/project-storage');
 
 const storageCache = createStorageCache({ ttlMs: 60000 });

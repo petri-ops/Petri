@@ -36,13 +36,13 @@ test('优先级条款必须先于输出目录出现（模型按顺序读）', ()
 });
 
 test('对话风格默认值不得压过用户的完整/详尽要求', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'system-prompt.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'agent', 'system-prompt.js'), 'utf8');
   assert.match(src, /用户明确要求完整/);
   assert.match(src, /以用户要求为准/);
 });
 
 test('用户明确索要文件位置时允许给真实绝对路径，但仍禁止编造', () => {
-  const sys = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'system-prompt.js'), 'utf8');
+  const sys = fs.readFileSync(path.join(ROOT, 'server', 'helpers', 'agent', 'system-prompt.js'), 'utf8');
   assert.match(sys, /用户明确索要/);
   assert.match(sys, /不得猜测、编造/, '放宽的是「给真实路径」，不是「允许编造路径」');
 

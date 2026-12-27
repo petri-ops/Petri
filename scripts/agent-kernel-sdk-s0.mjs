@@ -26,7 +26,7 @@ const CANDIDATE_ROOTS = [
   'server/helpers/agent',
   'server/helpers/approval',
   'server/helpers/tools',
-  'server/helpers/tools-executor',
+  'server/helpers/tools-executor/tools-executor',
 ];
 const CANDIDATE_FILES = [
   'vendor/kernel/loop/loop-contract.js',
@@ -44,8 +44,8 @@ const CANDIDATE_FILES = [
   'server/helpers/agent/agent-loop-helpers.js',
   'server/helpers/memory/conversation-compaction.js',
   'server/helpers/agent/message-trimmer.js',
-  'server/helpers/token-estimator.js',
-  'server/helpers/tools-executor.js',
+  'server/helpers/model/token-estimator.js',
+  'server/helpers/tools-executor/tools-executor.js',
   'server/agent-tools/tool-contract-v2.js',
 ];
 

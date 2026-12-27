@@ -91,7 +91,7 @@ test('BLOCK-215 prompt fragments: pack 缺失/停用 → 零注入', () => {
 
 test('BLOCK-215 prompt fragments: 核心 prompt 不再硬编码生信指令', () => {
   const agentRunner = fs.readFileSync(path.join(ROOT, 'server/agent-runner.js'), 'utf8');
-  const systemPrompt = fs.readFileSync(path.join(ROOT, 'server/helpers/system-prompt.js'), 'utf8');
+  const systemPrompt = fs.readFileSync(path.join(ROOT, 'server/helpers/agent/system-prompt.js'), 'utf8');
   for (const phrase of ['DESeq2', '单细胞 UI 控制工具', 'seurat-standard', '火山图', 'GO/KEGG', 'GSEA']) {
     assert.ok(!agentRunner.includes(phrase), `agent-runner 仍含领域短语: ${phrase}`);
     assert.ok(!systemPrompt.includes(phrase), `system-prompt 仍含领域短语: ${phrase}`);

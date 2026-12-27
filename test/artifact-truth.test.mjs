@@ -22,6 +22,7 @@ const {
   '..',
   'server',
   'helpers',
+  'artifact',
   'artifact-truth.js',
 ));
 
@@ -76,6 +77,7 @@ const { _test: executorTest } = req(resolve(
   '..',
   'server',
   'helpers',
+  'tools-executor',
   'tools-executor.js',
 ));
 

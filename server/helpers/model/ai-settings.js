@@ -18,15 +18,15 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { normalizeModelConfig, resolveModelContextWindow } = require('../../vendor/kernel/model/model-profile.js');
+const { normalizeModelConfig, resolveModelContextWindow } = require('../../../vendor/kernel/model/model-profile.js');
 // BLOCK-454 P1 — 迁移判据复用 model-gateway 的 OPENAI_FAMILY 归一（image_url 转换
 // 同款白名单），不新造第二份 provider 家族清单。
-const { OPENAI_FAMILY_PROVIDERS } = require('../../vendor/kernel-adapters/providers/model-gateway.js');
-const { createCredentialStore, normalizeProvider } = require('./config/credential-store');
+const { OPENAI_FAMILY_PROVIDERS } = require('../../../vendor/kernel-adapters/providers/model-gateway.js');
+const { createCredentialStore, normalizeProvider } = require('../config/credential-store');
 // BLOCK-199 P2 — 生成参数形状（类型/区间/取整）取配置 schema 单源，数值语义不在这里复制。
 const {
   CONFIG_FAMILIES, findKeyEntry: findConfigKey, validateValue: validateConfigValue, commitGuard: commitGuardConfig,
-} = require('../../vendor/shared-config/config-schema.js');
+} = require('../../../vendor/shared-config/config-schema.js');
 
 const GENERATION_FAMILY = 'generation';
 const _generationLookup = (family, path) => (family === GENERATION_FAMILY ? findConfigKey(`generation.${path}`) : null);
@@ -84,7 +84,7 @@ function getAiSettings() {
     if (Object.keys(migrated.credentials).length) {
       _ensureDir();
       // W5-03 原子写单源
-      require("../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 });
+      require("../../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 });
     }
   } catch {
     // Another desktop process may be between truncate/write while saving.
@@ -103,7 +103,7 @@ function getAiSettings() {
       disk.model_role_bindings = { ...(disk.model_role_bindings || {}), vision: runtimeVision };
       _ensureDir();
       // W5-03 原子写单源
-      require("../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, disk, { mode: 0o600 });
+      require("../../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, disk, { mode: 0o600 });
     }
   } catch {
     // 落盘失败不阻断读取：运行时绑定已生效，下次保存设置会自然带出。
@@ -361,7 +361,7 @@ function saveAiSettings(settings) {
   }
   _cache = normalizeAiSettings(merged);
   _ensureDir();
-  require("../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 }); // W5-03 原子写单源
+  require("../../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, _cache, { mode: 0o600 }); // W5-03 原子写单源
   _cacheSignature = _settingsFileSignature();
   return {
     dropped: [...droppedTopLevel].map((key) => ({
@@ -375,8 +375,8 @@ function saveAiSettings(settings) {
  */
 async function testApiKey(provider, apiKey) {
   try {
-    const { getProvider } = require('../../vendor/kernel-adapters/providers/index.js');
-    const { normalizeModelProfile } = require('../../vendor/kernel/model/model-profile.js');
+    const { getProvider } = require('../../../vendor/kernel-adapters/providers/index.js');
+    const { normalizeModelProfile } = require('../../../vendor/kernel/model/model-profile.js');
     const profile = typeof provider === 'object'
       ? normalizeModelProfile(provider)
       : normalizeModelProfile({ provider, model: 'connection-test' });
@@ -406,8 +406,8 @@ async function testApiKey(provider, apiKey) {
  */
 async function listAvailableModels(provider, apiKey) {
   try {
-    const { getProvider } = require('../../vendor/kernel-adapters/providers/index.js');
-    const { normalizeModelProfile } = require('../../vendor/kernel/model/model-profile.js');
+    const { getProvider } = require('../../../vendor/kernel-adapters/providers/index.js');
+    const { normalizeModelProfile } = require('../../../vendor/kernel/model/model-profile.js');
     const input = typeof provider === 'object'
       ? { ...provider, model: provider.model || 'model-discovery' }
       : { provider, model: 'model-discovery' };
@@ -467,7 +467,7 @@ function getGenerationDefaults(context) {
   // 试用反馈③深化（owner msg_b9d146535752）：仅在调用方带意图上下文时启用三层优先级链；
   // 无 context 的所有既有调用保持原路径零行为变化（env > generation 裸值 > 内置缺省）。
   if (context && typeof context === 'object') {
-    const { detectIntentPreset, resolveGenerationParams } = require('../../vendor/kernel/agent/generation-intent.js');
+    const { detectIntentPreset, resolveGenerationParams } = require('../../../vendor/kernel/agent/generation-intent.js');
     const detected = detectIntentPreset({ userText: context.userText, taskKind: context.taskKind });
     const resolved = resolveGenerationParams({
       // env 后门已移除（msg_b8392b7ee460）：resolveGenerationParams 不再接收 env
@@ -518,7 +518,7 @@ function saveGenerationDefaults(partial) {
   const next = { ...stored, generation };
   _ensureDir();
   _ensureDir();
-  require("../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
+  require("../../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
   _cache = next;
   _cacheSignature = _settingsFileSignature();
   return getGenerationDefaults();
@@ -535,7 +535,7 @@ function saveReasoningSection(section) {
   const next = { ...stored, reasoning: section && typeof section === 'object' ? section : {} };
   _ensureDir();
   _ensureDir();
-  require("../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
+  require("../../../vendor/std/atomic-file").atomicWriteJson(SETTINGS_FILE, next, { mode: 0o600 }); // W5-03 原子写单源
   _cache = next;
   _cacheSignature = _settingsFileSignature();
   return next.reasoning;

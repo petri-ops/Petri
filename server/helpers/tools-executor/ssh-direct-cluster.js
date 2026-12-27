@@ -11,5 +11,5 @@ module.exports = createSshDirectClusterFactory({
     captureREnv: require('../remote-execution/ssh-direct-runner').captureREnv,
     activeJob: require('./active-job'),
     preflight: require('./preflight'),
-    getWorkspaceGateway: () => require('../workspace-gateway'),
+    getWorkspaceGateway: () => require('../tools/workspace-gateway'),
 });

@@ -33,11 +33,11 @@ test('loop-orchestrator.js 双层守护：UPG-P0-04 拆分后独立行数锚 + L
 });
 
 test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源引用', () => {
-  const row = baseline.files.find((f) => f.path === 'server/helpers/tools-executor.js');
+  const row = baseline.files.find((f) => f.path === 'server/helpers/tools-executor/tools-executor.js');
   assert.ok(row);
-  const src = fs.readFileSync(path.join(ROOT, 'server/helpers/tools-executor.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server/helpers/tools-executor/tools-executor.js'), 'utf8');
   const adapterSrc = fs.readFileSync(path.join(ROOT, 'vendor/kernel-adapters/tools/tools-executor.js'), 'utf8');
-  assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../libs/libcore/schema-versions').ARTIFACT_SCHEMA_VERSION"),
+  assert.ok(src.includes("ARTIFACT_SCHEMA_VERSION: require('../../../libs/libcore/schema-versions').ARTIFACT_SCHEMA_VERSION"),
     '宿主 binder 必须保留 schema-versions 单源注入');
   assert.ok(adapterSrc.includes('ARTIFACT_SCHEMA_VERSION'),
     'adapter 实现必须消费注入的 ARTIFACT_SCHEMA_VERSION');
@@ -46,8 +46,8 @@ test('tools-executor.js 拆分后主文件基线一致：仍保留 B-17 单源�
 });
 
 test('负测：棘轮语义不能变成「允许增长」——源码若多一行无留因应被识别', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'server/helpers/tools-executor.js'), 'utf8');
-  const row = baseline.files.find((f) => f.path === 'server/helpers/tools-executor.js');
+  const src = fs.readFileSync(path.join(ROOT, 'server/helpers/tools-executor/tools-executor.js'), 'utf8');
+  const row = baseline.files.find((f) => f.path === 'server/helpers/tools-executor/tools-executor.js');
   const countLines = (t) => { const a = t.split('\n'); if (a.length && a.at(-1) === '') a.pop(); return a.length; };
   assert.equal(countLines(src), row.lines);
   assert.notEqual(countLines(src) + 1, row.lines, '多一行即应触发棘轮');

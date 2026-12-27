@@ -35,7 +35,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 const { createAgentToolInterceptor } = require(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'));
 const policy = require(resolve(root, 'server/agent-tools/agent-tool-policy.js'));
-const store = require(resolve(root, 'server/helpers/approval-request-store.js'));
+const store = require(resolve(root, 'server/helpers/approval/approval-request-store.js'));
 const { createGuardAcks, releaseGuardAcks } = require(resolve(root, 'server/helpers/approval/guard-ack-store.js'));
 
 const EXEC_CONTRACT = { category: 'workspace', sideEffect: 'execution', riskTier: 'R2' };

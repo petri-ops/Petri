@@ -9,7 +9,7 @@
  */
 
 const journal = require('./agent-journal');
-const { getAssistantMessageByTaskId } = require('../conversations');
+const { getAssistantMessageByTaskId } = require('../storage/conversations');
 const { parseJsonFromText, validateSubset } = require('../../../vendor/kernel/agent/json-schema-subset.js');
 
 const TERMINAL_STATUSES = new Set(['completed', 'failed', 'cancelled']);

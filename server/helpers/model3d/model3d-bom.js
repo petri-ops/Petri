@@ -10,7 +10,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const scene3d = require('../scene3d');
+const scene3d = require('./scene3d');
 const { sha256 } = require('../runtime/sha256');
 
 const BOM_SCHEMA = 'model3d-bom/v1';

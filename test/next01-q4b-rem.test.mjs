@@ -18,7 +18,7 @@ await runMigrations(process.env.PETRI_DB_PATH, path.join(ROOT, 'src', 'migration
 
 const registry = require('../server/agent-tools/registry');
 const workflowRoute = require('../server/routes/ai-agent/workflow');
-const store = require('../server/helpers/automation-store');
+const store = require('../server/helpers/automation/automation-store');
 const runner = require('../server/helpers/automation/automation-runner');
 const sqlite = require('../server/db').getDatabase();
 

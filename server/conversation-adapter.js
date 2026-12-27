@@ -19,7 +19,7 @@ const logger = require('./logger');
  * Pure functions, no side effects on agent loop state.
  */
 
-const convSync = require('./helpers/conversations');
+const convSync = require('./helpers/storage/conversations');
 const {
   getOrCreateActiveConversation,
   appendMessageToConversation,

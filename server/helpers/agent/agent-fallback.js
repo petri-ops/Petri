@@ -28,7 +28,7 @@ const {
 /** 从 ModelProfile 推导凭据（对齐 resolveChatModelCredential 的 refId 优先级）。 */
 function resolveProfileApiKey(profile) {
   try {
-    const { getApiKey } = require('../ai-settings');
+    const { getApiKey } = require('../model/ai-settings');
     const ref = String((profile && profile.credentialRef) || '');
     const refId = ref.includes(':') ? ref.slice(ref.indexOf(':') + 1) : ref;
     if (refId) {
@@ -151,7 +151,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
   } catch (e) { logger.warn('[agent-fallback] 降级通知发送失败（续跑本身不受影响）', { error: e && e.message }); }
 
   // 并发槽 + loop 拉起（对齐 resume.js：primary 槽语义）
-  const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../runtime');
+  const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../runtime/runtime');
   const acquired = aiTaskConcurrencyAcquire(task.user_id || params.userId, newTaskId, { isPrimary: true });
   if (!acquired || acquired.ok === false) {
     try { agentTaskStore.markAgentTaskFailed(newTaskId, '降级续跑因并发限制未能启动'); } catch (e) { logger.error('[agent-fallback] 降级任务终态落库失败（W5-02 同族，留痕交对账器收口）', { error: e && e.message }); }
@@ -166,7 +166,7 @@ function maybeLaunchTaskLevelFallback(input, deps = {}) {
   let activeConv = _activeConv || null;
   try {
     if (!activeConv && params.conversationId) {
-      const convSync = require('../conversations');
+      const convSync = require('../storage/conversations');
       activeConv = convSync.getOrCreateActiveConversation(task.user_id || params.userId, {
         conversationId: params.conversationId,
         page: params.context && params.context.page,

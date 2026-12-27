@@ -10,9 +10,9 @@
  * 树缓存（read-through）是调用方的投影层，本模块不缓存（单一真相红线）。
  */
 
-const sshTransport = require('./remote-execution/ssh-transport');
-const sshMux = require('./remote-execution/ssh-multiplexer');
-const { remoteAgentCommand, AGENT_BIN, AGENT_ROOT } = require('./remote-execution/node-agent');
+const sshTransport = require('../remote-execution/ssh-transport');
+const sshMux = require('../remote-execution/ssh-multiplexer');
+const { remoteAgentCommand, AGENT_BIN, AGENT_ROOT } = require('../remote-execution/node-agent');
 
 const b64 = (s) => Buffer.from(String(s), 'utf-8').toString('base64');
 
@@ -94,10 +94,10 @@ function createSshBackend({ alias, addressFamily } = {}) {
   const af = addressFamily === 'inet' || addressFamily === 'inet6' ? addressFamily : undefined;
 
   async function ensureAgent() {
-    const { agentVersionHash } = require('./remote-execution/node-agent');
+    const { agentVersionHash } = require('../remote-execution/node-agent');
     const key = `${alias}:${agentVersionHash()}`;
     if (ensuredAgents.has(key)) return;
-    const { createRemoteJobRunner } = require('./remote-execution/remote-job-runner');
+    const { createRemoteJobRunner } = require('../remote-execution/remote-job-runner');
     const runner = createRemoteJobRunner();
     const deployed = await runner.ensureAgent({ alias });
     if (!deployed.ok) {

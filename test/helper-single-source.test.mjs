@@ -59,6 +59,6 @@ test('D：共享 sha256 语义（utf8 字符串 / Buffer 字节）', () => {
 test('D：其他同名 helper 族为域专属（readStore/writeStore/storePath 等不跨域共享，无第二份共享语义）', () => {
   // 记录性断言：共享单源目录只有本次收编的 2 个模块；避免误判域专属同名函数为可合并重复。
   const shared = fs.readdirSync(path.join(ROOT, 'server/helpers/model')).includes('deepseek-key-lookup.js')
-    && fs.readdirSync(path.join(ROOT, 'server/helpers/runtime')).includes('sha256.js');
+    && fs.readdirSync(path.join(ROOT, 'server/helpers/runtime/runtime')).includes('sha256.js');
   assert.equal(shared, true);
 });

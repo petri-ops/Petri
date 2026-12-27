@@ -18,7 +18,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { sha256File } = require('../artifact-truth');
+const { sha256File } = require('../artifact/artifact-truth');
 const { MAX_MESH_BYTES } = require('./mesh-assets');
 
 const PRODUCER = 'sand3d';

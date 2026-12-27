@@ -38,7 +38,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
   });
 }
 
-const approvalStore = require(resolve(root, 'server/helpers/approval-request-store.js'));
+const approvalStore = require(resolve(root, 'server/helpers/approval/approval-request-store.js'));
 const toolPolicy = require(resolve(root, 'server/helpers/approval/tool-approval-policy.js'));
 const policy = require(resolve(root, 'server/agent-tools/agent-tool-policy.js'));
 

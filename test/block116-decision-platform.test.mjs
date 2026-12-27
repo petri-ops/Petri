@@ -37,8 +37,8 @@ const require = createRequire(import.meta.url);
 }
 
 const decisionLog = require(path.join(root, 'server', 'helpers', 'decision', 'decision-log.js'));
-const decisionApi = require(path.join(root, 'server', 'helpers', 'decision-api.js'));
-const decisionConfigModule = require(path.join(root, 'server', 'helpers', 'decision-config.js'));
+const decisionApi = require(path.join(root, 'server', 'helpers', 'decision', 'decision-api.js'));
+const decisionConfigModule = require(path.join(root, 'server', 'helpers', 'decision', 'decision-config.js'));
 const thresholds = require(path.join(root, 'server', 'helpers', 'decision', 'decision-thresholds.js'));
 const { DECISION_MODEL_PIN } = decisionApi;
 
@@ -345,10 +345,10 @@ test('BK-05：gates patch 校验——未知键/非有限值/[0,1] 量表越界/
 });
 
 test('BK-05：消费方迁移源码契约——本地常量第二真相退役，闸门经 getPointRuntime 解析', () => {
-  const convSrc = fs.readFileSync(path.join(root, 'server', 'helpers', 'conversations.js'), 'utf8');
+  const convSrc = fs.readFileSync(path.join(root, 'server', 'helpers', 'storage', 'conversations.js'), 'utf8');
   assert.ok(!convSrc.includes('_JEV_YES') && !convSrc.includes('_JEV_NO'), 'topic-shift 本地常量退役');
   assert.match(convSrc, /getPointRuntime\('topic-shift'\)\.gates/, 'topic-shift 闸门经配置解析');
-  const ksSrc = fs.readFileSync(path.join(root, 'server', 'helpers', 'knowledge-space.js'), 'utf8');
+  const ksSrc = fs.readFileSync(path.join(root, 'server', 'helpers', 'knowledge', 'knowledge-space.js'), 'utf8');
   assert.ok(!ksSrc.includes('_JEV_RELEVANT_NOUL') && !ksSrc.includes('_JEV_INJECTION_NOUL'), 'knowledge-guard 本地常量退役');
   assert.match(ksSrc, /getPointRuntime\('knowledge-guard'\)\.gates/, 'knowledge-guard 闸门经配置解析');
 });

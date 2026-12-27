@@ -53,7 +53,7 @@ before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
   dbMod = require(resolve('server/db'));
-  require(resolve('server/helpers/conversations'));
+  require(resolve('server/helpers/storage/conversations'));
   sqlite = dbMod.getDatabase();
   compaction = require(resolve('server/helpers/memory/conversation-compaction'));
 

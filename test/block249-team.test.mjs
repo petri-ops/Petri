@@ -27,7 +27,7 @@ const toolFilter = require('../server/helpers/tools/tool-filter');
 const agentPause = require('../vendor/kernel/agent/agent-pause.js');
 const agentJournal = require('../server/helpers/agent/agent-journal');
 const agentTeam = require('../server/helpers/agent/agent-team');
-const conversations = require('../server/helpers/conversations');
+const conversations = require('../server/helpers/storage/conversations');
 const store = require('../server/agent-task-store');
 
 test.after(() => {

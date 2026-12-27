@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const estimator = require(path.join(ROOT, 'server/helpers/token-estimator.js'));
+const estimator = require(path.join(ROOT, 'server/helpers/model/token-estimator.js'));
 const trimmer = require(path.join(ROOT, 'server/helpers/agent/message-trimmer.js'));
 const ratios = require(path.join(ROOT, 'vendor/kernel/model/model-token-ratios.js'));
 const { createResumeEventFilter } = require(path.join(ROOT, 'vendor/kernel/loop/loop-stall-resume.js'));

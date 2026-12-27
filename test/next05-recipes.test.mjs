@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const recipes = require('../server/helpers/model3d/model3d-recipes.js');
-const scene3d = require('../server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/model3d/scene3d.js');
 
 const IDS = ['box-enclosure', 'bracket', 'room-layout', 'experiment-rig', 'from-table'];
 

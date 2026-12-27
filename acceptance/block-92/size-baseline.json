@@ -122,12 +122,12 @@
       "sha256": "0fb985d886883052b67d621e155482e5dc0874aea7552d610b194fdd21ca5f8e"
     },
     {
-      "path": "server/helpers/tools-executor.js",
+      "path": "server/helpers/tools-executor/tools-executor.js",
       "wave": "C",
       "module": "P-03",
       "lines": 38,
-      "bytes": 2680,
-      "sha256": "c30be6e162a149c731b2fc6e597ed664f16ab955d12d79296f0abc83884235c9"
+      "bytes": 2617,
+      "sha256": "335b351e1e747439440916df3b1a8e03abd569cf6794d650f4868a3e2b8eb661"
     },
     {
       "path": "server/db.js",
@@ -158,8 +158,8 @@
       "wave": "C",
       "module": "P-02",
       "lines": 595,
-      "bytes": 26053,
-      "sha256": "5c11b49d414c59f0456a200f3a9fc36e00ec8dd16b621250411a66d1bc992c8d"
+      "bytes": 26074,
+      "sha256": "e4bdd723f96a7b97ca01d76eb0ea0b106c614bb7ee5b1c7a83e7d251c843d8d7"
     },
     {
       "path": "server/domain/result-lifecycle.js",
@@ -270,8 +270,8 @@
       "wave": "L0",
       "module": "auto-discovered",
       "lines": 725,
-      "bytes": 37513,
-      "sha256": "6dea924cf4733ba96d4a67e71ffbe3e99aa10caaf9bdcb74cb39aad3511d24f7"
+      "bytes": 37552,
+      "sha256": "14e468e736fe7d151dfffababddae4c0da6ba226afc86248e38cce702d575fe5"
     },
     {
       "path": "frontend/src/components/desktop/settings-redesign.css",
@@ -337,7 +337,7 @@
       }
     },
     {
-      "path": "server/helpers/tools-executor.js",
+      "path": "server/helpers/tools-executor/tools-executor.js",
       "reason": "BLOCK-520 P0 OB-001 引入结构化 logger（+1 行）",
       "date": "2026-11-25",
       "from": null,
@@ -1437,7 +1437,7 @@
       }
     },
     {
-      "path": "server/helpers/tools-executor.js",
+      "path": "server/helpers/tools-executor/tools-executor.js",
       "reason": "TRI-REPO-RESIDUAL D-K1：宿主 binder 注入 validateDomainUploads（+1 行，域校验迁出 kernel 后由 Petri 宿主提供实现）",
       "date": "2026-12-17",
       "from": {

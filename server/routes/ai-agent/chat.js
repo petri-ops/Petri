@@ -24,7 +24,7 @@ const logger = require('../../logger');
 const { normalizeThinkingLevel } = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
 const reasoningConfig = require('../../helpers/config/reasoning-config');
 const dbMod = require('../../db');
-const convSync = require('../../helpers/conversations');
+const convSync = require('../../helpers/storage/conversations');
 const {
   getOrCreateActiveConversation,
   appendMessageToConversation,
@@ -72,7 +72,7 @@ module.exports = {
 
       // ===== AGENT_TASK_MODE_v1：task 模式（loop 后台跑 + 订阅重连）=====
       if (USE_AGENT_TASK_MODE && req.query.legacy !== '1') {
-        const { getChatProviderName, getChatModelPreset, getChatModelCredential } = require('../../helpers/ai-settings');
+        const { getChatProviderName, getChatModelPreset, getChatModelCredential } = require('../../helpers/model/ai-settings');
         const selectedPreset = getChatModelPreset(modelPresetId);
         const providerName = (selectedPreset && selectedPreset.provider) || getChatProviderName();
         const providerLabel = providerName === 'deepseek'
@@ -106,7 +106,7 @@ module.exports = {
         }
         const { runAgentLoop } = require('../../agent-runner');
         const agentTaskStore = require('../../agent-task-store');
-        const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../../helpers/runtime');
+        const { aiTaskConcurrencyAcquire, aiTaskConcurrencyRelease } = require('../../helpers/runtime/runtime');
 
         const userId = req.user && req.user.id;
         if (!userId) {

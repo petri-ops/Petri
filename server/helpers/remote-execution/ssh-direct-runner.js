@@ -19,7 +19,7 @@
  */
 
 const path = require('path');
-const { safeRemoteJoin } = require('../workspace-gateway');
+const { safeRemoteJoin } = require('../tools/workspace-gateway');
 
 const STAGE_ROOT = 'results/jobs';
 const EXIT_MARKER = 'output/.exit';
@@ -47,7 +47,7 @@ function createSshDirectRunner({ project, gateway = null }) {
   let gw = gateway;
   let rootAbs = project.remote_path;
   if (!gw) {
-    const { resolveWorkspaceBackend } = require('../workspace-gateway');
+    const { resolveWorkspaceBackend } = require('../tools/workspace-gateway');
     const resolved = resolveWorkspaceBackend(project);
     if (resolved.error || !resolved.backend || resolved.backend.kind !== 'ssh') {
       throw new Error('ssh_direct_backend_unavailable: ' + (resolved.error || 'not_ssh'));

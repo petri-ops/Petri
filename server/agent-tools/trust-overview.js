@@ -22,7 +22,7 @@ function readWebAudit(limit = 50) {
 
 function readCredentialsSummary() {
   try {
-    const aiSettings = require('../helpers/ai-settings');
+    const aiSettings = require('../helpers/model/ai-settings');
     const settings = aiSettings.getAiSettings() || {};
     const status = settings.credential_status && typeof settings.credential_status === 'object'
       ? settings.credential_status

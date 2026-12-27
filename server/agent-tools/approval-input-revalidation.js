@@ -18,7 +18,7 @@ const {
 } = require('./agent-tool-interceptor');
 const { preflightWorkspaceTool: defaultPreflight } = require('./workspace-tools');
 const { decideAgentToolCall: defaultDecide } = require('./agent-tool-policy');
-const { loadUserRules: defaultLoadUserRules } = require('../helpers/agent-user-rules');
+const { loadUserRules: defaultLoadUserRules } = require('../helpers/agent/agent-user-rules');
 
 function createApprovalInputRevalidator(options = {}) {
   const getToolEntry = options.getToolEntry || defaultGetToolEntry;

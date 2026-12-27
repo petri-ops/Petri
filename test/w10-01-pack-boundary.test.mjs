@@ -64,7 +64,7 @@ test('W10-01 内核机器层零直引 packs/（源码面）', () => {
   for (const f of [
     'server/agent-runner.js',
     'server/loop-orchestrator.js',
-    'server/helpers/system-prompt.js',
+    'server/helpers/agent/system-prompt.js',
   ]) {
     const src = read(f);
     assert.ok(!src.includes("require('") || !/require\('[^']*\/packs\//.test(src),

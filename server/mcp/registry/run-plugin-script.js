@@ -27,7 +27,7 @@ const path = require('path');
 const {
   captureStagedInputSnapshots,
   reconcileArtifactTruth,
-} = require('../../helpers/artifact-truth');
+} = require('../../helpers/artifact/artifact-truth');
 const { checkAllowedDownstream } = require('../../helpers/agent/security-boundaries'); const { childEnv } = require('../../../libs/libcore/child-env-sanitizer');
 const { createResultArchive } = require('../../packs/result/result-archive');
 const { validateDomainUploads } = require('../../helpers/approval/upload-domain-validation');

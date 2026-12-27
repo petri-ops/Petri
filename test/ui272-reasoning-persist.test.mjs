@@ -94,7 +94,7 @@ describe('UI-272 static contract: reasoning reaches runLoop return and message p
 describe('UI-272 behavior: reasoningByIteration lands in copilot_messages.meta_json', () => {
   function persistAndReadMeta(reasoningByIteration) {
     const ca = require(resolve('server/conversation-adapter.js'));
-    const conversations = require(resolve('server/helpers/conversations.js'));
+    const conversations = require(resolve('server/helpers/storage/conversations.js'));
     const conv = conversations.getOrCreateActiveConversation('u_ui272', { title: 'ui272-reasoning', page: 'desktop-project', projectId: 'p_ui272' });
     const conversationId = conv.id || conv.conversationId;
     assert.ok(conversationId, 'conversation must be created');

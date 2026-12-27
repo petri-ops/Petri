@@ -21,9 +21,9 @@ await runMigrations(dbPath, path.join(REPO_ROOT, 'src', 'migrations'));
 const dbMod = require('../server/db');
 const sqlite = dbMod.getDatabase();
 // 让真实模块建全量 schema（不要手工建精简表：conversations.js / ai-usage.js 会补列）
-require('../server/helpers/conversations');
-require('../server/helpers/ai-usage');
-const store = require('../server/helpers/automation-store');
+require('../server/helpers/storage/conversations');
+require('../server/helpers/model/ai-usage');
+const store = require('../server/helpers/automation/automation-store');
 const runner = require('../server/helpers/automation/automation-runner');
 
 function pastIso(minutes = 5) {

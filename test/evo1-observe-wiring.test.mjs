@@ -124,7 +124,7 @@ describe('EVO-1 · 5 类 catch 点旁路接线（源级断言）', () => {
   });
 
   it('12 reject：system-prompt loadRejectEntries 接线（R5 避 src/ipc）', () => {
-    const s = read('server/helpers/system-prompt.js');
+    const s = read('server/helpers/agent/system-prompt.js');
     assert.match(s, /source:\s*'reject',[\s\S]{0,400}working_tree_review/);
     assert.match(s, /_EVO_SEEN_REJECTS\.has\(rejectKey\)/);
     assert.match(s, /require\('\.\/observability\/incident-log'\)\.recordIncident/);

@@ -24,16 +24,16 @@
  */
 
 const crypto = require('crypto');
-const { stableStringify } = require('../../vendor/kernel/lib/canonical-json.js');
-const { redactSensitiveValue } = require('../../vendor/kernel/lib/redaction.js');
-const { analyzeCommandRiskSpans } = require('../../vendor/kernel/policy/command-risk-spans.js');
+const { stableStringify } = require('../../../vendor/kernel/lib/canonical-json.js');
+const { redactSensitiveValue } = require('../../../vendor/kernel/lib/redaction.js');
+const { analyzeCommandRiskSpans } = require('../../../vendor/kernel/policy/command-risk-spans.js');
 
 const DEFAULT_TTL_MS = 10 * 60 * 1000;
 const MAX_PREVIEW_CHARS = 4000;
-const reads = require('./approval/remembered-reads');
+const reads = require('./remembered-reads');
 const VALID_SCOPES = new Set([...reads.scopes, 'once', 'task', 'always']);
 
-const { loadAll, saveState, deleteState } = require('./approval/approval-persistence');
+const { loadAll, saveState, deleteState } = require('./approval-persistence');
 
 // M4：启动时从 DB 恢复审批态（Map/Set 反序列化）；对外 API 不变。
 function restoreStore(taskId, raw) {

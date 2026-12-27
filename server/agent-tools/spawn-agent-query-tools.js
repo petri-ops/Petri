@@ -4,7 +4,7 @@ const { clampInteger } = require('../helpers/agent/workspace-tools-internals');
 const agentTaskStore = require('../agent-task-store');
 const agentTeam = require('../helpers/agent/agent-team');
 const agentJournal = require('../helpers/agent/agent-journal');
-const { getAssistantMessageByTaskId } = require('../helpers/conversations');
+const { getAssistantMessageByTaskId } = require('../helpers/storage/conversations');
 const {
   MAX_TASK_CHARS,
   enqueueSteeringForChild,

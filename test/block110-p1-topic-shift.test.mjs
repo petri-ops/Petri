@@ -41,7 +41,7 @@ const require = createRequire(import.meta.url);
   });
 }
 
-const DECISION_PATH = require.resolve(path.join(root, 'server', 'helpers', 'decision-api.js'));
+const DECISION_PATH = require.resolve(path.join(root, 'server', 'helpers', 'decision', 'decision-api.js'));
 const MODEL_TASKS_PATH = require.resolve(path.join(root, 'server', 'helpers', 'model', 'model-tasks.js'));
 
 // mock 注入（在 require conversations 之前装 require.cache）
@@ -73,7 +73,7 @@ function installMocks() {
 }
 installMocks();
 
-const conv = require(path.join(root, 'server', 'helpers', 'conversations.js'));
+const conv = require(path.join(root, 'server', 'helpers', 'storage', 'conversations.js'));
 
 const USER = 'u-p1';
 function seedConversation(messageCount = 10) {

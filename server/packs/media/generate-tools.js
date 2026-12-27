@@ -191,7 +191,7 @@ function createGenerateHandler(toolId, options = {}) {
     const kind = String(toolId).split('.')[1] || '';
     const target = resolveArtifactTarget(ctx, toolId, options);
     const startedAt = Date.now();
-    const recordUsage = options.recordAiUsage || require('../../helpers/ai-usage').recordAiUsage;
+    const recordUsage = options.recordAiUsage || require('../../helpers/model/ai-usage').recordAiUsage;
     const record = (extra = {}) => {
       try {
         recordUsage({

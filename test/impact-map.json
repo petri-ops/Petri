@@ -391,7 +391,7 @@
         "docs/post-h9-2026-11-10-final-report.md",
         "server/helpers/agent/agent-task-event-limits.js",
         "server/routes/ai-conversations.js",
-        "server/helpers/conversations.js",
+        "server/helpers/storage/conversations.js",
         "server/agent-task-store.js",
         "frontend/src/components/copilot/copilotConversationsClient.ts",
         "acceptance/post-h9-2026-11-10/k3/**",
@@ -575,10 +575,10 @@
       "id": "next04a-3d-foundation",
       "note": "NEXT-04A SceneSpec + Three.js 只读预览 + 可选 Blender 本地 provider + model3d_* 工具 + 导出 manifest；Three 为 MIT 单依赖，Blender 不随包分发。BLOCK-322 P1 外部资产入链（mesh-assets 格式单源 + 预览渲染 mesh-reference + UI 导入为场景节点）同属本面。",
       "patterns": [
-        "server/helpers/scene3d.js",
+        "server/helpers/model3d/scene3d.js",
         "server/helpers/model3d/mesh-assets.js",
         "server/helpers/model3d/model3d-views.js",
-        "server/helpers/blender-provider.js",
+        "server/helpers/model3d/blender-provider.js",
         "server/routes/model3d.js",
         "server/packs/model3d/model3d-tools.js",
         "server/packs/model3d/tool-defs.js",
@@ -656,7 +656,7 @@
       "patterns": [
         "server/routes/ai-agent/workflow.js",
         "server/routes/automation.js",
-        "server/helpers/automation-store.js",
+        "server/helpers/automation/automation-store.js",
         "server/helpers/automation/automation-runner.js",
         "server/helpers/automation/cron-schedule.js",
         "test/block514-cron-schedule.test.mjs",
@@ -903,7 +903,7 @@
       "patterns": [
         "server/routes/app-activity.js",
         "server/routes/index.js",
-        "server/helpers/approval-request-store.js",
+        "server/helpers/approval/approval-request-store.js",
         "server/helpers/agent/workspace-tools-internals.js",
         "server/agent-task-store.js",
         "src/main/desktop-shell.js",
@@ -1068,11 +1068,11 @@
         "server/helpers/remote-execution/remote-resource-snapshot.js",
         "server/routes/harness/resources.js",
         "server/helpers/remote-execution/node-agent.js",
-        "server/helpers/workspace-gateway.js",
+        "server/helpers/tools/workspace-gateway.js",
         "frontend/src/hooks/useRuntimeResourceSnapshot.ts",
         "frontend/src/components/workspace-panels/WorkspaceSummaryCard.tsx",
         "frontend/src/components/workspace-panels/CenterPanel.tsx",
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "server/routes/ai-misc.js",
         "server/agent-tools/workspace-ssh-surface.js",
         "server/agent-tools/workspace-tools.js",
@@ -1192,8 +1192,8 @@
       "patterns": [
         "server/agent-runner.js",
         "server/routes/ai-agent.js",
-        "server/helpers/ai-settings.js",
-        "server/helpers/system-prompt.js"
+        "server/helpers/model/ai-settings.js",
+        "server/helpers/agent/system-prompt.js"
       ],
       "tests": [
         "test/result-studio-agent-binding.test.mjs",
@@ -1381,7 +1381,7 @@
       "patterns": [
         "src/main.js",
         "server/helpers/tools/process-lifecycle.js",
-        "server/helpers/tools-executor.js",
+        "server/helpers/tools-executor/tools-executor.js",
         "server/routes/files.js",
         "server/routes/tools-platform.js",
         "libs/libcore/local-request-boundary.js",
@@ -1886,7 +1886,7 @@
         "server/domain/delivery-manifest.js",
         "server/agent-tools/agent-tool-interceptor.js",
         "server/agent-tools/workspace-tools.js",
-        "server/helpers/knowledge-space.js",
+        "server/helpers/knowledge/knowledge-space.js",
         "src/plugin/zip.js",
         "scripts/verify-artifact-chain.mjs"
       ],
@@ -1925,7 +1925,7 @@
         "libs/libcore/schema-versions.js",
         "server/domain/result-contracts.js",
         "server/domain/delivery-manifest.js",
-        "server/helpers/artifact-truth.js",
+        "server/helpers/artifact/artifact-truth.js",
         "server/agent-tools/registry.js",
         "server/agent-tools/tool-execution.js",
         "src/database/branch-db.js",
@@ -2119,7 +2119,7 @@
       "id": "block79-token-speed",
       "note": "BLOCK-79 按供应商的 token 输出速率：ai_usage provider 归因列（additive）+ model-gateway attempt 级注入 + summarizeProviderUsage 成对聚合（端到端平均输出速率口径·embedding 排除·zero-usage 不可算）+ usage-mine providers 分组段 + 设置页供应商速率表。",
       "patterns": [
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "server/routes/ai-misc.js",
         "server/helpers/storage/project-storage.js",
         "vendor/kernel-adapters/providers/model-gateway.js",
@@ -2289,7 +2289,7 @@
       "note": "BLOCK-89 工作区文件操作：REST fs/move|copy|delete|mkdir 双后端同构（workspace-gateway local fsp.cp / node-agent fs_cp=cp -R 哈希自动部署）+ 路径边界/409 冲突/classified 502 诚实映射 + 前端 UI-378 右键菜单与拖拽（FileTreeItem/RightFileTree/弹层）。契约测试锁 local 真 fs 全链 + ssh fake backend 透传与错误映射 + agent verb bash 行为；P3 实机走 dev-verify flow workspace-file-ops。",
       "patterns": [
         "server/routes/files.js",
-        "server/helpers/workspace-gateway.js",
+        "server/helpers/tools/workspace-gateway.js",
         "server/helpers/remote-execution/node-agent.js",
         "frontend/src/pages/project-workspace/FileTreeItem.tsx",
         "frontend/src/pages/project-workspace/FileTreeList.tsx",
@@ -2351,7 +2351,7 @@
       "patterns": [
         "server/helpers/agent/agent-resilience.js",
         "server/helpers/memory/conversation-compaction.js",
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "server/agent-runner.js",
         "server/routes/ai-agent/chat.js",
         "server/routes/ai-agent/task-actions.js",
@@ -2398,7 +2398,7 @@
       "id": "block94-knowledge-space-pro",
       "note": "BLOCK-94 知识空间专业化：F1 启动恢复/嵌入模型一致性/召回挂点收敛 buildTurnInjection/列表分页 + F2 PDF 解析（pdfjs-dist 复用）+ F3 拖拽/逐文件聚合/粘贴入库 + F4 预览/批量 + F5 知识溯源 knowledge_citations 事件/docId 过滤/降级诚实化/knowledge_read + F6 规模观测。",
       "patterns": [
-        "server/helpers/knowledge-space.js",
+        "server/helpers/knowledge/knowledge-space.js",
         "server/helpers/knowledge/knowledge-ingest.js",
         "server/helpers/knowledge/knowledge-parsers.js",
         "server/routes/knowledge.js",
@@ -2431,7 +2431,7 @@
         "server/helpers/remote-execution/ssh-multiplexer.js",
         "server/helpers/remote-execution/ssh-transport.js",
         "server/helpers/remote-execution/target-registry.js",
-        "server/helpers/workspace-gateway.js",
+        "server/helpers/tools/workspace-gateway.js",
         "frontend/src/pages/project-workspace/RightFileTree.tsx",
         "frontend/src/pages/project-workspace/FileTreeList.tsx",
         "frontend/src/pages/project-workspace/FileTreeItem.tsx"
@@ -2504,7 +2504,7 @@
       "patterns": [
         "server/helpers/remote-execution/ssh-multiplexer.js",
         "server/routes/files.js",
-        "server/helpers/workspace-gateway.js",
+        "server/helpers/tools/workspace-gateway.js",
         "frontend/src/hooks/useSshHeartbeat.ts",
         "frontend/src/components/workspace-panels/SshStatusDot.tsx",
         "frontend/src/components/workspace-panels/SshStatusDot.module.css"
@@ -2531,7 +2531,7 @@
       "id": "block99-knowledge-multispace",
       "note": "BLOCK-99 知识空间多空间版：G1 空间 CRUD/参数化/G4 会话台工具族+确认门+子集/注入管道 conversationId/G5 失配统计按空间/G6 启动恢复跨空间 + 前端会话台/切换器/事件总线 + dev-verify flow 与实机证据脚本。",
       "patterns": [
-        "server/helpers/knowledge-space.js",
+        "server/helpers/knowledge/knowledge-space.js",
         "server/helpers/knowledge/knowledge-ingest.js",
         "server/helpers/knowledge/knowledge-confirm.js",
         "server/agent-tools/knowledge-tools.js",
@@ -2671,7 +2671,7 @@
         "server/mobile-gateway/pairing.js",
         "server/mobile-gateway/index.js",
         "server/routes/federation-admin.js",
-        "server/helpers/conversations.js",
+        "server/helpers/storage/conversations.js",
         "server/routes/ai-conversations.js",
         "server/routes/ai-agent/task-actions.js",
         "server/routes/ai-agent/chat.js",
@@ -2733,11 +2733,11 @@
       "id": "block110-jev-decision-integration",
       "note": "BLOCK-110-JEV-DECISION-INTEGRATION：Jev/System One 决策模型融合。P0 地基=server/helpers/decision-api.js（裸 HTTP wrapper：超时/429/529 退避重试/响应校验仿 validate_choice/类型化降级，D-B base URL 可配置）+ 中文校准 harness（scripts/block110-calibrate.mjs，语料 acceptance/block-110/corpus-*.json）→ P1 conversations.js _maybeDetectTopicShift noul 直替 → P2 knowledge-space.js 二跳 → P3 选做 agent-runner 预路由。契约=test/block110-decision-api.test.mjs（放行/拒收/重试/降级/D-B/语料完整性 15 项）。证据 acceptance/block-110/（calibration.json 为 P0 收口物）。P1/P2 落地后把对应 core 文件加进 patterns。",
       "patterns": [
-        "server/helpers/decision-api.js",
+        "server/helpers/decision/decision-api.js",
         "scripts/block110-calibrate.mjs",
         "acceptance/block-110/**",
         "test/block110-*.test.mjs",
-        "server/helpers/knowledge-space.js"
+        "server/helpers/knowledge/knowledge-space.js"
       ],
       "tests": [
         "test/block110-p1-topic-shift.test.mjs"
@@ -2752,7 +2752,7 @@
       "patterns": [
         "src/ipc/working-tree-review.js",
         "server/agent-runner.js",
-        "server/helpers/system-prompt.js"
+        "server/helpers/agent/system-prompt.js"
       ],
       "tests": [],
       "frontendRelated": false,
@@ -2884,8 +2884,8 @@
       "patterns": [
         "server/helpers/decision/decision-log.js",
         "server/helpers/decision/decision-thresholds.js",
-        "server/helpers/decision-api.js",
-        "server/helpers/decision-config.js",
+        "server/helpers/decision/decision-api.js",
+        "server/helpers/decision/decision-config.js",
         "server/helpers/config/credential-store.js",
         "server/helpers/approval/mcp-env-crypto.js",
         "server/routes/ai-agent/decisions.js",
@@ -2983,7 +2983,7 @@
       "id": "block180-approval-resource",
       "note": "BLOCK-180 执行审批一等资源化：helpers/approval-request-store.js（requestId/TTL/指纹放行）+command-risk-spans.js（span 分析）+command-risk-rules.js（规则单源，policy 共用）；agent-tool-policy.js 本体另由 block160 规则覆盖回归。",
       "patterns": [
-        "server/helpers/approval-request-store.js",
+        "server/helpers/approval/approval-request-store.js",
         "vendor/kernel/policy/command-risk-spans.js",
         "vendor/kernel/policy/command-risk-rules.js",
         "test/block180-*.test.mjs",
@@ -3239,7 +3239,7 @@
       "id": "ck04-section-budgets",
       "note": "CK-04（C-04 分段 token 预算治理第一刀）：system-prompt.js 组装重构为 buildSystemPromptSections（段计量 sections 报告）+ 段级字符预算表 SECTION_CHAR_BUDGETS（pageContent 8000/harness 2×2500/workingTreeRejects 4000）+ 超限截断诚实标注；buildSystemPrompt 旧签名零破坏（内部委托）。契约=test/ck04-section-budgets.test.mjs（零破坏全等/计量对账/截断标注）。",
       "patterns": [
-        "server/helpers/system-prompt.js"
+        "server/helpers/agent/system-prompt.js"
       ],
       "tests": [],
       "frontendRelated": false,
@@ -3488,7 +3488,7 @@
       "id": "block144-tech-debt",
       "note": "BLOCK-144 技术债清尾批（C-22/C-23 清偿）：C-22 tool-jobs 布局拼接第三处收敛（tools-metadata.js /api/tools/log/:id 兜底分支接 resolveToolJobExportDirs 候选链，契约测试 block144-c22-log-layout-convergence 钉 tools-metadata.js 源码+HTTP 行为双面）+ C-23 finalizeJobRun/pumpQueuedToolJobs 行为级补测五路径（block144-tool-jobs-behavior，真 SQLite+真工厂+真子进程）。改任一登记源文件即跑两条新契约测试。",
       "patterns": [
-        "server/helpers/tools-executor.js",
+        "server/helpers/tools-executor/tools-executor.js",
         "server/routes/tools-metadata.js",
         "test/block144-tool-jobs-behavior.test.mjs",
         "server/helpers/tools-executor/**"
@@ -3736,7 +3736,7 @@
       "patterns": [
         "server/agent-tools/agent-tool-policy.js",
         "server/agent-tools/agent-tool-interceptor.js",
-        "server/helpers/agent-user-rules.js",
+        "server/helpers/agent/agent-user-rules.js",
         "server/helpers/approval/mcp-env-crypto.js",
         "server/helpers/mcp/mcp-settings.js",
         "server/helpers/mcp/mcp-config-import.js",
@@ -3889,9 +3889,9 @@
       "patterns": [
         "vendor/shared-config/**",
         "server/helpers/config/feature-flags.js",
-        "server/helpers/decision-config.js",
+        "server/helpers/decision/decision-config.js",
         "server/helpers/decision/decision-thresholds.js",
-        "server/helpers/ai-settings.js",
+        "server/helpers/model/ai-settings.js",
         "server/helpers/model/cost-cap.js",
         "server/helpers/tools/tool-router.js",
         "test/block199-*.test.mjs",
@@ -3953,7 +3953,7 @@
       "patterns": [
         "server/helpers/config/config-transfer.js",
         "server/routes/config-transfer.js",
-        "server/helpers/decision-config.js",
+        "server/helpers/decision/decision-config.js",
         "server/helpers/config/reasoning-config.js",
         "frontend/src/lib/settingsSearch.ts",
         "frontend/src/lib/settingsSearch.test.ts",
@@ -4027,12 +4027,12 @@
         "frontend/src/themes/accents.ts",
         "frontend/src/hooks/useSkillStore.ts",
         "test/block203-*.test.mjs",
-        "server/helpers/agent-user-rules.js",
+        "server/helpers/agent/agent-user-rules.js",
         "frontend/src/components/desktop/DesktopSettingsPanel/sections/AgentRulesPanel.tsx",
         "server/helpers/mcp/mcp-settings.js",
         "frontend/src/hooks/useMcpServers.ts",
         "server/routes/mcp-client.js",
-        "server/helpers/ai-settings.js",
+        "server/helpers/model/ai-settings.js",
         "server/routes/ai-settings-api.js",
         "frontend/src/themes/prefCache.ts",
         "frontend/src/themes/prefCache.drift.test.ts",
@@ -4095,7 +4095,7 @@
       "patterns": [
         "vendor/kernel/model/run-usage.js",
         "server/loop-orchestrator.js",
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "server/routes/ai-misc.js",
         "frontend/src/lib/events.ts",
         "frontend/src/components/copilot/RunStatsBar.tsx",
@@ -4197,7 +4197,7 @@
       "id": "block211-tail-c32",
       "note": "BLOCK-211（W8 首批 C-32）：decision-config 的 env='1' 从运行时强制开降级为首载种子（env='0' 仍杀开关）；schema 标 envOneIsSeed 并让 envShadowedKeys 不把 seed 报成遮蔽；compat 基线显式改写留因。",
       "patterns": [
-        "server/helpers/decision-config.js",
+        "server/helpers/decision/decision-config.js",
         "vendor/shared-config/**",
         "server/domain/pack-registry.js",
         "test/block211-*.test.mjs",
@@ -4231,7 +4231,7 @@
       "id": "block212-prompt-prefix",
       "note": "BLOCK-212：system prompt 拆静态前缀/动态上下文，动态段搬到消息末尾（helpers/prompt-assembly），anthropic system 改 block 数组 + 静态段 cache_control:ephemeral，基线脚本加静态前缀规模与命中率阈值。",
       "patterns": [
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "server/helpers/agent/prompt-assembly.js",
         "server/agent-runner.js",
         "vendor/kernel/model/protocol-conversion.js"
@@ -4278,7 +4278,7 @@
       "note": "BLOCK-215（Q-DOMAIN P2a）：核心 prompt 去生信化；已安装 pack 的 promptFragments 注入、缺失/停用零注入；golden context_snapshot 显式重打；domain-neutrality baseline 下调。",
       "patterns": [
         "server/agent-runner.js",
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "server/helpers/pack/pack-prompt-fragments.js",
         "test/block215-*.test.mjs",
         "evals/snapshots/golden.json"
@@ -4365,7 +4365,7 @@
         "server/agent-tools/tool-defs/browser.js",
         "server/agent-tools/tool-defs/session.js",
         "server/agent-runner.js",
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "server/helpers/pack/pack-contributions.js",
         "frontend/src/lib/events.ts",
         "frontend/src/components/copilot/copilotClient/agentTaskStream.ts",
@@ -4430,7 +4430,7 @@
       "note": "BLOCK-233 P4-C S1 — tool 元数据单一源：pack 注册表驱动显示名/严格 CSV/一列规则/大小上限；核心删除第二份清单。",
       "patterns": [
         "server/tool-registry.js",
-        "server/helpers/tools-executor.js",
+        "server/helpers/tools-executor/tools-executor.js",
         "server/helpers/tools-executor/result-files.js",
         "server/helpers/tools-executor/**"
       ],
@@ -4549,7 +4549,7 @@
       "id": "block243-q1-approval-contract",
       "note": "BLOCK-243 Q1 — 审批契约 v2（scope once/task/always、updatedInput 重校验、permission.resolved 审计、重复 pending 计数）+ MCP trust='ask' 对 destructive 工具生效 + 审批卡 v2。",
       "patterns": [
-        "server/helpers/approval-request-store.js",
+        "server/helpers/approval/approval-request-store.js",
         "server/agent-tools/approval-input-revalidation.js",
         "server/agent-tools/agent-tool-policy.js",
         "server/agent-tools/agent-tool-interceptor.js",
@@ -4592,7 +4592,7 @@
       "patterns": [
         "server/helpers/approval/tool-approval-policy.js",
         "server/helpers/agent/user-question-store.js",
-        "server/helpers/approval-request-store.js",
+        "server/helpers/approval/approval-request-store.js",
         "server/agent-tools/ask-user-tools.js",
         "server/agent-tools/agent-tool-policy.js",
         "server/agent-tools/agent-tool-interceptor.js",
@@ -5004,7 +5004,7 @@
       "note": "BLOCK-256 Q7：goal 状态机/预算/三工具 + schedule 持久计划/runner/看板//schedule/提醒（复用既有 agent task 链）。",
       "classifiesScripts": true,
       "patterns": [
-        "server/helpers/automation-store.js",
+        "server/helpers/automation/automation-store.js",
         "server/helpers/automation/cron-schedule.js",
         "test/block514-cron-schedule.test.mjs",
         "server/helpers/automation/automation-runner.js",
@@ -5132,7 +5132,7 @@
         "src/ipc/channels.js",
         "src/preload.js",
         "server/routes/app-activity.js",
-        "server/helpers/approval-request-store.js",
+        "server/helpers/approval/approval-request-store.js",
         "frontend/src/components/desktop/CrashNoticeBanner.tsx",
         "frontend/src/components/shell/QuitSummaryDialog.tsx",
         "frontend/src/components/shell/DesktopShellProvider.tsx",
@@ -5160,7 +5160,7 @@
         "frontend/src/components/RouteErrorBoundary.tsx",
         "frontend/src/App.tsx",
         "frontend/src/lib/electron.d.ts",
-        "server/helpers/approval-request-store.js",
+        "server/helpers/approval/approval-request-store.js",
         "server/routes/app-activity.js"
       ],
       "tests": [
@@ -5494,7 +5494,7 @@
         "test/ui638-model3d-artifact-url.test.mjs",
         "acceptance/ui-638-viewer-clip/**",
         "vendor/kernel/model/model-profile.js",
-        "server/helpers/ai-settings.js",
+        "server/helpers/model/ai-settings.js",
         "vendor/kernel/memory/embedding-dim-guard.js",
         "server/helpers/memory/embedding-availability.js",
         "server/helpers/memory/memory-vectors.js",
@@ -5533,7 +5533,7 @@
         "test/block322-p5-assets.test.mjs",
         "test/block322-p6-geometry-compare.test.mjs",
         "test/block322-p6-share.test.mjs",
-        "server/helpers/cad-exchange.js",
+        "server/helpers/model3d/cad-exchange.js",
         "test/block322-p4-cad-exchange.test.mjs",
         "test/fixtures/model3d/**",
         "acceptance/block-322-ruling04/**",
@@ -5598,7 +5598,7 @@
         "server/helpers/approval/policy-observation-store.js",
         "server/agent-tools/agent-tool-policy.js",
         "server/agent-tools/agent-tool-interceptor.js",
-        "server/helpers/agent-user-rules.js",
+        "server/helpers/agent/agent-user-rules.js",
         "server/helpers/approval/tool-approval-policy.js",
         "server/routes/ai-settings-api.js",
         "vendor/shared-config/**",
@@ -5643,7 +5643,7 @@
       "patterns": [
         "scripts/model-surface-baseline.mjs",
         "test/model-surface-baselines.json",
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "server/agent-tools/registry.js"
       ],
       "tests": [
@@ -5657,7 +5657,7 @@
       "note": "BLOCK-326 审计台工程债清偿批：SIGTERM 退出/flow id/state living-plan/C6 夹具/no_key 落账；改动落点连回归测与治理邻域。",
       "patterns": [
         "server/server.js",
-        "server/helpers/decision-api.js",
+        "server/helpers/decision/decision-api.js",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b264-evidence-live.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b266-composer-shrink.cjs",
         ".agents/skills/petri-dev-infra/dev-verify/flows/b268-scratchpad-live.cjs",
@@ -5692,7 +5692,7 @@
       "note": "BLOCK-329 转盘 mp4 外部 ffmpeg 合成回退：回退 helper + provider 接线 + 实机 flow（三档判据）；改动落点连转盘契约测。",
       "patterns": [
         "server/helpers/media/ffmpeg-turntable.js",
-        "server/helpers/blender-provider.js",
+        "server/helpers/model3d/blender-provider.js",
         "resources/model3d/blender_scene.py"
       ],
       "tests": [
@@ -5760,7 +5760,7 @@
       "id": "block333-ui-leg-live-batch",
       "note": "BLOCK-333 UI 补腿批：约束可寻址（id）+ UI-639a 实机腿（文件预览→3D 工作面→约束编辑器）。",
       "patterns": [
-        "server/helpers/scene3d.js",
+        "server/helpers/model3d/scene3d.js",
         "frontend/src/lib/scene3d.ts"
       ],
       "tests": [
@@ -5802,7 +5802,7 @@
         "server/helpers/harness/parallel-contract.js",
         "server/helpers/automation/workflow-runner.js",
         "server/helpers/approval/policy-observation-store.js",
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "server/agent-runner.js",
         "server/routes/ai-chat.js",
         "server/routes/ai-settings-api.js",
@@ -7050,7 +7050,7 @@
       "id": "block460-scene-joints",
       "note": "BLOCK-460 3D P1 首包：SceneSpec v1 additive joints 校验 + sand3d GLB 归一器 + sand3d-runner sidecar + model3d-authoring 产品 Skill；改这些面必跑两条契约测试与 skills:check。 证据目录 acceptance/block460/** 同规则认领。",
       "patterns": [
-        "server/helpers/scene3d.js",
+        "server/helpers/model3d/scene3d.js",
         "server/helpers/model3d/scene3d-import.js",
         "sidecars/sand3d-runner/**",
         "resources/skills/model3d-authoring/**"
@@ -7442,7 +7442,7 @@
         "server/loop-orchestrator.js",
         "server/agent-tools/tool-execution.js",
         "server/routes/ai-agent/events.js",
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "test/evo1-observe-wiring.test.mjs",
         "test/loop-orchestrator-subdomains.test.mjs",
         "server/helpers/loop-orchestrator/**"
@@ -7464,7 +7464,7 @@
         "server/helpers/learning/lesson-render.js",
         "server/agent-tools/tool-defs.js",
         "server/agent-tools/registry.js",
-        "server/helpers/system-prompt.js",
+        "server/helpers/agent/system-prompt.js",
         "server/agent-runner.js",
         "test/evo2-distill-evolve.test.mjs"
       ],
@@ -7696,7 +7696,7 @@
       "note": "BLOCK-520 P0 让失败可见（2026-11-25）：console→logger 收敛 / error-log 静默吞+dedupe+console.error 桥接 / 进程错误处理器加固。HK-01 红绿先行，证据=acceptance/harness-observability/P0-EVIDENCE.md。（W5-pb 实机集成 2026-12-07 补挂：排水真进程/打包态触发/health 真载荷）（W6-02/03 2026-12-07 补挂：lock integrity 门自触发）",
       "patterns": [
         "libs/libcore/error-log.js",
-        "server/helpers/tools-executor.js",
+        "server/helpers/tools-executor/tools-executor.js",
         "server/server-main.js",
         "server/routes/ai-chat.js",
         "server/server.js",
@@ -7767,7 +7767,7 @@
       "note": "A1 静默吞错分级治理（Petri harness 隐形体验优化队列 1；2026-11-25）：首批四文件逐个判语义——fail-soft 保留并写明理由，真正吞掉用户可见失败的路径走既有 error-log(logError+reasonCode)；前端 ack 复用 renderer console 带 reasonCode。HK-01 红绿先行、零新依赖、silent-catch 棘轮下调 402→362。证据=acceptance/harness-invisible-issues/A1-EVIDENCE.md。扩面（其余文件）未发令前不动。",
       "patterns": [
         "frontend/src/components/copilot/copilotClient/agentTaskApi.ts",
-        "server/helpers/tools-executor.js",
+        "server/helpers/tools-executor/tools-executor.js",
         "server/agent-runner.js",
         "server/conversation-adapter.js",
         "test/silent-catch-baseline.json",
@@ -7933,7 +7933,7 @@
         "server/helpers/workbench/workbench-state-machine.js",
         "server/helpers/workbench/workbench-isolation.js",
         "server/helpers/workbench/workbench-docs.js",
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "server/routes/ai-misc.js",
         "frontend/src/components/work-surface/WorkbenchMetricsCard.tsx",
         "src/ipc/channels.js",
@@ -8035,7 +8035,7 @@
         "vendor/kernel/**",
         "server/helpers/approval/permissions.js",
         "server/helpers/approval/guest-permissions.js",
-        "server/helpers/automation-store.js",
+        "server/helpers/automation/automation-store.js",
         "server/agent-tools/tool-defs.js",
         "server/agent-tools/index.js",
         "server/agent-tools/spawn-agent-tools.js",
@@ -8059,7 +8059,7 @@
       "id": "item90-result-studio-phase1",
       "note": "item 90 阶段一可逆下架——resultStudio 决策点默认 off（decision-config + config-schema 登记，env PETRI_RESULT_STUDIO 种子）+ routes/result-studio/index.js 两行守卫（off 时 /api/result-studio/* 404 result_studio_disabled，可逆）+ 前端 lib/resultStudioFlag.ts fail-closed hook + ResultsSurface/EvidenceSurface 包装 off 诚实态（Inner 逐字未动）。HK-01：test/item90-result-studio-flag.test.mjs 4 钉（默认 off/全入口 404/env 恢复可逆/双表面映射表逐行判定）+ ResultsSurface.flag.test.tsx 3 钉。数据只读保留观察期（写入面 7 个 agent result-* 工具+background 未动）。影响面清单=acceptance/item90-result-studio-phase1/IMPACT-INVENTORY.md（五节+10 场景双表面映射，4 缺口报备）。顺笔修：item89 同款错位（acceptance pattern 误入 tests 数组）移回 patterns——该错型已是第二次（item84 先例），建议 coordinator 提醒各 seat tests 数组只放测试文件。零触碰 copilot/**、workspace-panels/**（RightPanel tab 骨架不碰，门控在 work-surface 包装层）、build/afterPack、agent-tools 凭据段。",
       "patterns": [
-        "server/helpers/decision-config.js",
+        "server/helpers/decision/decision-config.js",
         "vendor/shared-config/**",
         "acceptance/item90-result-studio-phase1/**",
         "src/migrations/028_drop_result_studio_tables.sql",
@@ -8641,7 +8641,7 @@
       "patterns": [
         "server/helpers/model/model-tasks.js",
         "server/helpers/model/task-routing.js",
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "vendor/kernel-adapters/lib/ai-usage-helper.js",
         "server/bootstrap.js",
         "vendor/kernel-adapters/providers/deepseek.js",
@@ -9011,7 +9011,7 @@
         "scripts/agent-kernel-sdk-s9.mjs",
         "test/agent-kernel-sdk-s9.test.mjs",
         "acceptance/agent-kernel-sdk-s9/**",
-        "server/helpers/tools-executor.js",
+        "server/helpers/tools-executor/tools-executor.js",
         "server/helpers/tools-executor/active-job.js",
         "server/helpers/tools-executor/job-support.js",
         "server/helpers/tools-executor/job-run-finalizer.js",
@@ -10441,7 +10441,7 @@
         "server/agent-tools/tool-registry-builder.js",
         "server/agent-tools/learning.js",
         "server/agent-tools/learning-tools.js",
-        "server/helpers/knowledge-space.js",
+        "server/helpers/knowledge/knowledge-space.js",
         "server/helpers/knowledge/knowledge-space-*.js",
         "server/helpers/knowledge/knowledge-chunking.js",
         "frontend/src/components/svg-editor/SvgEditorCanvas.tsx",
@@ -10493,7 +10493,7 @@
         "acceptance/root-layout-2026-12-22/**",
         "build/icons/**",
         "resources/model3d/samples/**",
-        "server/helpers/decision-config.js",
+        "server/helpers/decision/decision-config.js",
         "build/afterPack.js",
         "electron-builder.yml",
         "src/main/desktop-shell.js",
@@ -10567,7 +10567,7 @@
       "patterns": [
         "server/helpers/approval/approval-persistence.js",
         "server/helpers/approval/guard-ack-store.js",
-        "server/helpers/approval-request-store.js"
+        "server/helpers/approval/approval-request-store.js"
       ],
       "tests": [
         "test/approval-persistence.test.mjs"
@@ -10721,9 +10721,9 @@
       "classifiesScripts": false,
       "note": "W3-A: Harness 用量/工作流恢复/系统提示词映射",
       "patterns": [
-        "server/helpers/ai-usage.js",
+        "server/helpers/model/ai-usage.js",
         "server/helpers/automation/harness-workflow-recovery.js",
-        "server/helpers/system-prompt.js"
+        "server/helpers/agent/system-prompt.js"
       ],
       "tests": [
         "test/harness-m-series.test.mjs",

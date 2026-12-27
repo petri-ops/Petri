@@ -28,7 +28,7 @@ delete process.env.PETRI_RESULT_STUDIO;
 const { bootstrapTestDb } = requireFrom('test/helpers/bootstrap-db.mjs');
 const dbPath = bootstrapTestDb('item90-p2-retired-');
 
-const decisionConfig = requireFrom('server/helpers/decision-config.js');
+const decisionConfig = requireFrom('server/helpers/decision/decision-config.js');
 const registerRoutes = requireFrom('server/routes/index.js');
 
 async function freshRegisteredApp() {

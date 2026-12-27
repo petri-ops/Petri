@@ -1,14 +1,14 @@
 'use strict';
 
 const db = require('../db');
-const blender = require('../helpers/blender-provider');
-const scene3d = require('../helpers/scene3d');
+const blender = require('../helpers/model3d/blender-provider');
+const scene3d = require('../helpers/model3d/scene3d');
 const { runModel3DReview } = require('../helpers/model3d/model3d-review');
 const { sketchToTaskSpec } = require('../helpers/model3d/model3d-sketch');
 const sceneStore = require('../helpers/model3d/model3d-scene-store');
 const { compareGeometryReports } = require('../helpers/model3d/model3d-geometry-compare');
 const { inspectMeshAsset, inspectTextureAsset } = require('../helpers/model3d/mesh-assets');
-const cadExchange = require('../helpers/cad-exchange');
+const cadExchange = require('../helpers/model3d/cad-exchange');
 const assets = require('../helpers/model3d/model3d-assets');
 const { createCadDrawing } = require('../helpers/model3d/model3d-cad-drawing');
 const generation = require('../helpers/model3d/model3d-generation-provider');

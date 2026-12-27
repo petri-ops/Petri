@@ -18,7 +18,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const require = createRequire(import.meta.url);
 
-const decisionApi = require(path.join(root, 'server', 'helpers', 'decision-api.js'));
+const decisionApi = require(path.join(root, 'server', 'helpers', 'decision', 'decision-api.js'));
 const thresholds = require(path.join(root, 'server', 'helpers', 'decision', 'decision-thresholds.js'));
 
 const FIXTURES_REL = 'acceptance/block-117/fixtures';

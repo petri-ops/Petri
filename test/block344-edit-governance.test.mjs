@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 // （BLOCK-345 Inkscape 套件因此整组未注册）。统一走 createRequire。
 const require = createRequire(import.meta.url);
 
-import scene3d from '../server/helpers/scene3d.js';
+import scene3d from '../server/helpers/model3d/scene3d.js';
 import sceneStore from '../server/helpers/model3d/model3d-scene-store.js';
 
 const SCENE = {
@@ -211,7 +211,7 @@ describe('BLOCK-344 桥对账（Blender/Godot 写回守卫）', () => {
   });
 
   it('blender/godot 产物写盘均为新建运行目录（不覆盖用户源文件——无 CAS 需求的对账结论）', () => {
-    const blender = fs.readFileSync(path.join(process.cwd(), 'server/helpers/blender-provider.js'), 'utf8');
+    const blender = fs.readFileSync(path.join(process.cwd(), 'server/helpers/model3d/blender-provider.js'), 'utf8');
     assert.ok(blender.includes("path.join(outDir, 'scene.json')"), 'blender 场景落 runs 产物目录');
     const godot = fs.readFileSync(path.join(process.cwd(), 'server/helpers/godot/godot-tools.js'), 'utf8');
     assert.ok(godot.includes('manifest.json'), 'godot manifest 落运行目录');

@@ -17,8 +17,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const schema = require('../../vendor/shared-config/config-schema.js');
-const dataPaths = require('../../libs/libcore/data-paths.js');
+const schema = require('../../../vendor/shared-config/config-schema.js');
+const dataPaths = require('../../../libs/libcore/data-paths.js');
 
 const RULES_VERSION = 1;
 const FAMILY = 'agent-rules';
@@ -136,13 +136,13 @@ function saveUserRules(rules) {
     const file = rulesFile(dataDir());
     fs.mkdirSync(path.dirname(file), { recursive: true });
     // W5-03：登记表原子写单源（atomic-file，tmp+rename）
-    require('../../vendor/std/atomic-file').atomicWriteJson(file, { version: RULES_VERSION, rules: normalized });
+    require('../../../vendor/std/atomic-file').atomicWriteJson(file, { version: RULES_VERSION, rules: normalized });
     _cache = { rules: normalized, loadedAt: Date.now(), key: `${file}:${fs.statSync(file).mtimeMs}` };
     // BLOCK-323 — 授权面变更留痕（policy-change 行，best-effort：留痕失败不影响保存）。
     try {
       const changes = diffRuleActions(previous, normalized);
       if (changes.length > 0) {
-        void require('./approval/policy-observation-store').recordPolicyChange(
+        void require('../approval/policy-observation-store').recordPolicyChange(
           JSON.stringify({ changed: changes, total: normalized.length })
         );
       }

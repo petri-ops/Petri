@@ -19,9 +19,9 @@ const {
  * runAgentLoop function signature: 100% unchanged from before refactor.
  */
 
-const { estimateRequestTokens } = require('./helpers/token-estimator');
-const { getAiSettings, getGenerationDefaults } = require('./helpers/ai-settings');
-const { buildSystemPromptParts, loadWorkingTreeRejectEntries, resolveWorkingTreeRejectRoot } = require('./helpers/system-prompt');
+const { estimateRequestTokens } = require('./helpers/model/token-estimator');
+const { getAiSettings, getGenerationDefaults } = require('./helpers/model/ai-settings');
+const { buildSystemPromptParts, loadWorkingTreeRejectEntries, resolveWorkingTreeRejectRoot } = require('./helpers/agent/system-prompt');
 const { appendDesktopAgentInstructions, appendMemoryWriteGuide } = require('./helpers/agent/desktop-agent-prompt');
 const { renderPackPromptFragments } = require('./helpers/pack/pack-prompt-fragments');
 // BLOCK-157 W1 P2（KNW-2）— 技能索引常驻注入（渐进披露闭环）
@@ -41,7 +41,7 @@ const baseCallChatProvider =
 const { maybeEmitTaskTodo } = require('./agent-tools/todo-tools');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('./helpers/web/site-snapshot');
 // BLOCK-69 — 知识空间（自动召回注入 + knowledge_search/status 工具数据面）
-const knowledgeSpace = require('./helpers/knowledge-space');
+const knowledgeSpace = require('./helpers/knowledge/knowledge-space');
 // BLOCK-99 G4 — 空间管理会话台：工具子集过滤 + 管理台纪律段
 const {
   resolveToolDefsForContext,
@@ -56,7 +56,7 @@ const { getActivePlanForUserAsync, renderActivePlanForPrompt, PLAN_MODE_PROMPT_S
 // BLOCK-109 候选落地——自动计划意图恢复 + 终态对账
 const { detectAutoPlanIntent, latestUserText } = require('./helpers/automation/plan-intent');
 const { computeReconciliationNotice } = require('../vendor/kernel/agent/agent-reconciliation.js');
-const convSync = require('./helpers/conversations');
+const convSync = require('./helpers/storage/conversations');
 const {
   _maybeAutoTitleConversation,
   _maybeDetectTopicShift,
@@ -65,7 +65,7 @@ const {
   dashscopeEmbed,
   cosineSim,
 } = require('./helpers/memory/memory-vectors');
-const { aiTaskConcurrencyRelease } = require('./helpers/runtime');
+const { aiTaskConcurrencyRelease } = require('./helpers/runtime/runtime');
 
 // Loop orchestrator (pure state machine)
 const { runLoop } = require('./loop-orchestrator');
@@ -342,7 +342,7 @@ async function runAgentLoop({
         return require('../vendor/kernel/model/model-profile.js').resolveModelContextWindow(profile, modelName);
       } catch { return undefined; }
     })();
-    const { getContextWindowForBudget } = require('./helpers/token-estimator');
+    const { getContextWindowForBudget } = require('./helpers/model/token-estimator');
     const { window: ctxWindow, resolved: ctxResolved } = await getContextWindowForBudget(
       modelName, providerName, baseUrl, null, presetCtx,
     ).catch((e) => {

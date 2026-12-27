@@ -9,7 +9,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const cadExchange = require('../cad-exchange');
+const cadExchange = require('./cad-exchange');
 const { inspectCadAsset } = require('./mesh-assets');
 const { normalizeRenderViews } = require('./model3d-views');
 const { sha256 } = require('../runtime/sha256');

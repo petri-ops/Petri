@@ -53,7 +53,7 @@ test('HK-01-6：dev 数据 Ark 凭据可用 file 后端解密并反映到 getAiS
   const devDir = path.join(process.cwd(), '.petri-dev-user-data', 'data');
   if (!fs.existsSync(path.join(devDir, 'ai-settings.json'))) return;
   process.env.PETRI_LOCAL_DATA_DIR = devDir;
-  const { getAiSettings } = await import(new URL('../server/helpers/ai-settings.js', import.meta.url).href + '?hk01=' + Date.now());
+  const { getAiSettings } = await import(new URL('../server/helpers/model/ai-settings.js', import.meta.url).href + '?hk01=' + Date.now());
   const s = getAiSettings();
   assert.equal(s.credential_backend, 'file');
   // W3-01（2026-12-07）：凭据状态是用户自配置面（可随时增删）——Ark 凭据被用户移除时
@@ -85,7 +85,7 @@ test('HK-01-7：外部只写 model_profiles 未写 chat_model_presets 时，getC
     process.env.PETRI_LOCAL_DATA_DIR = tmpDir;
     const { createRequire } = await import('node:module');
     const cjsReq = createRequire(import.meta.url);
-    const absPath = cjsReq.resolve('../server/helpers/ai-settings.js');
+    const absPath = cjsReq.resolve('../server/helpers/model/ai-settings.js');
     Reflect.deleteProperty(cjsReq.cache, absPath);
     const ai = cjsReq(absPath);
     const s = ai.getAiSettings();
@@ -109,7 +109,7 @@ test('HK-01-8：getChatModelPreset 优先读 model_profiles（含 modelPreferenc
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-ai-profile-'));
   const prevDir = process.env.PETRI_LOCAL_DATA_DIR;
   const cjsReq = createRequire(import.meta.url);
-  const aiAbs = cjsReq.resolve('../server/helpers/ai-settings.js');
+  const aiAbs = cjsReq.resolve('../server/helpers/model/ai-settings.js');
   const apiAbs = cjsReq.resolve('../server/routes/ai-settings-api.js');
   let server;
   try {

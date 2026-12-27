@@ -105,7 +105,7 @@ test('queue pump drives pending rows through the async db facade (BLOCK-135 复�
     },
   };
 
-  const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
+  const { createToolsExecutor } = require('../server/helpers/tools-executor/tools-executor.js');
   const jobsDir = path.join(tempDir, 'tool-jobs'); // 故意不创建：jobRoot 缺失 → 泵迭代后跳过，不真执行作业
   createToolsExecutor({
     db: countingDb,

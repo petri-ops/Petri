@@ -48,7 +48,7 @@ test('Result Studio Agent production wiring selects binding and prompt regressio
   for (const file of [
     'server/agent-runner.js',
     'server/routes/ai-agent.js',
-    'server/helpers/system-prompt.js',
+    'server/helpers/agent/system-prompt.js',
   ]) {
     const plan = resolveImpact([file]);
     assert.deepEqual(plan.unknown, []);
@@ -215,8 +215,8 @@ test('duplicate impact rule ids fail closed instead of silently merging', () => 
   const base = {
     schema: 'petri/test-impact-map.v1',
     rules: [
-      { id: 'probe-dup', patterns: ['server/helpers/system-prompt.js'], tests: [] },
-      { id: 'probe-dup', patterns: ['server/helpers/system-prompt.js'], tests: [] },
+      { id: 'probe-dup', patterns: ['server/helpers/agent/system-prompt.js'], tests: [] },
+      { id: 'probe-dup', patterns: ['server/helpers/agent/system-prompt.js'], tests: [] },
     ],
   };
   assert.throws(() => resolveImpact([], base), /duplicate impact rule id: probe-dup/);

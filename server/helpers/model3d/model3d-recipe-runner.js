@@ -2,9 +2,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const scene3d = require('../scene3d');
+const scene3d = require('./scene3d');
 const { DEFAULT_RENDER_VIEWS } = require('./model3d-views');
-const blender = require('../blender-provider');
+const blender = require('./blender-provider');
 const sceneStore = require('./model3d-scene-store');
 const recipes = require('./model3d-recipes');
 

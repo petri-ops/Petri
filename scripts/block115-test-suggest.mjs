@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const decisionApi = require('../server/helpers/decision-api.js');
+const decisionApi = require('../server/helpers/decision/decision-api.js');
 const { thresholdForPoint } = require('../server/helpers/decision/decision-thresholds.js');
 
 const here = path.dirname(fileURLToPath(import.meta.url));

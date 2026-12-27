@@ -329,7 +329,7 @@ test('S9 tools-executor 子模块 adapter：job-support/job-run-finalizer/privat
 });
 
 test('S9 tools-executor 核心 adapter：旧导出面 6 handler + _test 26 键保持，宿主薄 binder 装配', () => {
-  const { createToolsExecutor, _test } = require(path.join(ROOT, 'server/helpers/tools-executor.js'));
+  const { createToolsExecutor, _test } = require(path.join(ROOT, 'server/helpers/tools-executor/tools-executor.js'));
   assert.equal(typeof createToolsExecutor, 'function');
   assert.equal(typeof _test, 'object');
   assert.equal(Object.keys(_test).length, 26);
@@ -359,7 +359,7 @@ test('S9 tools-executor 核心 adapter：旧导出面 6 handler + _test 26 键�
   const mod = adapter.createToolsExecutorModule({ resultFiles: fakeResultFiles, preflight: fakePreflight, activeJob: fakeActiveJob });
   assert.equal(typeof mod.createToolsExecutor, 'function');
   assert.equal(Object.keys(mod._test).length, 26);
-  const binderText = read('server/helpers/tools-executor.js');
+  const binderText = read('server/helpers/tools-executor/tools-executor.js');
   assert.ok(binderText.includes('createToolsExecutorModule'));
   assert.ok(binderText.includes("require('child_process').spawn"));
   const adapterText = read(`${AD}/tools/tools-executor.js`);
@@ -379,7 +379,7 @@ test('S9 G-17 迁移面：11 个 adapter 实现在场，旧路径保持薄 binde
   ]) {
     assert.ok(fs.existsSync(path.join(ROOT, `${AD}/${rel}`)), `缺少 adapter 实现 ${rel}`);
   }
-  assert.ok(!read('server/helpers/tools-executor.js').includes('function executeJob('), '旧路径必须为薄 binder');
+  assert.ok(!read('server/helpers/tools-executor/tools-executor.js').includes('function executeJob('), '旧路径必须为薄 binder');
   assert.ok(!read('server/helpers/agent/agent-resilience.js').includes('function microcompactMessages('), '旧路径必须为薄 binder');
   assert.ok(!read('server/helpers/memory/conversation-compaction.js').includes('function compactConversationNow('), '旧路径必须为薄 binder');
 });

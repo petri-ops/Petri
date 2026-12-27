@@ -11,7 +11,7 @@
  */
 
 const express = require('express');
-const { getAiSettings, saveAiSettings } = require('../../helpers/ai-settings');
+const { getAiSettings, saveAiSettings } = require('../../helpers/model/ai-settings');
 const { resolveCostCapCny } = require('../../helpers/model/cost-cap');
 
 module.exports = {

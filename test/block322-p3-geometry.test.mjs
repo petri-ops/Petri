@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const scene3d = require('../server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/model3d/scene3d.js');
 const sceneStore = require('../server/helpers/model3d/model3d-scene-store.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
@@ -112,7 +112,7 @@ test('BLOCK-322 P3-01 — 语义 diff 能看见几何操作变化', () => {
 });
 
 test('BLOCK-322 P3-01 — modifier 白名单跨语言逐值一致', () => {
-  const backend = read('../server/helpers/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
+  const backend = read('../server/helpers/model3d/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
   const frontend = read('../frontend/src/lib/scene3d.ts');
   const python = read('../resources/model3d/blender_scene.py');
   const grabSet = (source, name) => {

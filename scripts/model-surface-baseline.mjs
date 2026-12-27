@@ -65,7 +65,7 @@ function bootIsolatedDatabase() {
 /** 测量核心模型可见面（纯函数式：不落盘）。 */
 export function measureModelSurface() {
   ensureBackendDatabase();
-  const { buildSystemPromptSections } = require(resolve(ROOT, 'server/helpers/system-prompt.js'));
+  const { buildSystemPromptSections } = require(resolve(ROOT, 'server/helpers/agent/system-prompt.js'));
   const { getProviderToolDefs } = require(resolve(ROOT, 'server/agent-tools/registry.js'));
 
   // 确定性代表页：desktop-project 空数据态（含页提示与脚手架模板）为最厚的确定性组装；

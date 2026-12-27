@@ -49,7 +49,7 @@ test.before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   await runMigrations(dbPath, resolve('src/migrations'));
   const dbMod = require(resolve('server/db'));
-  require(resolve('server/helpers/conversations')); // copilot_conversations 建表（b2 同款）
+  require(resolve('server/helpers/storage/conversations')); // copilot_conversations 建表（b2 同款）
   sqlite = dbMod.getDatabase();
   compaction = require(resolve('server/helpers/memory/conversation-compaction'));
   agentTaskStore = require(resolve('server/agent-task-store'));

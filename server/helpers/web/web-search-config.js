@@ -146,7 +146,7 @@ function getSnapshot() {
   let deepseekKeyPresent = false;
   if (effective.enabled && effective.provider === 'deepseek') {
     try {
-      const { getApiKey } = require('../ai-settings');
+      const { getApiKey } = require('../model/ai-settings');
       deepseekKeyPresent = Boolean(getApiKey('deepseek'));
     } catch {
       deepseekKeyPresent = false;

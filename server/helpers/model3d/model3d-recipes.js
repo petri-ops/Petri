@@ -7,7 +7,7 @@
  * 未建模的布尔孔、材料力学、制造公差必须进入 missingInfo，禁止假装完成。
  */
 
-const scene3d = require('../scene3d');
+const scene3d = require('./scene3d');
 
 const RECIPE_SCHEMA = 'model3d-recipe/v1';
 const MAX_TABLE_ROWS = 40;

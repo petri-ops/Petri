@@ -12,8 +12,8 @@
  */
 
 const crypto = require('node:crypto');
-const dbMod = require('../db');
-const cronSchedule = require('./automation/cron-schedule');
+const dbMod = require('../../db');
+const cronSchedule = require('./cron-schedule');
 
 let _sqlite = null;
 function db() {
@@ -354,7 +354,7 @@ function createSchedule({
     cleanWorkflowScript = typeof workflowScript === 'string' ? workflowScript.trim() : '';
     if (!cleanWorkflowScript) return { ok: false, error: 'missing_workflow_script', message: 'workflow 型定时计划需要 workflowScript。' };
     if (cleanWorkflowScript.length > 256 * 1024) return { ok: false, error: 'workflow_script_too_large', message: 'workflowScript 超过 256KB。' };
-    const loaded = require('./automation/workflow-sandbox').loadWorkflowModule(cleanWorkflowScript, { host: {}, seed: 0 });
+    const loaded = require('./workflow-sandbox').loadWorkflowModule(cleanWorkflowScript, { host: {}, seed: 0 });
     if (!loaded.ok) return { ok: false, error: loaded.error, message: loaded.message || (loaded.diagnostics || []).join('; ') };
     try {
       const serialized = workflowArgs === null || workflowArgs === undefined ? null : JSON.stringify(workflowArgs);
@@ -523,7 +523,7 @@ function builtinToolNames() {
 // BLOCK-515 → item 86 环解耦：内置名单改由组合根 locator 供给
 // （原惰性 require registry 仍构成 store→registry→goal-tools→store 的 C 族环）。
 function builtinToolNameSet() {
-  return new Set(require('./runtime/kernel-registry').getBuiltinToolNames());
+  return new Set(require('../runtime/kernel-registry').getBuiltinToolNames());
 }
 
 function consecutiveFailures(scheduleId) {

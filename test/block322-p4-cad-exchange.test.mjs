@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { OcctKernel } from 'occt-wasm';
 
 const require = createRequire(import.meta.url);
-const cad = require('../server/helpers/cad-exchange.js');
+const cad = require('../server/helpers/model3d/cad-exchange.js');
 const assets = require('../server/helpers/model3d/model3d-assets.js');
 const { createCadDrawing } = require('../server/helpers/model3d/model3d-cad-drawing.js');
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'model3d');

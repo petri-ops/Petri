@@ -100,7 +100,7 @@ function registerAiLoopRoutes(app) {
         ['planned', 'running', 'waiting_for_user'].includes(item.loopStatus)
       );
       const record = run?.record && typeof run.record === 'object' ? run.record : {};
-      const usage = require('../helpers/ai-usage').summarizeAiUsage({
+      const usage = require('../helpers/model/ai-usage').summarizeAiUsage({
         userId: req.userId,
         conversationId,
       });

@@ -20,13 +20,13 @@
  */
 
 const fs = require('fs');
-const logger = require('../logger');
+const logger = require('../../logger');
 const os = require('os');
 const path = require('path');
-const dbMod = require('../db');
+const dbMod = require('../../db');
 const sqlite = dbMod.getDatabase();
 
-const { EMBEDDING_DIM, EMBEDDING_MODEL } = require('../../vendor/kernel/memory/embedding-dim-guard.js');
+const { EMBEDDING_DIM, EMBEDDING_MODEL } = require('../../../vendor/kernel/memory/embedding-dim-guard.js');
 
 const {
   SPACE_ID,
@@ -42,8 +42,8 @@ const {
   QUERY_MIN_CHARS,
   SCAN_WARN_THRESHOLD,
   DOC_STATUS,
-} = require('./knowledge/knowledge-space-constants');
-const { chunkText } = require('./knowledge/knowledge-chunking');
+} = require('./knowledge-space-constants');
+const { chunkText } = require('./knowledge-chunking');
 const {
   vecFromBuf,
   cosineSim,
@@ -53,7 +53,7 @@ const {
   fuseRank,
   scaleStats,
   staleEmbeddingStats,
-} = require('./knowledge/knowledge-space-search');
+} = require('./knowledge-space-search');
 
 function knowledgeRoot() {
   const root =
@@ -126,7 +126,7 @@ function setDocumentStatus(id, status, extra = {}) {
 // ---- 向量编码（沿用 memory-vectors 通道；可注入 embed 供测试）----
 
 async function embedTexts(texts, telemetry) {
-  const { dashscopeEmbed } = require('./memory/memory-vectors');
+  const { dashscopeEmbed } = require('../memory/memory-vectors');
   return dashscopeEmbed(texts, telemetry);
 }
 
@@ -182,7 +182,7 @@ async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceI
   let vectorHits = [];
   let ftsHits = [];
   let scannedViaWorker = false;
-  const workerPool = require('../db/sqlite-worker-pool');
+  const workerPool = require('../../db/sqlite-worker-pool');
   if (workerPool.isSqliteWorkerEnabled(sqlite)) {
     try {
       const scan = await workerPool.knowledgeSearchScanWorker({
@@ -291,8 +291,8 @@ const _JEV_GUARD_FALLBACK_GATES = { relevantMin: 0.5, injectionMax: 0.7 };
  *   其余保留（fail-open）。单条 askDecision !ok → 保留（降级不移除内容）。
  */
 async function jevSecondStageGuard(query, hits) {
-  const { askDecision } = require('./decision-api');
-  const jevGates = (require('./decision-config').getPointRuntime('knowledge-guard').gates)
+  const { askDecision } = require('../decision/decision-api');
+  const jevGates = (require('../decision/decision-config').getPointRuntime('knowledge-guard').gates)
     || _JEV_GUARD_FALLBACK_GATES; // 防御兜底（注册表缺键时维持校准初值）
   const kept = [];
   const dropped = [];

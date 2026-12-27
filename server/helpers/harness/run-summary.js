@@ -140,7 +140,7 @@ function buildHarnessRunSummary({ task } = {}) {
   }
   let pendingApprovals = 0;
   try {
-    const { listPendingApprovals } = require('../approval-request-store');
+    const { listPendingApprovals } = require('../approval/approval-request-store');
     pendingApprovals = listPendingApprovals({ limit: 20 }).filter((item) => item.taskId === task.taskId).length;
   } catch { pendingApprovals = 0; }
   const latestIteration = iterations.length > 0

@@ -143,7 +143,7 @@ const notifyStub = {
   custom() {},
 };
 
-const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
+const { createToolsExecutor } = require('../server/helpers/tools-executor/tools-executor.js');
 const executor = createToolsExecutor({
   db,
   dbMod,

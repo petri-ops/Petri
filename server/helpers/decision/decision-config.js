@@ -2,11 +2,11 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const thresholds = require('./decision/decision-thresholds');
+const thresholds = require('./decision-thresholds');
 // BLOCK-199 P2 — 启用档优先级取配置 schema 单源（阈值/gates 的数值与证据仍归 decision-thresholds）。
-const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../vendor/shared-config/config-schema.js');
+const { resolve: resolveConfigLayers, resolveEnvEntry } = require('../../../vendor/shared-config/config-schema.js');
 // W7-05 — 决策模型 apiKey 走凭据库（与 ai-settings 同一ai-credentials.json/加密单源）。
-const { createCredentialStore, normalizeProvider } = require('./config/credential-store');
+const { createCredentialStore, normalizeProvider } = require('../config/credential-store');
 
 const POINT_FAMILY = 'decision-points';
 const DECISION_CREDENTIAL_PROVIDER = normalizeProvider('decision');
@@ -60,7 +60,7 @@ function decisionCredentialStore() {
 /** 持久化 provider 元数据（无 key 字段；mode 0600 与凭据库同档）。 */
 function persistDoc(doc) {
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  require('../../vendor/std/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true, mode: 0o600 }); // W5-03 原子写单源
+  require('../../../vendor/std/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true, mode: 0o600 }); // W5-03 原子写单源
 }
 
 function envValue(envKey) {
@@ -230,7 +230,7 @@ function setPointConfig(point, patch) {
   pointsMap.set(point, pointEntry);
   doc.points = Object.fromEntries(pointsMap);
   fs.mkdirSync(path.dirname(configPath()), { recursive: true });
-  require('../../vendor/std/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
+  require('../../../vendor/std/atomic-file').atomicWriteJson(configPath(), doc, { trailingNewline: true }); // W5-03 原子写单源
   return getPointRuntime(point);
 }
 

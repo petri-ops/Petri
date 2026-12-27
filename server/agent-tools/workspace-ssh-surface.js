@@ -12,7 +12,7 @@
 
 const crypto = require('crypto');
 
-const workspaceGateway = require('../helpers/workspace-gateway');
+const workspaceGateway = require('../helpers/tools/workspace-gateway');
 // BLOCK-77 P1 — 驻留创建链传输重试（dell 嵌套 ProxyJump 半死隧道实测：mux 首写 30s
 // 超时 → killSession 重建 → 重试即通；与直跑 runner 的 withTransportRetry 同款纪律）
 const { withTransportRetry } = require('../helpers/remote-execution/ssh-direct-runner');

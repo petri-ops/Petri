@@ -46,7 +46,7 @@ test('CUA 同意后仍拒绝换参数、过期与重复消费', async t => {
   assert.equal(call.mock.callCount(), 1);
 });
 test('只读原参按用户、项目、会话隔离，撤销即时生效', () => {
-  const store = require('../server/helpers/approval-request-store');
+  const store = require('../server/helpers/approval/approval-request-store');
   const rules = require('../server/helpers/approval/remembered-reads');
   const ctx = { userId: 'u', projectId: 'p', conversationId: 'c' };
   const args = { path: 'report.md' };

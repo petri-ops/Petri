@@ -28,7 +28,7 @@ function jsArray(source, name) {
 }
 
 const backend = read('../server/helpers/model3d/mesh-assets.js');
-const cadBackend = read('../server/helpers/cad-exchange.js');
+const cadBackend = read('../server/helpers/model3d/cad-exchange.js');
 const frontend = read('../frontend/src/lib/meshAssets.ts');
 const blender = read('../resources/model3d/blender_scene.py');
 const filesRoute = read('../server/routes/files.js');

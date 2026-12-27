@@ -40,7 +40,7 @@ async function _defaultModelCall({ historyMessages }) {
  */
 async function runChitchatFastPath({ taskId, effectiveMessages, _activeConv }, deps = {}) {
   const store = deps.store || require('../../agent-task-store');
-  const conv = deps.conv || require('../conversations');
+  const conv = deps.conv || require('../storage/conversations');
   const modelCall = deps.modelCall || _defaultModelCall;
 
   // 1) 模型直答先行——失败即 throw（零事件落库，调用方可安全回退现行 loop）

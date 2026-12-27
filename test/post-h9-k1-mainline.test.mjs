@@ -102,7 +102,7 @@ test('K-08：ai_usage 是单表 token 计量，写零 token 行会污染（禁�
   assert.equal(truth.singleTable, true);
   assert.equal(truth.tokenSemantics, true);
   assert.equal(truth.conversationFiltered, true);
-  const src = fs.readFileSync(path.join(ROOT, 'server/helpers/ai-usage.js'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'server/helpers/model/ai-usage.js'), 'utf8');
   assert.match(src, /conversation_id 为空的行不计入项目口径|conversation_id.*不计入/);
 });
 

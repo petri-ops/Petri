@@ -15,9 +15,9 @@ const logger = require('../../vendor/kernel-adapters/lib/logger');
 const dbMod = require('../db');
 
 const { logChatAudit } = require('../helpers/memory/memory-privacy');
-const { appendMessageToConversation } = require('../helpers/conversations');
+const { appendMessageToConversation } = require('../helpers/storage/conversations');
 const { callModelTask } = require('../helpers/model/model-tasks');
-const { buildSystemPromptParts } = require('../helpers/system-prompt');
+const { buildSystemPromptParts } = require('../helpers/agent/system-prompt');
 const { assembleMessages } = require('../helpers/agent/prompt-assembly');
 const { buildSiteSnapshotAsync, renderSiteSnapshotForPrompt } = require('../helpers/web/site-snapshot');
 const { buildFactsBlockAsync, backgroundExtractFacts } = require('../helpers/memory/user-facts');
@@ -37,7 +37,7 @@ const {
 const {
   estimateRequestTokens,
   computeContextBreakdown,
-} = require('../helpers/token-estimator');
+} = require('../helpers/model/token-estimator');
 
 const TOOL_SUMMARY_PRIVATE_KEYS = new Set([
   'jobDir', 'outputDir', 'resultDir', 'workDir', 'stdout', 'stderr', 'script',
@@ -293,7 +293,7 @@ module.exports = function registerAiChatRoute(app) {
 
     // BLOCK-20: token budget estimation + SSE event — fires before stream starts
     try {
-      const { getContextWindow } = require('../helpers/token-estimator');
+      const { getContextWindow } = require('../helpers/model/token-estimator');
       const activeModel = identityProfile && identityProfile.model || 'deepseek-chat';
       const activeProvider = identityProvider || 'deepseek';
       const { systemPromptTokens, messagesTokens, total } = estimateRequestTokens({

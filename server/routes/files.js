@@ -19,7 +19,7 @@ const { safeJoinUnder } = require('../../libs/libcore/path-safe');
 const { requireTrustedDesktopOrigin } = require('../../libs/libcore/local-request-boundary');
 const { adjudicateImportSource } = require('../helpers/ui/drag-source-roots');
 const { contentTypeFor } = require('../helpers/web/content-type');
-const workspaceGateway = require('../helpers/workspace-gateway');
+const workspaceGateway = require('../helpers/tools/workspace-gateway');
 const { clampInteger } = require('../helpers/agent/workspace-tools-internals'); // W8-15
 const TEMP_DIR = config.tempDir || '/tmp/petri-tmp';
 

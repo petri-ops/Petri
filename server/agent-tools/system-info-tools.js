@@ -56,7 +56,7 @@ async function tool_system_info(_args = {}, ctx = {}) {
       const db = require('../db');
       const project = typeof db.getProject === 'function' ? db.getProject(projectId) : null;
       if (project && project.workspace_kind === 'ssh') {
-        const { resolveWorkspaceBackend } = require('../helpers/workspace-gateway');
+        const { resolveWorkspaceBackend } = require('../helpers/tools/workspace-gateway');
         const resolved = resolveWorkspaceBackend(project);
         if (resolved.backend && resolved.backend.kind === 'ssh') {
           try {

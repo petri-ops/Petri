@@ -177,7 +177,7 @@ function seedInsert(db) {
   const { transitionRun, appendWorkbenchEvent } = require_(path.join(ROOT, 'server', 'helpers', 'workbench', 'workbench-state-machine.js'));
   ensureCompatSchema(db);
   const dbStore = require_(path.join(ROOT, 'server', 'db.js'));
-  const conversations = require_(path.join(ROOT, 'server', 'helpers', 'conversations.js'));
+  const conversations = require_(path.join(ROOT, 'server', 'helpers', 'storage', 'conversations.js'));
   // appendWorkbenchEvent/轨迹都落 task_events；该表 DDL 归 agent-task-store（模块加载期建，
   // 且其模块加载会 sweep 线上 running 任务——脚本绝不 require 它）。这里放同形防御性 DDL
   // + 唯一索引（dev 库已存在则 no-op）。

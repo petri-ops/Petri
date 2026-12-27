@@ -17,7 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { resolveWorkspaceBackend, safeRemoteJoin } = require('../workspace-gateway');
+const { resolveWorkspaceBackend, safeRemoteJoin } = require('../tools/workspace-gateway');
 
 const DEFAULT_INTERVAL_MS = 60 * 1000;
 const DEAD_TICKS_TO_FAIL = 2;

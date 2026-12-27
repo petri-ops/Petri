@@ -30,7 +30,7 @@ function _isFullOverride() {
 
 function _probeBlender() {
   try {
-    const { findBlenderBinary } = require('../helpers/blender-provider');
+    const { findBlenderBinary } = require('../helpers/model3d/blender-provider');
     return Boolean(findBlenderBinary());
   } catch {
     return true; // fail-open

@@ -23,14 +23,14 @@ const schema = require('../vendor/shared-config/config-schema.js');
 // （自猜就是第五份 data root 知识；这条链本身的合一属 W4b）。
 const userPrefs = require('../server/helpers/config/user-prefs.js');
 const skillPrefs = require('../server/compat/skill-prefs.js');
-const userRules = require('../server/helpers/agent-user-rules.js');
+const userRules = require('../server/helpers/agent/agent-user-rules.js');
 const mcpSettings = require('../server/helpers/mcp/mcp-settings.js');
 const toolPolicy = require('../server/helpers/mcp/mcp-tool-policy.js');
 const memoryPolicy = require('../server/helpers/config/memory-policy.js');
 const subagentProfile = require('../server/helpers/config/subagent-profile.js');
 const trustPolicy = require('../server/helpers/approval/trust-policy.js');
 const retention = require('../server/helpers/config/data-retention.js');
-const aiSettings = require('../server/helpers/ai-settings.js');
+const aiSettings = require('../server/helpers/model/ai-settings.js');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** 三族的落点文件与其在文件内的"键袋"位置（形状照现状读，不假设统一）。 */

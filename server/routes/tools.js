@@ -12,7 +12,7 @@ const {
   safeJoinUnder,
   createToolsAssetHandlers,
 } = require('../helpers/tools/tools-assets');
-const {createToolsExecutor} = require('../helpers/tools-executor');
+const {createToolsExecutor} = require('../helpers/tools-executor/tools-executor');
 const {createToolsMetadataRoutes} = require('./tools-metadata');
 const {createToolsPlatformRoutes} = require('./tools-platform');
 

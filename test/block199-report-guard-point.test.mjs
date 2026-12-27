@@ -17,7 +17,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'b199-guard-'));
 process.env.PETRI_DECISION_CONFIG_PATH = path.join(sandbox, 'decision-config.json');
-const decisionConfig = require(path.join(ROOT, 'server/helpers/decision-config.js'));
+const decisionConfig = require(path.join(ROOT, 'server/helpers/decision/decision-config.js'));
 const { isReportGuardEnabled } = require(path.join(ROOT, 'server/helpers/agent/report-guard.js'));
 
 const ENV_KEY = 'PETRI_JEV_REPORT_GUARD';

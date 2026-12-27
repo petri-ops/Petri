@@ -165,8 +165,8 @@ test('P1.4 — legacy SSE 双轨退役 + 组装单链断言（源码契约，pla
   assert.ok(chatSrc.includes('legacy_sse_retired'), 'legacy 请求返回 410 诚实拒绝');
   // 组装单链：chat.js 不再直 require 拼装件（与 agent-runner 双轨的 legacy require 清零）
   for (const banned of [
-    'helpers/system-prompt',
-    'helpers/knowledge-space',
+    'helpers/agent/system-prompt',
+    'helpers/knowledge/knowledge-space',
     'helpers/model/llm-client',
     'helpers/web/site-snapshot',
     'helpers/memory/user-facts',

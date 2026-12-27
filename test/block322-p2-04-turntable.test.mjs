@@ -53,7 +53,7 @@ test('BLOCK-322 P2-04 — 上下界只声明一处（schema 不抄数字）', ()
 
 test('BLOCK-322 P2-04 — Blender 侧按实测实名跑两遍并按目录发现取产物', () => {
   const python = read('../resources/model3d/blender_scene.py');
-  const provider = read('../server/helpers/blender-provider.js');
+  const provider = read('../server/helpers/model3d/blender-provider.js');
   assert.match(python, /def render_turntable\(out_dir, frames, elevation_deg, bounds\)/);
   assert.match(python, /parser\.add_argument\('--turntable', type=int, default=0\)/);
   assert.match(python, /parser\.add_argument\('--spin-elevation', type=float, default=20\.0\)/);
@@ -82,7 +82,7 @@ test('BLOCK-322 P2-04 — Blender 侧按实测实名跑两遍并按目录发现�
 
 test('BLOCK-322 P2-04 — 出片两步解耦：movie 能力缺席不得连坐丢弃已出盘的序列帧', () => {
   const python = read('../resources/model3d/blender_scene.py');
-  const provider = read('../server/helpers/blender-provider.js');
+  const provider = read('../server/helpers/model3d/blender-provider.js');
 
   // ① 序列帧先记账：mp4 段异常时 stills 必须已经在返回值里（macOS Blender 5.2.3 实测
   //    file_format 拒收 'FFMPEG'，旧实现把整批转盘判失败并丢掉 8 张已出盘的帧）。
@@ -110,7 +110,7 @@ test('BLOCK-322 P2-04 — 出片两步解耦：movie 能力缺席不得连坐丢
 });
 
 test('BLOCK-322 P2-04 — mp4 进成果登记、序列帧只作可核过程产物', () => {
-  const provider = read('../server/helpers/blender-provider.js');
+  const provider = read('../server/helpers/model3d/blender-provider.js');
   assert.match(provider, /report\.turntable\?\.video \|\| null,/);
   assert.match(provider, /const frameAssets = \(report\.turntable\?\.stills \|\| \[\]\)\.map\(describe\)/);
   assert.match(provider, /frameAssets,/, 'frameAssets 单独回传：帧图不进 outputs，否则 24 张近似帧会淹没成果面');

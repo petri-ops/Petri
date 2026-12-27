@@ -17,9 +17,9 @@
  * (Old name was being shadowed by hoisting and producing JSON.stringify(undefined) errors.)
  */
 
-const { askDecision } = require('../decision-api');
+const { askDecision } = require('../decision/decision-api');
 const { thresholdForPoint } = require('../decision/decision-thresholds');
-const { getPointRuntime } = require('../decision-config');
+const { getPointRuntime } = require('../decision/decision-config');
 const { loadScientificProfiles } = require('../../domain/pack-scientific-profiles');
 
 /** BLOCK-234 S5 — the standard-expression analysis-type vocabulary is pack data. */

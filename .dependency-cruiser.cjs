@@ -65,7 +65,7 @@ module.exports = {
       comment: 'W10-01 领域桶边界：内核机器层（agent-runner / loop-orchestrator / helpers/system-prompt）禁直引 packs/ 领域模块——领域消费面收敛到 agent-tools barrel 与 registry 单入口（runner/loop 经 barrel 拿领域符号，W10-06 解反向依赖）。新豁免走 pathNot 登记制，逐条留因。',
       severity: 'error',
       from: {
-        path: '^server/(agent-runner\\.js|loop-orchestrator\\.js|helpers/system-prompt\\.js)$',
+        path: '^server/(agent-runner\\.js|loop-orchestrator\\.js|helpers/agent/system-prompt\\.js)$',
       },
       to: { path: '/packs/' },
     },

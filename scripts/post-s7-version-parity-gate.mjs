@@ -27,8 +27,8 @@ const versions = require(path.join(ROOT, 'libs/libcore/schema-versions.js'));
 export const SCHEMA_REFERENCE_POINTS = [
   'server/mcp/registry/run-plugin-script.js',
   'server/plugin-loader/manifest.js',
-  'server/helpers/tools-executor.js',
-  'server/helpers/artifact-truth.js',
+  'server/helpers/tools-executor/tools-executor.js',
+  'server/helpers/artifact/artifact-truth.js',
   'server/domain/scientific-replay-package.js',
 ];
 

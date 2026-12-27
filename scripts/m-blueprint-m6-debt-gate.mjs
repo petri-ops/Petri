@@ -44,7 +44,7 @@ export function collectM6Views(root = ROOT) {
     'frontend/src/components/copilot/SimpleChat.tsx',
     'vendor/kernel-adapters/tools/tools-executor.js',
     'frontend/src/pages/project-workspace.tsx',
-    'server/helpers/scene3d.js',
+    'server/helpers/model3d/scene3d.js',
   ];
   const bigFiles = bigFileCandidates.map((rel) => ({ path: rel, lines: fs.existsSync(path.join(root, rel)) ? lines(rel, root) : 0, rewritten: false }));
 

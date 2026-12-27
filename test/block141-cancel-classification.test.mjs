@@ -191,7 +191,7 @@ test('BLOCK-128-① 竞窗契约：取消击杀在途时 finalize 必须落 canc
 });
 
 test('BLOCK-128-① 对照组：HTTP finalizeJobRun 链 in-process 取消收敛 cancelled + ③ ownership pid 落库', async () => {
-  const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
+  const { createToolsExecutor } = require('../server/helpers/tools-executor/tools-executor.js');
   const jobsDir = path.join(tempDir, 'tool-jobs-http');
   const executor = createToolsExecutor({
     db,

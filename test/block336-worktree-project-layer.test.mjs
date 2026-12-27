@@ -190,7 +190,7 @@ test('BLOCK-336 P2 deleteProject：非副本项目零回归（不碰 git、不�
 test('BLOCK-336 P2 REST：POST 透传 worktreeOf / PUT 改挂 400 / DELETE 脏树 409 与确认 200', async () => {
   const express = require('express');
   // conversations 表由 helper 模块加载即建（生产路径同源）；缺它 DELETE 会 500「no such table」
-  require(path.join(ROOT, 'server', 'helpers', 'conversations.js'));
+  require(path.join(ROOT, 'server', 'helpers', 'storage', 'conversations.js'));
   const router = require(path.join(ROOT, 'server', 'api-data.js'));
   const app = express();
   app.use(express.json());

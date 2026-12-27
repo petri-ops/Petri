@@ -10,7 +10,7 @@
  *   - goal 用量预算在**提交前**检查；已运行的 loop 不硬熔断（如实登记 skip）。
  */
 
-const store = require('../automation-store');
+const store = require('./automation-store');
 const logger = require('../../logger');
 
 const DEFAULT_INTERVAL_MS = 10_000;

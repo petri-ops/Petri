@@ -21,7 +21,7 @@ const { createRemoteJobRunner, AGENT_SCRIPT_HASH } = require('../helpers/remote-
 const { createTargetRegistry } = require('../helpers/remote-execution/target-registry');
 require('../helpers/remote-execution/ssh-transport');
 require('../helpers/remote-execution/node-agent');
-require('../helpers/artifact-truth');
+require('../helpers/artifact/artifact-truth');
 require('../packs/result/result-archive');
 const { createExecutionContext } = require('../domain/execution-context');
 const { resolveProjectRunLayout } = require('../domain/project-run-layout');
@@ -382,7 +382,7 @@ async function runPluginToolSshDirect({ sshProjectRow, jobDir, plugin, language,
     if (language === 'r') {
       // BLOCK-76 P3 — provenance 环境留痕平移：服务器 R 包清单（gateway exec 采集）
       try {
-        const gwResolved = require('../helpers/workspace-gateway').resolveWorkspaceBackend(sshProjectRow);
+        const gwResolved = require('../helpers/tools/workspace-gateway').resolveWorkspaceBackend(sshProjectRow);
         if (gwResolved.backend) {
           const envRes = await gwResolved.backend.exec('Rscript -e "writeLines(rownames(installed.packages()))"', gwResolved.root, 90);
           if (envRes.code === 0 && envRes.stdout.trim()) {
@@ -407,7 +407,7 @@ async function runPluginToolSshDirect({ sshProjectRow, jobDir, plugin, language,
     const outputs = await runner.listOutputs({ jobId }).catch(() => ({ ok: false, outputs: [] }));
     let manifest = null;
     try {
-      const gwRead = require('../helpers/workspace-gateway').resolveWorkspaceBackend(sshProjectRow).backend;
+      const gwRead = require('../helpers/tools/workspace-gateway').resolveWorkspaceBackend(sshProjectRow).backend;
       const mb = await gwRead.read(`results/jobs/${jobId}/output/manifest.json`);
       manifest = JSON.parse(mb.toString('utf8'));
     } catch { /* fail-soft: best-effort cleanup/optional lookup/idempotent DDL */ }

@@ -20,7 +20,7 @@ test('P0：根 model3d/ 与 data/ 消失，样本与归档就位', () => {
 });
 
 test('P0：decision-config 默认落 .petri-dev-user-data/data，脚本无根 data 回落', () => {
-  const dc = read('server/helpers/decision-config.js');
+  const dc = read('server/helpers/decision/decision-config.js');
   assert.match(dc, /\.petri-dev-user-data/);
   assert.doesNotMatch(dc, /process\.cwd\(\), ['"]data['"]\)/);
   const s = read('scripts/block118-dev-suggest-run.mjs');

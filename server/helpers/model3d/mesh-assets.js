@@ -14,8 +14,8 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { sha256File } = require('../artifact-truth');
-const { CAD_INPUT_FORMATS, CAD_INPUT_EXTENSIONS, MAX_CAD_BYTES } = require('../cad-exchange');
+const { sha256File } = require('../artifact/artifact-truth');
+const { CAD_INPUT_FORMATS, CAD_INPUT_EXTENSIONS, MAX_CAD_BYTES } = require('./cad-exchange');
 
 const MESH_INPUT_FORMATS = Object.freeze(['glb', 'gltf', 'stl', 'obj']);
 const MESH_INPUT_EXTENSIONS = Object.freeze(MESH_INPUT_FORMATS.map((format) => `.${format}`));

@@ -9,8 +9,8 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const scene3d = require('../scene3d');
-const blender = require('../blender-provider');
+const scene3d = require('./scene3d');
+const blender = require('./blender-provider');
 const { DEFAULT_RENDER_VIEWS } = require('./model3d-views');
 const { callVision } = require('../model/llm-client');
 const { imageDataUrlFromBuffer } = require('../agent/vision-image-io');

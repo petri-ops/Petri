@@ -19,7 +19,7 @@ const {
   terminateChildProcess,
 } = require('../server/helpers/tools/process-lifecycle.js');
 const { createToolsPlatformRoutes } = require('../server/routes/tools-platform.js');
-const { _test: toolsExecutorTest } = require('../server/helpers/tools-executor.js');
+const { _test: toolsExecutorTest } = require('../server/helpers/tools-executor/tools-executor.js');
 
 function fakeChild(killImpl) {
   const child = new EventEmitter();

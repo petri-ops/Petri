@@ -23,7 +23,7 @@ const tiers = require(path.join(ROOT, 'server/agent-tools/tool-surface-tiers.js'
 
 const PROMPT_FILES = [
   'server/agent-runner.js',
-  'server/helpers/system-prompt.js',
+  'server/helpers/agent/system-prompt.js',
   'server/helpers/agent/desktop-agent-prompt.js',
 ];
 const DEV_DB = path.join(ROOT, '.petri-dev-user-data', 'data', 'petri.db');

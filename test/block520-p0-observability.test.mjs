@@ -28,7 +28,7 @@ function runChild(body, extraEnv = {}) {
 // ---- OB-001 静态收敛 ----------------------------------------------------
 
 const CONSOLE_TARGETS = [
-  'server/helpers/tools-executor.js',
+  'server/helpers/tools-executor/tools-executor.js',
   'server/server-main.js',
   'server/routes/ai-chat.js',
   'server/server.js',

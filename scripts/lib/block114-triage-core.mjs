@@ -16,7 +16,7 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const decisionApi = require('../../server/helpers/decision-api.js');
+const decisionApi = require('../../server/helpers/decision/decision-api.js');
 const { thresholdForPoint } = require('../../server/helpers/decision/decision-thresholds.js');
 
 /** D-3（P0 校准证据 acceptance/block-114/calibration.json：θ=0.70 precision 95%/coverage 96.2%/

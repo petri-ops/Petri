@@ -5,13 +5,13 @@ const { createPrivateFileHandlersFactory } = require('../../../vendor/kernel-ada
 
 module.exports = createPrivateFileHandlersFactory({
     logger: require('../../../vendor/kernel-adapters/lib/logger.js'),
-    artifactContentTypeHint: require('../artifact-truth').artifactContentTypeHint,
+    artifactContentTypeHint: require('../artifact/artifact-truth').artifactContentTypeHint,
     ...require('./verified-file-snapshot'),
     ...require('../artifact/report-theme'),
     materializeFinalReport: require('../artifact/final-report').materializeFinalReport,
     createJobOutputReader: require('../remote-execution/job-output-reader').createJobOutputReader,
     resolveProjectRunLayout: require('../../domain/project-run-layout').resolveProjectRunLayout,
     resultFiles: require('./result-files'),
-    loadWorkspaceGateway: () => require('../workspace-gateway'),
+    loadWorkspaceGateway: () => require('../tools/workspace-gateway'),
     env: process.env,
 });

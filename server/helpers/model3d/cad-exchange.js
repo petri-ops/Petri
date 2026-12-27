@@ -17,7 +17,7 @@ const path = require('node:path');
 const { createRequire } = require('node:module');
 
 const requireFromHere = createRequire(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 const CAD_INPUT_FORMATS = Object.freeze(['step', 'stp', 'iges', 'igs']);
 const CAD_INPUT_EXTENSIONS = Object.freeze(CAD_INPUT_FORMATS.map((format) => `.${format}`));
 const CAD_FORMAT_ALIASES = Object.freeze({ stp: 'step', igs: 'iges' });

@@ -51,7 +51,7 @@ const SOURCE_FILES = Object.freeze([
   'server/domain/result-evidence-bundle.js',
   // git-repository-consent-schema.js removed by UI-462 (existing-repository retirement)
   'src/migrations/004_git_repository_consent.sql',
-  'server/helpers/ai-settings.js',
+  'server/helpers/model/ai-settings.js',
   'server/agent-runner.js',
   'server/helpers/agent/agent-loop-control.js',
   'server/packs/result/result-context-binding.js',
@@ -73,7 +73,7 @@ const COMMIT = /^[a-f0-9]{40}$/;
 const Database = require(require.resolve('better-sqlite3', {
   paths: [path.join(ROOT, 'server'), ROOT],
 }));
-const aiSettings = require('../server/helpers/ai-settings');
+const aiSettings = require('../server/helpers/model/ai-settings');
 const { ModelGateway, getProvider } = require('../vendor/kernel-adapters/providers/index.js');
 const {
   REQUIRED_INVARIANTS,

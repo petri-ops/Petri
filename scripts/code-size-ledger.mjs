@@ -66,7 +66,7 @@ const MANIFEST = [
   { path: 'frontend/src/hooks/useSkillStore.ts', wave: 'B', module: 'W-02' },
   { path: 'frontend/src/components/artifact-core/ResultStudioChangeSetPanel.tsx', wave: 'B', module: 'W-04' },
   { path: 'server/domain/result-changeset-service.js', wave: 'C', module: 'W-04' },
-  { path: 'server/helpers/tools-executor.js', wave: 'C', module: 'P-03' },
+  { path: 'server/helpers/tools-executor/tools-executor.js', wave: 'C', module: 'P-03' },
   { path: 'server/db.js', wave: 'C', module: 'P-01' },
   { path: 'server/domain/result-repository.js', wave: 'C', module: 'W-04' },
   { path: 'server/agent-tools/workspace-tools.js', wave: 'C', module: 'P-03' },

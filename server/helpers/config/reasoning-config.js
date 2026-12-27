@@ -32,7 +32,7 @@ const {
   isAllowedToken,
 } = require('../../../vendor/shared-config/reasoning-defaults.js');
 const thinkingLevel = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
-const aiSettings = require('../ai-settings.js');
+const aiSettings = require('../model/ai-settings.js');
 
 const FAMILY = 'reasoning';
 const SCALAR_KEYS = ['defaultLevel', 'anthropicHighBudgetTokens'];

@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const git = (...args) => execFileSync('git', ['-C', ROOT, ...args], { encoding: 'utf8' });
 
-const spPath = path.join(ROOT, 'server', 'helpers', 'system-prompt.js');
+const spPath = path.join(ROOT, 'server', 'helpers', 'agent', 'system-prompt.js');
 const spSrc = fs.readFileSync(spPath, 'utf8');
 
 function extractErrorI18NKeys(src) {
@@ -35,7 +35,7 @@ test('W5b ERROR_I18N 每个保留码在 core/src 都有生产者（-w 全词检�
   assert.ok(keys.length > 0);
   const dead = keys.filter((code) => {
     const hits = git('grep', '-l', '-w', code, '--', 'server', 'vendor', 'src').split('\n')
-      .filter((f) => f && !f.endsWith('server/helpers/system-prompt.js'));
+      .filter((f) => f && !f.endsWith('server/helpers/agent/system-prompt.js'));
     return hits.length === 0;
   });
   assert.deepEqual(dead, [], `以下错误码在 core/src 无生产者（web 时代死码）：${dead.join(', ')}`);

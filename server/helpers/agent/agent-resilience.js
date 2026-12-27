@@ -6,11 +6,11 @@ const { createAgentResilience } = require('../../../vendor/kernel-adapters/agent
 module.exports = createAgentResilience({
   resolveFlag: (key, env) => require('../config/feature-flags').resolveFlag(key, env),
   tokenEstimator: {
-    countMessages: (...args) => require('../token-estimator').countMessages(...args),
-    countTokens: (...args) => require('../token-estimator').countTokens(...args),
+    countMessages: (...args) => require('../model/token-estimator').countMessages(...args),
+    countTokens: (...args) => require('../model/token-estimator').countTokens(...args),
   },
   aiUsage: {
-    recordAiUsage: (...args) => require('../ai-usage').recordAiUsage(...args),
+    recordAiUsage: (...args) => require('../model/ai-usage').recordAiUsage(...args),
   },
   env: process.env,
 });

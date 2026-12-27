@@ -25,7 +25,7 @@ process.env.PETRI_DECISION_CONFIG_PATH = path.join(sandbox, 'decision-config.jso
 const transfer = require(path.join(ROOT, 'server/helpers/config/config-transfer.js'));
 const flags = require(path.join(ROOT, 'server/helpers/config/feature-flags.js'));
 const keymap = require(path.join(ROOT, 'server/helpers/config/keymap.js'));
-const aiSettings = require(path.join(ROOT, 'server/helpers/ai-settings.js'));
+const aiSettings = require(path.join(ROOT, 'server/helpers/model/ai-settings.js'));
 const reasoning = require(path.join(ROOT, 'server/helpers/config/reasoning-config.js'));
 
 test.after(() => {

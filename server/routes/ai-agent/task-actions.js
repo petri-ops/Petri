@@ -16,7 +16,7 @@ const resilienceMod = require('../../helpers/agent/agent-resilience');
  */
 
 const agentTaskStore = require('../../agent-task-store');
-const conversationHelper = require('../../helpers/conversations');
+const conversationHelper = require('../../helpers/storage/conversations');
 const { queueUserMessage, launchUserFollowup } = require('../../agent-tools/spawn-agent-tools');
 const { getToolCancellation } = require('../../helpers/tools/tool-cancel-registry');
 const { ackGuard } = require('../../helpers/approval/guard-ack-store');
@@ -27,7 +27,7 @@ const {
   approveTaskFingerprint,
   getApprovalRequest,
   buildPermissionResolvedEvent,
-} = require('../../helpers/approval-request-store');
+} = require('../../helpers/approval/approval-request-store');
 const { revalidateUpdatedInput } = require('../../agent-tools/approval-input-revalidation');
 // QODER-A2 P2 — 按需模型解释（零新依赖，fail-soft 不阻断审批）。
 const { resolveModelExplanation } = require('../../helpers/approval/approval-explanation');

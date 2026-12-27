@@ -25,7 +25,7 @@ const {
 } = require(path.join(ROOT, 'server/domain/execution-admission.js'));
 const { createProcessTools } = require(path.join(ROOT, 'server/agent-tools/workspace-tools/process-tools.js'));
 const { createSshWorkspaceSurface } = require(path.join(ROOT, 'server/agent-tools/workspace-ssh-surface.js'));
-const workspaceGateway = require(path.join(ROOT, 'server/helpers/workspace-gateway.js'));
+const workspaceGateway = require(path.join(ROOT, 'server/helpers/tools/workspace-gateway.js'));
 
 function makeTokenOpts(tool = 'workspace_exec_background') {
   const { token } = issueExecutionToken({

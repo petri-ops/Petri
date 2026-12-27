@@ -41,7 +41,7 @@ process.env.PETRI_LOCAL_DATA_DIR = dataDir;
   });
 }
 
-const userRules = require(resolve(root, 'server/helpers/agent-user-rules.js'));
+const userRules = require(resolve(root, 'server/helpers/agent/agent-user-rules.js'));
 const policy = require(resolve(root, 'server/agent-tools/agent-tool-policy.js'));
 const riskRules = require(resolve(root, 'vendor/kernel/policy/command-risk-rules.js'));
 const interceptorMod = require(resolve(root, 'server/agent-tools/agent-tool-interceptor.js'));
@@ -113,7 +113,7 @@ test('BLOCK-323 policy：allow 命中跳工具策略 ask/deny，但动态防护/
   assert.equal(hardFloor.decision, 'deny');
   assert.equal(hardFloor.reason, 'dynamic_guard');
   // 安全地板：循环防护仍拦（同指纹连续 ≥ 阈值）
-  const fingerprint = require(resolve(root, 'server/helpers/approval-request-store.js')).callFingerprint('workspace_exec', { command: 'npm install' });
+  const fingerprint = require(resolve(root, 'server/helpers/approval/approval-request-store.js')).callFingerprint('workspace_exec', { command: 'npm install' });
   const looped = policy.decideAgentToolCall({
     name: 'workspace_exec', args: { command: 'npm install' },
     ctx: {

@@ -21,7 +21,7 @@ const {
 const {
   callFingerprint,
   isFingerprintApproved,
-} = require('../helpers/approval-request-store');
+} = require('../helpers/approval/approval-request-store');
 const {
   classifyApprovalTier,
   tierFields,
@@ -526,7 +526,7 @@ function enrichDecisionWithTier(decision, { name, args = {}, ctx = {}, contract 
 
 function evaluateUserRules(name, args, ctx = {}) {
   // 纯函数委托：规则数组来自 ctx.userRules（拦截器注入），policy 不做 I/O。
-  return require('../helpers/agent-user-rules').evaluateUserRules(name, args, ctx && ctx.userRules);
+  return require('../helpers/agent/agent-user-rules').evaluateUserRules(name, args, ctx && ctx.userRules);
 }
 
 /** BLOCK-244 — 循环防护阈值（env 覆盖，2..10，默认 3）。 */

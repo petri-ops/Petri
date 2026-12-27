@@ -5,7 +5,7 @@
  * （POST-S7 H4/B-17）。
  *
  * 背景：同一批「结构版本号」曾在六处各写一份字面量——
- *   `server/helpers/artifact-truth.js`      ARTIFACT_TRUTH_VERSION = 1
+ *   `server/helpers/artifact/artifact-truth.js`      ARTIFACT_TRUTH_VERSION = 1
  *   `host/shared-backend/result-contracts.js`   RESULT_STUDIO_CONTRACT_VERSION = 1
  *   `host/shared-backend/delivery-manifest.js`         DELIVERY_MANIFEST_VERSION = 1
  *   `server/agent-tools/registry.js`        CONTRACT_VERSION = '1.0.0'

@@ -15,7 +15,7 @@
  */
 'use strict';
 
-const decisionApi = require('../decision-api');
+const decisionApi = require('./decision-api');
 const { configForPoint } = require('./decision-thresholds');
 
 /** fit 五级量表（score 题型 criteria，级号 0-4；answer.score=Σ级号×概率）。

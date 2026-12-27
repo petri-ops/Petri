@@ -47,7 +47,7 @@ const TMP_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'petri-b331-measure-'));
 }
 
 const { serializeToolResultForModel, MODEL_RESULT_LIMIT } = require(resolve(root, 'server/agent-tools/tool-execution.js'));
-const { countTokens, computeContextBreakdown } = require(resolve(root, 'server/helpers/token-estimator.js'));
+const { countTokens, computeContextBreakdown } = require(resolve(root, 'server/helpers/model/token-estimator.js'));
 
 const HEAD_SENTINEL = 'HEAD_SENTINEL_开头就有用的事实';
 const TAIL_SENTINEL = 'TAIL_SENTINEL_最后一行才是报错原因';

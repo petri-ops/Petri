@@ -49,13 +49,13 @@ const {
 const {
   createApprovalRequests,
   releaseApprovalRequests,
-} = require('./helpers/approval-request-store');
+} = require('./helpers/approval/approval-request-store');
 // BLOCK-244 Q1-REM — 结构化提问资源随任务释放（超时/取消如实降级）
 const { releaseUserQuestions } = require('./helpers/agent/user-question-store');
 // BLOCK-176 CP-18 — 任务级成本硬熔断（ai-settings costCapCny；上限未配置=零行为变化）
 const { resolveCostCapCny, isCostCapExceeded } = require('./helpers/model/cost-cap');
-const { getAiSettings } = require('./helpers/ai-settings');
-const { summarizeAiUsage } = require('./helpers/ai-usage');
+const { getAiSettings } = require('./helpers/model/ai-settings');
+const { summarizeAiUsage } = require('./helpers/model/ai-usage');
 // UI-523 — 每次模型调用的实测用量事件（composer 计量条数据源；纯函数构造）
 const { buildRunUsageEvent, createRunUsageTotals, accumulateRunUsage } = require('../vendor/kernel/model/run-usage.js');
 // BLOCK-179 — 正文工具块修复提升（扫描+fail-closed 决策；keep 零行为变化）
@@ -94,10 +94,10 @@ const {
 // localizeToolResult 定义在 helpers/system-prompt（agent-tools 不导出它）。
 // 此处曾错误地从 ./agent-tools 解构，得到 undefined，导致任何工具调用
 // 在 localizeToolResult(envelope.data) 处抛 "not a function"，agent task 整体 failed。
-const { localizeToolResult } = require('./helpers/system-prompt');
+const { localizeToolResult } = require('./helpers/agent/system-prompt');
 // BLOCK-51 P2 — 上下文熔断：预算估算 + 超窗修剪
 const { runContextBudgetStep } = require('./agent-tools/context-budget-step');
-const { countTokens } = require('./helpers/token-estimator');
+const { countTokens } = require('./helpers/model/token-estimator');
 const { createFreshnessTracker, applyFreshnessMark } = require('../vendor/kernel/agent/context-freshness.js');
 // BLOCK-155 — 真·单通道 vision：用户图片附件行在请求体侧内联为 image_url 部件
 //（纯变换，messages 本体不突变）；读图与 read_image 工具同源（vision-image-io）。
@@ -240,7 +240,7 @@ async function runLoop({
       if (payload) {
         accumulateRunUsage(runUsageTotals, payload);
         if (payload.promptTokens > 0 && modelName) {
-          const estPrompt = require('./helpers/token-estimator').countMessages(messages) + lastToolDefinitionsTokens;
+          const estPrompt = require('./helpers/model/token-estimator').countMessages(messages) + lastToolDefinitionsTokens;
           require('../vendor/kernel/model/model-token-ratios.js').observeRatio(modelName, estPrompt, payload.promptTokens);
         }
         _emit(payload);

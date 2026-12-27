@@ -40,7 +40,7 @@ export function collectMainlineTruth(root = ROOT) {
   const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
   const mcpShell = read('src/mcp-server.js');
   const registrySrc = read('server/mcp/registry.js');
-  const aiUsageSrc = read('server/helpers/ai-usage.js');
+  const aiUsageSrc = read('server/helpers/model/ai-usage.js');
   const permissionsSrc = read('vendor/kernel-adapters/approval/permissions.js');
   const ideContractsSrc = read('server/mcp/ide-tools/contracts.js');
   const viewerSrc = read('frontend/src/components/artifact-core/viewerRegistry.ts');

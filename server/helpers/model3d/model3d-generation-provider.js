@@ -44,7 +44,7 @@ function resolveApiKey() {
   if (direct && String(direct).trim()) return String(direct).trim();
   try {
     // 懒加载：不把 ai-settings 的初始化副作用带进纯工具测试。
-    const aiSettings = require('../ai-settings');
+    const aiSettings = require('../model/ai-settings');
     return String(aiSettings.getApiKey('tripo') || '').trim();
   } catch {
     return '';

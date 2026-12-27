@@ -10,7 +10,7 @@ const {
   findInputOverride,
   consumeInputOverride,
   recordToolCall,
-} = require('../helpers/approval-request-store');
+} = require('../helpers/approval/approval-request-store');
 // BLOCK-244 — 逐工具审批策略（ask/deny/allow）在拦截器注入，policy 保持纯函数。
 const toolApprovalPolicy = require('../helpers/approval/tool-approval-policy');
 
@@ -160,7 +160,7 @@ function attachApprovalRequest(ctx, { name, args, decision, entry }) {
     };
     const intent = approvalIntent(entry, name, decision);
     const source = ctx.taskKind === 'subagent' ? 'side-task' : 'main';
-    const registered = require('../helpers/approval-request-store').registerApprovalRequest(store, {
+    const registered = require('../helpers/approval/approval-request-store').registerApprovalRequest(store, {
       toolName: name,
       args,
       guardKey: decision.guardKey,
@@ -198,7 +198,7 @@ function attachApprovalRequest(ctx, { name, args, decision, entry }) {
 function recordPolicyObservation(ctx, observation, { name, args }) {
   if (!observation) return;
   try {
-    const { boundedJsonPreview } = require('../helpers/approval-request-store');
+    const { boundedJsonPreview } = require('../helpers/approval/approval-request-store');
     const preview = boundedJsonPreview(args);
     void require('../helpers/approval/policy-observation-store')
       .recordObservation({
@@ -215,7 +215,7 @@ function recordPolicyObservation(ctx, observation, { name, args }) {
 function recordAutoAllow(ctx, autoAllowed, { name, args }) {
   if (!autoAllowed) return;
   try {
-    const { boundedJsonPreview } = require('../helpers/approval-request-store');
+    const { boundedJsonPreview } = require('../helpers/approval/approval-request-store');
     const preview = boundedJsonPreview(args);
     void require('../helpers/approval/policy-observation-store')
       .recordObservation({
@@ -329,7 +329,7 @@ function createAgentToolInterceptor(options = {}) {
     // BLOCK-160 W2 P2（ORC-1）— 用户规则注入（fail-soft 缓存读；零文件=零规则零行为）
     if (!ctx.userRules) {
       try {
-        ctx = { ...ctx, userRules: require('../helpers/agent-user-rules').loadUserRules() };
+        ctx = { ...ctx, userRules: require('../helpers/agent/agent-user-rules').loadUserRules() };
       } catch { /* 规则层故障不阻断调用（fail-soft） */ }
     }
     // BLOCK-243 — MCP 信任位：调用时重读 server policy（投影快照不作放行依据）。
@@ -405,7 +405,7 @@ function createAgentToolInterceptor(options = {}) {
     );
     if (initialDecision.decision === 'deny') {
       if (recordedFingerprint && initialDecision.error !== 'loop_guard') {
-        try { require('../helpers/approval-request-store').removeToolCall(ctx, recordedFingerprint); } catch { /* ignore */ }
+        try { require('../helpers/approval/approval-request-store').removeToolCall(ctx, recordedFingerprint); } catch { /* ignore */ }
       }
       // BLOCK-171 CP-2 — 确认通道键随拒绝对外透出（存量缺陷修复：policyResult
       // 曾丢弃 extra，guardKey 从未到达 envelope，确认 UI 无从确认）。
@@ -426,7 +426,7 @@ function createAgentToolInterceptor(options = {}) {
     );
     if (decision.decision === 'deny') {
       if (recordedFingerprint && decision.error !== 'loop_guard') {
-        try { require('../helpers/approval-request-store').removeToolCall(ctx, recordedFingerprint); } catch { /* ignore */ }
+        try { require('../helpers/approval/approval-request-store').removeToolCall(ctx, recordedFingerprint); } catch { /* ignore */ }
       }
       return policyResult(decision, {
         ...approvalFields(decision),
@@ -438,7 +438,7 @@ function createAgentToolInterceptor(options = {}) {
     // 同指纹再次调用需重新审批（一次放行=一次执行尝试，handler 失败需重批）。
     if (decision.fingerprintConsumable) {
       try {
-        require('../helpers/approval-request-store').consumeFingerprint(ctx, decision.fingerprintConsumable);
+        require('../helpers/approval/approval-request-store').consumeFingerprint(ctx, decision.fingerprintConsumable);
       } catch { /* 消耗失败不阻断执行 */ }
     }
     // BLOCK-323 放权坡道 — 观察/自动放行留痕：只在最终 allow 决策上落账

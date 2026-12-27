@@ -103,7 +103,7 @@ test('负测 K-01：把默认上限改成 200 或把数组改成对象 → 判�
 
 // ③ 复合索引
 test('K-12：copilot_* 唯一 DDL 通道内新增幂等复合索引（ts+id 稳定游标）', () => {
-  const src = read('server/helpers/conversations.js');
+  const src = read('server/helpers/storage/conversations.js');
   assert.match(src, /CREATE INDEX IF NOT EXISTS idx_msg_conv_ts_id ON copilot_messages\(conversation_id, ts ASC, id\)/);
   assert.doesNotMatch(src, /ON copilot_messages\(conversation_id, rowid\)/, 'rowid 是伪列，不可写进 CREATE INDEX（实测 SQLITE_ERROR）');
   assert.equal((src.match(/CREATE INDEX IF NOT EXISTS/g) || []).length >= 5, true);
@@ -132,7 +132,7 @@ test('负测：把 rowid 写进 CREATE INDEX 必抛 SQLITE_ERROR（防回退）'
 test('K-12 校准：task_events(task_id, seq) 索引已由 BLOCK-106 P2 建立，不重复建且不得越通道', () => {
   const store = read('server/agent-task-store.js');
   assert.match(store, /CREATE INDEX IF NOT EXISTS idx_task_events_task_seq ON task_events\(task_id, seq\)/);
-  const conv = read('server/helpers/conversations.js');
+  const conv = read('server/helpers/storage/conversations.js');
   assert.doesNotMatch(conv, /CREATE INDEX[^\n]*ON task_events/, 'conversations.js 不建 task_events 索引（表不在此通道）');
 });
 

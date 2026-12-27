@@ -11,9 +11,9 @@
  */
 'use strict';
 
-const { askDecision } = require('../decision-api');
+const { askDecision } = require('./decision-api');
 const { thresholdForPoint } = require('./decision-thresholds');
-const { getPointRuntime } = require('../decision-config');
+const { getPointRuntime } = require('./decision-config');
 
 // D-3（P0 校准：θ=0.70 时 chitchatRecall=1.0 / precision=1.0 / taskFalseAdoption=0，
 // 留轮间漂移余量；证据 acceptance/block-112/calibration.json）。

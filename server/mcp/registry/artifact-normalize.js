@@ -4,7 +4,7 @@
 // （原 mcp/registry.js 596-651 行，纯搬运零行为变化）。
 
 const path = require('path');
-const { isSafeFlatFilename, isInternalArtifactName } = require('../../helpers/artifact-truth');
+const { isSafeFlatFilename, isInternalArtifactName } = require('../../helpers/artifact/artifact-truth');
 
 function _inferArtifactType(item, filename) {
   const explicit = item && (item.type || item.kind);

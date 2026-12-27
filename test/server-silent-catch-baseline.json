@@ -6,7 +6,7 @@
   "files": {
     "server/domain/r-libs-resolver.js": 1,
     "server/domain/result-schema.js": 1,
-    "server/helpers/knowledge-space.js": 1,
+    "server/helpers/knowledge/knowledge-space.js": 1,
     "server/loop-orchestrator.js": 3,
     "server/mcp/registry/run-plugin-script.js": 8
   }

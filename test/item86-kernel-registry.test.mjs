@@ -76,7 +76,7 @@ test('HK-86-4（值岗）：真实模块已从 locator 取服务、不再反向 
     );
   }
   // automation-store 不再 require registry
-  const store = fs.readFileSync(path.join(ROOT, 'server/helpers/automation-store.js'), 'utf8');
+  const store = fs.readFileSync(path.join(ROOT, 'server/helpers/automation/automation-store.js'), 'utf8');
   assert.equal(/require\((['"]).*agent-tools\/registry\1\)/.test(store), false,
     'automation-store 不得 require agent-tools/registry（改走 kernel-registry）');
   // tool-defs 不再 require registry（环 D 的反向边）

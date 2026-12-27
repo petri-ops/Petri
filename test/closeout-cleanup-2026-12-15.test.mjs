@@ -59,7 +59,7 @@ test('收尾3：canonical JSON/helper/常量/导出清理落地且边界不破',
   for (const rel of [
     'vendor/kernel/loop/loop-contract.js', 'vendor/kernel/harness/harness-state.js',
     'server/domain/artifact-profiles.js', 'server/domain/result-ref-transaction-schema.js',
-    'server/helpers/automation/workflow-script.js', 'server/helpers/scene3d.js',
+    'server/helpers/automation/workflow-script.js', 'server/helpers/model3d/scene3d.js',
   ]) {
     const text = read(rel);
     assert.ok(text.includes('canonical-json'), `${rel} 应改用 kernel canonical-json 单源`);

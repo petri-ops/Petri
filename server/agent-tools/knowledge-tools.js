@@ -6,7 +6,7 @@
  * 只读检索：category=retrieval / sideEffect=none / R0 —— 所有访问档位可用。
  */
 
-const ks = require('../helpers/knowledge-space');
+const ks = require('../helpers/knowledge/knowledge-space');
 const { getDatabase } = require('../db');
 
 const MAX_HITS = 8;

@@ -250,7 +250,7 @@ test('#7 对照：非域语义文件输入（deg_table，含小数）不做域�
 // ── HTTP multipart 既有路径行为不变（B 轨只加不改）──────────────────────────
 
 test('#7 HTTP 对照：坏 counts multipart 直跑仍 400 domain_validation_failed（既有行为不变）', async () => {
-  const { createToolsExecutor } = require('../server/helpers/tools-executor.js');
+  const { createToolsExecutor } = require('../server/helpers/tools-executor/tools-executor.js');
   const jobsDir = path.join(tempDir, 'tool-jobs-http');
   fs.mkdirSync(jobsDir, { recursive: true });
   const scriptsDir = path.join(tempDir, 'tool-scripts');

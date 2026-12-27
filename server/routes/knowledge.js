@@ -12,9 +12,9 @@ const fs = require('fs');
 const multer = require('multer');
 const sqlite = require('../db').getDatabase();
 const { embeddingRoleAvailable } = require('../helpers/memory/embedding-availability');
-const ks = require('../helpers/knowledge-space');
+const ks = require('../helpers/knowledge/knowledge-space');
 const ingest = require('../helpers/knowledge/knowledge-ingest');
-const { getAiSettings } = require('../helpers/ai-settings');
+const { getAiSettings } = require('../helpers/model/ai-settings');
 
 const upload = multer({
   storage: multer.memoryStorage(),

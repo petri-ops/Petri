@@ -46,7 +46,7 @@ const {
   recordAiUsage,
   estimateCostCNY: _estimateCostCNY,
   AI_PRICING: _AI_PRICING,
-} = require('./helpers/ai-usage');
+} = require('./helpers/model/ai-usage');
 
 const {
   _gatherAnalysisContextForMethods,

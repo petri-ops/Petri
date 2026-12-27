@@ -33,7 +33,7 @@ const require = createRequire(import.meta.url);
 }
 
 const db = require('../server/db');
-const gateway = require('../server/helpers/workspace-gateway');
+const gateway = require('../server/helpers/tools/workspace-gateway');
 const express = require('express');
 
 let server;

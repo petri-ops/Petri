@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const scene3d = require('../server/helpers/scene3d.js');
+const scene3d = require('../server/helpers/model3d/scene3d.js');
 
 const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -179,7 +179,7 @@ test('BLOCK-322 P3-02a — 求值只在 resolveSceneSpec，构建侧自动吃到
 });
 
 test('BLOCK-322 P3-02a — 约束白名单跨语言逐值一致，预览端不自行求解', () => {
-  const backend = read('../server/helpers/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
+  const backend = read('../server/helpers/model3d/scene3d.js') + read('../server/helpers/model3d/scene3d-validation.js');
   const frontend = read('../frontend/src/lib/scene3d.ts');
   const grabSet = (source, name) => {
     const match = source.match(new RegExp(`${name}[^=\\n]*=\\s*new Set\\(\\[([^\\]]*)\\]`));

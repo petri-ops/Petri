@@ -79,7 +79,7 @@ try {
 // llm-providers 调 aiUsageHelper.recordAiUsage() 能真正写库。
 // 注意：require('../libs/libcore') 走相对路径解析到 libs/libcore/index.js barrel。
 try {
-  const aiUsageImpl = require('./helpers/ai-usage');
+  const aiUsageImpl = require('./helpers/model/ai-usage');
   require('../libs/libcore').configure({
     getConfig: () => require('./config'),
     recordAiUsage: aiUsageImpl.recordAiUsage,

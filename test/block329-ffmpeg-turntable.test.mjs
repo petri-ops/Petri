@@ -159,7 +159,7 @@ test('BLOCK-329 — composeTurntable 无可用帧时如实失败，不产出空�
 });
 
 test('BLOCK-329 — provider 接线位置：读 report 后补片、登记 outputs 前完成、失败不覆盖 Blender 原因', () => {
-  const provider = read('server/helpers/blender-provider.js');
+  const provider = read('server/helpers/model3d/blender-provider.js');
 
   assert.match(provider, /require\('\.\/media\/ffmpeg-turntable'\)/, '回退能力走独立 helper，不塞回 provider');
   assert.match(provider, /const report = JSON\.parse\(fs\.readFileSync\(reportPath, 'utf8'\)\);\s*\n\s*await applyTurntableVideoFallback/,

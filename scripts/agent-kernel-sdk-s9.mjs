@@ -192,7 +192,7 @@ try {
   `report=${reportPayload && reportPayload.fileName} override=${dispatch.runtime.runtimeBin}`);
 
   // 4. tools-executor core
-  const oldCore = require(path.join(ROOT, 'server/helpers/tools-executor.js'));
+  const oldCore = require(path.join(ROOT, 'server/helpers/tools-executor/tools-executor.js'));
   const coreAdapter = require(path.join(ROOT, `${AD}/tools/tools-executor.js`));
   const noop = () => {};
   const fakeResultFiles = Object.fromEntries([
@@ -211,7 +211,7 @@ try {
     preflight: { evaluateRuntimePreflight: () => ({ ready: true }), HEARTBEAT_INTERVAL_MS: 1, TOOL_LIFECYCLE: {} },
     activeJob: fakeActiveJob,
   });
-  const binderText = read('server/helpers/tools-executor.js');
+  const binderText = read('server/helpers/tools-executor/tools-executor.js');
   const adapterText = read(`${AD}/tools/tools-executor.js`);
   gate('tools_executor_core_adapter',
     typeof oldCore.createToolsExecutor === 'function' && Object.keys(oldCore._test).length === 26

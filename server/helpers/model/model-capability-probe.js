@@ -9,7 +9,7 @@
  */
 
 const { modelGateway } = require('./model-gateway');
-const { getAiSettings } = require('../ai-settings');
+const { getAiSettings } = require('./ai-settings');
 const { isUnknownParameterError } = require('../../../vendor/kernel-adapters/providers/thinking-level.js');
 
 const PROBE_TIMEOUT_MS = 15000;

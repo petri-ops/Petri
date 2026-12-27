@@ -152,7 +152,7 @@ function createCommandHelpers({ platform }) {
   // BLOCK-54 P1 — token 级输出预算截断（tiktoken countTokens，fallback chars/4）
   function applyOutputTokenBudget(text, budget) {
     if (!text) return { text: '', truncated: false };
-    const { countTokens } = require('../../helpers/token-estimator');
+    const { countTokens } = require('../../helpers/model/token-estimator');
     const tokens = countTokens(text);
     if (tokens <= budget) return { text, truncated: false };
     let cut = text.slice(0, Math.max(Math.floor((text.length * budget) / tokens) - 64, 1));

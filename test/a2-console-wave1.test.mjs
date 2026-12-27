@@ -26,7 +26,7 @@ const consoleCount = (src) => (src.match(/console\./g) || []).length;
 const TARGETS = {
   'server/mcp/registry/run-plugin-script.js': 0,
   'server/routes/feedback.js': 0,
-  'server/helpers/conversations.js': 0,
+  'server/helpers/storage/conversations.js': 0,
   'server/cache-manager.js': 0,
   'server/routes/ai-agent/events.js': 0,
 };

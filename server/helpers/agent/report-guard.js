@@ -16,7 +16,7 @@
 'use strict';
 
 const judgeCore = require('../decision/judge-core');
-const decisionConfig = require('../decision-config');
+const decisionConfig = require('../decision/decision-config');
 
 function isReportGuardEnabled() {
   // BLOCK-199 P4② — 启用判定接配置中心（env 仍最高优先、默认关语义一字未改）：

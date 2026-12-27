@@ -24,7 +24,7 @@ const {
 function capabilityInputs() {
   let visionAvailable = false;
   try {
-    const settings = require('../../helpers/ai-settings').getAiSettings();
+    const settings = require('../../helpers/model/ai-settings').getAiSettings();
     // BLOCK-455 — 视觉可用性按各渠道默认模型的解析能力（模型级覆写优先）。
     const { resolveModelCapabilities } = require('../../../vendor/kernel/model/model-profile.js');
     visionAvailable = Array.isArray(settings.model_profiles)

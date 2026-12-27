@@ -207,7 +207,7 @@ test('非 HTTP 写面的族：确实没有 HTTP 入口 + 写面有拒绝码 + IP
 });
 
 test('RUNTIME_POINTS 与注册表接点集合双向相等（report-guard 那类隐藏开关不得复发）', () => {
-  const src = read('server/helpers/decision-config.js');
+  const src = read('server/helpers/decision/decision-config.js');
   const block = src.slice(src.indexOf('const RUNTIME_POINTS'), src.indexOf('};', src.indexOf('const RUNTIME_POINTS')));
   const runtimePoints = [...block.matchAll(/^\s*'([a-z0-9-]+)':\s*\{/gm)].map((m) => m[1]);
   assert.ok(runtimePoints.length >= 6, `扫到的接点数异常（${runtimePoints.length}）：正则失配还是接点被删？`);
@@ -223,7 +223,7 @@ test('RUNTIME_POINTS 与注册表接点集合双向相等（report-guard 那类�
 });
 
 test('接点 envKey 两处同源（注册表别名不能与代码实际读取的变量漂移）', () => {
-  const src = read('server/helpers/decision-config.js');
+  const src = read('server/helpers/decision/decision-config.js');
   for (const entry of schema.CONFIG_KEYS.filter((e) => e.family === 'decision-points' && e.path.endsWith('.enabled'))) {
     const point = entry.path.split('.')[0];
     const line = src.split('\n').find((l) => l.includes(`'${point}':`));

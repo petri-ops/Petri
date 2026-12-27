@@ -19,7 +19,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
-const ks = require('../knowledge-space');
+const ks = require('./knowledge-space');
 const logger = require('../../logger');
 const { parseDocument, checkSupported } = require('./knowledge-parsers');
 // BLOCK-454 P3 — 扫描件（无文本层）PDF 的 OCR 补解析（云 adapter，默认关；见 ocr-config）。

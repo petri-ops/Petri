@@ -25,7 +25,7 @@ const coreRequire = createCoreRequire(path.join(ROOT, 'server/package.json'));
 // 的模块解析：用 coreRequire 先加载一次 estimator 内部依赖链。
 void coreRequire;
 
-const estimator = coreRequire(path.join(ROOT, 'server/helpers/token-estimator.js'));
+const estimator = coreRequire(path.join(ROOT, 'server/helpers/model/token-estimator.js'));
 const ratios = require(path.join(ROOT, 'vendor/kernel/model/model-token-ratios'));
 
 test('BLOCK-163 MDL-1 预算窗口：preset 优先；已知模型 resolved:true', async () => {

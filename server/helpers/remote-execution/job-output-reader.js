@@ -11,7 +11,7 @@
  * 诚实降级（超限抛 artifact_too_large，与本地 MAX_PREVIEW_BYTES 预算同哲学）。
  */
 
-const { safeRemoteJoin, resolveWorkspaceBackend } = require('../workspace-gateway');
+const { safeRemoteJoin, resolveWorkspaceBackend } = require('../tools/workspace-gateway');
 const { withTransportRetry, isRetryableError } = require('./ssh-direct-runner');
 const logger = require('../../logger');
 

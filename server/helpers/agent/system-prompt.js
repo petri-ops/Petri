@@ -15,7 +15,7 @@
 // CACHE METRICS (exported for monitoring)
 // ============================================================================
 // EVO-2 — 自进化经验 prompt 段渲染器（纯函数，动态段注入）
-const { renderSelfEvolutionForPrompt } = require('./learning/lesson-render');
+const { renderSelfEvolutionForPrompt } = require('../learning/lesson-render');
 
 const cacheMetrics = {
   staticBuilds: 0,
@@ -324,7 +324,7 @@ function loadWorkingTreeRejectEntries(userDataDir, options = {}) {
     if (!_EVO_SEEN_REJECTS.has(rejectKey)) {
       if (_EVO_SEEN_REJECTS.size >= _EVO_SEEN_REJECTS_MAX) _EVO_SEEN_REJECTS.clear();
       _EVO_SEEN_REJECTS.add(rejectKey);
-      require('./observability/incident-log').recordIncident({
+      require('../observability/incident-log').recordIncident({
         source: 'reject',
         errorCode: 'working_tree_reject',
         tool: obj.file || null,
@@ -518,7 +518,7 @@ function buildSystemPromptSections(context, runtimeIdentity = {}) {
     // 声明 auditSource，引擎零业务词）；非受治理仓返回 ''（零变化），失败不阻断 prompt。
     if (typeof context.workspacePath === 'string' && context.workspacePath) {
       try {
-        const { renderGovernanceRuntimeSection } = require('../governance/workspace-rules.js');
+        const { renderGovernanceRuntimeSection } = require('../../governance/workspace-rules.js');
         // BLOCK-337 P7③ — 会话侧若装了规则账本（governanceLedgerEntries），降级 observe
         // 的规则按观察档渲染；未装载时缺省 undefined = 全部 enforce（零行为变化）。
         add(renderGovernanceRuntimeSection({

@@ -90,7 +90,7 @@ before(async () => {
     // 测试注入：不触达真实 provider；记录调用参数并模拟正常完成
     runAgentLoop(opts) {
       stubLoopCalls.push(opts);
-      const runtime = require(resolve('server/helpers/runtime.js'));
+      const runtime = require(resolve('server/helpers/runtime/runtime.js'));
       try { runtime.aiTaskConcurrencyRelease(opts.userId, opts.taskId); } catch {}
       return Promise.resolve({ assistantText: 'resumed-done' });
     },

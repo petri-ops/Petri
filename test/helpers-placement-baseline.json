@@ -2,25 +2,6 @@
   "_about": "UPG-P0-04 server/helpers/ 顶层文件冻结基线：232→60（按域下沉 172 个到子目录）；新增文件必须进域子目录，既有 60 顶层文件只减不增。",
   "schemaVersion": 1,
   "updatedAt": "2026-12-27",
-  "total": 18,
-  "files": [
-    "agent-user-rules.js",
-    "ai-settings.js",
-    "ai-usage.js",
-    "approval-request-store.js",
-    "artifact-truth.js",
-    "automation-store.js",
-    "blender-provider.js",
-    "cad-exchange.js",
-    "conversations.js",
-    "decision-api.js",
-    "decision-config.js",
-    "knowledge-space.js",
-    "runtime.js",
-    "scene3d.js",
-    "system-prompt.js",
-    "token-estimator.js",
-    "tools-executor.js",
-    "workspace-gateway.js"
-  ]
+  "total": 0,
+  "files": []
 }

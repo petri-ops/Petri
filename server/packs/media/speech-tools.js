@@ -24,7 +24,7 @@ function toolFailure(code, message, extra = {}) {
 /** item98：语音是本机的付费窄口，成功/失败都要进 ai_usage（零 token，成本由窄口自己记账）。 */
 function recordUsage(deps, ctx, startedAt, fields) {
   try {
-    const recordAiUsage = deps.recordAiUsage || require('../../helpers/ai-usage').recordAiUsage;
+    const recordAiUsage = deps.recordAiUsage || require('../../helpers/model/ai-usage').recordAiUsage;
     recordAiUsage({
       userId: (ctx && ctx.userId) || null,
       taskId: (ctx && ctx.taskId) || null,

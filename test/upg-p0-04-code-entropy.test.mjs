@@ -104,7 +104,7 @@ test('巨型文件：Top 5 主文件 ≤1,000 行、拆分模块 ≤700 行、CS
   const origins = {
     'frontend/src/pages/project-workspace.module.css': 1000,
     'frontend/src/components/copilot/simple-chat.css': 1000,
-    'server/helpers/tools-executor.js': 1000,
+    'server/helpers/tools-executor/tools-executor.js': 1000,
     'frontend/src/components/copilot/SimpleChat.tsx': 1000,
     'server/loop-orchestrator.js': 1000,
   };
@@ -134,7 +134,7 @@ test('巨型文件：Top 5 主文件 ≤1,000 行、拆分模块 ≤700 行、CS
   }
   // 其余新拆分模块 ≤700
   const splitDirs = [
-    'server/helpers/tools-executor',
+    'server/helpers/tools-executor/tools-executor',
     'server/helpers/loop-orchestrator',
     'frontend/src/components/copilot/SimpleChat',
   ];

@@ -7,13 +7,13 @@ module.exports = /** @type {any} */ (createConversationCompaction)({
   memoryPolicy: require('../config/memory-policy'),
   resolveFlag: (key, env) => require('../config/feature-flags').resolveFlag(key, env),
   tokenEstimator: {
-    countMessages: (...args) => require('../token-estimator').countMessages(.../** @type {[any, any?]} */ (args)),
-    countTokens: (...args) => require('../token-estimator').countTokens(.../** @type {[any]} */ (args)),
+    countMessages: (...args) => require('../model/token-estimator').countMessages(.../** @type {[any, any?]} */ (args)),
+    countTokens: (...args) => require('../model/token-estimator').countTokens(.../** @type {[any]} */ (args)),
   },
   agentResilience: require('../agent/agent-resilience'),
   getCallModelTask: () => require('../model/model-tasks').callModelTask,
   memoryOutbound: require('./memory-outbound'),
-  getChatModelPreset: (presetId) => require('../ai-settings').getChatModelPreset(presetId),
+  getChatModelPreset: (presetId) => require('../model/ai-settings').getChatModelPreset(presetId),
   getAgentTaskStore: () => require('../../agent-task-store'),
   hostEnv: process.env,
 });

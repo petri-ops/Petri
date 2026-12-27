@@ -38,7 +38,7 @@ before(async () => {
   const { runMigrations } = require(resolve('src/migration-runner.js'));
   // W5-05 起含 await 点（迁移前备份）——必须 await 完成态再 require db
   await runMigrations(dbPath, resolve('src/migrations'));
-  require(resolve('server/helpers/conversations'));
+  require(resolve('server/helpers/storage/conversations'));
   adb = require(resolve('server/db')).getAsyncDatabase();
   const express = require('express');
   const app = express();

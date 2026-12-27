@@ -22,7 +22,7 @@ function toolFailure(code, message) {
 /** item98：视频成片消费真实云 TTS/模型，成功/失败都写 ai_usage（token 由窄口自己记账）。 */
 function recordUsage(deps, ctx, startedAt, fields) {
   try {
-    const recordAiUsage = deps.recordAiUsage || require('../../helpers/ai-usage').recordAiUsage;
+    const recordAiUsage = deps.recordAiUsage || require('../../helpers/model/ai-usage').recordAiUsage;
     recordAiUsage({
       userId: (ctx && ctx.userId) || null,
       taskId: (ctx && ctx.taskId) || null,
