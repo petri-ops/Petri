@@ -1,15 +1,15 @@
 # 当前交接（自动生成）
 
 > 本文件由 `scripts/handoff-auto.mjs` 在每次 `npm run closeout` 末尾自动生成（勿手改），仅保留最新工作交接状态。
-> 生成时间：2026-12-27 · HEAD：`9b671112d` · 分支：`main` · 工作树：有 5 个未提交改动（closeout 后提交）
+> 生成时间：2026-12-27 · HEAD：`999a2ff8d` · 分支：`main` · 工作树：有 3 个未提交改动（closeout 后提交）
 
 ## 最近提交
+- 999a2ff8d feat(titlebar): UI-843 实时展示异步任务、步骤与待确认入口
+- b78db4162 docs(handoff): 新增 2026-12-27 架构、进度与路线交接文档
 - 9b671112d docs(audit): 签收 UI-840 为 verified
 - 8a957af57 docs(audit): 签收 UI-841 与 UI-842 为 verified
 - 47c525849 feat(files): UI-842 撤除预览悬浮空白带，目录与编辑收进顶栏并去重面包屑
 - 05ba59eb2 feat(files): UI-841 文件区顶栏精简、五项更多菜单、换行搜索与树内筛选
-- 5bf5292e6 docs(reference): 沉淀 Codex 与 Antigravity 工业级桌面端洁净室对标参考（跨机同步）
-- c34a5bbb1 feat(titlebar): UI-840 右侧菜单隐藏总览与计划收敛为 5 项高频入口
 
 ## 最近完成（来自 AUDIT-LOG）
 - **2026-12-27 · C57-FINESSE-UI-CRAFT-INTAKE-2026-12-27** — C57-FINESSE-UI-CRAFT-INTAKE-2026-12-27 收口 + UI-830 签收 verified：用户原话「翻了 / 我说行」→ UI-830（b534f6e64）与 UI-828（fb32bb032）均 verified（dev Electron 边界内）；专项测 11/11、skills:check 15/15、docs:r…
