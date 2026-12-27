@@ -436,9 +436,60 @@ const desktopBridgeSurface = {
     stopSession: (sessionId) => ipcRenderer.invoke('terminal:session-stop', sessionId),
     listSessions: () => ipcRenderer.invoke('terminal:session-list'),
     onData: (callback) => {
-      const handler = (_event, payload) => callback(payload);
-      ipcRenderer.on('terminal:data', handler);
-      return () => ipcRenderer.removeListener('terminal:data', handler);
+      if (!globalThis.__petriTerminalStream) {
+        const listeners = new Set();
+        const state = { listeners, port: null, attached: false, attaching: false };
+        const dispatchFrame = (payload) => {
+          for (const fn of listeners) {
+            try { fn(payload); } catch { /* 单个监听器异常不影响其余终端标签 */ }
+          }
+        };
+        ipcRenderer.on('terminal:stream-port', (event) => {
+          const port = event && event.ports && event.ports[0];
+          if (!port) return;
+          if (state.port && state.port !== port) {
+            try { state.port.close(); } catch { /* 释放旧端口 */ }
+          }
+          state.port = port;
+          state.attached = true;
+          state.attaching = false;
+          port.onmessage = (ev) => {
+            const msg = ev && ev.data;
+            if (!msg || typeof msg !== 'object') return;
+            if (msg.type === 'batch' && Array.isArray(msg.frames)) {
+              for (const frame of msg.frames) dispatchFrame(frame);
+            } else if (msg.type === 'data') {
+              dispatchFrame({ sessionId: msg.sessionId, data: msg.data });
+            }
+            if (msg.ackRequested && typeof msg.seq === 'number') {
+              try { port.postMessage({ type: 'ack', seq: msg.seq }); } catch { /* 端口已断开 */ }
+            }
+          };
+          port.start();
+        });
+        ipcRenderer.on('terminal:data', (_event, payload) => {
+          if (state.attached) return;
+          dispatchFrame(payload);
+        });
+        globalThis.__petriTerminalStream = state;
+      }
+      const stream = globalThis.__petriTerminalStream;
+      stream.listeners.add(callback);
+      if (!stream.attached && !stream.attaching) {
+        stream.attaching = true;
+        let scope = 'main';
+        try {
+          const params = new URLSearchParams(globalThis.location && globalThis.location.search || '');
+          const popSession = params.get('sessionId');
+          if (globalThis.location && globalThis.location.pathname === '/window/terminal' && popSession) {
+            scope = 'terminal:' + popSession;
+          }
+        } catch { /* 默认使用 main scope */ }
+        Promise.resolve(ipcRenderer.invoke('terminal:attach-stream-port', { scope }))
+          .then((res) => { if (!res || !res.ok) stream.attaching = false; })
+          .catch(() => { stream.attaching = false; });
+      }
+      return () => { stream.listeners.delete(callback); };
     },
     onExit: (callback) => {
       const handler = (_event, payload) => callback(payload);

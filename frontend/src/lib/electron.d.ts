@@ -614,7 +614,7 @@ declare global {
             pid?: number | null;
             logPath?: string;
             output: string;
-          }>;
+          }>; streamTransport?: { attachedPorts: number; portMessagesSent: number; coalescedFrames: number; chunkedFrames: number; acksReceived: number; ipcFallbacks: number };
         }>;
         openLogDir: () => Promise<{ ok: boolean; path?: string; error?: string }>;
         openShell: (targetPath?: string) => Promise<{ ok: boolean; path?: string; error?: string }>;

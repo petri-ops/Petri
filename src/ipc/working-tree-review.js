@@ -21,13 +21,10 @@ const path = require('path');
 const fs = require('fs');
 const { ipcMain, app } = require('electron');
 const { resolveCore } = require('../main/core-utils');
-const { GitAdapterError } = require(resolveCore('server/domain/git-adapter'));
+const { createGitAdapter, GitAdapterError } = require(resolveCore('server/domain/git-adapter'));
 const { createSenderGuard } = require('./_sender-guard');
-// BLOCK-92 Wave D1 — 模块级 helpers 外迁 ./working-tree-review/*（纯搬运零行为变化）：
-// context（项目工作区/adapter 装配/safeInvoke）/ repository-init（git init 引导）/
-// diff-parse（diff 解析与反向 patch）/ reject-store（reject 清单落盘）。
-// 本文件保留 setupWorkingTreeReviewIpc 工厂编排与通道装配（同 tools-executor 先例）。
-const { safeInvoke, resolveGitAdapter, getProjectWorkspacePath } = require('./working-tree-review/context');
+const { safeInvoke, resolveGitTarget, resolveGitAdapter, getProjectWorkspacePath } = require('./working-tree-review/context');
+const { scanWorkingTreeStatus, scanWorkingTreeShortstat, scanWorkingTreeDiff, closeGitScanWorker } = require('./working-tree-review/git-scan-client');
 const { resolveReviewFilePath } = require('./working-tree-review/path-guard'); // BLOCK-511 S3.2 realpath 包含校验
 const { initRepositoryAt } = require('./working-tree-review/repository-init');
 const { diffForReview, parseDiffFiles, buildReversePatchForReject } = require('./working-tree-review/diff-parse');
@@ -60,35 +57,26 @@ function setupWorkingTreeReviewIpc(options = {}) {
   ipcMain.handle(CHANNELS.git.workingTreeStatus, async (event, args = {}) => {
     const deny = assertSender(event); if (deny) return deny;
     return safeInvoke(async () => {
-      const adapter = await resolveGitAdapter(args.projectId);
-      const status = adapter.repositoryStatus({ untracked: 'all' });
-      return {
-        files: status.entries.map((e) => ({
-          path: e.path,
-          oldPath: e.oldPath || null,
-          status: e.status,
-          // BLOCK-41 — 暂存区两栏分组所需 additive 字段（indexStatus=X → 已暂存）
-          indexStatus: e.indexStatus,
-          worktreeStatus: e.worktreeStatus,
-          staged: !!e.staged,
-          untracked: !!e.untracked,
-          conflicted: !!e.conflicted,
-        })),
-        totalFiles: status.entries.length,
-        hasUntracked: !!status.hasUntracked,
-        hasConflict: !!status.hasConflict,
-      };
+      const target = await resolveGitTarget(args.projectId);
+      return scanWorkingTreeStatus(target, { untracked: 'all' }, () => {
+        const status = createGitAdapter(target).repositoryStatus({ untracked: 'all' });
+        return {
+          files: status.entries.map((e) => ({ path: e.path, oldPath: e.oldPath || null, status: e.status, indexStatus: e.indexStatus, worktreeStatus: e.worktreeStatus, staged: !!e.staged, untracked: !!e.untracked, conflicted: !!e.conflicted })),
+          totalFiles: status.entries.length, hasUntracked: !!status.hasUntracked, hasConflict: !!status.hasConflict,
+        };
+      });
     });
   });
 
-  // UI-449（C-16）— 审阅徽章 ±行数权威源：git shortstat（tracked+untracked 分开），
-  // 前端不自行数行（避免第二真相）。
+  // UI-449（C-16）— 审阅徽章 ±行数权威源（M3 经 git-scan-worker 隔离执行）。
   ipcMain.handle(CHANNELS.git.shortstat, async (event, args = {}) => {
     const deny = assertSender(event); if (deny) return deny;
     return safeInvoke(async () => {
-      const adapter = await resolveGitAdapter(args.projectId);
-      const stat = adapter.workingTreeShortstat();
-      return { tracked: stat.tracked, untrackedFiles: stat.untrackedFiles, empty: stat.empty };
+      const target = await resolveGitTarget(args.projectId);
+      return scanWorkingTreeShortstat(target, () => {
+        const stat = createGitAdapter(target).workingTreeShortstat();
+        return { tracked: stat.tracked, untrackedFiles: stat.untrackedFiles, empty: stat.empty };
+      });
     });
   });
 
@@ -111,26 +99,18 @@ function setupWorkingTreeReviewIpc(options = {}) {
     });
   });
 
-
   ipcMain.handle(CHANNELS.git.workingTreeDiff, async (event, args = {}) => {
     const deny = assertSender(event); if (deny) return deny;
     return safeInvoke(async () => {
-      const adapter = await resolveGitAdapter(args.projectId);
+      const target = await resolveGitTarget(args.projectId);
       const paths = Array.isArray(args.paths) && args.paths.length > 0 ? args.paths : null;
-      const effectivePaths = paths;
-      if (!effectivePaths) {
-        const repoStatus = adapter.repositoryStatus({ untracked: 'all' });
-        const changedPaths = repoStatus.entries.map((e) => e.path);
-        if (changedPaths.length === 0) {
-          return { files: [], truncated: false, summary: { added: 0, removed: 0 } };
-        }
-        const rawAll = diffForReview(adapter, changedPaths, !!args.staged);
-        const parsedAll = parseDiffFiles(rawAll.patch || '');
-        return parsedAll;
-      }
-      const raw = diffForReview(adapter, effectivePaths, !!args.staged);
-      const parsed = parseDiffFiles(raw.patch || '');
-      return parsed;
+      const raw = await scanWorkingTreeDiff(target, { paths, staged: !!args.staged }, () => {
+        const adapter = createGitAdapter(target);
+        const list = paths || adapter.repositoryStatus({ untracked: 'all' }).entries.map((e) => e.path);
+        if (list.length === 0) return { empty: true, patch: '' };
+        return { empty: false, patch: diffForReview(adapter, list, !!args.staged).patch || '' };
+      });
+      return raw.empty ? { files: [], truncated: false, summary: { added: 0, removed: 0 } } : parseDiffFiles(raw.patch || '');
     });
   });
 
@@ -612,6 +592,11 @@ function setupWorkingTreeReviewIpc(options = {}) {
       notifiedAt: new Date().toISOString(),
     });
   }
+
+  app.on('before-quit', (event) => {
+    if (event && event.defaultPrevented) return;
+    void closeGitScanWorker();
+  });
 
   return { notifyAgentTaskDone };
 }

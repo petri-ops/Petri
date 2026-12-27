@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-27T13:03:43.707Z",
+  "node": "v24.16.0",
+  "platform": "darwin-arm64",
+  "workload": {
+    "gitRepo": "Petri (status + shortstat + diff)",
+    "sqliteChunks": 3000,
+    "embeddingDim": 1024,
+    "terminalBurstFrames": 2000,
+    "terminalExpectedBytes": 58000
+  },
+  "eventLoopLag": {
+    "gitSync": {
+      "totalMs": 115.12,
+      "maxLagMs": 110.31,
+      "p95LagMs": 110.31,
+      "result": {
+        "entries": 26,
+        "trackedFiles": 16,
+        "patchBytes": 32945
+      }
+    },
+    "gitWorker": {
+      "totalMs": 147.37,
+      "maxLagMs": 1.36,
+      "p95LagMs": 1.34,
+      "result": {
+        "entries": 26,
+        "trackedFiles": 16,
+        "patchBytes": 37839
+      }
+    },
+    "sqliteWriteSync": {
+      "totalMs": 94.15,
+      "maxLagMs": 89.22,
+      "p95LagMs": 89.22,
+      "result": {
+        "chunks": 3000
+      }
+    },
+    "sqliteWriteWorker": {
+      "totalMs": 174.25,
+      "maxLagMs": 1.32,
+      "p95LagMs": 1.31,
+      "result": {
+        "chunkCount": 3000
+      }
+    },
+    "sqliteScanSync": {
+      "totalMs": 17.76,
+      "maxLagMs": 12.79,
+      "p95LagMs": 12.79,
+      "result": {
+        "vectorHits": 3000,
+        "ftsHits": 30
+      }
+    },
+    "sqliteScanWorker": {
+      "totalMs": 14.29,
+      "maxLagMs": 0.26,
+      "p95LagMs": 0.26,
+      "result": {
+        "vectorHits": 20,
+        "ftsHits": 20
+      }
+    }
+  },
+  "terminalMessagePort": {
+    "rawFrames": 2000,
+    "portMessagesSent": 2,
+    "receivedMessages": 2,
+    "receivedBytes": 58000,
+    "coalescedFrames": 1998,
+    "acksReceived": 0,
+    "reductionRatio": 99.9
+  }
+}

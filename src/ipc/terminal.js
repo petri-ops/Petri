@@ -35,6 +35,7 @@ const { getOpenShellPlan, getSessionShellSpec } =
 // terminal:data/exit 同步送达承载该会话的弹出窗（terminal:<sessionId>）。
 // 弹出窗是同一 pty 会话的第二活视图，主窗 tab 保活零丢失。
 const { forwardToContentWindow } = require("./window-manager");
+const { createTerminalStreamHub } = require("./terminal-stream-port");
 // L5-1（蓝图 L-38/BLOCK-409）：resolveCore 统一单源——mirror 退役。
 // 附带修复：旧 mirror 签名 (..._parts) 丢弃参数，snapshot 的 command 字段
 // 此前只显示 core 根目录；单源后正确拼接 petri-server/server.js 子路径。
@@ -78,9 +79,27 @@ function normalizeSessionId(value) {
 function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {}) {
   // sessionId → { proc, disposeData, disposeExit, cwd, pid }
   const sessions = new Map();
+  const streamHub = createTerminalStreamHub();
   activeSessionCountProvider = () => sessions.size;
 
   const sendTerminalEvent = (channel, payload) => {
+    if (channel === CHANNELS.terminal.data) {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (!streamHub.sendData(mainWindow.webContents, payload)) {
+          mainWindow.webContents.send(channel, payload);
+        }
+      }
+      if (payload && typeof payload.sessionId === "string") {
+        const scope = `terminal:${payload.sessionId}`;
+        if (!streamHub.sendDataByScope(scope, payload)) {
+          forwardToContentWindow(scope, channel, payload);
+        }
+      }
+      return;
+    }
+    if (channel === CHANNELS.terminal.exit && payload && typeof payload.sessionId === "string") {
+      streamHub.flushSession(payload.sessionId);
+    }
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send(channel, payload);
     }
@@ -132,6 +151,7 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
         logDir,
         dataDir: process.env.PETRI_LOCAL_DATA_DIR || null,
         processes,
+        streamTransport: streamHub.getStats(),
       };
     } catch (e) {
       return { ok: false, error: e.message, processes: [] };
@@ -380,10 +400,24 @@ function setupTerminalIpc({ mainWindow, getProcs, getLogDir, readLogTail } = {})
     return { ok: true, sessions: list, maxTabs: MAX_TERMINAL_TABS };
   });
 
+  ipcMain.handle(CHANNELS.terminal.attachStreamPort, async (event, args = {}) => {
+    const sender = event && event.sender;
+    if (!sender || (typeof sender.isDestroyed === "function" && sender.isDestroyed())) {
+      return { ok: false, error: "unauthorized" };
+    }
+    const scope = args && typeof args === "object" && typeof args.scope === "string"
+      ? args.scope
+      : "main";
+    return streamHub.attach(sender, { scope });
+  });
+
   // BLOCK-511 S1.3 — 若退出守卫已 preventDefault（用户点取消），不得拆除终端会话；
   // app.on 保证「取消后再次确认退出」时清理仍会执行（once 会被取消那次消耗掉）。
   app.on("before-quit", (event) => {
     if (event && event.defaultPrevented) return;
+    try {
+      streamHub.closeAll();
+    } catch { /* fail-soft: 退出时尽力关闭终端 MessagePort */ }
     try {
       killAllSessions();
     } catch { /* fail-soft: 退出时尽力回收全部会话 */ }

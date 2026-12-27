@@ -68,18 +68,18 @@ async function getProjectWorkspacePath(projectId) {
  * `project_workspace_not_git`）；未传时维持旧行为（app 仓库候选）渐进兼容。
  * 失败时抛 GitAdapterError。
  */
-async function resolveGitAdapter(projectId) {
+async function resolveGitTarget(projectId) {
   if (projectId) {
     const projectInfo = await getProjectInfo(projectId);
     // BLOCK-67 P3：SSH 远程项目审阅——同一 git argv 面经 `ssh <alias> git` 远端执行；
     // 只读链（status/diff/log/show）先行，写操作（hunk-apply/revert）走同一 argv 通道随后可用。
     if (projectInfo.workspaceKind === 'ssh' && projectInfo.sshHost && projectInfo.remotePath) {
       const gitDir = `${projectInfo.remotePath.replace(/\/+$/, '')}/.git`;
-      return createGitAdapter({
+      return {
         gitDir,
         workTree: projectInfo.remotePath,
         remoteSsh: { alias: projectInfo.sshHost },
-      });
+      };
     }
     const workspacePath = projectInfo.workspacePath;
     if (!workspacePath || !fs.existsSync(path.join(workspacePath, '.git'))) {
@@ -89,7 +89,7 @@ async function resolveGitAdapter(projectId) {
         { projectId, workspacePath: workspacePath || null }
       );
     }
-    return createGitAdapter({ gitDir: path.join(workspacePath, '.git'), workTree: workspacePath });
+    return { gitDir: path.join(workspacePath, '.git'), workTree: workspacePath };
   }
   const userData = app.getPath('userData');
   const candidates = [
@@ -99,7 +99,7 @@ async function resolveGitAdapter(projectId) {
   for (const workTree of candidates) {
     const gitDir = path.join(workTree, '.git');
     if (fs.existsSync(gitDir)) {
-      return createGitAdapter({ gitDir, workTree });
+      return { gitDir, workTree };
     }
   }
   throw new GitAdapterError(
@@ -109,4 +109,8 @@ async function resolveGitAdapter(projectId) {
   );
 }
 
-module.exports = { safeInvoke, getProjectWorkspacePath, resolveGitAdapter };
+async function resolveGitAdapter(projectId) {
+  return createGitAdapter(await resolveGitTarget(projectId));
+}
+
+module.exports = { safeInvoke, getProjectWorkspacePath, resolveGitTarget, resolveGitAdapter };

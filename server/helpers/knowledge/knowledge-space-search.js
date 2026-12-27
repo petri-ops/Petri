@@ -10,44 +10,15 @@ const sqlite = dbMod.getDatabase();
 const { EMBEDDING_MODEL } = require('../../../vendor/kernel/memory/embedding-dim-guard.js');
 const { SPACE_ID, RRF_K, SCAN_WARN_THRESHOLD } = require('./knowledge-space-constants');
 
-function vecFromBuf(buf) {
-  return new Float32Array(buf.buffer, buf.byteOffset, buf.byteLength / 4);
-}
-
-function cosineSim(a, b) {
-  let dot = 0;
-  let na = 0;
-  let nb = 0;
-  const n = Math.min(a.length, b.length);
-  for (let i = 0; i < n; i++) {
-    dot += a[i] * b[i];
-    na += a[i] * a[i];
-    nb += b[i] * b[i];
-  }
-  if (na === 0 || nb === 0) return 0;
-  return dot / Math.sqrt(na * nb);
-}
+const {
+  vecFromBuf,
+  cosineSim,
+  splitQueryTokens,
+  isShortToken,
+  ftsQueryFromTokens,
+} = require('./knowledge-search-pure');
 
 // ---- FTS 通道 ----
-
-function ftsQueryFromTokens(tokens) {
-  return tokens
-    .map((t) => `"${t.replace(/"/g, '""')}"`)
-    .join(' OR ');
-}
-
-function isShortToken(token) {
-  // trigram 下限：含 CJK 的 <3 字 token 无法命中；纯 ASCII <3 亦无法命中
-  return [...token].length < 3;
-}
-
-function splitQueryTokens(query) {
-  return String(query || '')
-    .trim()
-    .split(/[\s,，。;；!？?·、\n]+/)
-    .map((t) => t.trim())
-    .filter(Boolean);
-}
 
 function ftsSearchRaw(query, limit) {
   const tokens = splitQueryTokens(query);

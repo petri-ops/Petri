@@ -185,6 +185,7 @@ const { shutdown: gracefulShutdown } = installBackendExitLifecycle({
   db,
   getHttpServer: () => httpServer,
   onShutdown: async () => {
+    try { await require('./db/sqlite-worker-pool').closeSqliteWorkers(); } catch { /* best-effort */ }
     try { require('./helpers/agent/workspace-tools-internals').terminateAllBackgroundProcesses(); } catch { /* best-effort */ }
     try { await require('./mcp/client-manager').closeAll(); } catch { /* best-effort */ }
   },

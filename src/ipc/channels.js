@@ -206,6 +206,7 @@ const CHANNELS = {
     report: 'telemetry:report',
   },
   terminal: {
+    attachStreamPort: 'terminal:attach-stream-port',
     data: 'terminal:data',
     exit: 'terminal:exit',
     openLogDir: 'terminal:open-log-dir',
@@ -216,6 +217,7 @@ const CHANNELS = {
     sessionStop: 'terminal:session-stop',
     sessionWrite: 'terminal:session-write',
     snapshot: 'terminal:snapshot',
+    streamPort: 'terminal:stream-port',
   },
   updater: {
     check: 'updater:check',

@@ -10,9 +10,9 @@
       "docs/post-h9-optimization-blueprint-2026-11-10.md"
     ],
     "requireRegistration": true,
-    "documentCount": 302,
+    "documentCount": 303,
     "lastUpdated": "2026-12-27",
-    "managedMarkdown": 274
+    "managedMarkdown": 275
   },
   "documents": [
     {
@@ -6538,6 +6538,26 @@
         "G0"
       ],
       "notes": "2026-12-27 实施并正式收口（completed，串行槽位清空）：内置浏览器人机共享控制权无阻塞接管、网页文本防 Prompt Injection 消毒与登录墙/人机校验确定性识别（UI-847 / cd94e2060）经 owner 验收翻 verified，0 新依赖。"
+    },
+    {
+      "id": "M3-PERF-ISOLATION-2026-12-27",
+      "capability": "milestone-3-perf-isolation",
+      "path": "docs/milestone-3-perf-isolation-plan.md",
+      "kind": "work-package",
+      "status": "completed",
+      "canonical": true,
+      "truthDomain": "milestone-3-perf-isolation",
+      "entrypoint": "docs/README.md",
+      "archivePolicy": "retain_stable_path",
+      "registeredAt": "2026-12-27",
+      "lastVerifiedAt": "2026-12-27",
+      "tags": [
+        "performance",
+        "worker",
+        "ipc",
+        "G0"
+      ],
+      "notes": "2026-12-27 完成并收口（completed，串行槽位清空）：SQLite 读写双 Worker（最大滞后 89.22→1.32ms / 12.79→0.26ms）、Git 工作树扫描 Worker 与 single-flight（110.31→1.36ms）、终端 MessagePort 微合并（2000→2 消息，-99.9%），0 新依赖、0 棘轮放宽。"
     }
   ],
   "lastUpdated": "2026-12-27"

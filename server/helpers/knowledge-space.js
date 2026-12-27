@@ -174,52 +174,82 @@ async function searchKnowledge({ query, topK = INJECT_TOPK, embed, docId, spaceI
     base.embeddingError = e && e.message ? e.message : String(e);
   }
 
-  // 向量通道：只扫 ready 文档、当前生效嵌入模型产出的 chunk（支持本地 Ollama/bge 覆盖默认 model）
+  // 向量 + FTS 通道：M3-PERF-ISOLATION 优先经只读 SQLite Worker 线程执行扫描与关联；
+  // 内存库 / PETRI_SQLITE_WORKER=0 / Worker 失败时自动回落既有同步扫描。
   const activeEmbedModel = (typeof embeddingModel === 'string' && embeddingModel.trim())
     ? embeddingModel.trim()
     : EMBEDDING_MODEL;
   let vectorHits = [];
-  if (queryVec) {
-    const rows = sqlite
-      .prepare(
-        `SELECT k.id AS chunkId, k.doc_id AS docId, k.seq AS seq, k.text AS text, k.embedding AS embedding,
-                d.name AS docName
-         FROM knowledge_chunks k
-         JOIN knowledge_documents d ON d.id = k.doc_id
-         WHERE k.space_id = ? AND d.status = 'ready' AND k.embedding IS NOT NULL AND k.model = ?${docFilter}`
-      )
-      .all(spaceId, activeEmbedModel, ...docParams);
-    vectorHits = rows
-      .map((row) => ({
-        chunkId: row.chunkId,
-        docId: row.docId,
-        docName: row.docName,
-        seq: row.seq,
-        text: row.text,
-        sim: cosineSim(queryVec, vecFromBuf(row.embedding)),
-      }))
-      .filter((hit) => hit.sim >= VECTOR_THRESHOLD)
-      .sort((a, b) => b.sim - a.sim)
-      .slice(0, VECTOR_TOPK);
+  let ftsHits = [];
+  let scannedViaWorker = false;
+  const workerPool = require('../db/sqlite-worker-pool');
+  if (workerPool.isSqliteWorkerEnabled(sqlite)) {
+    try {
+      const scan = await workerPool.knowledgeSearchScanWorker({
+        db: sqlite,
+        spaceId,
+        docId: base.docId,
+        query: q,
+        queryVec,
+        activeEmbedModel,
+        vectorThreshold: VECTOR_THRESHOLD,
+        vectorTopK: VECTOR_TOPK,
+        ftsTopK: FTS_TOPK,
+      });
+      vectorHits = Array.isArray(scan.vectorHits) ? scan.vectorHits : [];
+      ftsHits = Array.isArray(scan.ftsHits) ? scan.ftsHits : [];
+      base.ftsDegraded =
+        Boolean(scan.matchFailed) || splitQueryTokens(q).every((t) => !/[\p{L}\p{N}]/u.test(t));
+      scannedViaWorker = true;
+    } catch (workerErr) {
+      logger.warn('[knowledge-space] sqlite reader worker failed, falling back to sync scan', {
+        spaceId,
+        error: workerErr && workerErr.message ? workerErr.message : String(workerErr),
+      });
+    }
   }
+  if (!scannedViaWorker) {
+    if (queryVec) {
+      const rows = sqlite
+        .prepare(
+          `SELECT k.id AS chunkId, k.doc_id AS docId, k.seq AS seq, k.text AS text, k.embedding AS embedding,
+                  d.name AS docName
+           FROM knowledge_chunks k
+           JOIN knowledge_documents d ON d.id = k.doc_id
+           WHERE k.space_id = ? AND d.status = 'ready' AND k.embedding IS NOT NULL AND k.model = ?${docFilter}`
+        )
+        .all(spaceId, activeEmbedModel, ...docParams);
+      vectorHits = rows
+        .map((row) => ({
+          chunkId: row.chunkId,
+          docId: row.docId,
+          docName: row.docName,
+          seq: row.seq,
+          text: row.text,
+          sim: cosineSim(queryVec, vecFromBuf(row.embedding)),
+        }))
+        .filter((hit) => hit.sim >= VECTOR_THRESHOLD)
+        .sort((a, b) => b.sim - a.sim)
+        .slice(0, VECTOR_TOPK);
+    }
 
-  // FTS 通道：只索引 ready 文档（写入侧保证；查询侧联表再校验一次）
-  const ftsRaw = ftsSearchRaw(q, FTS_TOPK);
-  // BLOCK-94 F5 降级诚实化：MATCH 语法失败，或查询不含任何字母/数字/CJK（纯符号、无索引可用词）
-  base.ftsDegraded =
-    ftsRaw.matchFailed || splitQueryTokens(q).every((t) => !/[\p{L}\p{N}]/u.test(t));
-  const ftsHits = [];
-  for (const hit of ftsRaw.hits) {
-    const row = sqlite
-      .prepare(
-        `SELECT k.id AS chunkId, k.doc_id AS docId, k.seq AS seq, k.text AS text, d.name AS docName
-         FROM knowledge_chunks k
-         JOIN knowledge_documents d ON d.id = k.doc_id
-         WHERE k.id = ? AND k.space_id = ? AND d.status = 'ready'${docFilter}`
-      )
-      .get(hit.chunkId, spaceId, ...docParams);
-    if (row) {
-      ftsHits.push({ ...row, channels: { fts: hit.channels.fts } });
+    // FTS 通道：只索引 ready 文档（写入侧保证；查询侧联表再校验一次）
+    const ftsRaw = ftsSearchRaw(q, FTS_TOPK);
+    // BLOCK-94 F5 降级诚实化：MATCH 语法失败，或查询不含任何字母/数字/CJK（纯符号、无索引可用词）
+    base.ftsDegraded =
+      ftsRaw.matchFailed || splitQueryTokens(q).every((t) => !/[\p{L}\p{N}]/u.test(t));
+    for (const hit of ftsRaw.hits) {
+      const row = sqlite
+        .prepare(
+          `SELECT k.id AS chunkId, k.doc_id AS docId, k.seq AS seq, k.text AS text, d.name AS docName
+           FROM knowledge_chunks k
+           JOIN knowledge_documents d ON d.id = k.doc_id
+           WHERE k.id = ? AND k.space_id = ? AND d.status = 'ready'${docFilter}`
+        )
+        .get(hit.chunkId, spaceId, ...docParams);
+      if (row) {
+        ftsHits.push({ ...row, channels: { fts: hit.channels.fts } });
+      }
     }
   }
 

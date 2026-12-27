@@ -143,6 +143,11 @@ function getDatabase() {
  *  that forbid deleting an open file. Safe to call when already closed. */
 function closeDatabase() {
   try {
+    require('./sqlite-worker-pool').terminateSqliteWorkersSync();
+  } catch {
+    // 退出收尾阶段 worker 池未加载或已销毁，不阻断关库
+  }
+  try {
     db.close();
   } catch {
     // already closed or never opened

@@ -3,6 +3,28 @@
   "description": "Fail-closed mapping from changed workspace paths to the smallest sufficient test and governance scope.",
   "rules": [
     {
+      "id": "m3-perf-isolation",
+      "note": "M3-PERF-ISOLATION-2026-12-27：SQLite 读写双 Worker 隔离、Git 工作树扫描 Worker 与 single-flight 合并、高频终端流 MessagePort 直连微合并通道。",
+      "patterns": [
+        "server/db/sqlite-worker.js",
+        "server/db/sqlite-worker-pool.js",
+        "server/helpers/knowledge/knowledge-search-pure.js",
+        "server/domain/git-adapter/git-scan-worker.js",
+        "src/ipc/working-tree-review/git-scan-client.js",
+        "src/ipc/terminal-stream-port.js",
+        "test/m3-perf-isolation.test.mjs",
+        "docs/milestone-3-perf-isolation-plan.md",
+        "acceptance/m3-perf-isolation-2026-12-27/**"
+      ],
+      "tests": [
+        "test/m3-perf-isolation.test.mjs",
+        "test/knowledge-space.test.mjs",
+        "test/single-db-shutdown.test.mjs",
+        "test/preload-generated.test.mjs",
+        "test/nso-w2-ipc-trust.test.mjs"
+      ]
+    },
+    {
       "id": "server-promote",
       "note": "SERVER-PROMOTE-2026-12-18：后端 host/server → 项目根 server/ 目录提升（与 src/frontend 平级）。契约=test/server-promote.test.mjs（顶层目录字面量/打包 extraResources/跨出引用按深度可解析/host 收敛 SDK 容器）。纯路径层级重构，行为/API/DB/schema 不变。",
       "patterns": [

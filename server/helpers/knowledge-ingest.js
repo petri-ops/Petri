@@ -209,42 +209,76 @@ async function ingestDocument(docId, { embed, ocrFn, ocrConfig } = {}) {
     }
 
     // 落库：chunks + FTS 单事务（ready 才对外可见——searchKnowledge 只扫 ready 文档）
-    const tx = sqlite.transaction(() => {
-      // trigram FTS5 陷阱：对 UNINDEXED 列的 LIKE/GLOB 谓词会被 trigram-LIKE 优化劫持
-      // 且错误恒返回空（SELECT/DELETE 皆然）——重建删除必须走等值 IN 子查询
-      sqlite
-        .prepare('DELETE FROM knowledge_chunks_fts WHERE chunk_id IN (SELECT id FROM knowledge_chunks WHERE doc_id = ?)')
-        .run(docId);
-      sqlite.prepare('DELETE FROM knowledge_chunks WHERE doc_id = ?').run(docId);
-      const insertChunk = sqlite.prepare(
-        `INSERT INTO knowledge_chunks (id, doc_id, space_id, seq, text, embedding, dim, model, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      );
-      const insertFts = sqlite.prepare(
-        'INSERT INTO knowledge_chunks_fts (chunk_id, text) VALUES (?, ?)'
-      );
-      const nowTs = new Date().toISOString();
-      chunks.forEach((chunk, idx) => {
-        const chunkId = `${docId}_c${chunk.seq}`;
-        const vec = vectors[idx];
-        insertChunk.run(
-          chunkId,
-          docId,
-          doc.space_id, // BLOCK-99 G1 — 按文档归属空间落块（曾写死 ks.SPACE_ID 致跨空间块错标）
-          chunk.seq,
-          chunk.text,
-          vec ? Buffer.from(vec.buffer, vec.byteOffset, vec.byteLength) : null,
-          vec ? vec.length : null,
-          vec ? ks.EMBEDDING_MODEL : null,
-          nowTs
-        );
-        insertFts.run(chunkId, chunk.text);
-      });
-      sqlite
-        .prepare('UPDATE knowledge_documents SET chunk_count = ?, updated_at = ? WHERE id = ?')
-        .run(chunks.length, new Date().toISOString(), docId);
+    // M3-PERF-ISOLATION：优先经 SQLite 专职 writer Worker 串行落盘，不阻塞主事件循环；
+    // 内存库 / PETRI_SQLITE_WORKER=0 / Worker 异常时自动回落既有同步事务。
+    const nowTs = new Date().toISOString();
+    const preparedChunks = chunks.map((chunk, idx) => {
+      const vec = vectors[idx];
+      return {
+        chunkId: `${docId}_c${chunk.seq}`,
+        seq: chunk.seq,
+        text: chunk.text,
+        embeddingBytes: vec ? new Uint8Array(vec.buffer, vec.byteOffset, vec.byteLength) : null,
+        dim: vec ? vec.length : null,
+      };
     });
-    tx();
+    const workerPool = require('../db/sqlite-worker-pool');
+    let wroteViaWorker = false;
+    if (workerPool.isSqliteWorkerEnabled(sqlite)) {
+      try {
+        await workerPool.ingestKnowledgeChunksWorker({
+          db: sqlite,
+          docId,
+          spaceId: doc.space_id, // BLOCK-99 G1 — 按文档归属空间落块
+          model: ks.EMBEDDING_MODEL,
+          chunks: preparedChunks,
+        });
+        wroteViaWorker = true;
+      } catch (workerErr) {
+        logger.warn('[knowledge-ingest] sqlite writer worker failed, falling back to sync tx', {
+          docId,
+          error: workerErr && workerErr.message ? workerErr.message : String(workerErr),
+        });
+      }
+    }
+    if (!wroteViaWorker) {
+      const tx = sqlite.transaction(() => {
+        // trigram FTS5 陷阱：对 UNINDEXED 列的 LIKE/GLOB 谓词会被 trigram-LIKE 优化劫持
+        // 且错误恒返回空（SELECT/DELETE 皆然）——重建删除必须走等值 IN 子查询
+        sqlite
+          .prepare('DELETE FROM knowledge_chunks_fts WHERE chunk_id IN (SELECT id FROM knowledge_chunks WHERE doc_id = ?)')
+          .run(docId);
+        sqlite.prepare('DELETE FROM knowledge_chunks WHERE doc_id = ?').run(docId);
+        const insertChunk = sqlite.prepare(
+          `INSERT INTO knowledge_chunks (id, doc_id, space_id, seq, text, embedding, dim, model, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        );
+        const insertFts = sqlite.prepare(
+          'INSERT INTO knowledge_chunks_fts (chunk_id, text) VALUES (?, ?)'
+        );
+        preparedChunks.forEach((item) => {
+          const blob = item.embeddingBytes
+            ? Buffer.from(item.embeddingBytes.buffer, item.embeddingBytes.byteOffset, item.embeddingBytes.byteLength)
+            : null;
+          insertChunk.run(
+            item.chunkId,
+            docId,
+            doc.space_id,
+            item.seq,
+            item.text,
+            blob,
+            blob ? item.dim : null,
+            blob ? ks.EMBEDDING_MODEL : null,
+            nowTs
+          );
+          insertFts.run(item.chunkId, item.text);
+        });
+        sqlite
+          .prepare('UPDATE knowledge_documents SET chunk_count = ?, updated_at = ? WHERE id = ?')
+          .run(preparedChunks.length, new Date().toISOString(), docId);
+      });
+      tx();
+    }
     return ks.setDocumentStatus(docId, 'ready');
   } catch (e) {
     const message = e && e.message ? e.message : String(e);
