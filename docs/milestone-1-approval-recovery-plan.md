@@ -1,6 +1,6 @@
 ---
 capability: milestone-1-approval-recovery
-status: active
+status: completed
 goal: 按最小权限记忆安全审批，并让执行失败与文件改动可追踪。
 acceptance:
   - 真实审批存储、隔离测试、离屏交互、影响面与收口门禁。
@@ -8,9 +8,9 @@ reopen: 新增授权工具或改变风险边界须重新评审。
 ---
 # 里程碑 1 · 审批与执行反馈
 
-M1-APPROVAL-RECOVERY-2026-12-27 · active · P0-LAUNCH
+M1-APPROVAL-RECOVERY-2026-12-27 · completed · P0-LAUNCH
 
-2026-12-27 用户发令「可以的 里程碑1开工 冲」。承接[交接 §5](./handoff-2026-12-27.md)，单包串行。未知 CLAUDE-2.md 不触碰。G0 永久 maintained · G1 进行中（六序按令推进）。
+2026-12-27 用户发令「可以的 里程碑1开工 冲」实施完成（提交 `25355edad`），后续经 owner 实机验收原话「可以翻为 verified」签收 `UI-844`，配套设置面板瘦身（`UI-845` / `4c6b1caa6`）与视觉呈现重构（`UI-846` / `ed0139da8`）亦全部翻 `verified` 正式收口，单包串行槽位已空出。未知 `CLAUDE-2.md` 未触碰。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 ## 范围与验收
 

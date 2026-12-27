@@ -6507,7 +6507,7 @@
       "capability": "milestone-1-approval-recovery",
       "path": "docs/milestone-1-approval-recovery-plan.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "milestone-1-approval-recovery",
       "entrypoint": "docs/README.md",
@@ -6518,7 +6518,7 @@
         "approval",
         "G0"
       ],
-      "notes": "用户发令，P0-LAUNCH。三层审批、CUA 确认、错误恢复与时间线统计。"
+      "notes": "2026-12-27 实施并正式收口（completed，串行槽位清空）：三层只读审批记忆、CUA 确认隔离、带 traceId 错误恢复卡与时间线改动汇总（UI-844 / 25355edad）及配套设置页瘦身与视觉重构（UI-845 / UI-846）均经 owner 翻 verified，0 新依赖。"
     }
   ],
   "lastUpdated": "2026-12-27"

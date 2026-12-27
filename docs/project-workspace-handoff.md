@@ -1,3 +1,5 @@
+最后更新：2026-12-27（✅ **M1-APPROVAL-RECOVERY-2026-12-27 收口 + UI-844/845/846 全 `verified`**）。[里程碑 1](./milestone-1-approval-recovery-plan.md)（`UI-844` / `25355edad`）与设置页瘦身（`UI-845` / `4c6b1caa6`）、视觉重构（`UI-846` / `ed0139da8`）均经 owner 实机验收翻 `verified`（dev Electron 边界内），0 新依赖、0 棘轮放宽，单包串行槽位已空出，已同步推送 `origin/main`。下一候选见 [handoff-2026-12-27.md](./handoff-2026-12-27.md) §5 里程碑 2（浏览器人机共享控制权 + 防 Prompt Injection + 登录墙识别），待发令。G0 永久 maintained · G1 进行中（六序按令推进）。
+
 最后更新：2026-12-27（**UI-843 交接门禁恢复**，`ef804d70e`）。37 项阻断门通过，0 新依赖。9 份测试材料由冷仓按原 SHA-256 恢复，历史证据未改。影响面 Node 1,605 通过、2 项 sample-metrics 实机用例跳过，前端两组 212、902 通过，post-H9 149/149。缺失 petri-pack-bio 注册表的覆盖检查跳过。非阻断报告中，性能需原 win32-x64 采集机重测，EAR 台账仍引用冷存前的证据，保留冻结口径。下一候选见 [里程碑 1](./handoff-2026-12-27.md)，逐包等发令。G0 永久 maintained · G1 进行中（六序按令推进）。
 
 最后更新：2026-12-27（**UI-843 右上角异步任务看板**，`verified`，dev Electron 边界内）。顶栏显示主任务步骤、子任务和待确认数，展开补充作业和会话进程。定向 151/151、关联 392/392、[离屏 Electron 样例回放](../acceptance/ui-843-async-task-board-2026-12-27/evidence.json) 17/17，用户已签收观感。仓库影响面仍有历史断言、归档路径和旧证据映射问题。详见 [UI 台账](./ui-productization-audit.md)。
