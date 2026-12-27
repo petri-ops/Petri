@@ -106,9 +106,7 @@ test('P5 producer and source-bound evidence select the complete scientific-editi
 });
 test('P6 UI-110 producer and evidence select direct trace, transport, and redaction regressions', () => {
   for (const file of [
-    'scripts/g0-rs-p6-ui110-observation.mjs',
     'scripts/g0-rs-p6-ui110-driver.cjs',
-    'scripts/g0-rs-p6-ui110-local-gateway.mjs',
     'acceptance/g0-result-studio/rs-p6-ui110-electron-scientific-trace.json',
     'acceptance/g0-result-studio/rs-p6-ui110-electron/frame.png',
   ]) {
@@ -132,7 +130,7 @@ test('P6 runtime durability and resource paths select their direct regressions',
 });
 test('P6 real restart and Electron prototypes select their own bounded regressions', () => {
   const cases = new Map([
-    ['scripts/g0-rs-p6-real-restart-prototype.mjs', 'p6-real-restart-prototype'],
+    ['scripts/g0-rs-p6-electron-pressure-driver.cjs', 'p6-electron-pressure-prototype'],
   ]);
   for (const [file, reason] of cases) {
     const plan = resolveImpact([file]);
@@ -143,7 +141,6 @@ test('P6 real restart and Electron prototypes select their own bounded regressio
 });
 test('future canonical P6 product producer and evidence fail closed into the complete component bundle', () => {
   for (const file of [
-    'scripts/g0-rs-p6-product-acceptance.mjs',
     'acceptance/g0-result-studio/rs-p6-durability-recovery-performance.json',
   ]) {
     const plan = resolveImpact([file]);

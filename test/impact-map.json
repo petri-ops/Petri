@@ -1697,9 +1697,7 @@
       "id": "p6-ui110-electron-scientific-trace",
       "note": "The P6 UI-110 producer and source-bound evidence select their direct Electron adapter, context transport, candidate-cohort reopen, artifact-family hydration, and redaction regressions without starting the long trace.",
       "patterns": [
-        "scripts/g0-rs-p6-ui110-observation.mjs",
         "scripts/g0-rs-p6-ui110-driver.cjs",
-        "scripts/g0-rs-p6-ui110-local-gateway.mjs",
         "frontend/src/components/artifact-core/activeArtifactProjection.ts",
         "frontend/src/components/artifact-core/activeArtifactProjection.test.ts",
         "acceptance/g0-result-studio/rs-p6-ui110-electron-scientific-trace.json",
@@ -1726,19 +1724,9 @@
       "classifiesScripts": false
     },
     {
-      "id": "p6-real-restart-prototype",
-      "note": "The bounded real stop/failure/drift/SIGKILL restart prototype selects its direct fail-closed verdict and opt-in runtime regression without running the expensive scenarios by default.",
-      "patterns": [
-        "scripts/g0-rs-p6-real-restart-prototype.mjs"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
       "id": "p6-electron-pressure-prototype",
       "note": "The development Electron 100k-row, media, long-report and multi-Revision pressure producer, driver and non-closeout checkpoint select their direct source-binding, budget and renderer regression. P6-OOP-PROBE 小票（2026-11-22）：driver OOP 深探读数/契约测与 acceptance/p6-oop-probe/ 证据目录由本规则认领（CDP attachToTarget 定位 sandbox 导航拦截断点）。P6-HARNESS-HANDLER：driver 补 petri-pack protocol handler 契约测与 acceptance/p6-harness-pack-handler/ 证据目录由本规则认领。",
       "patterns": [
-        "scripts/g0-rs-p6-electron-pressure-prototype.mjs",
         "scripts/g0-rs-p6-electron-pressure-driver.cjs",
         "test/p6-inspect-decider.test.mjs",
         "test/p6-pack-table-surface-disable.test.mjs",
@@ -1752,25 +1740,6 @@
         "test/p6-artifact-switch-pack.test.mjs",
         "test/p6-result-surfaces-retire.test.mjs"
       ],
-      "classifiesScripts": false
-    },
-    {
-      "id": "p6-recovery-electron-prototype",
-      "note": "The development Electron interruption/relaunch prototype and hardened driver select their direct explanation, recovery-request, process-boundary and sanitizer regression.",
-      "patterns": [
-        "scripts/g0-rs-p6-recovery-electron-prototype.mjs",
-        "scripts/g0-rs-p6-recovery-electron-driver.cjs"
-      ],
-      "tests": [],
-      "classifiesScripts": false
-    },
-    {
-      "id": "p6-product-scenarios",
-      "note": "The bounded real resource queue, stale adoption, controlled transport and GC/cold-readback scenarios select their direct evaluator without starting the opt-in live run.",
-      "patterns": [
-        "scripts/g0-rs-p6-product-scenarios.mjs"
-      ],
-      "tests": [],
       "classifiesScripts": false
     },
     {
@@ -1805,7 +1774,6 @@
       "id": "p6-product-durability-recovery-performance",
       "note": "The canonical P6 producer and stored source-bound evidence select the direct recomputing verifier plus every component, durability, resource and private-artifact route regression. The default gate verifies stored observations; only the explicit update command runs the long real matrix.",
       "patterns": [
-        "scripts/g0-rs-p6-product-acceptance.mjs",
         "acceptance/g0-result-studio/rs-p6-durability-recovery-performance.json"
       ],
       "tests": [
