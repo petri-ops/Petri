@@ -40,18 +40,19 @@ describe('默认身份面（A0 裁决落地 · S5/P1-3）', () => {
     expect(String(ruling.resolves)).toMatch(/celadon|B 青瓷/);
   });
 
-  it('无存储偏好时默认 accent = celadon-ink（A0 裁决档，非 teal）', () => {
-    expect(readCachedAccent()).toBe('celadon-ink');
+  it('无存储偏好时默认 accent = porcelain-cobalt（UI-834 晴曜·冷瓷明亮科技档）', () => {
+    expect(readCachedAccent()).toBe('porcelain-cobalt');
   });
 
   it('默认档应用后 data-accent + data-surface 双属性在场（身份面默认可见）', () => {
     applyAccent(readCachedAccent());
-    expect(document.documentElement.getAttribute('data-accent')).toBe('celadon-ink');
-    expect(document.documentElement.getAttribute('data-surface')).toBe('celadon');
+    expect(document.documentElement.getAttribute('data-accent')).toBe('porcelain-cobalt');
+    expect(document.documentElement.getAttribute('data-surface')).toBe('porcelain');
+    expect(surfaceForAccent('porcelain-cobalt')).toBe('porcelain');
     expect(surfaceForAccent('celadon-ink')).toBe('celadon');
   });
 
-  it('旧配置迁移：显式保存过的偏好保留，不被默认覆盖（存 teal 得 teal）', () => {
+  it('旧配置迁移：显式保存过的偏好保留，不被默认覆盖（存 teal/celadon-ink 各自保留）', () => {
     localStorage.setItem(ACCENT_STORAGE_KEY, 'teal');
     expect(readCachedAccent()).toBe('teal');
     applyAccent(readCachedAccent());
@@ -60,13 +61,15 @@ describe('默认身份面（A0 裁决落地 · S5/P1-3）', () => {
     // 清理：写回路径存在（写过的用户显式值持久）
     writeCachedAccent('teal');
     expect(localStorage.getItem(ACCENT_STORAGE_KEY)).toBe('teal');
+    writeCachedAccent('celadon-ink');
+    expect(readCachedAccent()).toBe('celadon-ink');
     localStorage.removeItem(ACCENT_STORAGE_KEY);
   });
 
-  it('选项表恰好一档标注（默认）且为 celadon-ink', () => {
+  it('选项表恰好一档标注（默认）且为 porcelain-cobalt', () => {
     const marked = ACCENT_OPTIONS.filter((o) => o.label.includes('（默认）'));
     expect(marked).toHaveLength(1);
-    expect(marked[0].id).toBe('celadon-ink');
+    expect(marked[0].id).toBe('porcelain-cobalt');
   });
 
   it('身份 token 组件面真实消费 > 0（welcome 问候区：宣纸墨字；2026-12-25 裁决移除装饰圆点）', () => {

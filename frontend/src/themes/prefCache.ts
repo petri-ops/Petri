@@ -17,8 +17,8 @@
  * （`gate:arch-cycles` 当场拦下）。
  */
 export type AccentId = 'teal' | 'blue' | 'violet' | 'rose' | 'amber'
-  // V5 身份面上线：四套和声档（用户裁决「行」，可见品牌面）。
-  | 'paper-vermilion' | 'celadon-ink' | 'ultramarine-brass' | 'indigo-mist';
+  // UI-834 明亮科技默认档 porcelain-cobalt + V5 东方纸墨四套和声档。
+  | 'porcelain-cobalt' | 'paper-vermilion' | 'celadon-ink' | 'ultramarine-brass' | 'indigo-mist';
 
 export const THEME_STORAGE_KEY = 'petri-theme';
 export const FONT_SCALE_STORAGE_KEY = 'petri-font-scale';
@@ -33,7 +33,7 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 export const THEME_VALUES: ReadonlyArray<ThemePreference> = ['system', 'light', 'dark'];
 export const ACCENT_VALUES: ReadonlyArray<AccentId> = [
   'teal', 'blue', 'violet', 'rose', 'amber',
-  'paper-vermilion', 'celadon-ink', 'ultramarine-brass', 'indigo-mist',
+  'porcelain-cobalt', 'paper-vermilion', 'celadon-ink', 'ultramarine-brass', 'indigo-mist',
 ];
 
 /** 动效模式：system=跟随系统 prefers-reduced-motion（默认）。 */
@@ -92,9 +92,8 @@ export function readCachedFontScale(): number {
 }
 
 /**
- * 读取强调色缓存（非法/无存储值回落 A0 裁决默认档）。
- * S5/P1-3（R2 清偿批）：默认档 teal → celadon-ink（A0 裁决「B 青瓷·墨」工作态主 accent，
- * 裁决真源 = acceptance/a0-identity-translation/ruling.json）——身份面默认可见；
+ * 读取强调色缓存（非法/无存储值回落默认档）。
+ * UI-834（owner 裁决「行」）：默认档 celadon-ink → porcelain-cobalt（晴曜·冷瓷明亮科技配色）；
  * 显式保存过偏好的用户不受影响（存什么读什么，非法值才回落）。
  */
 export function readCachedAccent(): AccentId {
@@ -104,7 +103,7 @@ export function readCachedAccent(): AccentId {
   } catch {
     /* storage unavailable */
   }
-  return 'celadon-ink';
+  return 'porcelain-cobalt';
 }
 
 /** 读取动效模式缓存（非法/不可用 ⇒ system，零行为变化）。 */

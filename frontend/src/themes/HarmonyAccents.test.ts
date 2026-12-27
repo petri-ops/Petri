@@ -19,6 +19,7 @@ const SCHEMA = path.join(ROOT, 'vendor', 'shared-config', 'config-schema.js');
 const PKG = FRONTEND_PKG;
 
 const HARMONY = [
+  { id: 'porcelain-cobalt', light: '#0b6bcb', dark: '#4aa8ff', ink: 'porcelain' },
   { id: 'paper-vermilion', light: '#b5482f', dark: '#d97055', ink: 'paper' },
   { id: 'celadon-ink', light: '#0f766e', dark: '#2fd7d2', ink: 'celadon' },
   { id: 'ultramarine-brass', light: '#a87c42', dark: '#c9a063', ink: 'ultramarine' },
@@ -51,8 +52,8 @@ describe('V5 harmony accents (可见品牌面)', () => {
       labels.add(opt!.label);
       swatches.add(opt!.swatch.toLowerCase());
     }
-    expect(labels.size).toBe(4);
-    expect(swatches.size).toBe(4);
+    expect(labels.size).toBe(5);
+    expect(swatches.size).toBe(5);
   });
 
   it('each harmony has light + dark CSS blocks with non-identical accent', () => {

@@ -213,9 +213,9 @@
       "path": "frontend/src/styles/custom.css",
       "wave": "L0",
       "module": "auto-discovered",
-      "lines": 1407,
-      "bytes": 47596,
-      "sha256": "0c4ced23efb7feb192e24d0e75fb38942a9cbb822381390d55d9bb12615d5846"
+      "lines": 1453,
+      "bytes": 50023,
+      "sha256": "6e66681d5d813acd0cc37ee5ecf239134e025e40a6307e47eab2a3dd27e574f2"
     },
     {
       "path": "frontend/src/components/desktop/WorkingTreeReview/ReviewMode.css",
@@ -274,7 +274,7 @@
       "sha256": "1dadf103aa505d8ed595169d3f2771e6c2f655bb0835c648a7ce27202920d5e4"
     }
   ],
-  "total": 24057,
+  "total": 24103,
   "growAllowances": [
     {
       "path": "frontend/src/components/copilot/simple-chat.css",
@@ -1595,6 +1595,19 @@
       "to": {
         "lines": 1407,
         "bytes": 47596
+      }
+    },
+    {
+      "path": "frontend/src/styles/custom.css",
+      "reason": "UI-834 晴曜·冷瓷（porcelain-cobalt）明亮科技配色方案亮暗 token 与 porcelain 骨架派生",
+      "date": "2026-12-27",
+      "from": {
+        "lines": 1407,
+        "bytes": 47596
+      },
+      "to": {
+        "lines": 1453,
+        "bytes": 50023
       }
     }
   ]

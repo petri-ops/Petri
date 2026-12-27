@@ -1,8 +1,30 @@
-/* BLOCK-49 加映三 — 主题色（强调色）色板选择控件 */
+/* BLOCK-49 加映三 / UI-834 — 主题色（强调色）分组色板选择控件 */
 .accent-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--petri-space-3);
+  padding-top: var(--petri-space-1);
+}
+
+.accent-control__group {
+  display: flex;
+  align-items: center;
+  gap: var(--petri-space-4);
+  flex-wrap: wrap;
+}
+
+.accent-control__group-label {
+  min-width: 4.75em;
+  flex-shrink: 0;
+  font-size: 0.85em;
+  color: var(--petri-text-muted);
+}
+
+.accent-control__swatches {
   display: inline-flex;
   align-items: center;
-  gap: var(--petri-space-3);
+  gap: var(--petri-space-2);
+  flex-wrap: wrap;
 }
 
 .accent-control__swatch {
@@ -11,16 +33,26 @@
   border-radius: 50%;
   border: 2px solid transparent;
   background: var(--swatch);
-  color: #fff;
+  color: var(--petri-on-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--petri-text) 14%, transparent);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--petri-duration-fast) ease, box-shadow var(--petri-duration-fast) ease;
+  transition: transform var(--petri-duration-fast) var(--petri-ease-standard), box-shadow var(--petri-duration-fast) var(--petri-ease-standard);
 }
 
 .accent-control__swatch:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
+}
+
+.accent-control__swatch:active {
+  transform: scale(0.94);
+}
+
+.accent-control__swatch:focus-visible {
+  outline: var(--petri-ring-width) solid var(--petri-focus-ring);
+  outline-offset: 2px;
 }
 
 .accent-control__swatch.is-active {

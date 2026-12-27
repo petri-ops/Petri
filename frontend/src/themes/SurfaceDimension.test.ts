@@ -12,10 +12,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const ACCENTS = path.join(ROOT, 'frontend', 'src', 'themes', 'accents.ts');
 const CSS = path.join(ROOT, 'frontend', 'src', 'styles', 'custom.css');
 const C53 = path.join(ROOT, 'scripts', 'c53-visual-consistency.mjs');
-const SURFACES = ['paper', 'celadon', 'ultramarine', 'mist'] as const;
+const SURFACES = ['porcelain', 'paper', 'celadon', 'ultramarine', 'mist'] as const;
 
 describe('B: data-surface dimension', () => {
-  it('four harmony accents map to distinct surfaces; legacy accents keep default', () => {
+  it('porcelain-cobalt and four harmony accents map to distinct surfaces; legacy accents keep default', () => {
+    expect(surfaceForAccent('porcelain-cobalt')).toBe('porcelain');
     expect(surfaceForAccent('paper-vermilion')).toBe('paper');
     expect(surfaceForAccent('celadon-ink')).toBe('celadon');
     expect(surfaceForAccent('ultramarine-brass')).toBe('ultramarine');
@@ -93,6 +94,7 @@ describe('B: data-surface dimension', () => {
       return '#' + a.map((v, i) => Math.round(v * (1 - p) + b[i] * p).toString(16).padStart(2, '0')).join('');
     };
     const pairs: Array<[string, string, string]> = [
+      ['porcelain', '#f3f6fb', '#101926'],
       ['paper', '#f2efe6', '#1c1b19'],
       ['celadon', '#f4f1e8', '#173a38'],
       ['ultramarine', '#edf0f6', '#1e2e52'],

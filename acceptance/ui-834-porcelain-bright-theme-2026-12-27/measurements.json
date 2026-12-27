@@ -1,0 +1,198 @@
+{
+  "capturedAt": "2026-12-27T04:54:01.524Z",
+  "initialUrl": "http://localhost:3000/settings",
+  "putBody": {
+    "ok": true,
+    "prefs": {
+      "roleRevealSeen": true,
+      "autoModel": false,
+      "theme": "light",
+      "motion": "full",
+      "accent": "porcelain-cobalt",
+      "watermarkOpacity": 0.23,
+      "watermarkMode": "none",
+      "fontScale": 1.05
+    }
+  },
+  "lightTokens": {
+    "href": "http://localhost:3000/settings",
+    "dataTheme": "light",
+    "dataAccent": "porcelain-cobalt",
+    "dataSurface": "porcelain",
+    "dataWatermarkMode": "none",
+    "bgCanvas": "#f3f6fb",
+    "bgSurface": "color-mix(in srgb, #f3f6fb 22%, white)",
+    "bgSubtle": "color-mix(in srgb, #f3f6fb 88%, white)",
+    "bgElevated": "color-mix(in srgb, #f3f6fb 8%, white)",
+    "text": "#101926",
+    "textMuted": "color-mix(in srgb, #101926 70%, #f3f6fb)",
+    "accent": "#0b6bcb",
+    "focusRing": "color-mix(in srgb, #0b6bcb 88%, black 12%)",
+    "border": "color-mix(in srgb, #101926 12%, transparent)",
+    "computedBodyBg": "rgb(255, 255, 255)",
+    "computedBodyColor": "color(srgb 0.22298 0.254039 0.299373)",
+    "wmDisplay": "block",
+    "wmBgImage": "none",
+    "horizontalOverflow": false,
+    "scrollWidth": 2154,
+    "clientWidth": 2154
+  },
+  "darkTokens": {
+    "href": "http://localhost:3000/settings",
+    "dataTheme": "dark",
+    "dataAccent": "porcelain-cobalt",
+    "dataSurface": "porcelain",
+    "dataWatermarkMode": "none",
+    "bgCanvas": "#101926",
+    "bgSurface": "color-mix(in srgb, #101926 94%, #f3f6fb)",
+    "bgSubtle": "color-mix(in srgb, #101926 89%, #f3f6fb)",
+    "bgElevated": "color-mix(in srgb, #101926 84%, #f3f6fb)",
+    "text": "#f3f6fb",
+    "textMuted": "color-mix(in srgb, #f3f6fb 72%, #101926)",
+    "accent": "#4aa8ff",
+    "focusRing": "color-mix(in srgb, #4aa8ff 60%, white 40%)",
+    "border": "color-mix(in srgb, #f3f6fb 14%, transparent)",
+    "computedBodyBg": "color(srgb 0.116157 0.150039 0.199137)",
+    "computedBodyColor": "color(srgb 0.81051 0.826039 0.850667)",
+    "wmDisplay": "block",
+    "wmBgImage": "none",
+    "horizontalOverflow": false,
+    "scrollWidth": 2154,
+    "clientWidth": 2154
+  },
+  "settingsNavDark": {
+    "clicked": "▸ 高级",
+    "route": "http://localhost:3000/settings"
+  },
+  "settingsCheck": {
+    "groups": [
+      "明亮科技",
+      "东方纸墨"
+    ],
+    "swatchCount": 10,
+    "activeSwatch": {
+      "label": "晴曜·冷瓷（默认）",
+      "checked": "true"
+    },
+    "meta": [
+      "晴曜·冷瓷（默认）"
+    ],
+    "wmValue": "none",
+    "wmOptions": [
+      {
+        "value": "none",
+        "label": "无"
+      },
+      {
+        "value": "builtin:mountain",
+        "label": "内置水墨"
+      },
+      {
+        "value": "custom",
+        "label": "自定义图片"
+      }
+    ]
+  },
+  "wmToggleTest": {
+    "ok": true,
+    "afterBuiltin": {
+      "modeAttr": "builtin:mountain",
+      "builtinDropdownVisible": true,
+      "builtinValue": "mountain"
+    },
+    "afterNone": {
+      "modeAttr": "none",
+      "builtinDropdownVisible": false
+    }
+  },
+  "shots": [
+    {
+      "name": "workspace-porcelain-light.webp",
+      "bytes": 207962
+    },
+    {
+      "name": "workspace-porcelain-dark.webp",
+      "bytes": 198230
+    },
+    {
+      "name": "settings-appearance-light.webp",
+      "bytes": 59044
+    },
+    {
+      "name": "settings-appearance-dark.webp",
+      "bytes": 56708
+    }
+  ],
+  "workspaceLight": {
+    "href": "http://localhost:3000/project/p_mwu3vhgj_e6me",
+    "dataTheme": "light",
+    "dataAccent": "porcelain-cobalt",
+    "dataSurface": "porcelain",
+    "dataWatermarkMode": "none",
+    "bgCanvas": "#f3f6fb",
+    "bgSurface": "color-mix(in srgb, #f3f6fb 22%, white)",
+    "bgSubtle": "color-mix(in srgb, #f3f6fb 88%, white)",
+    "bgElevated": "color-mix(in srgb, #f3f6fb 8%, white)",
+    "accent": "#0b6bcb",
+    "focusRing": "color-mix(in srgb, #0b6bcb 88%, black 12%)",
+    "bodyBg": "rgb(255, 255, 255)",
+    "cardBg": "color(srgb 0.996235 0.997176 0.998745)",
+    "wmBgImage": "none",
+    "horizontalOverflow": false,
+    "labelSwatchGapPx": null
+  },
+  "workspaceDark": {
+    "href": "http://localhost:3000/project/p_mwu3vhgj_e6me",
+    "dataTheme": "dark",
+    "dataAccent": "porcelain-cobalt",
+    "dataSurface": "porcelain",
+    "dataWatermarkMode": "none",
+    "bgCanvas": "#101926",
+    "bgSurface": "color-mix(in srgb, #101926 94%, #f3f6fb)",
+    "bgSubtle": "color-mix(in srgb, #101926 89%, #f3f6fb)",
+    "bgElevated": "color-mix(in srgb, #101926 84%, #f3f6fb)",
+    "accent": "#4aa8ff",
+    "focusRing": "color-mix(in srgb, #4aa8ff 60%, white 40%)",
+    "bodyBg": "color(srgb 0.116157 0.150039 0.199137)",
+    "cardBg": "color(srgb 0.205176 0.236706 0.282667)",
+    "wmBgImage": "none",
+    "horizontalOverflow": false,
+    "labelSwatchGapPx": null
+  },
+  "settingsLight": {
+    "href": "http://localhost:3000/settings",
+    "dataTheme": "light",
+    "dataAccent": "porcelain-cobalt",
+    "dataSurface": "porcelain",
+    "dataWatermarkMode": "none",
+    "bgCanvas": "#f3f6fb",
+    "bgSurface": "color-mix(in srgb, #f3f6fb 22%, white)",
+    "bgSubtle": "color-mix(in srgb, #f3f6fb 88%, white)",
+    "bgElevated": "color-mix(in srgb, #f3f6fb 8%, white)",
+    "accent": "#0b6bcb",
+    "focusRing": "color-mix(in srgb, #0b6bcb 88%, black 12%)",
+    "bodyBg": "rgb(255, 255, 255)",
+    "cardBg": "color(srgb 0.958588 0.968941 0.986196)",
+    "wmBgImage": "none",
+    "horizontalOverflow": false,
+    "labelSwatchGapPx": 8
+  },
+  "settingsDark": {
+    "href": "http://localhost:3000/settings",
+    "dataTheme": "dark",
+    "dataAccent": "porcelain-cobalt",
+    "dataSurface": "porcelain",
+    "dataWatermarkMode": "none",
+    "bgCanvas": "#101926",
+    "bgSurface": "color-mix(in srgb, #101926 94%, #f3f6fb)",
+    "bgSubtle": "color-mix(in srgb, #101926 89%, #f3f6fb)",
+    "bgElevated": "color-mix(in srgb, #101926 84%, #f3f6fb)",
+    "accent": "#4aa8ff",
+    "focusRing": "color-mix(in srgb, #4aa8ff 60%, white 40%)",
+    "bodyBg": "color(srgb 0.116157 0.150039 0.199137)",
+    "cardBg": "color(srgb 0.160667 0.193373 0.240902)",
+    "wmBgImage": "none",
+    "horizontalOverflow": false,
+    "labelSwatchGapPx": 8
+  }
+}

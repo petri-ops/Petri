@@ -11,7 +11,7 @@ import React, { useRef, useState } from 'react';
 import { useTheme, type WatermarkMode } from '@/themes/ThemeProvider';
 import {
   BUILTIN_WATERMARK_IDS,
-  DEFAULT_WATERMARK_MODE,
+  DEFAULT_BUILTIN_WATERMARK_MODE,
   builtinWatermarkId,
   toBuiltinWatermarkMode,
   writeCachedWatermarkCustom,
@@ -27,7 +27,7 @@ import styles from './Controls.module.css';
 
 const MODES: ReadonlyArray<{ value: WatermarkMode; label: string }> = [
   { value: 'none', label: '无' },
-  { value: DEFAULT_WATERMARK_MODE, label: '内置水墨' },
+  { value: DEFAULT_BUILTIN_WATERMARK_MODE, label: '内置水墨' },
   { value: 'custom', label: '自定义图片' },
 ];
 
@@ -103,7 +103,7 @@ export function WatermarkControl(): React.ReactElement {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <select
           id="watermark-mode-input"
-          value={builtinWatermarkId(watermarkMode) ? DEFAULT_WATERMARK_MODE : watermarkMode}
+          value={builtinWatermarkId(watermarkMode) ? DEFAULT_BUILTIN_WATERMARK_MODE : watermarkMode}
           onChange={(event) => setWatermarkMode(event.target.value as WatermarkMode)}
           className={styles.textControl}
         >

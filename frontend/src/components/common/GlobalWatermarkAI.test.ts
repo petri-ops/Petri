@@ -57,14 +57,14 @@ describe('内置水墨多候选（HK-01）', () => {
     expect(resolveWatermarkSource('custom', '', '/x.png')).toBe('/x.png');
   });
 
-  it('旧 builtin 缓存值回落默认远山（保持现状观感）', () => {
+  it('旧 builtin 缓存值回落默认 none（UI-834 默认无水印）', () => {
     const store = new Map<string, string>([[WATERMARK_MODE_STORAGE_KEY, 'builtin']]);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => store.get(key) ?? null,
       setItem: (key: string, value: string) => { store.set(key, value); },
       removeItem: (key: string) => { store.delete(key); },
     });
-    expect(readCachedWatermarkMode()).toBe('builtin:mountain');
+    expect(readCachedWatermarkMode()).toBe('none');
   });
 
   it('全局节点保留完整 mode 值，6 张图全部 import 进组件', () => {

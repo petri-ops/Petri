@@ -1194,6 +1194,28 @@ html.petri-desktop .theme-doc-sidebar-container .menu__link {
    点睛色只在被格出的一格出现（面积 <5%）。非机械反色：暗底为微光而非亮色反转。
    ============================================================ */
 
+/* ── 晴曜·冷瓷（UI-834 明亮科技默认档；亮面冷瓷清透、暗面深曜蓝曜） ── */
+[data-accent='porcelain-cobalt'] {
+  --petri-accent: #0b6bcb;
+  --petri-accent-soft: rgba(11, 107, 203, 0.12);
+  --petri-accent-bg: #ebf4ff;
+  --petri-accent-hover: #0856a6;
+  --petri-accent-border: rgba(11, 107, 203, 0.34);
+  --petri-accent-surface: rgba(235, 244, 255, 0.84);
+  --petri-ink-paper: #f3f6fb;
+  --petri-ink-base: #101926;
+}
+[data-accent='porcelain-cobalt'][data-theme='dark'] {
+  --petri-accent: #4aa8ff;
+  --petri-accent-soft: rgba(74, 168, 255, 0.18);
+  --petri-accent-bg: rgba(74, 168, 255, 0.13);
+  --petri-accent-hover: #70beff;
+  --petri-accent-border: rgba(74, 168, 255, 0.4);
+  --petri-accent-surface: rgba(74, 168, 255, 0.1);
+  --petri-ink-paper: #101926;
+  --petri-ink-base: #f3f6fb;
+}
+
 /* ── 宣纸·朱砂 A ── */
 [data-accent='paper-vermilion'] {
   --petri-accent: #b5482f;
@@ -1319,7 +1341,8 @@ html.petri-desktop .theme-doc-sidebar-container .menu__link {
   --petri-bg-subtle: color-mix(in srgb, var(--petri-ink-paper) 86%, var(--petri-ink-base));
   --petri-bg-elevated: color-mix(in srgb, var(--petri-ink-paper) 80%, var(--petri-ink-base));
 }
-/* 四档 surface 块：显式声明保证暗/亮块成对可见；实际骨架值由 [data-surface] 通用块派生。 */
+/* 五档 surface 块：显式声明保证暗/亮块成对可见；实际骨架值由 [data-surface] 通用块派生。 */
+[data-surface='porcelain'],
 [data-surface='paper'],
 [data-surface='celadon'],
 [data-surface='ultramarine'],
@@ -1331,6 +1354,7 @@ html.petri-desktop .theme-doc-sidebar-container .menu__link {
   --petri-border: color-mix(in srgb, var(--petri-ink-base) 16%, transparent);
   --petri-text: var(--petri-ink-base);
 }
+[data-surface='porcelain'][data-theme='dark'],
 [data-surface='paper'][data-theme='dark'],
 [data-surface='celadon'][data-theme='dark'],
 [data-surface='ultramarine'][data-theme='dark'],
@@ -1351,6 +1375,28 @@ html.petri-desktop .theme-doc-sidebar-container .menu__link {
 [data-surface='celadon'][data-theme='dark'] { --petri-bg-surface: color-mix(in srgb, var(--petri-ink-paper) 88%, var(--petri-ink-base)); }
 [data-surface='ultramarine'][data-theme='dark'] { --petri-bg-surface: color-mix(in srgb, var(--petri-ink-paper) 86%, var(--petri-ink-base)); }
 [data-surface='mist'][data-theme='dark'] { --petri-bg-surface: color-mix(in srgb, var(--petri-ink-paper) 84%, var(--petri-ink-base)); }
+[data-surface='porcelain'] {
+  --petri-bg-canvas: var(--petri-ink-paper);
+  --petri-bg-surface: color-mix(in srgb, var(--petri-ink-paper) 22%, white);
+  --petri-bg-subtle: color-mix(in srgb, var(--petri-ink-paper) 88%, white);
+  --petri-bg-elevated: color-mix(in srgb, var(--petri-ink-paper) 8%, white);
+  --petri-border: color-mix(in srgb, var(--petri-ink-base) 12%, transparent);
+  --petri-border-strong: color-mix(in srgb, var(--petri-ink-base) 22%, transparent);
+  --petri-border-tertiary: color-mix(in srgb, var(--petri-ink-base) 8%, transparent);
+  --petri-hover: color-mix(in srgb, var(--petri-ink-paper) 84%, var(--petri-ink-base) 4%);
+  --petri-surface-dim: color-mix(in srgb, var(--petri-ink-paper) 88%, white);
+}
+[data-surface='porcelain'][data-theme='dark'] {
+  --petri-bg-canvas: var(--petri-ink-paper);
+  --petri-bg-surface: color-mix(in srgb, var(--petri-ink-paper) 94%, var(--petri-ink-base));
+  --petri-bg-subtle: color-mix(in srgb, var(--petri-ink-paper) 89%, var(--petri-ink-base));
+  --petri-bg-elevated: color-mix(in srgb, var(--petri-ink-paper) 84%, var(--petri-ink-base));
+  --petri-border: color-mix(in srgb, var(--petri-ink-base) 14%, transparent);
+  --petri-border-strong: color-mix(in srgb, var(--petri-ink-base) 24%, transparent);
+  --petri-border-tertiary: color-mix(in srgb, var(--petri-ink-base) 9%, transparent);
+  --petri-hover: color-mix(in srgb, var(--petri-ink-paper) 86%, var(--petri-ink-base));
+  --petri-surface-dim: color-mix(in srgb, var(--petri-ink-paper) 94%, var(--petri-ink-base));
+}
 
 
 /* BLOCK-172 CP-7 — 生成参数全局缺省卡 */

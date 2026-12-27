@@ -11,26 +11,30 @@ import { readCachedAccent, type AccentId } from './prefCache';
 
 export type { AccentId };
 
+export type AccentGroup = 'tech' | 'eastern';
+
 export interface AccentOption {
   id: AccentId;
   label: string;
   /** 面板色板圆点用的 hex（light 基准）。 */
   swatch: string;
+  /** 面板分组：明亮科技 / 东方纸墨。 */
+  group: AccentGroup;
 }
 
 export const ACCENT_OPTIONS: ReadonlyArray<AccentOption & { id: AccentId }> = [
-  // S5/P1-3 默认档迁至 A0 裁决的 celadon-ink（青瓷·墨）；teal 退为遗留基础档
-  // （token 在 :root，applyAccent 对 teal 移除属性即回落基础身份）。
-  { id: 'teal', label: '青碧', swatch: '#0d9488' },
-  { id: 'blue', label: '远蓝', swatch: '#2563eb' },
-  { id: 'violet', label: '紫罗兰', swatch: '#7c3aed' },
-  { id: 'rose', label: '玫红', swatch: '#e11d48' },
-  { id: 'amber', label: '琥珀', swatch: '#d97706' },
-  // V5 身份面上线 — 四套和声（东方视觉语境；复用同一 [data-accent] 管道）。
-  { id: 'paper-vermilion', label: '宣纸·朱砂', swatch: '#b5482f' },
-  { id: 'celadon-ink', label: '青瓷·墨（默认）', swatch: '#0f766e' },
-  { id: 'ultramarine-brass', label: '群青·铜', swatch: '#a87c42' },
-  { id: 'indigo-mist', label: '靛·雾', swatch: '#6e9ca0' },
+  // UI-834 明亮科技默认档：晴曜·冷瓷（porcelain-cobalt）+ 经典纯色档（回落默认海军蓝骨架）。
+  { id: 'porcelain-cobalt', label: '晴曜·冷瓷（默认）', swatch: '#0b6bcb', group: 'tech' },
+  { id: 'teal', label: '青碧', swatch: '#0d9488', group: 'tech' },
+  { id: 'blue', label: '远蓝', swatch: '#2563eb', group: 'tech' },
+  { id: 'violet', label: '紫罗兰', swatch: '#7c3aed', group: 'tech' },
+  { id: 'rose', label: '玫红', swatch: '#e11d48', group: 'tech' },
+  { id: 'amber', label: '琥珀', swatch: '#d97706', group: 'tech' },
+  // V5 东方纸墨和声（复用同一 [data-accent] + [data-surface] 管道，随时可切回）。
+  { id: 'paper-vermilion', label: '宣纸·朱砂', swatch: '#b5482f', group: 'eastern' },
+  { id: 'celadon-ink', label: '青瓷·墨', swatch: '#0f766e', group: 'eastern' },
+  { id: 'ultramarine-brass', label: '群青·铜', swatch: '#a87c42', group: 'eastern' },
+  { id: 'indigo-mist', label: '靛·雾', swatch: '#6e9ca0', group: 'eastern' },
 ];
 
 // BLOCK-203 W4a P7 — 缓存键、枚举与读取全部迁到 `prefCache`（真值在服务端 user-prefs.json）；
@@ -39,11 +43,12 @@ export function readAccent(): AccentId {
   return readCachedAccent();
 }
 
-/** B 方案（用户裁决）：and声档联切骨架维度；前 5 档维持默认海军蓝骨架（返回 null）。 */
-export type SurfaceId = 'paper' | 'celadon' | 'ultramarine' | 'mist';
+/** 正交骨架维度：porcelain-cobalt 与四套东方和声联切骨架；经典 5 档维持默认海军蓝骨架（返回 null）。 */
+export type SurfaceId = 'porcelain' | 'paper' | 'celadon' | 'ultramarine' | 'mist';
 
 export function surfaceForAccent(accent: AccentId): SurfaceId | null {
   switch (accent) {
+    case 'porcelain-cobalt': return 'porcelain';
     case 'paper-vermilion': return 'paper';
     case 'celadon-ink': return 'celadon';
     case 'ultramarine-brass': return 'ultramarine';

@@ -14,9 +14,10 @@ export const BUILTIN_WATERMARK_IDS: ReadonlyArray<BuiltinWatermarkId> = [
   'mountain', 'bamboo', 'plum', 'koi', 'pine', 'lotus',
 ];
 const BUILTIN_MODE_PREFIX = 'builtin:';
-/** 复用 mode 字段本身表达图样选择，不新增 schema 键；默认远山=现状观感。 */
+/** 复用 mode 字段本身表达图样选择，不新增 schema 键；UI-834 起默认无水印，内置六图样仍一键可选。 */
 export type WatermarkMode = 'none' | `builtin:${BuiltinWatermarkId}` | 'custom';
-export const DEFAULT_WATERMARK_MODE: WatermarkMode = 'builtin:mountain';
+export const DEFAULT_BUILTIN_WATERMARK_MODE: WatermarkMode = 'builtin:mountain';
+export const DEFAULT_WATERMARK_MODE: WatermarkMode = 'none';
 export const WATERMARK_MODE_VALUES: ReadonlyArray<WatermarkMode> = [
   'none', ...BUILTIN_WATERMARK_IDS.map((id) => `builtin:${id}` as WatermarkMode), 'custom',
 ];
