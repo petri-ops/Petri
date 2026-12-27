@@ -1,6 +1,6 @@
 ---
 capability: milestone-2-browser-security
-status: active
+status: completed
 goal: 实现内置浏览器人机共享控制权无阻塞接管、网页文本防 Prompt Injection 消毒与登录墙/人机校验识别。
 acceptance:
   - 后端共享控制权状态机与非阻塞等待/超时交还隔离单测、网页消毒与登录墙识别单测、BrowserPanel 接管条组件测、主题契约、离屏 Electron 实机截图、影响面与治理门禁。
@@ -8,7 +8,9 @@ reopen: 扩展外部 Chrome 原生消息驱动或改变私网出网硬边界须�
 ---
 # 里程碑 2 · 内置浏览器人机共享控制权与网页安全
 
-M2-BROWSER-SECURITY-2026-12-27 · active · P1
+M2-BROWSER-SECURITY-2026-12-27 · completed · P1
+
+2026-12-27 owner 验收原话「行。」→ `UI-847`（`cd94e2060`）翻 `verified`（dev Electron 边界内），本包正式收口，0 新依赖、0 棘轮放宽；证据归入 [acceptance/m2-browser-security-2026-12-27/](../acceptance/m2-browser-security-2026-12-27/evidence.json)。
 
 2026-12-27 用户发令「确定，开始干吧」。承接[交接 §5](./handoff-2026-12-27.md)与[对标参考 §4.3](./industrial-agent-desktop-benchmark-2026-12-27.md)，单包串行。未知 `CLAUDE-2.md` 不触碰。G0 永久 maintained · G1 进行中（六序按令推进）。
 

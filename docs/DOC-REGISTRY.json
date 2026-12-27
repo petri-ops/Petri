@@ -6525,7 +6525,7 @@
       "capability": "milestone-2-browser-security",
       "path": "docs/milestone-2-browser-security-plan.md",
       "kind": "work-package",
-      "status": "active",
+      "status": "completed",
       "canonical": true,
       "truthDomain": "milestone-2-browser-security",
       "entrypoint": "docs/README.md",
@@ -6537,7 +6537,7 @@
         "security",
         "G0"
       ],
-      "notes": "用户发令「确定，开始干吧」，P1。内置浏览器人机共享控制权无阻塞接管、网页文本防 Prompt Injection 消毒与登录墙/人机校验识别。"
+      "notes": "2026-12-27 实施并正式收口（completed，串行槽位清空）：内置浏览器人机共享控制权无阻塞接管、网页文本防 Prompt Injection 消毒与登录墙/人机校验确定性识别（UI-847 / cd94e2060）经 owner 验收翻 verified，0 新依赖。"
     }
   ],
   "lastUpdated": "2026-12-27"
